@@ -1812,5 +1812,26 @@ class QueenEmpathyKnowledgeContractTests(unittest.TestCase):
         self.assertIn("default ch4_deep_queen_feigned = False", read_game_file("chapters_deepening.rpy"))
 
 
+class AcademyNamingContractTests(unittest.TestCase):
+    """玩家反馈(开心点就是这样): 序章求学地不再叫修道院, 改为王室与教会共管的贵族学院."""
+
+    def test_saint_julian_is_an_academy_everywhere(self) -> None:
+        for path in sorted(GAME.glob("*.rpy")):
+            self.assertNotIn("圣·尤里安修道院", path.read_text(encoding="utf-8"), path.name)
+        prologue = read_game_file("prologue.rpy")
+        self.assertIn('cin_sub("圣·尤里安学院——王室与教会共管的贵族学堂，领主之子在此成材。")', prologue)
+        self.assertIn("这不是修道院。学院由王室与教会共管，专收各领地领主家的子弟，教的是法典、兵略、文书与账目，而非经文与祷词。", prologue)
+        self.assertIn("十二岁，你进了圣·尤里安学院，一待就是六年。", prologue)
+
+    def test_school_memories_in_later_chapters_use_the_academy(self) -> None:
+        self.assertIn("六年的学院剑术训练", read_game_file("chapter1_expansion.rpy"))
+        self.assertIn("学院那个犹太裔学者教的那些东西", read_game_file("governance.rpy"))
+        self.assertIn("学院寄来一封信", read_game_file("endings_expansion.rpy"))
+        self.assertIn("学院里学的是书本", read_game_file("script.rpy"))
+        # 与求学无关的修道院(王后南方静修、废弃修道院、审判庭)保持原词
+        self.assertIn("南方有一座修道院", read_game_file("chapter5.rpy"))
+        self.assertIn("废弃的修道院", read_game_file("chapter3_expansion.rpy"))
+
+
 if __name__ == "__main__":
     unittest.main()

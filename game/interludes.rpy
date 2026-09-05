@@ -1212,7 +1212,7 @@ label _interlude_marcus_returns:
     $ hide_all_chars("friend_marcus_img")
     show friend_marcus_img at left with dissolve
 
-    friend_marcus "你的剑出鞘的速度，比修道院那会儿快多了。"
+    friend_marcus "你的剑出鞘的速度，比学院那会儿快多了。"
 
     hide friend_marcus_img
     $ hide_all_chars("player_char_img")
@@ -1273,14 +1273,14 @@ label _interlude_marcus_returns:
 
     "他从怀里取出一枚徽章，放在桌上。"
 
-    "是修道院毕业时你送给他的那一枚——你以为他早就丢了。"
+    "是学院毕业时你送给他的那一枚——你以为他早就丢了。"
 
     $ hide_all_chars("friend_marcus_img")
     show friend_marcus_img at left with dissolve
 
     friend_marcus "我得回去了。再晚他们就会发现我不见了。"
 
-    friend_marcus "你不用谢我。修道院第一年那个发烧的冬天，是你把自己的毯子让给我的。"
+    friend_marcus "你不用谢我。学院第一年那个发烧的冬天，是你把自己的毯子让给我的。"
 
     friend_marcus "我一直记得。"
 

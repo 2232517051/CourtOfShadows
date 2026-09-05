@@ -777,7 +777,7 @@ label great_hall:
             hide captain_img
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
-            player "略通皮毛罢了。修道院里学的是书本，比不上你们在马背上长大的人。"
+            player "略通皮毛罢了。学院里学的是书本，比不上你们在马背上长大的人。"
             hide player_char_img
             $ hide_all_chars("captain_img")
             show captain_img happy at left with dissolve
