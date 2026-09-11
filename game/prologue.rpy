@@ -598,8 +598,8 @@ label cinematic_prologue_2:
     $ wait_voice(7.0)
     hide screen cin_sub
 
-    ## 旧语音包含已废弃的教育设定；本镜头保留配乐和字幕。
-    stop voice
+    ## 2026-09-12: English narration regenerated with ElevenLabs George for all three shots.
+    voice "audio/narration/ch0_p2_line2.mp3"
     show screen cin_sub("王宫东北侧外院的圣·尤里安礼拜堂——领主之子在此担任少年侍从，随教士与骑士习文练武。")
     $ wait_voice(8.0)
     hide screen cin_sub
