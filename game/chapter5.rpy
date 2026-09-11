@@ -3313,7 +3313,7 @@ label ironlord_post_left_flank:
         hide aldric_img
         $ hide_all_chars("captain_img")
         show captain_img at left with dissolve
-        captain "我们的军队打赢了，关隘在我们手里，百姓也认这面旗。现在开口，不是谁封您——是北境自己选。"
+        captain "六城的支持与将士的血战，才换来今日局面。但守住三处隘口需要兵力常驻，和南下远征完全是两回事——抽调守军去打仗，关口就成空门。若走到自立那一步，王廷未必痛快答应，南边的通行和路税都得重新坐下来谈。"
         $ mark_important_choice()
         menu:
             "顺应人心，宣告北境自立|保留铁腕领主结局，开启「北境自立」政治尾声":
@@ -3324,7 +3324,7 @@ label ironlord_post_left_flank:
                 $ log_decision("第五章", "接受北境议案, 宣告脱离王廷自立")
                 $ hide_all_chars("player_char_img")
                 show player_char_img at left with dissolve
-                player "王冠不是神器，血统也不是。能让人交出粮食、拿起武器、相信明天还有收成的，才是法统。"
+                player "我接受六城与十二自治镇的推举，守土征调与共同军务由盟主府统筹，各城自治照旧。三年一推举，盟约约束的第一个人是我。"
                 player "回信给王都：从今日起，北境不再纳贡，不再接受王廷驻军。各城保留自治，战时共举一旗。"
                 $ hide_all_chars()
                 "大厅里没有人高呼万岁。六位领主先后解下旧王徽，自治镇代表把沾着泥的手按在盟约上。"
@@ -3403,7 +3403,7 @@ label ironlord_post_left_flank:
 
     if self_rule_declared:
         "此后的日子里，你凭借战争中积累的军功和民望，把六座城、十二个自治镇和三处山隘缝成了一个真正能调粮、征兵、共同守关的北境盟邦。"
-        "自立不是在地图上换一种颜色。每座城交多少粮、出多少兵、灾年由谁先开仓，你和议会吵了整整三年。"
+        "三年里各城为粮额争了无数回，产粮多的不肯替少的多交，轮训民兵一到春耕便抽不开人。灾年谁先开仓、怎么分摊，条款改了又改，末了才勉强议出各城都认账的方案。"
     else:
         "此后的日子里，你凭借在战争中积累的军功和威望，成为北方最强大的领主。"
 
@@ -3433,12 +3433,18 @@ label ironlord_post_left_flank:
     $ hide_all_chars("aldric_img")
     show aldric_img at left with dissolve
 
-    aldric "领主大人，今年的税收再创新高。北方各领主的贡品也已经到齐。"
+    if self_rule_declared:
+        aldric "盟主，各城缴纳的共同军费和粮额已核完。税入虽有增长，但先留军饷、阵亡抚恤再补仓，真正能调动的结余并不宽裕。"
+    else:
+        aldric "领主大人，今年的税收再创新高。北方各领主的贡品也已经到齐。"
 
     hide aldric_img
     $ hide_all_chars("player_char_img")
     show player_char_img at left with dissolve
-    player "嗯。拨出三成用于修路和水利。"
+    if self_rule_declared:
+        player "结余的三成拨去修路和水利，剩下的存入备荒专库，非经议会批准不得动用。"
+    else:
+        player "嗯。拨出三成用于修路和水利。"
 
     hide player_char_img
     $ hide_all_chars("aldric_img")

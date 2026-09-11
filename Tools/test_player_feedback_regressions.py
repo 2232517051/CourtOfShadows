@@ -739,7 +739,8 @@ class EndingTimelineContractTests(unittest.TestCase):
         self.assertIn("jump ending_iron_self_rule_epilogue", epilogue)
         self.assertIn("label ending_iron_self_rule_epilogue:", epilogue)
         self.assertIn("三万蛮兵重新结盟", epilogue)
-        self.assertIn("北境证明了自己能把三万人挡在村庄之外", epilogue)
+        self.assertIn("五年互市、退兵和交换俘虏", epilogue)
+        self.assertIn("北境丢了两个哨堡，也守住了所有村镇", chapter5)
 
     def test_popular_famine_solution_records_survival(self) -> None:
         governance = read_game_file("governance.rpy")
