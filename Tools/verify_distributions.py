@@ -71,8 +71,11 @@ REQUIRED_WINDOWS_PATHS = {
 # 文件数 1377 不变, 引擎源码未变。旧指纹(3.9.2):
 # d87ac8f07807a7971a12caaf82bfec31fb58e2cebdee741af6bd71817578415c
 EXPECTED_WINDOWS_RUNTIME_COUNT = 1377
+# 3.10.0: restored original SDK cache fingerprint. Compared to the 3.9.4
+# ZIP: engine sources/binaries unchanged; 114 Python caches match after
+# filename normalization and 66 common caches match the semantic contract.
 EXPECTED_WINDOWS_RUNTIME_FINGERPRINT = (
-    "9a7f0772bab3e666ea1f32241883f3d5807c0828910b3c2aab09b992ab2488ef"
+    "d87ac8f07807a7971a12caaf82bfec31fb58e2cebdee741af6bd71817578415c"
 )
 RPYC_MAGIC = b"_2025-07-06"
 RPYC2_HEADER = b"RENPY RPC2"
