@@ -777,7 +777,7 @@ label great_hall:
             hide captain_img
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
-            player "略通皮毛罢了。学院里学的是书本，比不上你们在马背上长大的人。"
+            player "略通皮毛罢了。在王廷学的是规矩，比不上你们在马背上长大的人。"
             hide player_char_img
             $ hide_all_chars("captain_img")
             show captain_img happy at left with dissolve
@@ -789,7 +789,7 @@ label great_hall:
             hide captain_img
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
-            player "在王都的骑术锦标赛中拿过第三名。不过，那是用笔和墨水拿的第三名——考的是骑术理论。"
+            player "当年一起受训的侍从里头，训练场策马绕桩我能排第三。不过，那总共也就十来个人。"
             "桌上响起了一阵轻笑。连一向严肃的奥尔德里克嘴角也动了一下。"
             hide player_char_img
             $ hide_all_chars("captain_img")

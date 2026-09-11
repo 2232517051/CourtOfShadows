@@ -547,7 +547,7 @@ init python:
     ## 就落在那个月里: script.rpy 第一章末深秋 → chapter2.rpy 开场"一个月过去了")。
     ## 主菜单不再为它单开一栏(screens.rpy 原 443-467 已删)。
     chapter_list = [
-        ("prologue", "序章", "金鹰之子", "prologue", "学院、王都，归乡前最后的日子"),
+        ("prologue", "序章", "金鹰之子", "prologue", "王廷侍从、王都，归乡前最后的日子"),
         ("chapter1", "第一章", "新主登基", "chapter1_start", "初临领地，面对未知的挑战"),
         ("southern", "外章", "南境游记", "southern_arc_standalone", "潮汐港的火并，与一条断了的盐路"),
         ("chapter2", "第二章", "领主会议", "chapter2_start", "贵族间的明争暗斗"),

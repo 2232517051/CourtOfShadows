@@ -407,7 +407,7 @@ label ch2_preparation:
     show elena_img at left with dissolve
     elena "您为什么选择继承领地？"
 
-    elena "我听说您在王都的学院里成绩很好，本可以留在那里，谋一个安稳的前程。"
+    elena "我听说您在王廷做侍从时很受器重，本可以留在那里，谋一个安稳的前程。"
 
     elena "回到艾登堡，面对的是一堆烂摊子和随时可能兵临城下的邻居。为什么要回来？"
 
@@ -449,7 +449,7 @@ label ch2_preparation:
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
             player "说实话？因为在王都当别人的附庸，不如在自己的领地当家做主。"
-            player "学院里教的都是书本上的东西。真正的学问，在这里——在刀尖上，在人心里。"
+            player "在王廷当差学的是伺候人、看眼色。可领了自己的地，每个决定都关乎人命。真正的学问，在这里——在刀尖上，在人心里。"
             hide player_char_img
             $ hide_all_chars("elena_img")
             show elena_img at left with dissolve
@@ -1049,7 +1049,7 @@ label ch2_preparation:
             hide elena_img
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
-            player "我在王都的学院里学的不只是书本。"
+            player "我在王廷当侍从时学的不只是书本。"
             "篝火映着她的侧脸，她低头沉思了片刻。"
             hide player_char_img
             $ hide_all_chars("elena_img")
@@ -3642,7 +3642,7 @@ label ch2_end:
             $ hide_all_chars("player_char_img")
             show player_char_img sad at left with dissolve
             player "艾琳娜……有时候，我真的不知道自己能不能扛住这一切。"
-            player "父亲扛了三十年。他比我强太多了。而我——我只是个从学院回来的年轻人。"
+            player "父亲扛了三十年。他比我强太多了。而我——在王都当差学来的那点本领，还不够主持一个领地。"
             player "我甚至不知道怎么给一个为我死去的士兵的家人写信。"
             $ hide_all_chars()
             "艾琳娜沉默了片刻。然后她做了一件意想不到的事——"

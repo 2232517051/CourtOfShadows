@@ -1812,22 +1812,28 @@ class QueenEmpathyKnowledgeContractTests(unittest.TestCase):
         self.assertIn("default ch4_deep_queen_feigned = False", read_game_file("chapters_deepening.rpy"))
 
 
-class AcademyNamingContractTests(unittest.TestCase):
-    """玩家反馈(开心点就是这样): 序章求学地不再叫修道院, 改为王室与教会共管的贵族学院."""
+class CourtPageEducationContractTests(unittest.TestCase):
+    """玩家确认：王廷侍从经历取代学院制，独立机构不受影响。"""
 
-    def test_saint_julian_is_an_academy_everywhere(self) -> None:
+    def test_saint_julian_is_a_chapel_in_the_court_page_upbringing(self) -> None:
         for path in sorted(GAME.glob("*.rpy")):
             self.assertNotIn("圣·尤里安修道院", path.read_text(encoding="utf-8"), path.name)
+            self.assertNotIn("圣·尤里安学院", path.read_text(encoding="utf-8"), path.name)
         prologue = read_game_file("prologue.rpy")
-        self.assertIn('cin_sub("圣·尤里安学院——王室与教会共管的贵族学堂，领主之子在此成材。")', prologue)
-        self.assertIn("这不是修道院。学院由王室与教会共管，专收各领地领主家的子弟，教的是法典、兵略、文书与账目，而非经文与祷词。", prologue)
-        self.assertIn("十二岁，你进了圣·尤里安学院，一待就是六年。", prologue)
+        self.assertIn("圣·尤里安礼拜堂", prologue)
+        self.assertIn("侍从", prologue)
+        self.assertIn("十八岁", prologue)
+        self.assertIn("六年", prologue)
+        for obsolete in ("学院", "毕业", "选修", "考试成绩", "高年级", "五年基础课"):
+            self.assertNotIn(obsolete, prologue)
+        self.assertNotIn("最后一年", read_game_file("prologue_deepening.rpy"))
 
-    def test_school_memories_in_later_chapters_use_the_academy(self) -> None:
-        self.assertIn("六年的学院剑术训练", read_game_file("chapter1_expansion.rpy"))
-        self.assertIn("学院那个犹太裔学者教的那些东西", read_game_file("governance.rpy"))
-        self.assertIn("学院寄来一封信", read_game_file("endings_expansion.rpy"))
-        self.assertIn("学院里学的是书本", read_game_file("script.rpy"))
+    def test_court_memories_do_not_rename_unrelated_institutions(self) -> None:
+        for name in ("chapter1_expansion.rpy", "chapter2.rpy", "chapter4.rpy", "governance.rpy", "script.rpy", "interludes.rpy", "random_events.rpy", "prologue_deepening.rpy"):
+            remaining = [line for line in read_game_file(name).splitlines() if "学院" in line.replace("侍女学院", "")]
+            self.assertEqual(remaining, [], name)
+        self.assertIn("侍女学院", read_game_file("chapter3.rpy"))
+        self.assertIn("西里尔学院", read_game_file("endings_expansion.rpy"))
         # 与求学无关的修道院(王后南方静修、废弃修道院、审判庭)保持原词
         self.assertIn("南方有一座修道院", read_game_file("chapter5.rpy"))
         self.assertIn("废弃的修道院", read_game_file("chapter3_expansion.rpy"))
