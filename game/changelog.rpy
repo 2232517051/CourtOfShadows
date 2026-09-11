@@ -28,6 +28,18 @@ screen changelog_screen():
                 background Solid("#1a152820")
                 vbox:
                     spacing 6
+                    text "v3.10.1" size 18 color "#9b59b6" font "msyh.ttf" bold True
+                    text "· 少年成长背景改为王廷侍从教育，相关回忆片段已统一适配。" size 14 color "#c8b890" font "msyh.ttf"
+                    text "· 调整父亲和旁白关于信任的提示文本，保留忠臣关系与情报奖励逻辑。" size 14 color "#c8b890" font "msyh.ttf"
+                    text "· 修正北境自立结局的战争时间线，补足守军轮换与财政开支细节，润色尾声叙事。" size 14 color "#c8b890" font "msyh.ttf"
+
+            frame:
+                xfill True
+                xpadding 20
+                ypadding 12
+                background Solid("#1a152820")
+                vbox:
+                    spacing 6
                     text "v3.10.0 · 领地建设与战前整备" size 18 color "#9b59b6" font "msyh.ttf" bold True
                     text "· 第一至三章结尾各可下令修缮一处现有房舍，后续章节验收成果。" size 14 color "#c8b890" font "msyh.ttf"
                     text "· 第二次建设若选诊所，可赶在第三章瘟疫前启用。" size 14 color "#c8b890" font "msyh.ttf"

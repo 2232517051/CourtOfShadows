@@ -738,8 +738,8 @@ class EndingTimelineContractTests(unittest.TestCase):
         self.assertIn("顺应人心，宣告北境自立", chapter5)
         self.assertIn("jump ending_iron_self_rule_epilogue", epilogue)
         self.assertIn("label ending_iron_self_rule_epilogue:", epilogue)
-        self.assertIn("三万蛮兵重新结盟", epilogue)
-        self.assertIn("五年互市、退兵和交换俘虏", epilogue)
+        self.assertIn("三万部众分了三路", epilogue)
+        self.assertRegex(epilogue, r"五年互市[，、]退兵[，和]交换俘虏")
         self.assertIn("北境丢了两个哨堡，也守住了所有村镇", chapter5)
 
     def test_popular_famine_solution_records_survival(self) -> None:

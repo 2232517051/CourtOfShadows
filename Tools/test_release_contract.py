@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / "game"
 OLD_GAME = ROOT / "old-game"
 
-APPROVED_VERSION = "3.10.0"
+APPROVED_VERSION = "3.10.1"
 APPROVED_ANDROID_PACKAGE = "com.xiaoyiai.courtofshadows"
 APPROVED_ANDROID_API = 36
 MINIMUM_ANDROID_NUMERIC_VERSION = 1_785_596_475
@@ -1366,7 +1366,7 @@ class ReleaseCopyGuardTests(unittest.TestCase):
             assert_no_stale_release_phrases("Current release: v3.1")
 
     def test_v310_does_not_match_retired_v31(self) -> None:
-        assert_no_stale_release_phrases("Current release: v3.10.0; 版本：3.10.0")
+        assert_no_stale_release_phrases("Current release: v3.10.1; 版本：3.10.1")
 
 
 class PlayerFacingCopyContractTests(unittest.TestCase):
@@ -1404,10 +1404,10 @@ class PlayerFacingCopyContractTests(unittest.TestCase):
             self.about,
             re.compile(r"(?:死因|死亡|遇害|骤逝).{0,24}(?:疑案|疑云|真相|谜)", re.DOTALL),
         )
-        self.assertIn("v3.10.0", self.about)
+        self.assertIn("v3.10.1", self.about)
 
     def test_privacy_copy_matches_the_current_build(self) -> None:
-        self.assertIn("版本：3.10.0", self.privacy)
+        self.assertIn("版本：3.10.1", self.privacy)
         self.assertIn("更新日期：2026年9月", self.privacy)
 
     def test_rating_copy_is_platform_neutral_and_close_only(self) -> None:
