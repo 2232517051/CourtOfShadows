@@ -21,6 +21,19 @@ screen changelog_screen():
 
             null height 8
 
+            frame:
+                xfill True
+                xpadding 20
+                ypadding 12
+                background Solid("#1a152820")
+                vbox:
+                    spacing 6
+                    text "领地建设与战前整备" size 18 color "#9b59b6" font "msyh.ttf" bold True
+                    text "· 第一至三章结尾各可下令修缮一处现有房舍，后续章节验收成果。" size 14 color "#c8b890" font "msyh.ttf"
+                    text "· 第二次建设若选诊所，可赶在第三章瘟疫前启用。" size 14 color "#c8b890" font "msyh.ttf"
+                    text "· 第四章末从已建成的设施中选一项做战前整备。" size 14 color "#c8b890" font "msyh.ttf"
+                    text "· 第五章根据你的建设和整备选择呈现不同效果，已获属性不会重复结算。" size 14 color "#c8b890" font "msyh.ttf"
+
             ## ── v3.26 (商店版 v3.9.4) ──
             frame:
                 xfill True

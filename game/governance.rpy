@@ -632,7 +632,7 @@ label gov_famine_crisis:
     aldric "照目前的估算，今年的收成最多只有往年的三成。"
 
     if built_granary:
-        aldric "好在山上那座新粮仓建成了。五千石存粮一粒未动——省着吃，够全领地撑到开春。"
+        aldric "好在山上那座粮仓已备妥。五千石存粮一粒未动——省着吃，够全领地撑到开春。"
         "（由于粮仓储备充足，危机就地化解。）"
 
         hide aldric_img with dissolve
@@ -2265,17 +2265,23 @@ label gov_report(ch=3):
             _buildings.append("望楼")
         _building_count = len(_buildings)
 
-    if _building_count >= 3:
-        aldric "建设方面成就斐然，已建成[_building_count]项工程。"
-        aldric "这些设施正在深刻地改变着艾登堡。"
-    elif _building_count >= 1:
-        python:
-            _built_str = "、".join(_buildings)
-        aldric "已建成：[_built_str]。"
-        aldric "每一项建设都在发挥着作用。建议在条件允许时继续投入。"
+    if ch >= 5:
+        call estate_finale_report from _call_estate_finale_report
+        $ hide_all_chars("aldric_img")
+        show aldric_img at left with dissolve
     else:
-        aldric "目前尚未启动任何建设项目。"
-        aldric "领主大人，基础建设是发展的根基。不可忽视啊。"
+        if _building_count >= 3:
+            aldric "建设方面成就斐然，已建成[_building_count]项工程。"
+            aldric "这些设施正在深刻地改变着艾登堡。"
+        elif _building_count >= 1:
+            python:
+                _built_str = "、".join(_buildings)
+            aldric "已建成：[_built_str]。"
+            aldric "每一项建设都在发挥着作用。建议在条件允许时继续投入。"
+        else:
+            aldric "目前尚未启动任何建设项目。"
+            aldric "领主大人，基础建设是发展的根基。不可忽视啊。"
+
 
     # 综合建议
     aldric "总结来说——"
@@ -2308,4 +2314,320 @@ label gov_report(ch=3):
 
     "治国如烹小鲜——每一步都要审慎，每一刻都要清醒。"
 
+    return
+
+
+## Chapter-end estate orders. The third order settles on return from the capital.
+
+default estate_orders = {}
+default estate_preparation = None
+default estate_preparation_settled = False
+
+init python:
+    ESTATE_PROJECTS = ("school", "clinic", "granary", "watchtower")
+    ESTATE_PREPARATIONS = {
+        "supplies": "granary",
+        "medicine": "clinic",
+        "sentries": "watchtower",
+        "registers": "school",
+    }
+    ESTATE_PREPARATION_STATS = {
+        "supplies": "wealth", "medicine": "loyalty",
+        "sentries": "power", "registers": "intrigue",
+    }
+
+    def estate_build_cost():
+        # Match the existing difficulty-adjusted change_stat(wealth, -3).
+        return max(1, -get_difficulty_multiplier(-3))
+
+    def estate_available_projects(round_id):
+        if round_id not in (1, 2, 3) or round_id in store.estate_orders:
+            return ()
+        if any(status == "pending" for project, status in store.estate_orders.values()):
+            return ()
+        if store.wealth < estate_build_cost():
+            return ()
+        return tuple(project for project in ESTATE_PROJECTS
+                     if not getattr(store, "built_" + project, False))
+
+    def estate_place_order(round_id, project):
+        """Commit one choice; None means explicitly skip this round."""
+        if round_id not in (1, 2, 3) or round_id in store.estate_orders:
+            return False
+        if project is None:
+            store.estate_orders[round_id] = (None, "skipped")
+            return True
+        if project not in estate_available_projects(round_id):
+            return False
+        # No interaction between recording the order and charging it. Ren'Py
+        # rollback restores both; re-entering the label cannot charge it twice.
+        store.estate_orders[round_id] = (project, "pending")
+        change_stat("wealth", -3)
+        return True
+
+    def estate_complete_orders(chapter):
+        """Return newly completed project IDs, without any dialogue or time jump."""
+        if chapter not in (1, 2, 3, 4, 5):
+            return ()
+        completed = []
+        for round_id in sorted(store.estate_orders):
+            project, status = store.estate_orders[round_id]
+            if status != "pending" or chapter <= round_id:
+                continue
+            store.estate_orders[round_id] = (project, "complete")
+            if getattr(store, "built_" + project, False):
+                # A legacy save or another script already granted its effects.
+                continue
+            setattr(store, "built_" + project, True)
+            if project == "school":
+                change_education(20)
+                change_stat("reputation", 5)
+                change_prosperity(5)
+            elif project == "clinic":
+                change_health(20)
+                change_stat("loyalty", 10)
+                change_prosperity(5)
+            elif project == "granary":
+                change_prosperity(10)
+                change_infrastructure(10)
+            elif project == "watchtower":
+                change_stat("power", 5)
+                change_infrastructure(10)
+            completed.append(project)
+        return tuple(completed)
+
+    def estate_enter_chapter(chapter):
+        """Settle at the caller's story milestone, never invent old choices.
+
+        Chapter 4 must call this on return to Eidenburg, not at departure.
+        """
+        if chapter not in (1, 2, 3, 4, 5):
+            return ()
+        completed = estate_complete_orders(chapter)
+        for round_id in (1, 2, 3):
+            if round_id < chapter and round_id not in store.estate_orders:
+                store.estate_orders[round_id] = (None, "legacy")
+        return completed
+
+    def estate_available_preparations():
+        if store.estate_preparation is not None:
+            return ()
+        return tuple(action for action, project in ESTATE_PREPARATIONS.items()
+                     if getattr(store, "built_" + project, False))
+
+    def estate_choose_preparation(action):
+        """Record a single deployment of existing facilities; no new building."""
+        if store.estate_preparation is not None:
+            return False
+        if action != "skip" and action not in estate_available_preparations():
+            return False
+        store.estate_preparation = action
+        return True
+
+    def estate_settle_preparation():
+        """One small deployment benefit, distinct from construction rewards."""
+        if store.estate_preparation_settled:
+            return None
+        action = store.estate_preparation
+        if action not in ESTATE_PREPARATIONS:
+            return None
+        if not getattr(store, "built_" + ESTATE_PREPARATIONS[action], False):
+            return None
+        store.estate_preparation_settled = True
+        change_stat(ESTATE_PREPARATION_STATS[action], 3)
+        return action
+
+    def estate_finale_snapshot():
+        """Pure report data. Opening/reopening the report grants no stat bonus."""
+        return {
+            "built": tuple(project for project in ESTATE_PROJECTS
+                           if getattr(store, "built_" + project, False)),
+            "pending": tuple(project for project, status in store.estate_orders.values()
+                             if status == "pending"),
+            "preparation": store.estate_preparation,
+        }
+
+
+## Copy: claude-opus-4-6, generated and revised 2026-09-11.
+## Old gov_build_* labels above remain available to already-running old saves.
+screen estate_choice(items, heading):
+    style_prefix "choice"
+    default choice_ready = False
+    timer 0.6 action SetScreenVariable("choice_ready", True)
+    add Solid("#0a081288")
+    frame:
+        xalign 0.5
+        ypos 24
+        xmaximum 1100
+        xpadding 24
+        ypadding 12
+        background Solid("#0f0d1aee")
+        text heading size 22 color "#d4a942" font "msyh.ttf" text_align 0.5
+    if renpy.variant("small"):
+        side "c r":
+            style "choice_side"
+            ypos 100
+            ysize 500
+            viewport:
+                id "choice_scroll"
+                style "choice_viewport"
+                draggable True
+                mousewheel True
+                pagekeys True
+                use choice_items(items, choice_ready, False)
+            vbar:
+                style "choice_vscrollbar"
+                value YScrollValue("choice_scroll")
+    else:
+        fixed:
+            ypos 100
+            ysize 510
+            use choice_items(items, choice_ready, False)
+
+label estate_legacy_building(ch):
+    return
+
+label estate_choose_building(round_id):
+    if round_id not in (1, 2, 3) or round_id in estate_orders:
+        return
+    scene bg study with dissolve
+    play music "audio/music/castle_calm.ogg" fadeout 1.0 fadein 1.0 if_changed
+    $ _estate_cost = estate_build_cost()
+    $ _estate_chapter = ("第一章", "第二章", "第三章")[round_id - 1]
+    if round_id == 1:
+        "书房桌上摊着一份工程备案，几个方案旁标着工期和用料。"
+        "领地里有些活儿不能再拖了，你提笔准备批一份。"
+    elif round_id == 2:
+        "晨光从书房窗缝挤进来，你拨开公文堆找出一份待批的工程单。"
+        "翻开一看，几个方案都还在等你落印。"
+    elif round_id == 3:
+        "城墙的缺口还在补，你已坐回书房翻开了工程册。"
+        "王都的召令压在最上面。走之前还能再交办一件事。"
+    if all(getattr(store, "built_" + project, False) for project in ESTATE_PROJECTS):
+        "学堂、诊所、粮仓、望楼全已修缮启用，没有新工程可开了。"
+        $ estate_place_order(round_id, None)
+        return
+    if wealth < _estate_cost:
+        "你翻了翻账本——财富不够开工，只能先搁下。"
+    window hide
+    menu (screen="estate_choice", heading="领地建设——每次一项，花费 [_estate_cost] 财富。"):
+        "腾出村中一间大房舍改作学堂" if "school" in estate_available_projects(round_id):
+            $ _estate_selected = "school"
+
+        "将城中闲置仓房改为诊所" if "clinic" in estate_available_projects(round_id):
+            $ _estate_selected = "clinic"
+
+        "整修旧粮仓，加隔仓分储粮食" if "granary" in estate_available_projects(round_id):
+            $ _estate_selected = "granary"
+
+        "修复北岗旧哨塔，重架烽火台" if "watchtower" in estate_available_projects(round_id):
+            $ _estate_selected = "watchtower"
+
+        "暂不建设——人手留着办别的事":
+            $ _estate_selected = None
+
+    window auto
+    $ _estate_order_accepted = estate_place_order(round_id, _estate_selected)
+    if not _estate_order_accepted:
+        return
+    if _estate_selected is None:
+        "你合上工程册。这一轮先不动工。"
+        $ log_decision(_estate_chapter, "领地建设：本轮暂不动工。")
+        return
+    $ _estate_name = {'school': '学堂', 'clinic': '诊所', 'granary': '粮仓', 'watchtower': '望楼'}[_estate_selected]
+    $ log_decision(_estate_chapter, renpy.substitute("领地建设：下令修缮 [_estate_name]。"))
+    if _estate_selected == "school":
+        "你在工令上落了印。工匠明天去村里量房，桌椅木料随后备齐。"
+    elif _estate_selected == "clinic":
+        "你把工令交给管事。仓房隔墙明天动工，药柜板材随后到位。"
+    elif _estate_selected == "granary":
+        "你在翻修令上签了字。旧仓屋顶明天开工，分储隔板随后安装。"
+    elif _estate_selected == "watchtower":
+        "你把修缮令发给雷恩。北岗旧塔明天搭脚手架，烽火台随后复装。"
+    return
+
+label estate_chapter_completion(chapter):
+    $ _estate_completed = estate_enter_chapter(chapter)
+    if not _estate_completed:
+        return
+    scene bg study with dissolve
+    play music "audio/music/castle_calm.ogg" fadeout 1.0 fadein 1.0 if_changed
+    if "school" in _estate_completed:
+        "清单上写着：村中房舍已改作学堂，桌椅二十套，先生已到任。"
+        "开课后陆续来了十几个孩子。"
+    if "clinic" in _estate_completed:
+        "清单上写着：旧仓房已划出诊室、药房，病床也摆好了。"
+        "医师玛格丽特已接手诊所，头一天来了七个病人。"
+    if "granary" in _estate_completed:
+        "清单上写着：旧仓屋顶翻新，内设三道隔仓与防鼠地板。"
+        "原有存粮已按类归仓，账目重新登册。"
+    if "watchtower" in _estate_completed:
+        "清单上写着：北岗旧塔修至三丈，瞭望台与烽火架已就位。"
+        "雷恩安排了两班轮值，白天旗语、夜间举火。"
+    return
+
+label estate_prepare_for_war:
+    if estate_preparation is not None:
+        return
+    scene bg study_night with dissolve
+    play music "audio/music/tension.ogg" fadeout 1.0 fadein 1.0 if_changed
+    "入夜。书房烛火映着你摊开的地图和工程册。"
+    "仗还没打，但有些事现在不办就来不及了。"
+    window hide
+    menu (screen="estate_choice", heading="从已有设施中选一项，集中人手做战前整备。"):
+        "粮仓备粮——让管事连夜清点存粮、补足缺口" if "supplies" in estate_available_preparations():
+            $ _estate_action = "supplies"
+
+        "诊所备药——让玛格丽特把伤药和绷带备齐" if "medicine" in estate_available_preparations():
+            $ _estate_action = "medicine"
+
+        "望楼哨防——加派人手，日夜三班轮值" if "sentries" in estate_available_preparations():
+            $ _estate_action = "sentries"
+
+        "学堂人手——让识字的人抄录清点名册" if "registers" in estate_available_preparations():
+            $ _estate_action = "registers"
+
+        "不做额外整备——人手本就不够，别再分散了":
+            $ _estate_action = "skip"
+
+    window auto
+    $ _estate_preparation_accepted = estate_choose_preparation(_estate_action)
+    if not _estate_preparation_accepted:
+        return
+    $ _estate_action_name = {'supplies': '粮仓备粮——让管事连夜清点存粮、补足缺口', 'medicine': '诊所备药——让玛格丽特把伤药和绷带备齐', 'sentries': '望楼哨防——加派人手，日夜三班轮值', 'registers': '学堂人手——让识字的人抄录清点名册', 'skip': '不做额外整备——人手本就不够，别再分散了'}[_estate_action]
+    $ log_decision("第四章", renpy.substitute("战前整备：安排 [_estate_action_name]。"))
+    if _estate_action == "supplies":
+        "你签了调粮令，管事连夜带人去仓里清点装袋。"
+    elif _estate_action == "medicine":
+        "你让人把口信送去诊所，玛格丽特今夜就开始配药备料。"
+    elif _estate_action == "sentries":
+        "你批了新轮值表，北岗望楼从明天起改三班不间断。"
+    elif _estate_action == "registers":
+        "你派人去学堂传话，识字的几个明早来抄录名册。"
+    elif _estate_action == "skip":
+        "你合上册子。人手就这么多，摊薄了反而误事。"
+    return
+
+label estate_finale_report:
+    $ hide_all_chars()
+    "你翻开各处送回的验收单，逐项核对领地设施。"
+    if not any(getattr(store, "built_" + project, False) for project in ESTATE_PROJECTS):
+        "你没有新修的设施需要核查。领地原有的屋舍照常运转着。"
+    if built_school:
+        "学堂那边传话来：先生照常授课，没因风声停下。"
+    if built_clinic:
+        "诊所药材还够用，玛格丽特已在腾出备用的伤兵病床。"
+    if built_granary:
+        "粮仓存粮经过清点，账面数目和实存对得上。"
+    if built_watchtower:
+        "北岗望楼的值守没断过，旗语和烽火运转正常。"
+    $ _estate_settled_action = estate_settle_preparation()
+    if estate_preparation == "supplies" and estate_preparation_settled:
+        "粮仓提前备足的存粮省去了临时采买的周折，账上少花了一笔。"
+    if estate_preparation == "medicine" and estate_preparation_settled:
+        "诊所备齐的伤药和绷带摆在架上，守军知道受了伤有人接手，心里踏实不少。"
+    if estate_preparation == "sentries" and estate_preparation_settled:
+        "望楼日夜三班轮值不曾断过，旗语白天传讯、烽火夜间示警，动静第一时间报回。"
+    if estate_preparation == "registers" and estate_preparation_settled:
+        "学堂抄出的名册省了逐一清点的功夫，调配时再不用嘴传嘴。"
     return

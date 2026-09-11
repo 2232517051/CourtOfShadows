@@ -1136,3 +1136,198 @@ label test_stat_boundaries:
     "属性边界测试完成！"
 
     return
+
+
+## Estate order integration: real menus, defaults, rollback and save/load.
+testsuite test_estate_construction:
+    before testcase:
+        $ _test.estate_persistent = {"privacy_agreed": persistent.privacy_agreed, "tutorial_seen": persistent.tutorial_seen, "difficulty": persistent.difficulty}
+        $ persistent.privacy_agreed = True
+        $ persistent.tutorial_seen = True
+        $ persistent.difficulty = "normal"
+        $ _test.timeout = 30.0
+
+    after testcase:
+        if not screen "main_menu":
+            run MainMenu(confirm=False) until screen "main_menu" timeout 6.0
+        $ persistent.privacy_agreed = _test.estate_persistent["privacy_agreed"]
+        $ persistent.tutorial_seen = _test.estate_persistent["tutorial_seen"]
+        $ persistent.difficulty = _test.estate_persistent["difficulty"]
+        $ renpy.save_persistent()
+        $ renpy.unlink_save("1-estate-regression")
+        $ renpy.session.pop("estate_load_attempted", None)
+        $ renpy.session.pop("estate_rollback_attempted", None)
+
+    testcase three_orders_and_preparation:
+        run Start("test_estate_full_fixture") until screen "say" timeout 6.0
+        advance until screen "estate_choice" timeout 15.0
+        pause 1.0
+        $ test_estate_capture("estate_build_menu")
+        assert eval (_estate_cost == 3)
+        pause until eval (renpy.get_screen_variable("choice_ready", screen="estate_choice")) timeout 4.0
+        click "整修旧粮仓，加隔仓分储粮食"
+        pause until eval (renpy.get_screen("estate_choice") is None) timeout 6.0
+        advance until screen "estate_choice" timeout 15.0
+        assert eval (built_granary and not built_clinic and wealth == 37)
+        pause until eval (renpy.get_screen_variable("choice_ready", screen="estate_choice")) timeout 4.0
+        click "将城中闲置仓房改为诊所"
+        pause until eval (renpy.get_screen("estate_choice") is None) timeout 6.0
+        advance until screen "estate_choice" timeout 15.0
+        assert eval (built_clinic and wealth == 34)
+        pause until eval (renpy.get_screen_variable("choice_ready", screen="estate_choice")) timeout 4.0
+        click "修复北岗旧哨塔，重架烽火台"
+        pause until eval (renpy.get_screen("estate_choice") is None) timeout 6.0
+        advance until screen "estate_choice" timeout 15.0
+        assert eval (built_watchtower and not built_school and wealth == 31)
+        pause 1.0
+        pause 3.5
+        $ test_estate_capture("estate_preparation_menu")
+        pause until eval (renpy.get_screen_variable("choice_ready", screen="estate_choice")) timeout 4.0
+        click "诊所备药——让玛格丽特把伤药和绷带备齐"
+        pause until eval (renpy.get_screen("estate_choice") is None) timeout 6.0
+        advance until eval (_estate_fixture_done) timeout 20.0
+        assert eval (estate_preparation_settled and estate_preparation == "medicine")
+        assert eval (wealth == 31)
+        $ _test.estate_settled_loyalty = loyalty
+        $ _again = estate_settle_preparation()
+        assert eval (_again is None and loyalty == _test.estate_settled_loyalty)
+
+    testcase pending_order_survives_save_and_load:
+        run Start("test_estate_single_fixture") until screen "say" timeout 6.0
+        advance until screen "estate_choice" timeout 15.0
+        pause until eval (renpy.get_screen_variable("choice_ready", screen="estate_choice")) timeout 4.0
+        click "整修旧粮仓，加隔仓分储粮食"
+        pause until eval (renpy.get_screen("estate_choice") is None) timeout 6.0
+        pause until eval (estate_orders.get(1) == ("granary", "pending") and renpy.get_screen("say") is not None) timeout 6.0
+        assert eval (not built_granary and wealth == 37)
+        run FileSave("estate-regression", confirm=False)
+        pause 0.3
+        $ wealth = 1
+        run Function(test_estate_load_once)
+        pause until eval (wealth == 37 and estate_orders.get(1) == ("granary", "pending")) timeout 10.0
+        assert eval (not built_granary)
+        advance until eval (_estate_fixture_done) timeout 15.0
+        assert eval (built_granary and wealth == 37)
+        $ _again = estate_complete_orders(2)
+        assert eval (_again == () and wealth == 37)
+
+    testcase rollback_restores_order_and_payment:
+        run Start("test_estate_single_fixture") until screen "say" timeout 6.0
+        advance until screen "estate_choice" timeout 15.0
+        pause until eval (renpy.get_screen_variable("choice_ready", screen="estate_choice")) timeout 4.0
+        click "整修旧粮仓，加隔仓分储粮食"
+        pause until eval (renpy.get_screen("estate_choice") is None) timeout 6.0
+        pause until eval (estate_orders.get(1) == ("granary", "pending")) timeout 6.0
+        run Function(test_estate_rollback_once)
+        pause until screen "estate_choice" timeout 6.0
+        assert eval (1 not in estate_orders and wealth == 40 and not built_granary)
+        pause until eval (renpy.get_screen_variable("choice_ready", screen="estate_choice")) timeout 4.0
+        click "将城中闲置仓房改为诊所"
+        pause until eval (renpy.get_screen("estate_choice") is None) timeout 6.0
+        advance until eval (_estate_fixture_done) timeout 15.0
+        assert eval (built_clinic and not built_granary and wealth == 37)
+
+    testcase zero_funds_can_skip:
+        run Start("test_estate_poor_fixture") until screen "say" timeout 6.0
+        advance until screen "estate_choice" timeout 15.0
+        pause 1.0
+        $ test_estate_capture("estate_no_funds")
+        assert eval (estate_available_projects(1) == ())
+        pause until eval (renpy.get_screen_variable("choice_ready", screen="estate_choice")) timeout 4.0
+        click "暂不建设——人手留着办别的事"
+        pause until eval (renpy.get_screen("estate_choice") is None) timeout 6.0
+        advance until eval (_estate_fixture_done) timeout 15.0
+        assert eval (estate_orders[1] == (None, "skipped") and wealth == 0)
+
+    testcase finale_summary_and_changelog_render:
+        run Start("test_estate_report_fixture") until screen "say" timeout 6.0
+        pause 1.0
+        $ test_estate_capture("estate_finale_report")
+        advance until eval (_estate_fixture_done) timeout 15.0
+        assert eval (estate_preparation_settled)
+        run ShowMenu("changelog_screen")
+        pause until screen "changelog_screen" timeout 6.0
+        pause 1.0
+        $ test_estate_capture("estate_changelog")
+
+init python:
+    def test_estate_load_once():
+        # Load/rollback restart the interaction before a test Action can mark
+        # itself complete. Its second invocation must return, not restart again.
+        if not renpy.session.get("estate_load_attempted", False):
+            renpy.session["estate_load_attempted"] = True
+            renpy.load("1-estate-regression")
+
+    def test_estate_rollback_once():
+        if not renpy.session.get("estate_rollback_attempted", False):
+            renpy.session["estate_rollback_attempted"] = True
+            renpy.rollback(force=True)
+
+    def test_estate_capture(name):
+        import os
+        directory = os.environ.get("COS_TEST_SCREENSHOTS")
+        if directory:
+            renpy.screenshot(os.path.join(directory, name + ".png"))
+
+label test_estate_reset_fixture:
+    $ _new_run_bootstrap_done = True
+    $ estate_orders = {}
+    $ estate_preparation = None
+    $ estate_preparation_settled = False
+    $ built_school = False
+    $ built_clinic = False
+    $ built_granary = False
+    $ built_watchtower = False
+    $ wealth = 40
+    $ power = 30
+    $ loyalty = 30
+    $ intrigue = 30
+    $ reputation = 30
+    $ governance_education = 0
+    $ governance_health = 50
+    $ governance_prosperity = 50
+    $ governance_infrastructure = 50
+    $ _estate_fixture_done = False
+    return
+
+label test_estate_full_fixture:
+    call test_estate_reset_fixture from _call_estate_test_reset_full
+    call estate_choose_building(1) from _call_estate_test_order_1
+    call estate_chapter_completion(2) from _call_estate_test_complete_2
+    call estate_choose_building(2) from _call_estate_test_order_2
+    call estate_chapter_completion(3) from _call_estate_test_complete_3
+    call estate_choose_building(3) from _call_estate_test_order_3
+    call estate_chapter_completion(4) from _call_estate_test_complete_4
+    call estate_prepare_for_war from _call_estate_test_prepare
+    call estate_finale_report from _call_estate_test_report
+    $ _estate_fixture_done = True
+    pause
+    return
+
+label test_estate_single_fixture:
+    call test_estate_reset_fixture from _call_estate_test_reset_single
+    call estate_choose_building(1) from _call_estate_test_order_single
+    call estate_chapter_completion(2) from _call_estate_test_complete_single
+    $ _estate_fixture_done = True
+    pause
+    return
+
+label test_estate_poor_fixture:
+    call test_estate_reset_fixture from _call_estate_test_reset_poor
+    $ wealth = 0
+    call estate_choose_building(1) from _call_estate_test_order_poor
+    $ _estate_fixture_done = True
+    pause
+    return
+
+label test_estate_report_fixture:
+    call test_estate_reset_fixture from _call_estate_test_reset_report
+    $ built_granary = True
+    $ built_clinic = True
+    $ built_watchtower = True
+    $ estate_choose_preparation("medicine")
+    scene bg study with dissolve
+    call estate_finale_report from _call_estate_test_report_render
+    $ _estate_fixture_done = True
+    pause
+    return

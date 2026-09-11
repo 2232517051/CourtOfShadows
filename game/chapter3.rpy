@@ -55,9 +55,10 @@ label chapter3_start:
     call ch3_deep_cure from _call_ch3_dcure
 
     ## 治理系统：税务改革 / 瘟疫恐慌 / 建设
+    call estate_chapter_completion(3) from _call_estate_complete_3
     call gov_tax_reform from _call_gov_tax1
     call gov_plague from _call_gov_plague3
-    call gov_building(3) from _call_gov_build3
+    call estate_legacy_building(3) from _call_gov_build3
 
     ## 场景事件：本章随机抽一个 (random_events_new.rpy)
     call re_scene_event(3) from _call_re_scene_ev3
@@ -6210,5 +6211,7 @@ label ch3_end:
     scene black with dissolve
 
     $ renpy.force_autosave()
+
+    call estate_choose_building(3) from _call_estate_order_3
 
     jump chapter4_start

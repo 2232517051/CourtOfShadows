@@ -26,6 +26,8 @@ label chapter2_start:
 
     "一个月过去了。"
 
+    call estate_chapter_completion(2) from _call_estate_complete_2
+
     ## 外章 · 南境: 这一个月主角人在南边(往返潮汐港), "在你的治理下度过初冬"不成立 ——
     ## 把主语换成随第一船盐提前回航看家的奥尔德里克。
     ## 下面 first_decree 的四个分支保留不动: 政令是第一章下的, 效果自己长出来, 不冲突。
@@ -74,7 +76,7 @@ label chapter2_start:
     call ch2_deep_church_midnight from _call_ch2_dcm
 
     ## 治理系统：建设工程 / 饥荒危机（建设在前——粮仓建成可降低旱灾烈度）
-    call gov_building(2) from _call_gov_build2
+    call estate_legacy_building(2) from _call_gov_build2
     call gov_famine_crisis from _call_gov_famine2
 
     ## 场景事件：本章随机抽一个 (random_events_new.rpy)
@@ -3968,5 +3970,7 @@ label ch2_end:
     scene black with dissolve
 
     $ renpy.force_autosave()
+
+    call estate_choose_building(2) from _call_estate_order_2
 
     jump chapter3_start

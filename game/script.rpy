@@ -2412,6 +2412,8 @@ label chapter1_end:
     ## 而不是外传的"完结回主菜单"收尾。也是"要不要亲自去"那个抉择菜单的显示条件 ——
     ## 从章节选择进外章的玩家不该被问要不要去。
     ## 二周目: 外章入口自动存档(带档开始 = 回到这里重新出发), 见 replay.rpy
+    call estate_choose_building(1) from _call_estate_order_1
+
     $ auto_chapter_save("southern")
     $ southern_from_mainline = True
     call southern_arc from _call_southern_arc

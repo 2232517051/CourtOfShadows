@@ -37,6 +37,7 @@ label chapter5_start:
     ## 终章只保留十天内能完成的战时准备；季度建设与丰收祭不再从本章触发。
 
     ## 治理报告
+    call estate_chapter_completion(5) from _call_estate_complete_5
     call gov_report(5) from _call_gov_rep5
 
     ## 场景事件：本章随机抽一个 (random_events_new.rpy)
@@ -908,7 +909,7 @@ label ch5_military_deploy:
     aldric "领主大人，关于物资储备的情况——"
 
     if built_granary:
-        aldric "存粮将近三个月——您当年在山上建的那座粮仓，如今是全城的底气。"
+        aldric "存粮将近三个月——先前为山上那座粮仓投入的心血，如今是全城的底气。"
 
         aldric "就算难民继续涌入，也能撑过两个月。"
     else:
@@ -4598,7 +4599,7 @@ label ending_peoples_lord:
     "第一，加固城墙。每一块松动的石头都要重新加固。"
 
     if built_granary:
-        "第二，把山上那座五千石的粮仓装满。当年建它，就是为了今天。"
+        "第二，把山上那座五千石的粮仓装满。粮仓已备妥，就是为了今天。"
     else:
         "第二，储备粮食。城内的粮仓必须装满，至少能支撑三个月。"
 

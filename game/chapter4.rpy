@@ -3834,6 +3834,9 @@ label ch4_end:
 
     hide elena_img with dissolve
 
+    ## The capital visit provides construction time; settle only after returning.
+    call estate_chapter_completion(4) from _call_estate_complete_4
+
     scene bg study_night with dissolve
     $ unlock_gallery("bg_study_night")
 
@@ -3876,6 +3879,8 @@ label ch4_end:
     "「无论如何，保护艾登堡的百姓。」"
 
     "这是你给自己的底线。"
+
+    call estate_prepare_for_war from _call_estate_prepare_4
 
     scene black with dissolve
 
