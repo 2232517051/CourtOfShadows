@@ -15,14 +15,16 @@ descriptions, or endings:
 4. Read only the rows already present in docs/writing-style/guidance.md.
 5. Load at most three active approved samples in this order: same character,
    same scene_type, same text_mode, then newer approved_on.
-6. If no suitable sample exists, mark the passage uncalibrated and use the
-   three-draft blind workflow.
+6. If no suitable sample exists, proceed using the canon and scene context.
+   Generate game copy with Opus 4.6, review facts, continuity, and character
+   knowledge, then integrate it directly. An empty or seed-stage style library
+   does not require three drafts, blind selection, or user approval before
+   integration. This supersedes the former gate per the user's 2026-09-11
+   instruction. If Opus 4.6 is unavailable, report the limitation rather than
+   silently substituting another model.
 
-The three candidates must be produced in isolated contexts and cannot see one
-another. During seed stage, calibration scenes do not modify formal game
-scripts.
-
-After twelve full samples cover every scene_type twice, maturity validation
+Only when the user explicitly requests a style-library validation exercise,
+after twelve full samples cover every scene_type twice, maturity validation
 uses unfamiliar fact cards. In each validation round, exactly one isolated
 candidate may load the indexed approved samples; the other two are controls
 and may not read any approved sample. Give all three the same facts, randomize
@@ -32,7 +34,7 @@ chronological order; never store candidate prose there. A mixed selection
 without a user-named primary draft, or rejection of all three, is ineligible
 and requires another round.
 
-After the user selects or edits a candidate, show one clean final copy and ask
+When proposing to add a sample to the approved corpus, show the clean copy and ask
 “是否收录为 COS-xxx？” Only “收录”, “确认”, or a direct “可以” in response
 to that exact question authorizes writing it to the approved corpus. Partial
 approval is a fragment containing only the exact sentences the user identifies;
@@ -52,4 +54,5 @@ guidance.md; never derive or store an unapproved style summary.
 
 Historical writing archives, outside game corpora, rejected drafts, and
 unapproved model summaries are not active writing inputs. Automatic scanners
-cannot approve prose. The user is the sole prose-quality authority.
+cannot certify prose quality. Corpus approval and optional style-library
+validation are separate from ordinary game-copy integration.
