@@ -28,7 +28,7 @@ screen changelog_screen():
                 background Solid("#1a152820")
                 vbox:
                     spacing 6
-                    text "领地建设与战前整备" size 18 color "#9b59b6" font "msyh.ttf" bold True
+                    text "v3.10.0 · 领地建设与战前整备" size 18 color "#9b59b6" font "msyh.ttf" bold True
                     text "· 第一至三章结尾各可下令修缮一处现有房舍，后续章节验收成果。" size 14 color "#c8b890" font "msyh.ttf"
                     text "· 第二次建设若选诊所，可赶在第三章瘟疫前启用。" size 14 color "#c8b890" font "msyh.ttf"
                     text "· 第四章末从已建成的设施中选一项做战前整备。" size 14 color "#c8b890" font "msyh.ttf"
