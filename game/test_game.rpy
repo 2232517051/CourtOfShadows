@@ -1331,3 +1331,23 @@ label test_estate_report_fixture:
     $ _estate_fixture_done = True
     pause
     return
+
+
+testcase test_offline_save_screens:
+    run Start("test_estate_report_fixture") until screen "say" timeout 10.0
+    assert eval (config.has_sync is False)
+    assert eval (not UploadSync().get_sensitive() and not DownloadSync().get_sensitive())
+    $ _sync.upload()
+    $ _sync.download()
+    run ShowMenu("save")
+    pause until screen "save" timeout 6.0
+    pause 1.0
+    $ test_estate_capture("offline-save-screen")
+    run ShowMenu("load")
+    pause until screen "load" timeout 6.0
+    pause 1.0
+    $ test_estate_capture("offline-load-screen")
+    run ShowMenu("changelog_screen")
+    pause until screen "changelog_screen" timeout 6.0
+    pause 1.0
+    $ test_estate_capture("offline-changelog-screen")

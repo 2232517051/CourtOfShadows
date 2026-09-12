@@ -991,15 +991,6 @@ screen file_slots(title):
                     color "#8a7e60"
                     font "msyh.ttf"
 
-                if config.has_sync:
-                    if CurrentScreenName() == "save":
-                        textbutton _("上传同步"):
-                            action UploadSync()
-                            xalign 0.5
-                    else:
-                        textbutton _("下载同步"):
-                            action DownloadSync()
-                            xalign 0.5
 
 
 style page_label is gui_label

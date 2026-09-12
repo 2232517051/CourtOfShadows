@@ -1163,6 +1163,7 @@ class VersionAndAndroidContractTests(unittest.TestCase):
         self.assertIn('android:name="androidx.startup.InitializationProvider"', manifest)
         self.assertIn('android:allowBackup="false"', manifest)
         for permission in (
+            "INTERNET",
             "ACCESS_NETWORK_STATE",
             "RECEIVE_BOOT_COMPLETED",
             "FOREGROUND_SERVICE",

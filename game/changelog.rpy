@@ -29,6 +29,7 @@ screen changelog_screen():
                 vbox:
                     spacing 6
                     text "v3.10.1" size 18 color "#9b59b6" font "msyh.ttf" bold True
+                    text "· 移除云端存档同步功能，仅保留本地手动、自动及快速存读档。" size 14 color "#c8b890" font "msyh.ttf"
                     text "· 少年成长背景改为王廷侍从教育，相关回忆片段已统一适配。" size 14 color "#c8b890" font "msyh.ttf"
                     text "· 调整父亲和旁白关于信任的提示文本，保留忠臣关系与情报奖励逻辑。" size 14 color "#c8b890" font "msyh.ttf"
                     text "· 修正北境自立结局的战争时间线，补足守军轮换与财政开支细节，润色尾声叙事。" size 14 color "#c8b890" font "msyh.ttf"

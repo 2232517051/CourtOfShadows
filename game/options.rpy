@@ -27,6 +27,7 @@ define config.save_directory = "CourtOfShadows-save"
 define config.window_icon = "gui/window_icon.png"
 
 ## 存档数量
+define config.has_sync = False
 define config.has_autosave = True
 define config.autosave_slots = 5
 
