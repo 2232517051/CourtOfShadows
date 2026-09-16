@@ -1301,7 +1301,7 @@ label ch4_throne:
     if ch3_antidote_formula_shared:
         $ hide_all_chars("queen_img")
         show queen_img at left with dissolve
-        queen "听说北方的诊所都在传抄影月草解药的方子，是你让他们抄的？"
+        queen "听说北方的诊所都在传抄影月草解药的方子，是你的杰作吧？"
         queen "御药房保密了二十年。你要救人，配好了药送去就是，何必把方子也交出去？"
         $ hide_all_chars()
         "她仍然面带微笑。大厅两侧却彻底静了下来——这不是嘉奖，是告诉你王后已经把这笔账记下。"
