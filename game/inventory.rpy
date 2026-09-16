@@ -266,6 +266,12 @@ init python:
             "price": 8, "rarity": "rare",
             "desc": "教堂祝福过的清水。",
         },
+        "twilight_dew": {
+            "name": "暮色之露", "type": "material",
+            "stats": {},
+            "price": 15, "rarity": "rare",
+            "desc": "艾琳娜用影月草配制的毒药，装在一只小瓶中。",
+        },
         "dark_lily_extract": {
             "name": "暗百合精华", "type": "material",
             "stats": {},

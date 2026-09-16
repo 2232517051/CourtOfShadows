@@ -1472,7 +1472,7 @@ label ch3_deep_cure_share:
     $ hide_all_chars("elena_img")
     show elena_img at left with dissolve
     elena "……换了别人，没人会舍得放掉这种筹码。"
-    elena "好吧。我会亲自教治疗师制备的方法。但配方一旦公开，就再也收不回来了。"
+    elena "好吧。我会亲自教治疗师制备的方法。"
 
     $ ch3_deep_cure_found = True
     $ ch3_antidote_formula_shared = True
@@ -1542,6 +1542,7 @@ label ch3_deep_cure_poison:
     $ change_stat("intrigue", 8)
     $ change_rel("rel_elena", -3)
     $ add_item("antidote", 1)
+    $ add_item("twilight_dew", 1)
 
     "（你同时拥有了解药和毒药。力量在手——但艾琳娜对你的信任出现了裂痕。）"
 

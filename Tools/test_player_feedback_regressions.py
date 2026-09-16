@@ -1717,7 +1717,9 @@ class LatestPlayerFeedbackClosureTests(unittest.TestCase):
 
         self.assertIn("$ ch3_antidote_formula_shared = True", deepening)
         self.assertIn("if ch3_antidote_formula_shared:", chapter4)
-        self.assertIn("御药房守了二十年的方子", chapter4)
+        reaction = chapter4.split("    if ch3_antidote_formula_shared:", 1)[1].split("\n    ##", 1)[0]
+        self.assertIn('queen "', reaction)
+        self.assertIn('$ change_rel("rel_queen", -10)', reaction)
 
     def test_romance_choice_warns_and_elena_relationship_uses_rel_api(self) -> None:
         expansion = read_game_file("chapter3_expansion.rpy")
