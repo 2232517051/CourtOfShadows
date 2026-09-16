@@ -1476,6 +1476,7 @@ label ch3_deep_cure_share:
 
     $ ch3_deep_cure_found = True
     $ ch3_antidote_formula_shared = True
+    $ add_item("antidote", 1)
     $ change_stat("loyalty", 8)
     $ change_stat("reputation", 3)
     $ change_rel("rel_elena", 5)
