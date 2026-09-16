@@ -5165,7 +5165,7 @@ label ending_truth:
             show player_char_img at left with dissolve
             player "王后陛下，我没有必要伪造这样的东西。"
             player "如果我想的是权力，我有一百种更简单的方法。"
-            player "我公布真相，是因为我的父亲为此付出了生命。二十年了。"
+            player "这份遗诏被藏了二十年。我的父亲为查明真相付出了生命，我不能再把它藏回去。"
             player "一个儿子为父亲讨回公道——这有什么错吗？"
             $ hide_all_chars()
             "大厅安静了一阵。有人低下了头。"
@@ -5469,7 +5469,7 @@ label ending_truth:
         show queen_img at left with dissolve
         queen "你父亲本该是摄政王。这件事我知道了二十年。"
 
-        queen "格雷芬七世走得不安稳——这件事，也是我让的。"
+        queen "格里菲斯七世走得不安稳——这件事，也是我让的。"
 
         queen "下毒的命令不是我下的，但我知道是谁。我没有制止。"
 
@@ -5513,7 +5513,7 @@ label ending_truth:
         show queen_img at left with dissolve
         queen "你知道为什么我要先来跟你说？"
 
-        queen "因为这一座修道院，二十年前，我也对你父亲提过。"
+        queen "你父亲去世前，我也向他提过这座修道院。"
 
         queen "我说——「如果你执意要公布那份遗诏，就让我去那里，从此不问朝政。」"
 
@@ -5528,7 +5528,7 @@ label ending_truth:
 
         $ hide_all_chars("queen_img")
         show queen_img at left with dissolve
-        queen "二十年了。每一年，我都对自己说： 明年我就放下。"
+        queen "我掌权这二十年，每一年都对自己说，明年就放下。"
 
         queen "明年。明年。"
 
