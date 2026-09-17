@@ -790,7 +790,7 @@ init python:
     ## ──────────────── 盾击 ────────────────
 
     def player_shield_bash():
-        """盾击：消耗15体力，造成轻伤害，削减敌人体力，概率眩晕"""
+        """近身撞击。保留旧函数名以兼容脚本调用；主角没有盾牌装备槽。"""
         store.combat_player_stamina = max(0, store.combat_player_stamina - 15)
         store.combat_defend_active = False
 
@@ -815,7 +815,7 @@ init python:
 
         ## 日志
         stun_text = "眩晕！" if stunned else ""
-        add_combat_log("盾击！造成%d伤害，削减%d体力 %s" % (bash_dmg, stamina_drain, stun_text))
+        add_combat_log("你近身撞击，造成%d伤害，削减%d体力 %s" % (bash_dmg, stamina_drain, stun_text))
 
         ## 恢复能量
         gain_respite(1)
@@ -831,7 +831,7 @@ init python:
         if store.combat_stance == "defensive":
             recover = 22  ## 守势防御恢复更多
         store.combat_player_stamina = min(store.combat_player_max_stamina, store.combat_player_stamina + recover)
-        add_combat_log("你举盾防御，恢复 %d 体力（伤害减半）" % recover)
+        add_combat_log("你稳住架势防御，恢复 %d 体力（伤害减半）" % recover)
 
     ## ──────────────── 玩家闪避姿态 ────────────────
 
@@ -1652,7 +1652,7 @@ screen combat_classic_screen():
                         vbox:
                             xalign 0.5
                             yalign 0.5
-                            text "盾 盾击" size 14 color "#f1c40f" font "msyh.ttf" xalign 0.5
+                            text "近身撞击" size 14 color "#f1c40f" font "msyh.ttf" xalign 0.5
                             text "削体+晕 消耗15" size 9 color "#6a5e48" xalign 0.5
 
                     ## 防御
@@ -1666,7 +1666,7 @@ screen combat_classic_screen():
                         vbox:
                             xalign 0.5
                             yalign 0.5
-                            text "盾 防御" size 14 color "#3498db" font "msyh.ttf" xalign 0.5
+                            text "防御" size 14 color "#3498db" font "msyh.ttf" xalign 0.5
                             text "减伤50% +体力" size 9 color "#6a5e48" xalign 0.5
 
                     ## 闪避姿态
@@ -2124,7 +2124,7 @@ init python:
 
     def execute_player_attack(body_part="body"):
         """执行玩家攻击后切换到敌人回合"""
-        if store.combat_phase != "player" or store.combat_player_stamina < battle_attack_cost(store.combat_attack_type):
+        if not store.combat_active or store.combat_phase != "player" or store.combat_attack_type not in ("slash", "heavy") or store.combat_player_stamina < battle_attack_cost(store.combat_attack_type):
             return
         store.combat_targeting = False
         player_attack(store.combat_attack_type, body_part)
@@ -2141,6 +2141,8 @@ init python:
 
     def player_defend_and_next():
         """玩家防御后切换到敌人回合"""
+        if not store.combat_active or store.combat_phase != "player":
+            return
         player_defend()
         battle_present_action("防御", "防御中", icon=2)
         store.combat_phase = "enemy"
@@ -2148,6 +2150,8 @@ init python:
 
     def dodge_stance_and_next():
         """玩家闪避姿态后切换到敌人回合"""
+        if not store.combat_active or store.combat_phase != "player" or store.combat_player_stamina < 5:
+            return
         player_dodge_stance()
         battle_present_action("闪避", "闪避姿态", icon=3)
         store.combat_phase = "enemy"
@@ -2155,6 +2159,8 @@ init python:
 
     def shield_bash_and_next():
         """盾击后切换到敌人回合"""
+        if not store.combat_active or store.combat_phase != "player" or store.combat_player_stamina < 15:
+            return
         player_shield_bash()
         if store.combat_enemy_hp <= 0:
             store.combat_phase = "victory"
@@ -2164,6 +2170,8 @@ init python:
 
     def toggle_stance():
         """切换姿态： balanced -> offensive -> defensive -> balanced"""
+        if not store.combat_active or store.combat_phase != "player":
+            return
         if store.combat_stance == "balanced":
             store.combat_stance = "offensive"
             add_combat_log("切换至【攻势】: +20%伤害, -10闪避")
@@ -2186,6 +2194,8 @@ init python:
 
     def retreat_and_check():
         """尝试撤退"""
+        if not store.combat_active or store.combat_phase != "player":
+            return
         if attempt_retreat():
             store.combat_phase = "retreat"
         else:
