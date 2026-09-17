@@ -104,18 +104,18 @@ init python:
     ## 装备加成数据
     ## ================================================================
 
-    _equipment_bonuses = {
-        ## 武器 (增加攻击力)
-        "blessed_mace":  {"attack": 15, "defense": 0, "name": "祝福战锤"},
-        "war_paint":     {"attack": 8,  "defense": 0, "name": "战争涂料"},
-        ## 防具 (增加防御力)
-        "gambeson":      {"attack": 0,  "defense": 10, "name": "棉甲"},
-        "chainmail":     {"attack": 0,  "defense": 20, "name": "锁子甲"},
-        "bandage":       {"attack": 0,  "defense": 3,  "name": "绷带"},
-    }
+    def companion_equipment_choices(slot):
+        # One source of truth for item types, names and stats.
+        return [iid for iid, info in items_database.items()
+                if info["type"] == slot and has_item(iid)]
 
-    _weapon_items = {"blessed_mace", "war_paint"}
-    _armor_items = {"gambeson", "chainmail", "bandage"}
+    def companion_equipment_action(comp_id, item_id=None, slot="weapon"):
+        # Do not return a bool from a screen Function: it ends the story interaction.
+        if item_id is None:
+            unequip_companion(comp_id, slot)
+        else:
+            equip_companion(comp_id, item_id, slot)
+        renpy.restart_interaction()
 
     ## ================================================================
     ## 同伴核心函数
@@ -195,7 +195,7 @@ init python:
 
     def set_active_companion(comp_id, slot):
         """设置战斗槽位（slot: 0 或 1）"""
-        if slot < 0 or slot > 1:
+        if getattr(store, "combat_active", False) or slot < 0 or slot > 1:
             return False
         if comp_id is not None and comp_id not in store.recruited_companions:
             return False
@@ -250,10 +250,13 @@ init python:
         equip = store.companion_equipment.get(comp_id, {})
         for slot_key in ["weapon", "armor"]:
             item_id = equip.get(slot_key)
-            if item_id and item_id in _equipment_bonuses:
-                bonus = _equipment_bonuses[item_id]
-                stats["attack"] += bonus.get("attack", 0)
+            info = items_database.get(item_id, {})
+            if info.get("type") == slot_key:
+                bonus = info.get("stats", {})
+                stats["attack"] += bonus.get("damage", 0)
                 stats["defense"] += bonus.get("defense", 0)
+                stats["dodge"] += bonus.get("dodge", 0)
+                stats["hp"] += bonus.get("hp_bonus", 0)
 
         ## 士气加成
         morale = get_companion_morale(comp_id)
@@ -272,6 +275,8 @@ init python:
         if injury > 0:
             stats["hp"] = max(10, stats["hp"] - injury)
 
+        stats["dodge"] = max(0, min(80, stats["dodge"]))
+
         return stats
 
     def equip_companion(comp_id, item_id, slot="weapon"):
@@ -282,9 +287,10 @@ init python:
             return False
         if not has_item(item_id):
             return False
-        if slot == "weapon" and item_id not in _weapon_items:
+        info = items_database.get(item_id, {})
+        if info.get("type") != slot:
             return False
-        if slot == "armor" and item_id not in _armor_items:
+        if store.faith < info.get("stats", {}).get("faith_req", 0):
             return False
 
         equip = store.companion_equipment.get(comp_id, {"weapon": None, "armor": None})
@@ -299,7 +305,7 @@ init python:
 
     def unequip_companion(comp_id, slot="weapon"):
         """卸下同伴装备"""
-        if comp_id not in store.recruited_companions:
+        if slot not in ("weapon", "armor") or comp_id not in store.recruited_companions:
             return False
         equip = store.companion_equipment.get(comp_id, {"weapon": None, "armor": None})
         old_item = equip.get(slot)
@@ -419,6 +425,34 @@ screen companion_toast(comp_name="", is_recruit=True):
 ## ================================================================
 ## 同伴管理界面
 ## ================================================================
+
+screen companion_equipment_slot(comp_id, slot, heading):
+    $ _equipped_id = companion_equipment.get(comp_id, {}).get(slot)
+    $ _gear = items_database.get(_equipped_id, {})
+    frame:
+        xfill True
+        padding (12, 8)
+        background Solid("#1a152830")
+        vbox:
+            spacing 6
+            text heading size 15 color "#d4a942"
+            if _equipped_id:
+                hbox:
+                    spacing 12
+                    if get_item_art(_equipped_id):
+                        use item_art(_equipped_id, 48)
+                    text _gear.get("name", _equipped_id) size 14 color "#e0d8c8" yalign 0.5
+                    textbutton "卸下" text_size 14 sensitive not combat_active action Function(companion_equipment_action, comp_id, slot=slot)
+            else:
+                text "未装备" size 13 color "#8a7e60"
+            for _iid in companion_equipment_choices(slot):
+                $ _info = items_database[_iid]
+                $ _req = _info.get("stats", {}).get("faith_req", 0)
+                textbutton ("装备" + _info["name"] + ("（信仰不足）" if faith < _req else "")):
+                    text_size 14
+                    text_color "#d4a942"
+                    sensitive not combat_active and faith >= _req
+                    action Function(companion_equipment_action, comp_id, _iid, slot)
 
 screen companions_screen():
     ## 去掉 tag menu — 避免与Ren'Py内置游戏菜单冲突导致卡死
@@ -749,86 +783,8 @@ screen companions_screen():
                                     ## ── 装备 ──
                                     text "* 装备" size 15 color "#d4a942" font "msyh.ttf"
 
-                                    ## 武器槽
-                                    frame:
-                                        xfill True
-                                        xpadding 12
-                                        ypadding 8
-                                        background Solid("#1a152830")
-
-                                        hbox:
-                                            spacing 10
-                                            yalign 0.5
-                                            xfill True
-
-                                            text "武器：" size 13 color "#8a7e60" yalign 0.5 xsize 50
-
-                                            if _sc_equip.get("weapon"):
-                                                $ _w_name = _equipment_bonuses.get(_sc_equip["weapon"], {}).get("name", "未知")
-                                                $ _w_atk = _equipment_bonuses.get(_sc_equip["weapon"], {}).get("attack", 0)
-                                                text "[_w_name] (+[_w_atk]攻击)" size 14 color "#e0d8c8" font "msyh.ttf" yalign 0.5
-
-                                                textbutton "卸下":
-                                                    xalign 1.0
-                                                    text_size 12
-                                                    text_color "#e74c3c"
-                                                    text_hover_color "#ff6b6b"
-                                                    action [Function(unequip_companion, selected_companion, "weapon"), Function(renpy.restart_interaction)]
-                                            else:
-                                                text "空" size 13 color "#4a4030" yalign 0.5
-
-                                                ## 可装备的武器列表
-                                                $ _avail_weapons = [wid for wid in _weapon_items if has_item(wid)]
-                                                if _avail_weapons:
-                                                    for _wid in _avail_weapons:
-                                                        $ _w_name = _equipment_bonuses.get(_wid, {}).get("name", _wid)
-                                                        textbutton "装备[_w_name]":
-                                                            xalign 1.0
-                                                            text_size 11
-                                                            text_color "#d4a942"
-                                                            text_hover_color "#ffd866"
-                                                            action [Function(equip_companion, selected_companion, _wid, "weapon"), Function(renpy.restart_interaction)]
-
-                                    ## 护甲槽
-                                    frame:
-                                        xfill True
-                                        xpadding 12
-                                        ypadding 8
-                                        background Solid("#1a152830")
-
-                                        hbox:
-                                            spacing 10
-                                            yalign 0.5
-                                            xfill True
-
-                                            text "护甲：" size 13 color "#8a7e60" yalign 0.5 xsize 50
-
-                                            if _sc_equip.get("armor"):
-                                                $ _a_name = _equipment_bonuses.get(_sc_equip["armor"], {}).get("name", "未知")
-                                                $ _a_def = _equipment_bonuses.get(_sc_equip["armor"], {}).get("defense", 0)
-                                                text "[_a_name] (+[_a_def]防御)" size 14 color "#e0d8c8" font "msyh.ttf" yalign 0.5
-
-                                                textbutton "卸下":
-                                                    xalign 1.0
-                                                    text_size 12
-                                                    text_color "#e74c3c"
-                                                    text_hover_color "#ff6b6b"
-                                                    action [Function(unequip_companion, selected_companion, "armor"), Function(renpy.restart_interaction)]
-                                            else:
-                                                text "空" size 13 color "#4a4030" yalign 0.5
-
-                                                $ _avail_armors = [aid for aid in _armor_items if has_item(aid)]
-                                                if _avail_armors:
-                                                    for _aid in _avail_armors:
-                                                        $ _a_name = _equipment_bonuses.get(_aid, {}).get("name", _aid)
-                                                        textbutton "装备[_a_name]":
-                                                            xalign 1.0
-                                                            text_size 11
-                                                            text_color "#d4a942"
-                                                            text_hover_color "#ffd866"
-                                                            action [Function(equip_companion, selected_companion, _aid, "armor"), Function(renpy.restart_interaction)]
-
-                                    add Solid("#d4a94220") xsize 1.0 ysize 1
+                                    use companion_equipment_slot(selected_companion, "weapon", "武器")
+                                    use companion_equipment_slot(selected_companion, "armor", "护甲")
 
                                     ## ── 出战控制 ──
                                     text "* 出战管理" size 15 color "#d4a942" font "msyh.ttf"
