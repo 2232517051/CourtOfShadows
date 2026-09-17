@@ -26,6 +26,8 @@ testsuite test_battle_visuals:
         click "躯干"
         pause until eval (combat_turn == 2 and combat_phase == "player") timeout 5.0
         click "换武器"
+        pause 0.3
+        $ test_estate_capture("ui-weapon-picker")
         click "铁剑"
         pause until eval (combat_turn == 3 and combat_phase == "player") timeout 5.0
         assert eval (equipped_weapon == "iron_sword" and has_item("hunting_spear") and not combat_player_first_strike)
@@ -37,7 +39,9 @@ testsuite test_battle_visuals:
         $ combat_attack_type = "slash"
         $ execute_player_attack("body")
         assert eval (combat_turn == _test.battle_turn and combat_enemy_hp == _test.battle_hp and combat_phase == "player")
-        click "药 物品"
+        click "物品"
+        pause 0.3
+        $ test_estate_capture("ui-items-picker")
         click "烟雾弹"
         pause until screen "combat_retreat" timeout 5.0
         click "继续"
@@ -53,6 +57,8 @@ testsuite test_battle_visuals:
         click "开始演练"
         pause until screen "combat_screen" timeout 5.0
         assert eval (battle_visual_supported())
+        pause 0.7
+        $ test_estate_capture("ui-unarmed-battle")
         click "拳击"
         click "返回"
 
@@ -78,6 +84,28 @@ testsuite test_battle_visuals:
         $ test_estate_capture("battle-main-menu")
         click "战斗演练"
         pause until screen "battle_demo_loadout" timeout 10.0
+
+    testcase ui_status_and_actions:
+        run Start("battle_visual_demo") until screen "battle_demo_loadout" timeout 10.0
+        click "开始演练"
+        pause until screen "combat_screen" timeout 5.0
+        pause 0.8
+        run SetVariable("combat_player_stamina", 0)
+        pause 0.6
+        $ test_estate_capture("ui-low-stamina")
+        assert eval (combat_phase == "player" and combat_turn == 1 and combat_player_stamina == 0)
+        run SetVariable("combat_player_stamina", 100)
+        click "防御"
+        pause until eval (combat_turn == 2 and combat_phase == "player") timeout 5.0
+        click "闪避"
+        pause until eval (combat_turn == 3 and combat_phase == "player") timeout 5.0
+        click "均衡"
+        assert eval (combat_stance == "offensive")
+        $ combat_enemy_bleed_turns = 2
+        $ combat_enemy_stunned = True
+        $ combat_enemy_defend_active = True
+        pause 0.4
+        $ test_estate_capture("ui-status-flags")
 
     testcase complete_loadout_matrix:
         run Start("battle_visual_demo") until screen "battle_demo_loadout" timeout 10.0

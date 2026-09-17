@@ -125,57 +125,55 @@ screen combat_screen():
 
 screen battle_visual_screen():
     add "images/battle/road.png" xysize (1280, 720)
-    add Solid("#11151b45")
+    add Solid("#11100d26")
     fixed:
-        pos (190, 76)
-        xysize (520, 520)
-        use battle_actor(dimension=450)
+        pos (225, 120)
+        xysize (400, 400)
+        use battle_actor(dimension=375)
     fixed:
-        pos (680, 76)
-        xysize (520, 520)
-        use battle_actor(enemy=True, dimension=450)
+        pos (715, 108)
+        xysize (400, 400)
+        use battle_actor(enemy=True, dimension=380)
 
-    frame:
-        pos (24, 16)
-        xsize 250
-        padding (18, 12)
-        background Solid("#111821e8")
+    add BATTLE_UI_SKIN xysize (1280, 720)
+    fixed:
+        pos (48, 25)
+        xysize (338, 90)
+        text player_name size 24 color "#f0dfbb"
+        text (battle_gear_name("weapon") + " · " + battle_gear_name("armor")) xpos 94 ypos 9 size 14 color "#c7b18a"
         vbox:
+            ypos 35
             spacing 5
-            text player_name size 22 color "#e7d5aa"
-            text (battle_gear_name("weapon") + " · " + battle_gear_name("armor")) size 15 color "#aeb9bd"
-            bar value AnimatedValue(combat_player_hp, combat_player_max_hp, 0.3) xsize 210 ysize 12 left_bar Solid("#739169") right_bar Solid("#30353b")
-            text "生命 [combat_player_hp]/[combat_player_max_hp]" size 15
-            bar value AnimatedValue(combat_player_stamina, combat_player_max_stamina, 0.3) xsize 210 ysize 6 left_bar Solid("#80a7ba") right_bar Solid("#30353b")
-            text "体力 [combat_player_stamina]/[combat_player_max_stamina]" size 15
-            text ("攻 %d   防 %d   闪避 %d%%" % (combat_player_attack, combat_player_defense, combat_player_dodge)) size 14 color "#aeb9bd"
-    frame:
-        pos (1006, 16)
-        xsize 250
-        padding (18, 12)
-        background Solid("#111821e8")
+            use battle_ui_meter(combat_player_hp, combat_player_max_hp, "#ad4940", "生命")
+            use battle_ui_meter(combat_player_stamina, combat_player_max_stamina, "#71959f", "体力")
+        text ("攻 %d   防 %d   闪避 %d%%" % (combat_player_attack, combat_player_defense, combat_player_dodge)) xpos 18 ypos 73 size 13 color "#c7b18a"
+    fixed:
+        pos (903, 25)
+        xysize (338, 90)
+        text combat_enemy_name size 24 color "#f0dfbb"
+        text combat_enemy_desc xpos 91 ypos 9 xsize 239 size 12 color "#c7b18a"
         vbox:
+            ypos 35
             spacing 5
-            text combat_enemy_name size 22 color "#e7d5aa"
-            text combat_enemy_desc size 15 color "#aeb9bd"
-            bar value AnimatedValue(combat_enemy_hp, combat_enemy_max_hp, 0.3) xsize 210 ysize 12 left_bar Solid("#a55649") right_bar Solid("#30353b")
-            text "生命 [combat_enemy_hp]/[combat_enemy_max_hp]" size 15
-            text "体力 [combat_enemy_stamina]" size 15
+            use battle_ui_meter(combat_enemy_hp, combat_enemy_max_hp, "#ad4940", "生命")
+            use battle_ui_meter(combat_enemy_stamina, 100, "#71959f", "体力")
+        hbox:
+            ypos 76
+            spacing 12
             if combat_enemy_bleed_turns:
-                text "流血 [combat_enemy_bleed_turns] 回合" size 14 color "#ee8b76"
+                text "流血 [combat_enemy_bleed_turns] 回合" size 13 color "#ed9b82"
             if combat_enemy_stunned:
-                text "眩晕" size 14 color "#e7d5aa"
+                text "眩晕" size 13 color "#e7d5aa"
             if combat_enemy_defend_active:
-                text "防御中" size 14 color "#8fb8d0"
+                text "防御中" size 13 color "#b0c6cd"
+    text "第 [combat_turn] 回合" xcenter 640 ypos 54 size 20 color "#efdbb3" outlines [(1, "#100b06", 0, 1)]
 
-    text "第 [combat_turn] 回合" xalign 0.5 ypos 28 size 21 color "#eeddb7" outlines [(2, "#111111", 0, 0)]
     if combat_player_bleed_turns or combat_defend_active or combat_dodge_bonus:
-        text ("流血 %d   %s   %s" % (combat_player_bleed_turns, "防御中" if combat_defend_active else "", "闪避姿态" if combat_dodge_bonus else "")) xpos 120 ypos 465 size 18 color "#f0d7be" outlines [(2, "#111111", 0, 0)]
-
+        text ("流血 %d   %s   %s" % (combat_player_bleed_turns, "防御中" if combat_defend_active else "", "闪避姿态" if combat_dodge_bonus else "")) xpos 242 ypos 456 size 16 color "#f0d7be" outlines [(2, "#111111", 0, 0)]
     if combat_show_damage:
         text combat_damage_text:
-            xpos (885 if combat_damage_pos == "enemy" else 270)
-            ypos 220
+            xpos (885 if combat_damage_pos == "enemy" else 365)
+            ypos 235
             size 44
             color "#ffe4a0"
             outlines [(3, "#281a13", 0, 0)]
@@ -188,95 +186,106 @@ screen battle_visual_screen():
     if combat_enemy_hit_flash:
         timer 0.4 action SetVariable("combat_enemy_hit_flash", False)
 
-    frame:
-        pos (24, 530)
-        xysize (1232, 166)
-        padding (18, 10)
-        background Solid("#111821f2")
-        vbox:
-            spacing 9
+    if combat_targeting:
+        frame:
+            pos (45, 501)
+            xysize (1190, 131)
+            padding (15, 14)
+            background battle_ui_panel()
             hbox:
-                spacing 12
-                if combat_phase == "player" and not combat_targeting:
-                    for attack in ("slash", "heavy"):
-                        button:
-                            xysize (150, 60)
-                            background Solid("#3c434b")
-                            hover_background Solid("#59656d")
-                            sensitive combat_player_stamina >= battle_attack_cost(attack)
-                            action [SetVariable("combat_attack_type", attack), SetVariable("combat_targeting", True)]
-                            vbox:
-                                text battle_attack_name(attack) size 21 xalign 0.5
-                                text ("体力 %d" % battle_attack_cost(attack)) size 15 color "#cabf9f" xalign 0.5
-                    textbutton "防御" action Function(player_defend_and_next) text_size 21 yalign 0.5
-                    textbutton "闪避" action Function(dodge_stance_and_next) sensitive combat_player_stamina >= 5 text_size 21 yalign 0.5
-                    textbutton "药 物品" action Show("combat_items_panel") text_size 21 yalign 0.5
-                    textbutton "换武器" action Show("battle_weapon_picker") text_size 21 yalign 0.5
-                    textbutton get_stance_name() action Function(toggle_stance) text_size 21 yalign 0.5
-                    textbutton "撤退" action Function(retreat_and_check) text_size 21 yalign 0.5
-                elif combat_targeting:
-                    for part in ("head", "neck", "body", "limbs"):
-                        button:
-                            xysize (215, 60)
-                            background Solid("#3c434b")
-                            hover_background Solid("#59656d")
-                            sensitive combat_player_stamina >= battle_attack_cost(combat_attack_type)
-                            action Function(execute_player_attack, body_part=part)
-                            vbox:
-                                text get_body_part_name(part) size 21 xalign 0.5
-                                text ("命中 %d%% · %.2g倍伤害" % (battle_hit_chance(combat_attack_type, part), get_body_part_mod(part)[0])) size 15 xalign 0.5
-                    textbutton "返回" action SetVariable("combat_targeting", False) text_size 21 yalign 0.5
-                else:
-                    text "对手行动中……" size 21 color "#cabf9f"
-            for entry in combat_log[-2:]:
-                text entry size 16 color "#bdc0c2"
+                spacing 9
+                for part in ("head", "neck", "body", "limbs"):
+                    button:
+                        style "battle_ui_button"
+                        xysize (222, 102)
+                        sensitive combat_player_stamina >= battle_attack_cost(combat_attack_type)
+                        action Function(execute_player_attack, body_part=part)
+                        vbox:
+                            align (0.5, 0.5)
+                            spacing 12
+                            text get_body_part_name(part) size 24 color "#ecdbb9" xalign 0.5
+                            text ("命中 %d%% · %.2g倍伤害" % (battle_hit_chance(combat_attack_type, part), get_body_part_mod(part)[0])) size 15 color "#c7b18a" xalign 0.5
+                textbutton "返回" style "battle_ui_button" xysize (226, 102) action SetVariable("combat_targeting", False)
+    else:
+        $ _ready = combat_phase == "player"
+        use battle_ui_command(0, battle_attack_name("slash"), [SetVariable("combat_attack_type", "slash"), SetVariable("combat_targeting", True)], _ready and combat_player_stamina >= battle_attack_cost("slash"), "体力 %d" % battle_attack_cost("slash"))
+        use battle_ui_command(1, battle_attack_name("heavy"), [SetVariable("combat_attack_type", "heavy"), SetVariable("combat_targeting", True)], _ready and combat_player_stamina >= battle_attack_cost("heavy"), "体力 %d" % battle_attack_cost("heavy"))
+        use battle_ui_command(2, "防御", Function(player_defend_and_next), _ready)
+        use battle_ui_command(3, "闪避", Function(dodge_stance_and_next), _ready and combat_player_stamina >= 5, "体力 5")
+        use battle_ui_command(4, "物品", Show("battle_items_picker"), _ready)
+        use battle_ui_command(5, "换武器", Show("battle_weapon_picker"), _ready)
+        use battle_ui_command(6, get_stance_name(), Function(toggle_stance), _ready)
+        use battle_ui_command(7, "撤退", Function(retreat_and_check), _ready)
+
+    vbox:
+        pos (50, 657)
+        spacing 3
+        for entry in combat_log[-2:]:
+            text entry size 15 color "#cdbb99" xmaximum 1170
 
 screen battle_weapon_picker():
     modal True
     zorder 310
-    add Solid("#00000090")
+    add Solid("#090806b8")
     frame:
         align (0.5, 0.5)
-        padding (30, 24)
-        background Solid("#17212bf5")
+        xsize 530
+        padding (36, 30)
+        background battle_ui_panel()
         vbox:
-            spacing 16
-            text "换武器会消耗本回合" size 24
+            spacing 17
+            text "换武器" size 28 color "#ecd8b0"
+            text "换武器会消耗本回合" size 17 color "#bca987"
             for item_id in ("iron_sword", "hunting_spear"):
-                textbutton items_database[item_id]["name"] action Function(battle_swap_weapon, item_id) sensitive has_item(item_id) text_size 22
-            textbutton "返回" action Hide("battle_weapon_picker") text_size 22
+                textbutton items_database[item_id]["name"] style "battle_ui_button" xfill True action Function(battle_swap_weapon, item_id) sensitive has_item(item_id)
+            textbutton "返回" style "battle_ui_button" xfill True action Hide("battle_weapon_picker")
 
 screen battle_demo_loadout():
     modal True
     zorder 300
     add "images/battle/road.png" xysize (1280, 720)
+    add Solid("#11100d30")
     fixed:
-        pos (90, 100)
-        xysize (520, 520)
-        use battle_actor(preview=True)
+        pos (95, 103)
+        xysize (540, 540)
+        use battle_actor(preview=True, dimension=540)
     frame:
-        pos (700, 30)
-        xsize 500
-        padding (30, 24)
-        background Solid("#111821ed")
-        vbox:
-            spacing 8
-            text "战斗演练" size 32 color "#e7d5aa"
-            text "独立演练，不继承剧情进度。" size 18
-            text "装备" size 24
-            for item in ("iron_sword", "hunting_spear", "leather_armor", "chainmail"):
-                textbutton items_database[item]["name"] action Function(battle_demo_equip, item) sensitive has_item(item) text_size 22
-            textbutton "卸下武器" action Function(battle_demo_unequip, "weapon") text_size 20
-            textbutton "卸下护甲" action Function(battle_demo_unequip, "armor") text_size 20
-            text (battle_gear_name("weapon") + " · " + battle_gear_name("armor")) size 20 color "#e7d5aa"
+        pos (704, 36)
+        xysize (526, 649)
+        padding (36, 29)
+        background battle_ui_panel()
+        fixed:
+            xysize (454, 591)
+            text "战斗演练" size 32 color "#efddb7"
+            text "独立演练，不继承剧情进度。" ypos 46 size 17 color "#bfae90"
+            add Solid("#8e75454d") ypos 82 xysize (448, 1)
+            text "装备" ypos 96 size 20 color "#d8c099"
+            hbox:
+                ypos 127
+                spacing 16
+                use battle_ui_equipment("iron_sword", "iron_sword", equipped_armor)
+                use battle_ui_equipment("hunting_spear", "hunting_spear", equipped_armor)
+            hbox:
+                ypos 233
+                spacing 16
+                use battle_ui_equipment("leather_armor", equipped_weapon, "leather_armor")
+                use battle_ui_equipment("chainmail", equipped_weapon, "chainmail")
+            hbox:
+                ypos 339
+                spacing 16
+                textbutton "卸下武器" style "battle_ui_button" xysize (209, 46) action Function(battle_demo_unequip, "weapon") text_size 18
+                textbutton "卸下护甲" style "battle_ui_button" xysize (209, 46) action Function(battle_demo_unequip, "armor") text_size 18
+            text (battle_gear_name("weapon") + " · " + battle_gear_name("armor")) ypos 400 size 20 color "#e6ce9e"
             $ _gear_stats = calc_player_combat_stats()
-            text ("攻击 %d   防御 %d   闪避 %d%%" % (_gear_stats["attack"], _gear_stats["defense"], _gear_stats["dodge"])) size 18 color "#bcc4c7"
-            textbutton "开始演练" action Return(True) text_size 26
-            textbutton "返回主菜单" action MainMenu(confirm=False) text_size 20
+            text ("攻击 %d   防御 %d   闪避 %d%%" % (_gear_stats["attack"], _gear_stats["defense"], _gear_stats["dodge"])) ypos 431 size 18 color "#c4b497"
+            textbutton "开始演练" style "battle_ui_button" ypos 467 xfill True ysize 58 text_size 25 action Return(True)
+            textbutton "返回主菜单" style "battle_ui_button" ypos 539 xfill True ysize 45 text_size 18 action MainMenu(confirm=False)
+
 
 label battle_visual_demo:
     $ _new_run_bootstrap_done = True
     $ combat_visual_demo_mode = True
+    $ quick_menu = False
     $ battle_demo_prepare()
     call screen battle_demo_loadout
     $ init_combat("bandit")

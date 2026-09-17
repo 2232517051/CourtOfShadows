@@ -1,0 +1,50 @@
+{
+  "assets": [
+    {
+      "file": "game/images/battle/ui_v1/skin.png",
+      "sha256": "a58ec627bf3386a75253e164844db0eb0504657ed7df0e6e9296eb20a58cc248",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGBA",
+      "provider": "Codex built-in subscription image_gen",
+      "model_id": "not verified as GPT Image 2.5",
+      "prompt_file": "docs/battle-ui-v1/prompts.json",
+      "status": "integrated in battle demo; user visual acceptance pending"
+    },
+    {
+      "file": "game/images/battle/ui_v1/panel.png",
+      "sha256": "b536039219574912534f911777dae62d9c013857c8ad761e7f259224c42d4961",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "provider": "Codex built-in subscription image_gen",
+      "model_id": "not verified as GPT Image 2.5",
+      "prompt_file": "docs/battle-ui-v1/prompts.json",
+      "status": "integrated in battle demo; user visual acceptance pending"
+    },
+    {
+      "file": "game/images/battle/ui_v1/unarmed.png",
+      "sha256": "ec9601303ca39e8a3a894406eb8dc47195be89877e49831f13dd26ae82f71b55",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "provider": "Codex built-in subscription image_gen",
+      "model_id": "not verified as GPT Image 2.5",
+      "prompt_file": "docs/battle-ui-v1/prompts.json",
+      "status": "integrated in battle demo; user visual acceptance pending"
+    }
+  ],
+  "tests": {
+    "desktop": "7/7 passed; final low-stamina test timing corrected and targeted rerun passed",
+    "small": "7/7 passed; final low-stamina targeted rerun passed; not device testing"
+  },
+  "lint": "only existing unreachable test statements; exit 1 with --error-code",
+  "scans": "portraits 0; narration overlap 0; canon deviations 0",
+  "scope": "battle demo HUD, loadout, targets, item and weapon picker; no release"
+}

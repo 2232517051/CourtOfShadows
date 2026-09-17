@@ -281,5 +281,44 @@
     "model_id": "not verified as GPT Image 2.5",
     "prompt_summary": "Edit ONLY chainmail in first image into plain navy blue padded cloth tunic from second image, same brown waist belt, navy quilted sleeves and skirt, no torso armor. First image is the UNARMED full-body game sprite EDIT TARGET. Second is clothing DESIGN reference only; do NOT copy its spear. Preserve exact empty fists and unarmed guard pose, face, hair, body, trousers, boots, scale, pixel positions and full square framing of first image. Remove every chainmail texture. Genuine transparent alpha background. Same painted 2.5D RPG style and upper-left lighting. No weapons, text, crop, zoom or scenery.",
     "status": "complete loadout retry; demo only; no user visual acceptance"
+  },
+  {
+    "file": "game/images/battle/ui_v1/skin.png",
+    "sha256": "a58ec627bf3386a75253e164844db0eb0504657ed7df0e6e9296eb20a58cc248",
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGBA",
+    "provider": "Codex built-in subscription image_gen",
+    "model_id": "not verified as GPT Image 2.5",
+    "prompt_file": "docs/battle-ui-v1/prompts.json",
+    "status": "integrated in battle demo; user visual acceptance pending"
+  },
+  {
+    "file": "game/images/battle/ui_v1/panel.png",
+    "sha256": "b536039219574912534f911777dae62d9c013857c8ad761e7f259224c42d4961",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "provider": "Codex built-in subscription image_gen",
+    "model_id": "not verified as GPT Image 2.5",
+    "prompt_file": "docs/battle-ui-v1/prompts.json",
+    "status": "integrated in battle demo; user visual acceptance pending"
+  },
+  {
+    "file": "game/images/battle/ui_v1/unarmed.png",
+    "sha256": "ec9601303ca39e8a3a894406eb8dc47195be89877e49831f13dd26ae82f71b55",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "provider": "Codex built-in subscription image_gen",
+    "model_id": "not verified as GPT Image 2.5",
+    "prompt_file": "docs/battle-ui-v1/prompts.json",
+    "status": "integrated in battle demo; user visual acceptance pending"
   }
 ]
