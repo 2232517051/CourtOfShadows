@@ -1581,7 +1581,15 @@ init python:
         return renpy.random.randint(1, 100) <= rate
 
     def _apply_effects(effects):
-        """应用事件效果"""
+        """Validate all item transfers before applying any event costs/rewards."""
+        take, give = {}, {}
+        for eff in effects:
+            if eff[0] == "item":
+                batch = give if eff[2] > 0 else take
+                if eff[2]:
+                    batch[eff[1]] = batch.get(eff[1], 0) + abs(eff[2])
+        if not inventory_exchange(take, give):
+            return False
         for eff in effects:
             if eff[0] == "stat":
                 change_stat(eff[1], eff[2])
@@ -1589,11 +1597,7 @@ init python:
                 change_rel(eff[1], eff[2])
             elif eff[0] == "flag":
                 setattr(store, eff[1], eff[2])
-            elif eff[0] == "item":
-                if eff[2] > 0:
-                    add_item(eff[1], eff[2])
-                else:
-                    remove_item(eff[1], abs(eff[2]))
+        return True
 
     def trigger_random_event(context="travel"):
         """
@@ -1910,7 +1914,12 @@ label _random_event_handler(event_data=None):
             return
 
         ## 应用效果
-        $ _apply_effects(_re_outcome.get("effects", []))
+        $ _re_applied = _apply_effects(_re_outcome.get("effects", []))
+        while not _re_applied:
+            call screen event_item_delivery_problem
+            if _return == "cancel":
+                return
+            $ _re_applied = _apply_effects(_re_outcome.get("effects", []))
 
         ## 记录结果
         $ store.last_event_result = event_data["title"] + (" 成功" if _re_is_success else " 失败")
@@ -1926,3 +1935,21 @@ label _random_event_handler(event_data=None):
 ## ================================================================
 
 ## 物品背包界面和 I 键绑定由 inventory.rpy 提供
+
+
+screen event_item_delivery_problem():
+    modal True
+    zorder 140
+    add Solid("#050a10b8")
+    frame:
+        align (0.5, 0.5)
+        xsize 620
+        padding (36, 30)
+        background battle_ui_panel()
+        vbox:
+            spacing 18
+            text "物品尚未交接" size 30 color "#e2dccf"
+            text "请检查行囊容量和需要交出的物品。此次交接尚未扣除资源，也未发放奖励。" size 20 xmaximum 548 color "#b6b9b6"
+            textbutton "整理行囊" style "battle_preview_secondary" xfill True action Show("inventory_screen")
+            textbutton "重新交接" style "battle_preview_primary" xfill True action Return("retry")
+            textbutton "取消交接" style "battle_preview_secondary" xfill True action Return("cancel")
