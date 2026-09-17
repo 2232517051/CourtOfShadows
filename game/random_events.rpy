@@ -35,7 +35,7 @@ init python:
             "context": ["travel", "explore"],
             "description": "一行人穿过林间小道时，前方突然倒下一棵大树，堵住了去路。\n\n树丛中传来粗野的笑声，七八个衣衫褴褛的山贼手持柴刀和短矛，从两侧包围了你们。\n\n为首的秃头大汉咧嘴一笑：「留下财物，饶你们不死！」",
             "choices": [
-                {"text": "迎战头目（回合战斗，可使用装备与补给）", "stat_req": None, "combat_id": "bandit", "success": None, "failure": None},
+                {"text": "迎战头目（回合战斗，可使用装备与补给）", "stat_req": None, "combat_id": "bandit", "visual_scene": "road_bandits", "success": None, "failure": None},
                 {
                     "text": "拔剑迎战「以武力驱散山贼」",
                     "stat_req": ("power", 25),
@@ -1877,7 +1877,7 @@ label _random_event_handler(event_data=None):
         if _re_choice.get("combat_id"):
             "随从挡住了两侧的山贼，你握住武器，迎向拦路的头目。"
             $ _item_previous_music = renpy.music.get_playing()
-            call combat_with_preview(_re_choice["combat_id"]) from _call_item_road_combat
+            call combat_with_preview(_re_choice["combat_id"], visual_scene=_re_choice.get("visual_scene")) from _call_item_road_combat
             if _item_previous_music:
                 $ renpy.music.play(_item_previous_music, fadein=1.0)
             else:

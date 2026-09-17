@@ -1,18 +1,25 @@
 ## Authored complete loadouts: hands, sleeves and weapon form one coherent pose.
 default combat_visual_motion = ""
 default combat_visual_demo_mode = False
+default combat_visual_scene = None
 
 init python:
     BATTLE_LOADOUT_ROOT = "images/battle/loadouts_v3/"
     BATTLE_WEAPONS = {None: "unarmed", "iron_sword": "sword", "hunting_spear": "spear"}
     BATTLE_ARMORS = {None: "cloth", "gambeson": "cloth", "leather_armor": "leather", "chainmail": "chain"}
 
-    def battle_visual_supported():
+    def battle_visual_supported(enemy_id=None):
         # Do not misrepresent unmade equipment or named opponents with a generic sprite.
-        return (store.combat_enemy_id == "bandit"
+        return ((enemy_id or store.combat_enemy_id) == "bandit"
                 and store.equipped_weapon in BATTLE_WEAPONS
                 and store.equipped_armor in BATTLE_ARMORS
                 and not getattr(store, "player_scarred", False))
+
+    def battle_visual_enabled(enemy_id=None):
+        return (store.combat_visual_demo_mode or store.combat_visual_scene == "road_bandits") and battle_visual_supported(enemy_id)
+
+    def battle_enemy_image():
+        return "images/battle/road-bandit-v1.png" if store.combat_visual_scene == "road_bandits" else "images/battle/bandit.png"
 
     def battle_loadout_path(weapon, armor):
         # Unsupported equipment must not silently borrow an unrelated look.
@@ -101,11 +108,11 @@ transform battle_recoil(direction=1):
 screen battle_actor(enemy=False, preview=False, dimension=520):
     if enemy:
         if combat_hit_flash and not preview:
-            add "images/battle/bandit.png" xysize (dimension, dimension) at battle_lunge(-1)
+            add battle_enemy_image() xysize (dimension, dimension) at battle_lunge(-1)
         elif combat_enemy_hit_flash and not preview:
-            add "images/battle/bandit.png" xysize (dimension, dimension) at battle_recoil(1)
+            add battle_enemy_image() xysize (dimension, dimension) at battle_recoil(1)
         else:
-            add "images/battle/bandit.png" xysize (dimension, dimension)
+            add battle_enemy_image() xysize (dimension, dimension)
     else:
         if combat_visual_motion == "attack" and not preview:
             add battle_actor_image() xysize (dimension, dimension) at battle_lunge(1)
@@ -118,7 +125,7 @@ screen combat_screen():
     tag combat
     zorder 300
     modal True
-    if combat_visual_demo_mode and battle_visual_supported():
+    if battle_visual_enabled():
         use battle_visual_screen
     else:
         use combat_classic_screen

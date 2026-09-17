@@ -2167,6 +2167,11 @@ init python:
 ## 11. 战斗主流程 (label)
 ################################################################################
 
+screen combat_turn_wait():
+    # A call-screen interaction supplies Ren'Py's save/rollback checkpoint.
+    # combat_screen stays visible during the subsequent enemy action.
+    pass
+
 label combat_start_internal:
     ## 播放战斗音乐
     if renpy.loadable("audio/music/battle_prepare.ogg"):
@@ -2204,7 +2209,7 @@ label combat_start_internal:
 
         ## 等待玩家行动
         if combat_phase == "player":
-            $ ui.interact()
+            call screen combat_turn_wait
 
         ## 检查战斗结束条件
         if combat_phase == "victory":
@@ -2238,8 +2243,7 @@ label combat_start_internal:
             play music "audio/music/victory.ogg" fadein 0.5
         $ calc_combat_rewards()
         hide screen combat_screen
-        show screen combat_victory
-        $ _result = ui.interact()
+        call screen combat_victory
         hide screen combat_victory
         $ apply_combat_victory()
         $ combat_buff_damage = 0
@@ -2252,8 +2256,7 @@ label combat_start_internal:
     ## ── 失败结算 ──
     label .combat_defeat:
         hide screen combat_screen
-        show screen combat_defeat
-        $ _result = ui.interact()
+        call screen combat_defeat
         hide screen combat_defeat
         $ apply_combat_defeat()
         $ combat_buff_damage = 0
@@ -2266,8 +2269,7 @@ label combat_start_internal:
     ## ── 撤退结算 ──
     label .combat_retreat:
         hide screen combat_screen
-        show screen combat_retreat
-        $ _result = ui.interact()
+        call screen combat_retreat
         hide screen combat_retreat
         $ combat_buff_damage = 0
         $ combat_buff_turns = 0
@@ -2326,7 +2328,11 @@ screen combat_preview(enemy_id="bandit"):
     zorder 305
     modal True
 
-    add Solid("#0a0812dd")
+    if battle_visual_enabled(enemy_id):
+        add "images/battle/road.png" xysize (1280, 720)
+        add Solid("#0e0c09a8")
+    else:
+        add Solid("#0a0812dd")
 
     $ _prev_enemy = ENEMY_DATABASE.get(enemy_id, {})
     $ _prev_stats = calc_player_combat_stats()
@@ -2337,7 +2343,8 @@ screen combat_preview(enemy_id="bandit"):
         xpadding 40
         ypadding 30
         xminimum 550
-        background Solid("#0f0d1af5")
+        xmaximum (780 if battle_visual_enabled(enemy_id) else 1280)
+        background (battle_ui_panel() if battle_visual_enabled(enemy_id) else Solid("#0f0d1af5"))
 
         vbox:
             spacing 14
@@ -2436,9 +2443,12 @@ screen combat_preview(enemy_id="bandit"):
 ## 15. 带预览的战斗入口（推荐用法）
 ################################################################################
 
-label combat_with_preview(enemy_id="bandit"):
-    show screen combat_preview(enemy_id)
-    $ _preview_result = ui.interact()
+label combat_with_preview(enemy_id="bandit", visual_scene=None):
+    $ renpy.dynamic("combat_visual_scene", "quick_menu")
+    $ combat_visual_scene = visual_scene
+    $ quick_menu = False
+    call screen combat_preview(enemy_id)
+    $ _preview_result = _return
     if _preview_result == "fight":
         call combat_start(enemy_id) from _call_combat_start
     return

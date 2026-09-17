@@ -1,0 +1,16 @@
+{
+  "file": "game/images/battle/road-bandit-v1.png",
+  "provider": "Codex built-in image_gen subscription tool",
+  "model_id": "not exposed by tool",
+  "use_case": "precise-object-edit",
+  "reference": "game/images/battle/bandit.png",
+  "source": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-a91b0ee5-04f1-4869-85e1-77c1d43dde03.png",
+  "prompt": "Edit the supplied original game sprite for a new encounter variant. Preserve full body, facing left, same stance, scale, foot placement, realistic painted medieval RPG style, rugged clothes, leather vest and beard. Make this man distinctly BALD with no scalp hair. Replace his axe with a short crude wood-handled iron billhook/chopping knife (柴刀), anatomically correct hand gripping it in the same position pointing upper left. No other weapons, no shield. Entire figure and weapon inside a square canvas with modest transparent margins. True transparent background, no scenery, no ground plane, no text, no checkerboard drawn. This is a production enemy sprite matching existing game art. Keep the cloth texture and muted brown palette.",
+  "sha256": "4a21292761de2acc97a26007544d7c7987d831f3a7c3d8fb5537c24bf15a4c72",
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "mode": "RGBA",
+  "status": "integrated into road_bandits encounter; user has not separately approved new sprite"
+}

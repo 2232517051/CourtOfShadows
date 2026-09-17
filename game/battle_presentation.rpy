@@ -1,10 +1,14 @@
-## Demo-only presentation. Reward and injury resolution remains in combat.rpy.
+## Supported encounter presentation. Resolution remains in combat.rpy.
 default battle_feedback_event = None
 default battle_feedback_serial = 0
 
 init python:
+    def battle_stat_delta(stat, base_delta):
+        current = getattr(store, stat)
+        return _difficulty_adjusted_stat_value(current, base_delta, persistent.difficulty) - current
+
     def battle_present_action(title, detail, icon=0):
-        if not store.combat_visual_demo_mode:
+        if not battle_visual_enabled():
             return
         store.battle_feedback_serial += 1
         # Snapshot equipment so subsequent swaps cannot rewrite past actions.
@@ -44,7 +48,7 @@ screen combat_victory():
     tag combat_result
     zorder 310
     modal True
-    if combat_visual_demo_mode:
+    if battle_visual_enabled():
         use battle_result_panel("victory")
     else:
         use combat_victory_classic
@@ -53,7 +57,7 @@ screen combat_defeat():
     tag combat_result
     zorder 310
     modal True
-    if combat_visual_demo_mode:
+    if battle_visual_enabled():
         use battle_result_panel("defeat")
     else:
         use combat_defeat_classic
@@ -62,7 +66,7 @@ screen combat_retreat():
     tag combat_result
     zorder 310
     modal True
-    if combat_visual_demo_mode:
+    if battle_visual_enabled():
         use battle_result_panel("retreat")
     else:
         use combat_retreat_classic
@@ -89,13 +93,13 @@ screen battle_result_panel(outcome):
                 hbox:
                     spacing 20
                     if combat_reward_power > 0:
-                        text "权力 +[combat_reward_power]" size 18 color "#e3c183"
+                        text ("权力 %+d" % battle_stat_delta("power", combat_reward_power)) size 18 color "#e3c183"
                     if combat_reward_wealth > 0:
-                        text "财富 +[combat_reward_wealth]" size 18 color "#e3c183"
+                        text ("财富 %+d" % battle_stat_delta("wealth", combat_reward_wealth)) size 18 color "#e3c183"
                     if combat_reward_reputation > 0:
-                        text "声望 +[combat_reward_reputation]" size 18 color "#e3c183"
+                        text ("声望 %+d" % battle_stat_delta("reputation", combat_reward_reputation)) size 18 color "#e3c183"
             elif outcome == "defeat":
-                text "权力 -2，忠诚 -3" size 20 color "#dda28b"
+                text ("权力 %+d，忠诚 %+d" % (battle_stat_delta("power", -2), battle_stat_delta("loyalty", -3))) size 20 color "#dda28b"
                 text "可能留下持续伤势" size 18 color "#caba9c"
             else:
                 text "虽然没有获得战利品，但保全了性命。" size 18 color "#caba9c" xmaximum 450

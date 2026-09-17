@@ -210,7 +210,7 @@ testsuite test_item_gameplay:
         click "迎战"
         pause until screen "combat_screen" timeout 5.0
         pause 0.7
-        click "药 物品"
+        click "物品"
         click "烟雾弹"
         pause until screen "combat_retreat" timeout 5.0
         click "继续"
