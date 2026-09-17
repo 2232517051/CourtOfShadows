@@ -1496,23 +1496,7 @@ init python:
     ## ================================================================
 
     def _get_current_chapter_num():
-        """获取当前章节数字，根据当前label名判断"""
-        try:
-            label = renpy.get_filename_line()[0]
-            if "prologue" in label:
-                return 0
-            elif "chapter5" in label:
-                return 5
-            elif "chapter4" in label:
-                return 4
-            elif "chapter3" in label:
-                return 3
-            elif "chapter2" in label:
-                return 2
-            else:
-                return 1
-        except Exception:
-            return 1
+        return current_story_chapter()
 
     def _check_event_conditions(event):
         """检查事件触发条件"""

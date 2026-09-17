@@ -23,6 +23,7 @@ label start:
     jump chapter1_start
 
 label chapter1_start:
+    $ story_chapter_num = 1
     call new_run_bootstrap from _call_new_run_bootstrap_chapter1
 
     ## 二周目: 章节入口自动存档(带档开始的数据源), 见 replay.rpy

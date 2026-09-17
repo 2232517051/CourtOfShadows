@@ -34,6 +34,7 @@ define countess_hilda = Character("希尔达伯爵夫人", color="#9370db", imag
 ## ────────────────────────────────────────────────────────────
 
 label prologue:
+    $ story_chapter_num = 0
     call new_run_bootstrap from _call_new_run_bootstrap_prologue
 
     ## 记录章节初始属性
