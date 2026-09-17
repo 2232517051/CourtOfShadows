@@ -48,7 +48,9 @@ screen combat_victory():
     tag combat_result
     zorder 310
     modal True
-    if battle_visual_enabled():
+    if combat_is_sparring():
+        use duel_result_panel("victory")
+    elif battle_visual_enabled():
         use battle_result_panel("victory")
     else:
         use combat_victory_classic
@@ -57,7 +59,9 @@ screen combat_defeat():
     tag combat_result
     zorder 310
     modal True
-    if battle_visual_enabled():
+    if combat_is_sparring():
+        use duel_result_panel("defeat")
+    elif battle_visual_enabled():
         use battle_result_panel("defeat")
     else:
         use combat_defeat_classic
@@ -66,7 +70,9 @@ screen combat_retreat():
     tag combat_result
     zorder 310
     modal True
-    if battle_visual_enabled():
+    if combat_is_sparring():
+        use duel_result_panel("retreat")
+    elif battle_visual_enabled():
         use battle_result_panel("retreat")
     else:
         use combat_retreat_classic

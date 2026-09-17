@@ -32,8 +32,10 @@ screen battle_preview_v2(enemy_id):
     $ _enemy = ENEMY_DATABASE.get(enemy_id, {})
     $ _stats = calc_player_combat_stats()
     add battle_background() xysize (1280, 720)
+    if combat_visual_scene == "cedric_duel":
+        add Solid("#101a23eb") pos (0, 500) xysize (1280, 220)
     text "战前准备" xcenter 640 ypos 35 size 35 color "#e9e2d5" outlines [(1, "#141b20", 0, 1)]
-    text ("路遇山贼" if combat_visual_scene == "road_bandits" else ("归途夜袭" if combat_visual_scene == "return_ambush" else "战斗即将开始")) xcenter 640 ypos 84 size 17 color "#b6b8b5" outlines [(1, "#141b20", 0, 1)]
+    text ("骑士比武 · 禁用补给 · 可随时认输" if combat_visual_scene == "cedric_duel" else ("路遇山贼" if combat_visual_scene == "road_bandits" else ("归途夜袭" if combat_visual_scene == "return_ambush" else "战斗即将开始"))) xcenter 640 ypos 84 size 17 color "#b6b8b5" outlines [(1, "#141b20", 0, 1)]
     fixed:
         pos (132, 121)
         xysize (378, 378)

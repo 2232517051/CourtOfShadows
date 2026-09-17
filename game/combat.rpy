@@ -624,6 +624,8 @@ init python:
 
     def inflict_bleed(target, dmg, turns):
         """给目标施加流血 target=「player」/「enemy」"""
+        if combat_is_sparring():
+            return
         if target == "player":
             store.combat_player_bleed_dmg = dmg
             store.combat_player_bleed_turns = turns
@@ -753,7 +755,7 @@ init python:
         elif is_crit:
             bleed_chance = 10
 
-        if bleed_chance > 0 and _combat_random.randint(1, 100) <= bleed_chance:
+        if not combat_is_sparring() and bleed_chance > 0 and _combat_random.randint(1, 100) <= bleed_chance:
             bleed_dmg = max(2, final_dmg // 4)
             inflict_bleed("enemy", bleed_dmg, 3)
             add_combat_log("造成流血！每回合 %d 伤害，持续3回合" % bleed_dmg)
@@ -855,6 +857,8 @@ init python:
     def combat_item_reason(item_id):
         if not store.combat_active or store.combat_phase != "player":
             return "现在不能使用。"
+        if combat_is_sparring():
+            return "比武中不能使用补给；可直接认输结束交锋。"
         if not has_item(item_id):
             return "没有这件补给。"
         info = items_database.get(item_id, {})
@@ -910,6 +914,9 @@ init python:
 
     def attempt_retreat():
         """尝试撤退，返回是否成功"""
+        if combat_is_sparring():
+            add_combat_log("你示意认输，对手收住兵器。")
+            return True
         if store.combat_guaranteed_flee:
             store.combat_guaranteed_flee = False
             add_combat_log("浓烟遮住了敌人的视线，你趁机撤离。")
@@ -1094,7 +1101,7 @@ init python:
         store.combat_player_hp = max(0, store.combat_player_hp - final_dmg)
 
         ## ── 流血判定（颈部攻击25%概率）──
-        if body_part == "neck" and _combat_random.randint(1, 100) <= 25:
+        if not combat_is_sparring() and body_part == "neck" and _combat_random.randint(1, 100) <= 25:
             bleed_dmg = max(2, final_dmg // 4)
             inflict_bleed("player", bleed_dmg, 3)
             add_combat_log("你被割伤了颈部！流血 %d/回合" % bleed_dmg)
@@ -1105,7 +1112,7 @@ init python:
             add_combat_log("你被击晕了！下回合无法行动！")
 
         ## 受伤判定（20%概率）
-        if body_part != "body" or is_heavy:
+        if not combat_is_sparring() and (body_part != "body" or is_heavy):
             if _combat_random.randint(1, 100) <= 20:
                 if injury_type == "head" and store.injury_head == 0:
                     store.injury_head = 1
@@ -1159,6 +1166,8 @@ init python:
 
     def apply_combat_defeat():
         """应用失败惩罚"""
+        if combat_is_sparring():
+            return
         change_stat("power", -2)
         change_stat("loyalty", -3)
         ## 随机受伤
@@ -1700,8 +1709,8 @@ screen combat_classic_screen():
                         vbox:
                             xalign 0.5
                             yalign 0.5
-                            $ _retreat_pct = min(90, 60 + int(intrigue * 0.3))
-                            text "退 撤退" size 14 color "#e74c3c" font "msyh.ttf" xalign 0.5
+                            $ _retreat_pct = 100 if combat_is_sparring() else min(90, 60 + int(intrigue * 0.3))
+                            text ("认输" if combat_is_sparring() else "退 撤退") size 14 color "#e74c3c" font "msyh.ttf" xalign 0.5
                             text "成功率[_retreat_pct]%" size 9 color "#6a5e48" xalign 0.5
 
                     ## 占位（2x4 grid需要8个元素）
