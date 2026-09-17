@@ -447,6 +447,19 @@ init python:
             "first_strike": bool(bonuses.get("first_strike", False)),
         }
 
+    def refresh_combat_player_stats():
+        # Recompute persistent gear/injury effects, without healing or renewing
+        # temporary buffs, stances, stamina or the opening first-strike charge.
+        if not store.combat_active:
+            return
+        stats = calc_player_combat_stats()
+        for field in ("attack", "defense", "dodge", "crit", "accuracy", "armor_break"):
+            setattr(store, "combat_player_" + field, stats[field])
+        store.combat_player_max_hp = stats["max_hp"]
+        store.combat_player_hp = min(store.combat_player_hp, stats["max_hp"])
+
+    config.after_load_callbacks.append(refresh_combat_player_stats)
+
     ## ──────────────── 初始化战斗 ────────────────
 
     def init_combat(enemy_id):
@@ -1106,6 +1119,8 @@ init python:
                 elif injury_type == "body" and store.injury_body == 0:
                     store.injury_body = 1
                     add_combat_log("躯干重伤！（-5权力,-5忠诚，持续1章）")
+
+        refresh_combat_player_stats()
 
         ## 动画标记
         store.combat_hit_flash = True
@@ -2188,6 +2203,8 @@ label combat_start_internal:
 
     ## 主循环
     label .combat_loop:
+
+        $ refresh_combat_player_stats()
 
         ## ── 回合开始：流血结算 ──
         $ apply_bleed_tick()

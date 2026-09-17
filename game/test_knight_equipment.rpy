@@ -30,7 +30,7 @@ testsuite test_knight_equipment:
         click "斩击"
         click "躯干"
         pause until eval (combat_turn == 2 and combat_phase == "player") timeout 5.0
-        assert eval (combat_player_attack == _test.attack)
+        assert eval (combat_player_attack == calc_player_combat_stats()["attack"])
         click "换武器"
         click "铁剑"
         click "换上武器"

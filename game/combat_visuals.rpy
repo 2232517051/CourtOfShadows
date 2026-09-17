@@ -71,9 +71,7 @@ init python:
         if not inventory_exchange({item_id: 1}, {old: 1} if old else {}):
             return False
         store.equipped_weapon = item_id
-        stats = calc_player_combat_stats()
-        for field in ("attack", "defense", "dodge", "crit", "accuracy", "armor_break"):
-            setattr(store, "combat_player_" + field, stats[field])
+        refresh_combat_player_stats()
         # A mid-fight swap must never recreate the opening first-strike opportunity.
         store.combat_player_first_strike = False
         store.combat_defend_active = False
