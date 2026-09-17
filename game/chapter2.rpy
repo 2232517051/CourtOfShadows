@@ -2800,6 +2800,7 @@ label ch2_after_council:
 
 label ch2_assassination:
 
+    call ch2_return_preparation from _call_ch2_return_preparation
     $ set_mood("battle")
     $ play_music("audio/music/night_mystery.ogg", fadein=1.0)
     scene bg forest_path with dissolve

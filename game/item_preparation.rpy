@@ -1,17 +1,23 @@
 ## Safe-location access to the existing inventory, market and workshop.
 init python:
     ITEM_SUPPLY_STOCK = ["iron_sword", "hunting_spear", "leather_armor", "gambeson", "health_potion", "bandage", "stamina_potion", "war_paint", "smoke_bomb", "linen_cloth", "medicinal_herbs", "iron_ore", "leather_scraps", "waterskin", "holy_water"]
+    ITEM_PREPARATION_PLACES = {
+        "castle": ("出发前整备", "赴哈伦堡 · 行装", "出行补给"),
+        "market": ("离开集市前", "集市 · 行装", "集市货摊"),
+        "harrenburg_return": ("返程前整备", "哈伦堡 · 归途行装", "哈伦堡货摊"),
+    }
 
 screen item_preparation_screen(place="castle"):
     modal True
     zorder 140
+    $ _preparation_title, _preparation_route, _preparation_shop = ITEM_PREPARATION_PLACES[place]
     add Solid("#050a10b8")
     fixed:
         pos (120, 60)
         xysize (1040, 600)
         add "images/battle/supplies-panel-v2.png" xysize (1040, 600)
-        text ("离开集市前" if place == "market" else "出发前整备") pos (44, 25) size 30 color "#e2dccf"
-        text ("集市 · 行装" if place == "market" else "赴哈伦堡 · 行装") pos (662, 38) size 16 color "#b6b9b6"
+        text _preparation_title pos (44, 25) size 30 color "#e2dccf"
+        text _preparation_route pos (662, 38) size 16 color "#b6b9b6"
         if equipped_weapon in BATTLE_WEAPONS and equipped_armor in BATTLE_ARMORS and not player_scarred:
             add battle_loadout_path(equipped_weapon, equipped_armor) pos (44, 96) xysize (510, 414) fit "contain"
         else:
@@ -42,7 +48,7 @@ label item_preparation(place="castle"):
     label .loop:
     call screen item_preparation_screen(place)
     if _return == "shop":
-        call open_market("集市货摊" if place == "market" else "出行补给", ITEM_SUPPLY_STOCK) from _call_item_supply_shop
+        call open_market(ITEM_PREPARATION_PLACES[place][2], ITEM_SUPPLY_STOCK) from _call_item_supply_shop
         jump item_preparation.loop
     elif _return == "craft":
         call open_crafting from _call_item_supply_craft

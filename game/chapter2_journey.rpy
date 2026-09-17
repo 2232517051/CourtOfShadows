@@ -5,6 +5,7 @@ default ch2_journey_bandaged = False
 default ch2_journey_done = False
 default ch2_journey_arrived = False
 default ch2_journey_care_completed = False
+default ch2_return_prepared = False
 
 init python:
     def journey_resolve(choice):
@@ -70,6 +71,22 @@ label ch2_journey_preparation:
     captain "沿途未必有地方补东西。您看看兵器和伤药还缺不缺，我让人等一会儿。"
     hide captain_img with dissolve
     call item_preparation("castle") from _call_journey_preparation_inventory
+    return
+
+label ch2_return_preparation:
+    if ch2_return_prepared:
+        return
+    scene bg market with dissolve
+    $ hide_all_chars()
+    "送走几位领主后，你叫住了雷恩。明日动身要早，缺的东西得趁城里货摊还开着备齐。"
+    $ hide_all_chars("captain_img")
+    show captain_img at left with dissolve
+    captain "我让人把您的行囊取来。去时用过的东西也核一遍，免得到了路上才发现没有。"
+    hide captain_img with dissolve
+    if injury_head or injury_body or injury_limb:
+        "你试着提起行囊，伤处仍然疼，便把它放回车上，解开绑带，逐件检查里面的东西。"
+    call item_preparation("harrenburg_return") from _call_return_preparation_inventory
+    $ ch2_return_prepared = True
     return
 
 label ch2_journey_encounter:
