@@ -841,7 +841,7 @@ screen inventory_screen():
                                                 spacing 2
                                                 hbox:
                                                     spacing 4
-                                                    text get_item_icon(_eq_w) size 16 color _eq_w_color yalign 0.5
+                                                    use item_art(_eq_w, 28)
                                                     text _eq_w_info["name"] size 13 color _eq_w_color font "msyh.ttf" bold True
                                                 text "武器" size 10 color "#6a5e48" font "msyh.ttf"
                                     else:
@@ -878,7 +878,7 @@ screen inventory_screen():
                                                 spacing 2
                                                 hbox:
                                                     spacing 4
-                                                    text "甲" size 16 color _eq_a_color yalign 0.5
+                                                    use item_art(_eq_a, 28)
                                                     text _eq_a_info["name"] size 13 color _eq_a_color font "msyh.ttf" bold True
                                                 text "护甲" size 10 color "#6a5e48" font "msyh.ttf"
                                     else:
@@ -915,7 +915,7 @@ screen inventory_screen():
                                                 spacing 2
                                                 hbox:
                                                     spacing 4
-                                                    text "饰" size 16 color _eq_t_color yalign 0.5
+                                                    use item_art(_eq_t, 28)
                                                     text _eq_t_info["name"] size 13 color _eq_t_color font "msyh.ttf" bold True
                                                 text "饰品" size 10 color "#6a5e48" font "msyh.ttf"
                                     else:
@@ -967,7 +967,7 @@ screen inventory_screen():
 
                                             button:
                                                 xsize 112
-                                                ysize 80
+                                                ysize 112
                                                 action SetScreenVariable("_inv_selected", _item_id)
                                                 if _is_selected:
                                                     background Solid("#d4a94230")
@@ -987,7 +987,7 @@ screen inventory_screen():
                                                         ## 图标行
                                                         hbox:
                                                             xfill True
-                                                            text get_item_icon(_item_id) size 18 color _item_rcolor
+                                                            use item_art(_item_id, 64)
                                                             if _item_qty > 1:
                                                                 text "x[_item_qty]" size 11 color "#8a7e60" xalign 1.0 yalign 0.5
 
@@ -1003,7 +1003,7 @@ screen inventory_screen():
                                                         add Solid(_item_rcolor + "40") xsize 2 ysize 1.0 xalign 1.0 yalign 0.0
                                         else:
                                             ## 填充空位
-                                            null xsize 112 ysize 80
+                                            null xsize 112 ysize 112
 
                 ## ─── 右侧: 物品详情 ─── ##
                 frame:
@@ -1013,98 +1013,115 @@ screen inventory_screen():
                     xpadding 16
                     ypadding 16
 
-                    if _inv_selected and _inv_selected in items_database:
-                        $ _sel_info = items_database[_inv_selected]
-                        $ _sel_rcolor = get_rarity_color(_inv_selected)
-                        $ _sel_type = _sel_info["type"]
+                    viewport:
+                        xfill True
+                        yfill True
+                        mousewheel True
+                        draggable True
+                        scrollbars "vertical"
+                        if _inv_selected and _inv_selected in items_database:
+                            $ _sel_info = items_database[_inv_selected]
+                            $ _sel_rcolor = get_rarity_color(_inv_selected)
+                            $ _sel_type = _sel_info["type"]
 
-                        vbox:
-                            spacing 8
-
-                            ## 物品名称与图标
-                            hbox:
+                            vbox:
                                 spacing 8
-                                frame:
-                                    xsize 44
-                                    ysize 44
-                                    background Solid(_sel_rcolor + "25")
-                                    text get_item_icon(_inv_selected) xalign 0.5 yalign 0.5 size 24 color _sel_rcolor
+                                use item_art(_inv_selected, 144)
 
-                                vbox:
-                                    spacing 2
-                                    text _sel_info["name"] size 18 color _sel_rcolor font "msyh.ttf" bold True
-                                    hbox:
-                                        spacing 8
-                                        text get_rarity_label(_inv_selected) size 12 color _sel_rcolor
-                                        if _sel_type == "weapon":
-                                            text "武器" size 12 color "#6a5e48" font "msyh.ttf"
-                                        elif _sel_type == "armor":
-                                            text "护甲" size 12 color "#6a5e48" font "msyh.ttf"
-                                        elif _sel_type == "trinket":
-                                            text "饰品" size 12 color "#6a5e48" font "msyh.ttf"
-                                        elif _sel_type == "consumable":
-                                            text "消耗品" size 12 color "#6a5e48" font "msyh.ttf"
-                                        elif _sel_type == "material":
-                                            text "材料" size 12 color "#6a5e48" font "msyh.ttf"
-
-                            add Solid("#d4a94220") xsize 1.0 ysize 1
-
-                            ## 描述
-                            text _sel_info["desc"] style "inv_desc_text"
-
-                            ## 属性
-                            if _sel_info["stats"]:
-                                null height 2
-                                text "属性：" size 13 color "#d4a942" font "msyh.ttf"
-                                for _sk, _sv in _sel_info["stats"].items():
-                                    $ _sname = STAT_DISPLAY_NAMES.get(_sk, _sk)
-                                    if isinstance(_sv, bool):
-                                        if _sv:
-                                            text "  [_sname]" size 13 color "#2ecc71" font "msyh.ttf"
-                                    elif isinstance(_sv, (int, float)):
-                                        $ _scolor = "#2ecc71" if _sv > 0 else "#e74c3c"
-                                        $ _ssign = "+" if _sv > 0 else ""
-                                        text "  [_sname] [_ssign][_sv]" size 13 color _scolor font "msyh.ttf"
-
-                            if _sel_info.get("quest_item"):
-                                text "剧情专用 · 不可出售或丢弃" size 12 color "#c8b890" font "msyh.ttf"
-                            else:
-                                ## 价格
-                                null height 4
+                                ## 物品名称与图标
                                 hbox:
                                     spacing 8
-                                    text "买入：" size 12 color "#6a5e48" font "msyh.ttf"
-                                    text "[_sel_info[\"price\"]]金" size 12 color "#ffd866" font "msyh.ttf"
-                                    text "卖出：" size 12 color "#6a5e48" font "msyh.ttf"
-                                    $ _sell_p = get_sell_price(_inv_selected)
-                                    text "[_sell_p]金" size 12 color "#ffd866" font "msyh.ttf"
+                                    use item_art(_inv_selected, 44)
 
-                            ## 持有数量
-                            $ _sel_qty = get_item_qty(_inv_selected)
-                            if _sel_qty > 0:
-                                text "持有： [_sel_qty]" size 12 color "#8a7e60" font "msyh.ttf"
+                                    vbox:
+                                        spacing 2
+                                        text _sel_info["name"] size 18 color _sel_rcolor font "msyh.ttf" bold True
+                                        hbox:
+                                            spacing 8
+                                            text get_rarity_label(_inv_selected) size 12 color _sel_rcolor
+                                            if _sel_type == "weapon":
+                                                text "武器" size 12 color "#6a5e48" font "msyh.ttf"
+                                            elif _sel_type == "armor":
+                                                text "护甲" size 12 color "#6a5e48" font "msyh.ttf"
+                                            elif _sel_type == "trinket":
+                                                text "饰品" size 12 color "#6a5e48" font "msyh.ttf"
+                                            elif _sel_type == "consumable":
+                                                text "消耗品" size 12 color "#6a5e48" font "msyh.ttf"
+                                            elif _sel_type == "material":
+                                                text "材料" size 12 color "#6a5e48" font "msyh.ttf"
 
-                            null height 8
-                            add Solid("#d4a94220") xsize 1.0 ysize 1
-                            null height 8
+                                add Solid("#d4a94220") xsize 1.0 ysize 1
 
-                            ## ── 操作按钮 ── ##
+                                ## 描述
+                                text _sel_info["desc"] style "inv_desc_text"
 
-                            ## 装备按钮 (武器/护甲/饰品)
-                            if _sel_type in ("weapon", "armor", "trinket") and _sel_qty > 0:
-                                ## 检查是否已装备此物品
-                                $ _is_equipped = (_inv_selected == store.equipped_weapon or _inv_selected == store.equipped_armor or _inv_selected == store.equipped_trinket)
-                                if not _is_equipped:
-                                    ## 信仰需求检查
-                                    if "faith_req" in _sel_info["stats"] and store.faith < _sel_info["stats"]["faith_req"]:
-                                        textbutton "信仰不足，无法装备":
-                                            xfill True
-                                            text_size 14
-                                            text_color "#e74c3c60"
-                                            text_font "msyh.ttf"
-                                            sensitive False
+                                ## 属性
+                                if _sel_info["stats"]:
+                                    null height 2
+                                    text "属性：" size 13 color "#d4a942" font "msyh.ttf"
+                                    for _sk, _sv in _sel_info["stats"].items():
+                                        $ _sname = STAT_DISPLAY_NAMES.get(_sk, _sk)
+                                        if isinstance(_sv, bool):
+                                            if _sv:
+                                                text "  [_sname]" size 13 color "#2ecc71" font "msyh.ttf"
+                                        elif isinstance(_sv, (int, float)):
+                                            $ _scolor = "#2ecc71" if _sv > 0 else "#e74c3c"
+                                            $ _ssign = "+" if _sv > 0 else ""
+                                            text "  [_sname] [_ssign][_sv]" size 13 color _scolor font "msyh.ttf"
+
+                                if _sel_info.get("quest_item"):
+                                    text "剧情专用 · 不可出售或丢弃" size 12 color "#c8b890" font "msyh.ttf"
+                                else:
+                                    ## 价格
+                                    null height 4
+                                    hbox:
+                                        spacing 8
+                                        text "买入：" size 12 color "#6a5e48" font "msyh.ttf"
+                                        text "[_sel_info[\"price\"]]金" size 12 color "#ffd866" font "msyh.ttf"
+                                        text "卖出：" size 12 color "#6a5e48" font "msyh.ttf"
+                                        $ _sell_p = get_sell_price(_inv_selected)
+                                        text "[_sell_p]金" size 12 color "#ffd866" font "msyh.ttf"
+
+                                ## 持有数量
+                                $ _sel_qty = get_item_qty(_inv_selected)
+                                if _sel_qty > 0:
+                                    text "持有： [_sel_qty]" size 12 color "#8a7e60" font "msyh.ttf"
+
+                                null height 8
+                                add Solid("#d4a94220") xsize 1.0 ysize 1
+                                null height 8
+
+                                ## ── 操作按钮 ── ##
+
+                                ## 装备按钮 (武器/护甲/饰品)
+                                if _sel_type in ("weapon", "armor", "trinket") and _sel_qty > 0:
+                                    ## 检查是否已装备此物品
+                                    $ _is_equipped = (_inv_selected == store.equipped_weapon or _inv_selected == store.equipped_armor or _inv_selected == store.equipped_trinket)
+                                    if not _is_equipped:
+                                        ## 信仰需求检查
+                                        if "faith_req" in _sel_info["stats"] and store.faith < _sel_info["stats"]["faith_req"]:
+                                            textbutton "信仰不足，无法装备":
+                                                xfill True
+                                                text_size 14
+                                                text_color "#e74c3c60"
+                                                text_font "msyh.ttf"
+                                                sensitive False
+                                        else:
+                                            textbutton "装备":
+                                                xfill True
+                                                xpadding 0
+                                                ypadding 8
+                                                text_size 14
+                                                text_color "#e0d8c8"
+                                                text_hover_color "#ffd866"
+                                                text_font "msyh.ttf"
+                                                text_xalign 0.5
+                                                background Solid("#d4a94220")
+                                                hover_background Solid("#d4a94240")
+                                                action [Function(item_equip_action, _inv_selected), SetScreenVariable("_inv_selected", None)]
                                     else:
-                                        textbutton "装备":
+                                        ## 卸下按钮
+                                        textbutton "卸下":
                                             xfill True
                                             xpadding 0
                                             ypadding 8
@@ -1115,63 +1132,49 @@ screen inventory_screen():
                                             text_xalign 0.5
                                             background Solid("#d4a94220")
                                             hover_background Solid("#d4a94240")
-                                            action [Function(item_equip_action, _inv_selected), SetScreenVariable("_inv_selected", None)]
-                                else:
-                                    ## 卸下按钮
-                                    textbutton "卸下":
+                                            action [Function(item_equip_action, _sel_type, True), SetScreenVariable("_inv_selected", None)]
+
+                                ## 使用按钮 (消耗品)
+                                if _sel_type == "consumable" and _sel_qty > 0 and combat_active:
+                                    textbutton "使用":
                                         xfill True
                                         xpadding 0
                                         ypadding 8
                                         text_size 14
                                         text_color "#e0d8c8"
-                                        text_hover_color "#ffd866"
+                                        text_hover_color "#2ecc71"
                                         text_font "msyh.ttf"
                                         text_xalign 0.5
-                                        background Solid("#d4a94220")
-                                        hover_background Solid("#d4a94240")
-                                        action [Function(item_equip_action, _sel_type, True), SetScreenVariable("_inv_selected", None)]
+                                        background Solid("#2ecc7120")
+                                        hover_background Solid("#2ecc7140")
+                                        action [Function(use_consumable, _inv_selected), SetScreenVariable("_inv_selected", None)]
 
-                            ## 使用按钮 (消耗品)
-                            if _sel_type == "consumable" and _sel_qty > 0 and combat_active:
-                                textbutton "使用":
-                                    xfill True
-                                    xpadding 0
-                                    ypadding 8
-                                    text_size 14
-                                    text_color "#e0d8c8"
-                                    text_hover_color "#2ecc71"
-                                    text_font "msyh.ttf"
-                                    text_xalign 0.5
-                                    background Solid("#2ecc7120")
-                                    hover_background Solid("#2ecc7140")
-                                    action [Function(use_consumable, _inv_selected), SetScreenVariable("_inv_selected", None)]
+                                ## 丢弃按钮
+                                if _sel_qty > 0 and not _sel_info.get("quest_item"):
+                                    null height 4
+                                    textbutton "丢弃":
+                                        xfill True
+                                        xpadding 0
+                                        ypadding 8
+                                        text_size 14
+                                        text_color "#6a5e48"
+                                        text_hover_color "#e74c3c"
+                                        text_font "msyh.ttf"
+                                        text_xalign 0.5
+                                        background Solid("#e74c3c10")
+                                        hover_background Solid("#e74c3c25")
+                                        action [Function(remove_item, _inv_selected, 1), SetScreenVariable("_inv_selected", None)]
 
-                            ## 丢弃按钮
-                            if _sel_qty > 0 and not _sel_info.get("quest_item"):
-                                null height 4
-                                textbutton "丢弃":
-                                    xfill True
-                                    xpadding 0
-                                    ypadding 8
-                                    text_size 14
-                                    text_color "#6a5e48"
-                                    text_hover_color "#e74c3c"
-                                    text_font "msyh.ttf"
-                                    text_xalign 0.5
-                                    background Solid("#e74c3c10")
-                                    hover_background Solid("#e74c3c25")
-                                    action [Function(remove_item, _inv_selected, 1), SetScreenVariable("_inv_selected", None)]
+                        else:
+                            ## 未选中物品
+                            vbox:
+                                xalign 0.5
+                                yalign 0.5
+                                spacing 8
+                                text "*" size 32 color "#1a1528" xalign 0.5
+                                text "选择物品查看详情" size 14 color "#4a4030" font "msyh.ttf" xalign 0.5
 
-                    else:
-                        ## 未选中物品
-                        vbox:
-                            xalign 0.5
-                            yalign 0.5
-                            spacing 8
-                            text "*" size 32 color "#1a1528" xalign 0.5
-                            text "选择物品查看详情" size 14 color "#4a4030" font "msyh.ttf" xalign 0.5
-
-            ## ═══ 底部装备加成汇总 ═══
+                ## ═══ 底部装备加成汇总 ═══
             frame:
                 xfill True
                 ysize 4
@@ -1343,11 +1346,7 @@ screen shop_screen():
                                                 xfill True
 
                                                 ## 图标
-                                                frame:
-                                                    xsize 36
-                                                    ysize 36
-                                                    background Solid(_s_rcolor + "20")
-                                                    text get_item_icon(_s_item_id) xalign 0.5 yalign 0.5 size 18 color _s_rcolor
+                                                use item_art(_s_item_id, 36)
 
                                                 ## 名称和类型
                                                 vbox:
@@ -1410,11 +1409,7 @@ screen shop_screen():
                                                 xfill True
 
                                                 ## 图标
-                                                frame:
-                                                    xsize 36
-                                                    ysize 36
-                                                    background Solid(_s_rcolor + "20")
-                                                    text get_item_icon(_s_item_id) xalign 0.5 yalign 0.5 size 18 color _s_rcolor
+                                                use item_art(_s_item_id, 36)
 
                                                 ## 名称
                                                 vbox:
@@ -1450,58 +1445,61 @@ screen shop_screen():
                     xpadding 16
                     ypadding 16
 
-                    if _inv_selected and _inv_selected in items_database:
-                        $ _sel_info = items_database[_inv_selected]
-                        $ _sel_rcolor = get_rarity_color(_inv_selected)
+                    viewport:
+                        xfill True
+                        yfill True
+                        mousewheel True
+                        draggable True
+                        scrollbars "vertical"
+                        if _inv_selected and _inv_selected in items_database:
+                            $ _sel_info = items_database[_inv_selected]
+                            $ _sel_rcolor = get_rarity_color(_inv_selected)
 
-                        vbox:
-                            spacing 8
-
-                            ## 物品名
-                            hbox:
+                            vbox:
                                 spacing 8
-                                frame:
-                                    xsize 44
-                                    ysize 44
-                                    background Solid(_sel_rcolor + "25")
-                                    text get_item_icon(_inv_selected) xalign 0.5 yalign 0.5 size 24 color _sel_rcolor
+                                use item_art(_inv_selected, 144)
 
-                                vbox:
-                                    spacing 2
-                                    text _sel_info["name"] size 18 color _sel_rcolor font "msyh.ttf" bold True
-                                    text get_rarity_label(_inv_selected) size 12 color _sel_rcolor
+                                ## 物品名
+                                hbox:
+                                    spacing 8
+                                    use item_art(_inv_selected, 44)
 
-                            add Solid("#d4a94220") xsize 1.0 ysize 1
+                                    vbox:
+                                        spacing 2
+                                        text _sel_info["name"] size 18 color _sel_rcolor font "msyh.ttf" bold True
+                                        text get_rarity_label(_inv_selected) size 12 color _sel_rcolor
 
-                            ## 描述
-                            text _sel_info["desc"] style "inv_desc_text"
+                                add Solid("#d4a94220") xsize 1.0 ysize 1
 
-                            ## 属性
-                            if _sel_info["stats"]:
-                                null height 2
-                                text "属性：" size 13 color "#d4a942" font "msyh.ttf"
-                                for _sk, _sv in _sel_info["stats"].items():
-                                    $ _sname = STAT_DISPLAY_NAMES.get(_sk, _sk)
-                                    if isinstance(_sv, bool):
-                                        if _sv:
-                                            text "  [_sname]" size 13 color "#2ecc71" font "msyh.ttf"
-                                    elif isinstance(_sv, (int, float)):
-                                        $ _scolor = "#2ecc71" if _sv > 0 else "#e74c3c"
-                                        $ _ssign = "+" if _sv > 0 else ""
-                                        text "  [_sname] [_ssign][_sv]" size 13 color _scolor font "msyh.ttf"
+                                ## 描述
+                                text _sel_info["desc"] style "inv_desc_text"
 
-                    else:
-                        vbox:
-                            xalign 0.5
-                            yalign 0.5
-                            spacing 8
-                            text "*" size 32 color "#1a1528" xalign 0.5
-                            text "选择物品查看详情" size 14 color "#4a4030" font "msyh.ttf" xalign 0.5
+                                ## 属性
+                                if _sel_info["stats"]:
+                                    null height 2
+                                    text "属性：" size 13 color "#d4a942" font "msyh.ttf"
+                                    for _sk, _sv in _sel_info["stats"].items():
+                                        $ _sname = STAT_DISPLAY_NAMES.get(_sk, _sk)
+                                        if isinstance(_sv, bool):
+                                            if _sv:
+                                                text "  [_sname]" size 13 color "#2ecc71" font "msyh.ttf"
+                                        elif isinstance(_sv, (int, float)):
+                                            $ _scolor = "#2ecc71" if _sv > 0 else "#e74c3c"
+                                            $ _ssign = "+" if _sv > 0 else ""
+                                            text "  [_sname] [_ssign][_sv]" size 13 color _scolor font "msyh.ttf"
+
+                        else:
+                            vbox:
+                                xalign 0.5
+                                yalign 0.5
+                                spacing 8
+                                text "*" size 32 color "#1a1528" xalign 0.5
+                                text "选择物品查看详情" size 14 color "#4a4030" font "msyh.ttf" xalign 0.5
 
 
-################################################################################
-## 8. 物品获取通知弹幕
-################################################################################
+    ################################################################################
+    ## 8. 物品获取通知弹幕
+    ################################################################################
 
 screen item_notify(item_id, qty=1):
     zorder 200
@@ -1520,7 +1518,7 @@ screen item_notify(item_id, qty=1):
         hbox:
             spacing 8
             yalign 0.5
-            text _n_icon size 18 color _n_rcolor yalign 0.5
+            use item_art(item_id, 36)
             text "获得" size 14 color "#e0d8c8" font "msyh.ttf" yalign 0.5
             text "[_n_name]" size 16 color _n_rcolor font "msyh.ttf" bold True yalign 0.5
             if qty > 1:

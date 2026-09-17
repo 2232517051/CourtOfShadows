@@ -1,0 +1,322 @@
+[
+  {
+    "id": "iron_sword",
+    "name": "铁剑",
+    "category": "weapon",
+    "source_description": "一把普通的铁剑，可靠耐用。",
+    "target": "game/images/items/iron_sword.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A plain iron arming sword with straight double-edged blade, dark leather grip and simple crossguard."
+  },
+  {
+    "id": "knight_sword",
+    "name": "骑士长剑",
+    "category": "weapon",
+    "source_description": "精心打造的骑士佩剑，剑刃上刻着家族纹章。",
+    "target": "game/images/items/knight_sword.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: An elegant steel knight longsword, engraved golden eagle on the pommel, restrained dark blue grip."
+  },
+  {
+    "id": "royal_blade",
+    "name": "王室之刃",
+    "category": "weapon",
+    "source_description": "曾属于一位伟大国王的传世名剑。",
+    "target": "game/images/items/royal_blade.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A ceremonial but functional royal longsword, polished steel, intricate gold crossguard and deep red cabochon pommel."
+  },
+  {
+    "id": "battle_axe",
+    "name": "战斧",
+    "category": "weapon",
+    "source_description": "沉重的战斧，能轻易劈开盾牌。",
+    "target": "game/images/items/battle_axe.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A practical single-bladed iron battle axe, broad wedge blade, sturdy brown wooden haft."
+  },
+  {
+    "id": "executioner_axe",
+    "name": "行刑之斧",
+    "category": "weapon",
+    "source_description": "刽子手的专用武器，令人胆寒。",
+    "target": "game/images/items/executioner_axe.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A heavy executioner axe with a huge broad iron blade and long dark wood handle, no blood."
+  },
+  {
+    "id": "iron_mace",
+    "name": "铁锤",
+    "category": "weapon",
+    "source_description": "沉重的铁锤，对付重甲敌人的利器。",
+    "target": "game/images/items/iron_mace.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A utilitarian medieval iron war hammer with compact rectangular striking head and wooden haft; not a flanged mace."
+  },
+  {
+    "id": "blessed_mace",
+    "name": "祝福战锤",
+    "category": "weapon",
+    "source_description": "由主教亲自祝福的圣战锤。",
+    "target": "game/images/items/blessed_mace.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A finely forged medieval war hammer, silvered head with a small cross engraving, brass bindings and leather grip."
+  },
+  {
+    "id": "hunting_spear",
+    "name": "猎矛",
+    "category": "weapon",
+    "source_description": "长柄便于拉开距离。首回合斩击或猛击后，敌人无法反击。",
+    "target": "game/images/items/hunting_spear.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A complete slender wooden hunting spear with narrow leaf-shaped iron head; full shaft visible on diagonal."
+  },
+  {
+    "id": "halberd",
+    "name": "戟",
+    "category": "weapon",
+    "source_description": "兼具刺击和劈砍。首回合斩击或猛击后，敌人无法反击。",
+    "target": "game/images/items/halberd.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A complete medieval halberd with axe blade, piercing spike and rear hook on long shaft; full silhouette on diagonal."
+  },
+  {
+    "id": "dagger",
+    "name": "匕首",
+    "category": "weapon",
+    "source_description": "轻巧的匕首，适合暗杀。",
+    "target": "game/images/items/dagger.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A short plain steel dagger with brown leather grip and small crossguard."
+  },
+  {
+    "id": "assassin_blade",
+    "name": "刺客之刃",
+    "category": "weapon",
+    "source_description": "暗百合组织使用的特制短刃。",
+    "target": "game/images/items/assassin_blade.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A slim dark-steel assassin dagger with a subtle lily engraving on its guard, wrapped black leather grip."
+  },
+  {
+    "id": "leather_armor",
+    "name": "皮甲",
+    "category": "armor",
+    "source_description": "柔软的皮革护甲，提供基本防护。",
+    "target": "game/images/items/leather_armor.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A sleeveless fitted chest armor of russet leather panels and functional straps, no mannequin or wearer."
+  },
+  {
+    "id": "gambeson",
+    "name": "棉甲",
+    "category": "armor",
+    "source_description": "厚实的棉质护甲，性价比极高。",
+    "target": "game/images/items/gambeson.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A padded cream-brown quilted gambeson with long sleeves and fabric ties, no mannequin or wearer."
+  },
+  {
+    "id": "chainmail",
+    "name": "锁子甲",
+    "category": "armor",
+    "source_description": "精细的锁子甲，骑士的标配。",
+    "target": "game/images/items/chainmail.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A steel chainmail hauberk with short sleeves and visible interlocking rings, no mannequin or wearer."
+  },
+  {
+    "id": "shadow_cloak",
+    "name": "暗影斗篷",
+    "category": "armor",
+    "source_description": "暗百合的特制斗篷，轻如鸿毛。",
+    "target": "game/images/items/shadow_cloak.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A folded-draped charcoal hooded cloak with muted violet lining and subtle lily clasp, no wearer."
+  },
+  {
+    "id": "plate_armor",
+    "name": "板甲",
+    "category": "armor",
+    "source_description": "全身板甲，几乎刀枪不入。",
+    "target": "game/images/items/plate_armor.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: An articulated steel breastplate with matching shoulder plates, orderly rivets, no wearer or mannequin."
+  },
+  {
+    "id": "lucky_coin",
+    "name": "幸运金币",
+    "category": "trinket",
+    "source_description": "据说能带来好运的古老金币。",
+    "target": "game/images/items/lucky_coin.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A single old gold coin with worn geometric relief, tilted to show thickness, no readable writing."
+  },
+  {
+    "id": "war_medal",
+    "name": "战功勋章",
+    "category": "trinket",
+    "source_description": "战场上赢得的荣誉勋章。",
+    "target": "game/images/items/war_medal.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A small bronze military medallion on a faded deep red cloth ribbon, period craftsmanship."
+  },
+  {
+    "id": "holy_cross",
+    "name": "圣十字架",
+    "category": "trinket",
+    "source_description": "教会赐予的护身圣物。",
+    "target": "game/images/items/holy_cross.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A simple silver Christian cross pendant on a short dark cord, no magic glow."
+  },
+  {
+    "id": "spy_ring",
+    "name": "密探戒指",
+    "category": "trinket",
+    "source_description": "暗百合的身份信物，内藏毒针。",
+    "target": "game/images/items/spy_ring.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A dark iron signet ring with a subtle lily on the bezel and a tiny concealed pin barely revealed."
+  },
+  {
+    "id": "royal_signet",
+    "name": "王室印戒",
+    "category": "trinket",
+    "source_description": "王室赐予的权力象征。",
+    "target": "game/images/items/royal_signet.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A weighty gold royal seal ring with engraved crown on dark red stone, no readable letters."
+  },
+  {
+    "id": "rabbit_foot",
+    "name": "兔足挂坠",
+    "category": "trinket",
+    "source_description": "毛茸茸的兔足，据说能逢凶化吉。",
+    "target": "game/images/items/rabbit_foot.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A small pale rabbit-foot charm on a leather thong with a plain bronze cap, clean, no gore."
+  },
+  {
+    "id": "torture_mask",
+    "name": "苦行面具",
+    "category": "trinket",
+    "source_description": "苦修者的面具，承受痛苦换取坚韧。",
+    "target": "game/images/items/torture_mask.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: An austere dark iron penitential face mask with narrow eye openings and leather straps, empty, no face or gore."
+  },
+  {
+    "id": "health_potion",
+    "name": "治疗药水",
+    "category": "consumable",
+    "source_description": "战斗中恢复30点生命，不超过生命上限。",
+    "target": "game/images/items/health_potion.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A squat round medieval glass medicine bottle with ruby-red liquid, cork and simple red cloth neck tie."
+  },
+  {
+    "id": "stamina_potion",
+    "name": "耐力药水",
+    "category": "consumable",
+    "source_description": "战斗中恢复40点体力，不超过体力上限。",
+    "target": "game/images/items/stamina_potion.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A tall angular medieval glass bottle with amber liquid, cork and mustard-yellow cord, distinct from a healing bottle."
+  },
+  {
+    "id": "antidote",
+    "name": "解毒药",
+    "category": "consumable",
+    "source_description": "用于对应毒性的救治；不能挽回已经发生的损伤，也不能随意服用。",
+    "target": "game/images/items/antidote.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A plain brown ceramic medicine bottle, sealed with a simple cork and undecorated parchment tag, no writing."
+  },
+  {
+    "id": "bandage",
+    "name": "绷带",
+    "category": "consumable",
+    "source_description": "战斗中恢复15点生命，并解除流血。",
+    "target": "game/images/items/bandage.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A clean rolled linen bandage with one loose unfurled end, warm ivory fabric weave, no blood."
+  },
+  {
+    "id": "war_paint",
+    "name": "战争涂料",
+    "category": "consumable",
+    "source_description": "使用后的三个行动回合内基础攻击增加10。重复使用不叠加。",
+    "target": "game/images/items/war_paint.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: An open small earthenware pot of dark red pigment with a wooden applicator resting against it."
+  },
+  {
+    "id": "smoke_bomb",
+    "name": "烟雾弹",
+    "category": "consumable",
+    "source_description": "战斗中使用后立即撤退，没有胜利奖励。",
+    "target": "game/images/items/smoke_bomb.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A sealed medieval clay smoke pot wrapped in rough twine with a short unlit fuse; no modern grenade parts."
+  },
+  {
+    "id": "potent_medicine",
+    "name": "强效药剂",
+    "category": "consumable",
+    "source_description": "战斗中恢复50点生命，不超过生命上限。",
+    "target": "game/images/items/potent_medicine.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A broad dark red glass medicine flask in a protective leather cradle with wax stopper, distinctly substantial."
+  },
+  {
+    "id": "linen_cloth",
+    "name": "干净麻布",
+    "category": "material",
+    "source_description": "清洗晾干的麻布，可裁成绷带，也可用于缝制软甲。",
+    "target": "game/images/items/linen_cloth.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A neat folded stack of clean unbleached linen cloth with a subtly frayed edge, not a rolled bandage."
+  },
+  {
+    "id": "iron_ore",
+    "name": "铁矿石",
+    "category": "material",
+    "source_description": "艾登堡铁矿产出的矿石。",
+    "target": "game/images/items/iron_ore.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A small cluster of rough dark gray iron-bearing stones with rusty mineral veins, no gems."
+  },
+  {
+    "id": "medicinal_herbs",
+    "name": "药草",
+    "category": "material",
+    "source_description": "山间采集的药用植物。",
+    "target": "game/images/items/medicinal_herbs.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A tied bundle of dried green medicinal leaves and stems with tiny pale flowers, botanical detail."
+  },
+  {
+    "id": "leather_scraps",
+    "name": "皮革碎片",
+    "category": "material",
+    "source_description": "制甲剩余的皮革。",
+    "target": "game/images/items/leather_scraps.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: Several irregular scraps of russet tanned leather stacked loosely, visible cut edges and grain."
+  },
+  {
+    "id": "holy_water",
+    "name": "圣水",
+    "category": "material",
+    "source_description": "教堂祝福过的清水。",
+    "target": "game/images/items/holy_water.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A clear glass ampoule of clean water with silver cross-shaped stopper and simple metal foot."
+  },
+  {
+    "id": "twilight_dew",
+    "name": "暮色之露",
+    "category": "material",
+    "source_description": "艾琳娜用影月草配制的毒药，装在一只小瓶中。",
+    "target": "game/images/items/twilight_dew.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A small sealed narrow dark glass vial containing muted violet poison, deep violet wax and leaf-shaped tag, no writing."
+  },
+  {
+    "id": "dark_lily_extract",
+    "name": "暗百合精华",
+    "category": "material",
+    "source_description": "暗百合花提炼的神秘液体。",
+    "target": "game/images/items/dark_lily_extract.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A compact faceted glass vial of nearly black plum liquid, tied with a dark dried lily sprig."
+  },
+  {
+    "id": "waterskin",
+    "name": "水袋",
+    "category": "material",
+    "source_description": "装水用的皮袋。",
+    "target": "game/images/items/waterskin.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A practical stitched brown leather waterskin with wooden stopper and looped carrying strap."
+  },
+  {
+    "id": "lily_antidote",
+    "name": "暗百合解药",
+    "category": "consumable",
+    "source_description": "薇拉调制，碧绿色药液，草药瓶签与浅色封蜡。",
+    "target": "game/images/items/lily_antidote.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A round-bellied clear bottle of jade green herbal medicine, pale wax seal, dried herb tied to its neck, no text."
+  },
+  {
+    "id": "shadowleaf_antidote",
+    "name": "影月草解毒剂",
+    "category": "consumable",
+    "source_description": "艾琳娜调制，细颈玻璃药瓶，叶形瓶签，与暗百合解药显著区分。",
+    "target": "game/images/items/shadowleaf_antidote.png",
+    "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A narrow clear apothecary vial of pale gold medicine, leaf-shaped silver tag and blue-gray wax seal, clearly different from green medicine."
+  }
+]

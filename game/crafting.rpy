@@ -371,11 +371,7 @@ screen crafting_screen(allowed_recipes=None):
                                                         xfill True
 
                                                         ## 图标
-                                                        frame:
-                                                            xsize 28
-                                                            ysize 28
-                                                            background Solid(_rdata["icon_color"] + "20")
-                                                            text _rdata["icon"] xalign 0.5 yalign 0.5 size 14 color _rdata["icon_color"]
+                                                        use item_art(_rdata["result_id"], 40)
 
                                                         ## 名称
                                                         vbox:
@@ -437,11 +433,7 @@ screen crafting_screen(allowed_recipes=None):
                                     ## 配方名称
                                     hbox:
                                         spacing 10
-                                        frame:
-                                            xsize 44
-                                            ysize 44
-                                            background Solid(_sel["icon_color"] + "25")
-                                            text _sel["icon"] xalign 0.5 yalign 0.5 size 22 color _sel["icon_color"]
+                                        use item_art(_sel["result_id"], 72)
 
                                         vbox:
                                             text _sel["name"] size 22 color "#d4a942" font "msyh.ttf" bold True
@@ -465,11 +457,7 @@ screen crafting_screen(allowed_recipes=None):
                                             spacing 8
                                             yalign 0.5
 
-                                            frame:
-                                                xsize 24
-                                                ysize 24
-                                                background Solid("#d4a94210")
-                                                text _mat_icon xalign 0.5 yalign 0.5 size 12 color ("#d4a942" if _mat_enough else "#e74c3c60")
+                                            use item_art(_mat_id, 32)
 
                                             text _mat_name size 14 color ("#e0d8c8" if _mat_enough else "#6a5e4880") font "msyh.ttf" xsize 120
 

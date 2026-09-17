@@ -1831,11 +1831,7 @@ screen combat_items_panel():
 
                             $ _item_icon = {"bandage": "绷", "stamina_potion": "耐", "war_paint": "战", "smoke_bomb": "烟"}.get(_item_id, "药")
                             $ _item_color = "#2ecc71" if _item_type == "heal" else "#3498db"
-                            frame:
-                                xsize 36
-                                ysize 36
-                                background Solid(_item_color + "25")
-                                text _item_icon xalign 0.5 yalign 0.5 size 18 color _item_color
+                            use item_art(_item_id, 48)
 
                             vbox:
                                 spacing 2
