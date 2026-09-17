@@ -1,0 +1,58 @@
+[
+  {
+    "file": "game/images/battle/base.png",
+    "provider": "Codex built-in image_gen subscription tool",
+    "model_id": "not exposed by tool",
+    "prompt_summary": "Reference player_char.png. Full-body 22-year-old noble, navy gambeson, empty hands in fixed melee-ready stance, true transparent background.",
+    "sha256": "1c41b4cc3cc44fb683f0d6bd71fbe420e5edfc7af1c04893f507b659c0272c8d",
+    "status": "equipment prototype only; overall art rejected by user"
+  },
+  {
+    "file": "game/images/battle/leather.png",
+    "provider": "Codex built-in image_gen subscription tool",
+    "model_id": "not exposed by tool",
+    "prompt_summary": "Reference base.png. Leather cuirass overlay, retain body registration, remove character and background to transparency.",
+    "sha256": "a7bf631260b773a40946f38bb63b1b0d018185be826fb0015bde477775a4c732",
+    "status": "equipment prototype only; overall art rejected by user"
+  },
+  {
+    "file": "game/images/battle/chain.png",
+    "provider": "Codex built-in image_gen subscription tool",
+    "model_id": "not exposed by tool",
+    "prompt_summary": "Reference base.png. Sleeveless chainmail hauberk and belt overlay, transparent neck and arms, retain body registration.",
+    "sha256": "a3a71b098be01923a0d9750eed57a3b28bca7cc85c0b6061f39e23795f28c6fe",
+    "status": "equipment prototype only; overall art rejected by user"
+  },
+  {
+    "file": "game/images/battle/sword.png",
+    "provider": "Codex built-in image_gen subscription tool",
+    "model_id": "not exposed by tool",
+    "prompt_summary": "Reference base.png. Iron arming sword and gripping hand overlay, forward hand position, blade diagonally up-right, transparency.",
+    "sha256": "98854edf6026a477a065fe8d464a1717c79f541c59d26d2ce149f13f18ceb14e",
+    "status": "equipment prototype only; overall art rejected by user"
+  },
+  {
+    "file": "game/images/battle/spear.png",
+    "provider": "Codex built-in image_gen subscription tool",
+    "model_id": "not exposed by tool",
+    "prompt_summary": "Reference base.png. Hunting spear and two gripping hands, across waist, transparent overlay.",
+    "sha256": "13009d2d562f67a1d73078e92734932fc46e175a83e076a43cd12eabd44ec40e",
+    "status": "equipment prototype only; overall art rejected by user"
+  },
+  {
+    "file": "game/images/battle/bandit.png",
+    "provider": "Codex built-in image_gen subscription tool",
+    "model_id": "not exposed by tool",
+    "prompt_summary": "Full-body original medieval bandit, patched brown coat, leather vest, short axe, facing left, transparent background.",
+    "sha256": "dbe3dac3b9e8e02f5232844ad4e6dab2afd882ef67c5c85072641033147c0114",
+    "status": "equipment prototype only; overall art rejected by user"
+  },
+  {
+    "file": "game/images/battle/road.png",
+    "provider": "Codex built-in image_gen subscription tool",
+    "model_id": "not exposed by tool",
+    "prompt_summary": "Wide late-autumn inland woodland road, flat open ground for two combatants, no people, neutral overcast light.",
+    "sha256": "421762e12438e663276caec56be214cef95a474a775e3c2678bf971757b469c6",
+    "status": "equipment prototype only; overall art rejected by user"
+  }
+]

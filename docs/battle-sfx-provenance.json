@@ -1,0 +1,23 @@
+[
+  {
+    "file": "game/audio/sfx/battle/impact.mp3",
+    "prompt": "One single close dry medieval melee impact: a heavy thud into padded leather clothing, very short, no voice, no music, no ambience, no gore.",
+    "duration": 0.7314285714285714,
+    "model": "eleven_text_to_sound_v2",
+    "character_cost": "7"
+  },
+  {
+    "file": "game/audio/sfx/battle/parry.mp3",
+    "prompt": "One single short steel weapon parry, crisp small metallic clang with a short decay, dry close recording, no voices, no music, no battle crowd.",
+    "duration": 0.7314285714285714,
+    "model": "eleven_text_to_sound_v2",
+    "character_cost": "7"
+  },
+  {
+    "file": "game/audio/sfx/battle/miss.mp3",
+    "prompt": "One single short fast sword swish through air, dry isolated, no impact, no voices, no music or ambience.",
+    "duration": 0.5224489795918368,
+    "model": "eleven_text_to_sound_v2",
+    "character_cost": "5"
+  }
+]

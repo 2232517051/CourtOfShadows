@@ -464,6 +464,7 @@ init python:
         store.combat_player_accuracy = stats["accuracy"]
         store.combat_player_armor_break = stats["armor_break"]
         store.combat_player_first_strike = stats["first_strike"]
+        store.combat_visual_motion = ""
         store.combat_opening_attack = False
         store.combat_buff_damage = 0
         store.combat_buff_turns = 0
@@ -641,13 +642,15 @@ init python:
         attack_type: "slash" / "heavy"
         body_part: "head" / "body" / "limbs" / "neck"
         """
+        if attack_type not in ("slash", "heavy") or body_part not in ("head", "neck", "body", "limbs") or store.combat_player_stamina < battle_attack_cost(attack_type):
+            return False
+        store.combat_visual_motion = "attack"
         store.combat_opening_attack = store.combat_turn == 1
         ## 姿态修正
         stance_dmg, stance_dodge, stance_stamina, _ = get_stance_mods()
 
         ## 消耗体力（姿态影响）
-        stamina_cost = 10 if attack_type == "slash" else 20
-        stamina_cost = max(5, stamina_cost + stance_stamina)
+        stamina_cost = battle_attack_cost(attack_type)
         store.combat_player_stamina = max(0, store.combat_player_stamina - stamina_cost)
 
         ## 清除上回合防御/闪避状态
@@ -657,7 +660,7 @@ init python:
         hit_pen, dodge_pen, dmg_mult = get_fatigue_penalties(store.combat_player_stamina)
 
         ## 攻击名称
-        atk_name = "斩击" if attack_type == "slash" else "猛击"
+        atk_name = battle_attack_name(attack_type)
         part_name = get_body_part_name(body_part)
 
         ## 身体部位修正
@@ -679,6 +682,7 @@ init python:
         hit = roll <= hit_chance
 
         if not hit:
+            battle_play_sound("miss")
             add_combat_log("你对%s使用%s —— 未命中！(%d%%)" % (part_name, atk_name, hit_chance))
             store.combat_enemy_dodge_bonus = 0
             store.combat_combo_count = 0  ## 连击中断
@@ -741,6 +745,7 @@ init python:
 
         ## 动画标记
         store.combat_enemy_hit_flash = True
+        battle_play_sound("parry" if armor_blocked else "impact")
         store.combat_show_damage = True
         store.combat_damage_text = str(final_dmg)
         store.combat_damage_pos = "enemy"
@@ -1094,6 +1099,7 @@ init python:
 
         ## 动画标记
         store.combat_hit_flash = True
+        battle_play_sound("parry" if store.combat_defend_active else "impact")
         store.combat_show_damage = True
         store.combat_damage_text = str(final_dmg)
         store.combat_damage_pos = "player"
@@ -1235,7 +1241,7 @@ transform combat_log_entry:
 ## 5. 主战斗界面
 ################################################################################
 
-screen combat_screen():
+screen combat_classic_screen():
     tag combat
     zorder 300
     modal True
@@ -1577,13 +1583,13 @@ screen combat_screen():
                         background Solid("#2a1f3c")
                         hover_background Solid("#3a2f50")
                         action [SetVariable("combat_attack_type", "slash"), SetVariable("combat_targeting", True)]
-                        sensitive (combat_player_stamina >= 10)
+                        sensitive (combat_player_stamina >= battle_attack_cost("slash"))
 
                         vbox:
                             xalign 0.5
                             yalign 0.5
                             text "剑 斩击" size 14 color "#e0d8c8" font "msyh.ttf" xalign 0.5
-                            text "消耗10体力" size 9 color "#6a5e48" xalign 0.5
+                            text ("消耗%d体力" % battle_attack_cost("slash")) size 9 color "#6a5e48" xalign 0.5
 
                     ## 猛击
                     button:
@@ -1592,13 +1598,13 @@ screen combat_screen():
                         background Solid("#2a1f3c")
                         hover_background Solid("#3a2f50")
                         action [SetVariable("combat_attack_type", "heavy"), SetVariable("combat_targeting", True)]
-                        sensitive (combat_player_stamina >= 20)
+                        sensitive (combat_player_stamina >= battle_attack_cost("heavy"))
 
                         vbox:
                             xalign 0.5
                             yalign 0.5
                             text "锤 猛击" size 14 color "#e0d8c8" font "msyh.ttf" xalign 0.5
-                            text "1.5x伤 消耗20" size 9 color "#6a5e48" xalign 0.5
+                            text ("1.5x伤 消耗%d" % battle_attack_cost("heavy")) size 9 color "#6a5e48" xalign 0.5
 
                     ## 盾击（新增！）
                     button:
@@ -2084,6 +2090,8 @@ init python:
 
     def execute_player_attack(body_part="body"):
         """执行玩家攻击后切换到敌人回合"""
+        if store.combat_phase != "player" or store.combat_player_stamina < battle_attack_cost(store.combat_attack_type):
+            return
         store.combat_targeting = False
         player_attack(store.combat_attack_type, body_part)
         store.combat_attack_type = ""
@@ -2194,6 +2202,7 @@ label combat_start_internal:
 
         ## 检查战斗结束条件
         if combat_phase == "victory":
+            $ renpy.pause(0.4, hard=True, modal=False)
             jump .combat_victory
 
         if combat_phase == "retreat":
