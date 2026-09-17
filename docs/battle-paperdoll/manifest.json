@@ -1,0 +1,84 @@
+{
+  "canvas": [
+    1254,
+    1254
+  ],
+  "source": "subscription image_gen plus authored registration and masks",
+  "model_id": "not exposed by provider",
+  "layers": {
+    "body": {
+      "sha256": "5f2a1c11d54c322da2e01a73407fd13bfd206274d5147d85789a85ccd1e48d10",
+      "bbox": [
+        379,
+        12,
+        893,
+        1238
+      ]
+    },
+    "leather": {
+      "sha256": "930e47826f818f463294d813d90d698a8715516b911419a855445437c2b674fd",
+      "bbox": [
+        420,
+        182,
+        790,
+        757
+      ]
+    },
+    "chain": {
+      "sha256": "0d9ccd2116f68876c20a52059c7801d4fd216e6bb9c9e3de9c5b8ad52186d0b9",
+      "bbox": [
+        392,
+        185,
+        843,
+        745
+      ]
+    },
+    "hand_left": {
+      "sha256": "00caf62800b45b01c629330de5097a0f5aa14fd3e9b84672734056215dd6ab2d",
+      "bbox": [
+        474,
+        453,
+        582,
+        541
+      ]
+    },
+    "hand_right": {
+      "sha256": "8e277caf4d288263e5d15b1d1f5ff97519e64c48128f83cf199438e31dfad59d",
+      "bbox": [
+        778,
+        469,
+        849,
+        550
+      ]
+    },
+    "sword": {
+      "sha256": "f4d89c52e0de1241a9ecebbbb9a291785c0c03aee89281dd2679c66e027e18ff",
+      "bbox": [
+        773,
+        277,
+        1080,
+        552
+      ]
+    },
+    "spear": {
+      "sha256": "bae538314e7eff118bf2c023dea50cbed59ec315f3644851b1ed12357f928a38",
+      "bbox": [
+        78,
+        488,
+        1212,
+        557
+      ]
+    }
+  },
+  "status": "integrated into isolated battle demo; desktop runtime reviewed; not user art approval",
+  "source_files": {
+    "body-source.png": "c9093bc9843a597c81153cb576c61d6a3959fd2652837086012cee2bdf9d0a5c",
+    "chain-source.png": "7221bb7309536bf68bda483766d88ec1f13e68b729af0b7b8742c1d63feb42a7",
+    "leather-source.png": "1ba4126fc27fa79df77365150073ad35fa8e3b335ed67cb78790e0ad900234dc",
+    "original-body.png": "1c41b4cc3cc44fb683f0d6bd71fbe420e5edfc7af1c04893f507b659c0272c8d",
+    "spear-source.png": "5e30b42494f4c4da2f368020fcd7b81c9f9ae316aa407b433c0c6ebfdeb6bb0a",
+    "sword-source.png": "e0b06745267b0d0697333cd074c7475e660939917adbdfe0304e48d52693dabd"
+  },
+  "unused_generation": "hands-source.png was rejected for changed scale and location; final hands are masked from original-body.png",
+  "preparation": "Tools/build_battle_paperdoll.py; Pillow 12.3.0 and numpy; garment registration, weapon grip anchors, hand silhouette masks, low-alpha residue removal"
+}

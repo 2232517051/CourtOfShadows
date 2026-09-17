@@ -79,6 +79,40 @@ testsuite test_battle_visuals:
         click "战斗演练"
         pause until screen "battle_demo_loadout" timeout 10.0
 
+    testcase registered_layer_matrix:
+        run Start("battle_visual_demo") until screen "battle_demo_loadout" timeout 10.0
+        click "卸下护甲"
+        click "卸下武器"
+        pause 0.3
+        $ test_estate_capture("registered-cloth-unarmed")
+        click "铁剑"
+        pause 0.3
+        $ test_estate_capture("registered-cloth-sword")
+        click "猎矛"
+        pause 0.3
+        $ test_estate_capture("registered-cloth-spear")
+        click "皮甲"
+        click "卸下武器"
+        pause 0.3
+        $ test_estate_capture("registered-leather-unarmed")
+        click "铁剑"
+        pause 0.3
+        $ test_estate_capture("registered-leather-sword")
+        click "猎矛"
+        pause 0.3
+        $ test_estate_capture("registered-leather-spear")
+        click "锁子甲"
+        click "卸下武器"
+        pause 0.3
+        $ test_estate_capture("registered-chain-unarmed")
+        click "铁剑"
+        pause 0.3
+        $ test_estate_capture("registered-chain-sword")
+        click "猎矛"
+        pause 0.3
+        $ test_estate_capture("registered-chain-spear")
+        $ test_registered_layer_contract()
+
     testcase equipment_combinations:
         run Start("battle_visual_demo") until screen "battle_demo_loadout" timeout 10.0
         $ _test.sword_stats = calc_player_combat_stats()
@@ -102,6 +136,21 @@ testsuite test_battle_visuals:
         $ test_estate_capture("equipment-round-trips")
 
 init python:
+    def test_registered_layer_contract():
+        for armor in BATTLE_ARMORS:
+            for weapon in BATTLE_WEAPONS:
+                layers = battle_actor_layers(weapon, armor)
+                assert layers.count("hand_left.png") == 1
+                assert layers.count("hand_right.png") == 1
+                for layer in layers:
+                    path = BATTLE_LAYER_ROOT + layer
+                    assert renpy.loadable(path), path
+                    assert renpy.image_size(path) == (1254, 1254), path
+                if weapon:
+                    assert layers.index("hand_right.png") > layers.index(BATTLE_WEAPONS[weapon])
+                if weapon == "hunting_spear":
+                    assert layers.index("hand_left.png") > layers.index("spear.png")
+
     def test_equipment_round_trips():
         items = ("iron_sword", "hunting_spear", "leather_armor", "chainmail")
         for repeat in range(30):

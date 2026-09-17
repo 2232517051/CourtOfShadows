@@ -54,5 +54,61 @@
     "prompt_summary": "Wide late-autumn inland woodland road, flat open ground for two combatants, no people, neutral overcast light.",
     "sha256": "421762e12438e663276caec56be214cef95a474a775e3c2678bf971757b469c6",
     "status": "equipment prototype only; overall art rejected by user"
+  },
+  {
+    "file": "game/images/battle/paperdoll/body.png",
+    "provider": "Codex built-in image_gen subscription tool; scripted registration and masks",
+    "model_id": "not exposed by tool",
+    "sha256": "5f2a1c11d54c322da2e01a73407fd13bfd206274d5147d85789a85ccd1e48d10",
+    "prompt_and_build": "docs/battle-paperdoll/source/prompts.json; Tools/build_battle_paperdoll.py",
+    "status": "integrated into isolated battle demo; desktop runtime reviewed; not user art approval"
+  },
+  {
+    "file": "game/images/battle/paperdoll/leather.png",
+    "provider": "Codex built-in image_gen subscription tool; scripted registration and masks",
+    "model_id": "not exposed by tool",
+    "sha256": "930e47826f818f463294d813d90d698a8715516b911419a855445437c2b674fd",
+    "prompt_and_build": "docs/battle-paperdoll/source/prompts.json; Tools/build_battle_paperdoll.py",
+    "status": "integrated into isolated battle demo; desktop runtime reviewed; not user art approval"
+  },
+  {
+    "file": "game/images/battle/paperdoll/chain.png",
+    "provider": "Codex built-in image_gen subscription tool; scripted registration and masks",
+    "model_id": "not exposed by tool",
+    "sha256": "0d9ccd2116f68876c20a52059c7801d4fd216e6bb9c9e3de9c5b8ad52186d0b9",
+    "prompt_and_build": "docs/battle-paperdoll/source/prompts.json; Tools/build_battle_paperdoll.py",
+    "status": "integrated into isolated battle demo; desktop runtime reviewed; not user art approval"
+  },
+  {
+    "file": "game/images/battle/paperdoll/hand_left.png",
+    "provider": "Codex built-in image_gen subscription tool; scripted registration and masks",
+    "model_id": "not exposed by tool",
+    "sha256": "00caf62800b45b01c629330de5097a0f5aa14fd3e9b84672734056215dd6ab2d",
+    "prompt_and_build": "docs/battle-paperdoll/source/prompts.json; Tools/build_battle_paperdoll.py",
+    "status": "integrated into isolated battle demo; desktop runtime reviewed; not user art approval"
+  },
+  {
+    "file": "game/images/battle/paperdoll/hand_right.png",
+    "provider": "Codex built-in image_gen subscription tool; scripted registration and masks",
+    "model_id": "not exposed by tool",
+    "sha256": "8e277caf4d288263e5d15b1d1f5ff97519e64c48128f83cf199438e31dfad59d",
+    "prompt_and_build": "docs/battle-paperdoll/source/prompts.json; Tools/build_battle_paperdoll.py",
+    "status": "integrated into isolated battle demo; desktop runtime reviewed; not user art approval"
+  },
+  {
+    "file": "game/images/battle/paperdoll/sword.png",
+    "provider": "Codex built-in image_gen subscription tool; scripted registration and masks",
+    "model_id": "not exposed by tool",
+    "sha256": "f4d89c52e0de1241a9ecebbbb9a291785c0c03aee89281dd2679c66e027e18ff",
+    "prompt_and_build": "docs/battle-paperdoll/source/prompts.json; Tools/build_battle_paperdoll.py",
+    "status": "integrated into isolated battle demo; desktop runtime reviewed; not user art approval"
+  },
+  {
+    "file": "game/images/battle/paperdoll/spear.png",
+    "provider": "Codex built-in image_gen subscription tool; scripted registration and masks",
+    "model_id": "not exposed by tool",
+    "sha256": "bae538314e7eff118bf2c023dea50cbed59ec315f3644851b1ed12357f928a38",
+    "prompt_and_build": "docs/battle-paperdoll/source/prompts.json; Tools/build_battle_paperdoll.py",
+    "status": "integrated into isolated battle demo; desktop runtime reviewed; not user art approval"
   }
 ]

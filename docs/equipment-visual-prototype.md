@@ -8,20 +8,20 @@
 
 四件装备使用正式的 equip_item / unequip_slot / inventory_exchange 和 calc_player_combat_stats；没有另造一套只改图片的装备状态。装备返回背包、占用槽位、属性与画面都读取同一份 store 数据。装备预览显示当前攻击、防御与闪避。
 
-图像按基础人物、护甲、武器和握持手组装。组件坐标经过实际引擎截图调整；锁子甲前的左手重新置于前层，防止衣甲覆盖手部。猎矛握持层经位置和角度调整。未制作的装备与伤疤版本不冒用其他物品外观。
+2026-09-17 后续修订：用户否定旧版换装人物后，已替换其运行时拉伸、旋转和方块裁图补手方案。当前使用 `images/battle/paperdoll/` 的七张配准图层：无手底图、皮甲、锁甲、左右手、剑、矛，均为 1254×1254 RGBA，运行时统一放在 (0,0)，仅整体缩放人物。武器不含手臂；手部按空闲/持握关系分配到武器前后，各出现一次。目前两种状态复用同一闭拳姿态，不声称已制作独立动作或逐指握持动画。制作方法、源图和实际提示词见 `battle-paperdoll/README.md`。未制作的装备与伤疤版本不冒用其他物品外观。
 
 演练中换武器消耗一回合，归还旧武器并取出新武器，重算属性，不重复获得开场先手。普通装备界面依旧禁止在战斗中任意换装。姿态造成的攻击体力消耗现在与按钮和命中预览一致，体力不足的回调不会偷跑回合。
 
 ## 已执行验证
 
-- 官方 Ren’Py 8.5.2 SDK：桌面换装套件 5/5；small 布局模式 5/5。small 是桌面引擎的布局验证，不是手机真机验收。
+- 本次官方 Ren’Py 8.5.2 SDK：桌面换装套件 6/6；small 布局模式 6/6。small 是桌面引擎的布局验证，不是手机真机验收。
 - 四件装备反复替换、卸下 30 轮：总数守恒、槽位一致、属性恢复。
-- 四种武器/护甲组合、空手与卸甲实际渲染截图；战中切换、体力不足防护、撤退。
+- 布衣/皮甲/锁甲 × 空手/剑/矛九种组合实际渲染截图；战中切换、体力不足防护、撤退。逐图检查衣甲覆盖、手腕接缝和武器遮挡。
 - 保存后改变装备，再读档：装备、外观与战斗状态恢复。
-- 原物品流程 7/7：背包、交易、制作、补给、胜负、剧情遭遇、存读档与回退相关验证。
+- 前一阶段原物品流程 7/7；本次仅修改外观组装和外观测试，未改物品逻辑，没有重复声称重新跑过整套物品测试。
 - canon、缺立绘、旁白叠加与新增 show 防叠加检查无新增问题；字体检查覆盖当前文本。lint 仅有测试脚本不可达语句提示。
 
-截图及日志位于工作任务 `C:/Users/Administrator/Documents/Codex/2026-09-10/qu-a/outputs/battle-visual`、`outputs/battle-visual-small` 和 `work/test_battle_visuals-runtime.txt`。测试命令是 SDK 的 `renpy.py <project> test test_battle_visuals`，没有通过 MCP 冒充执行；SDK 测试结束后仍驻留时，外部测试脚本读取最终 Status 并关闭它自己启动的进程。
+本次截图位于工作任务 `C:/Users/Administrator/Documents/Codex/2026-09-10/qu-a/outputs/paperdoll-v2`、`outputs/paperdoll-v2-small`，日志为 `work/test_battle_visuals-runtime.txt` 和 `work/test_battle_visuals-small-runtime.txt`。旧 battle-visual 目录属于已被用户否定的前版。测试命令是 SDK 的 `renpy.py <project> test test_battle_visuals`；SDK 测试结束后仍驻留时，外部测试脚本读取最终 Status 并关闭它自己启动的进程。
 
 ## 资源与限制
 

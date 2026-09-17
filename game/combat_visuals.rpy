@@ -1,9 +1,9 @@
-## First playable visual encounter. Registered layers use a shared 1024 canvas.
+## Registered paperdoll: all assets share a 1254 canvas and the same origin.
 default combat_visual_motion = ""
 default combat_visual_demo_mode = False
 
 init python:
-    BATTLE_LAYER_ROOT = "images/battle/"
+    BATTLE_LAYER_ROOT = "images/battle/paperdoll/"
     BATTLE_WEAPONS = {None: None, "iron_sword": "sword.png", "hunting_spear": "spear.png"}
     BATTLE_ARMORS = {None: None, "gambeson": None, "leather_armor": "leather.png", "chainmail": "chain.png"}
 
@@ -14,19 +14,31 @@ init python:
                 and store.equipped_armor in BATTLE_ARMORS
                 and not getattr(store, "player_scarred", False))
 
+    def battle_actor_layers(weapon, armor):
+        # The body has no hands; weapons contain no limbs. Each hand is emitted
+        # exactly once. An empty fist and a gripping fist share the current
+        # authored pose, but occupy different positions in the layer stack.
+        layers = ["body.png"]
+        armor_layer = BATTLE_ARMORS[armor]
+        weapon_layer = BATTLE_WEAPONS[weapon]
+        if armor_layer:
+            layers.append(armor_layer)
+        if weapon == "iron_sword":
+            layers.append("hand_left.png")
+        if weapon_layer:
+            layers.append(weapon_layer)
+        if weapon != "iron_sword":
+            layers.append("hand_left.png")
+        layers.append("hand_right.png")
+        return tuple(layers)
+
     def battle_actor_image():
-        parts = [(0, 0), Transform(BATTLE_LAYER_ROOT + "base.png", size=(1024, 1024))]
-        registrations = {"leather.png": ((141, -34), (737, 737)), "chain.png": ((46, 31), (932, 830)), "sword.png": ((0, -102), (1024, 1024)), "spear.png": ((35, -43), (860, 950))}
-        for layer in (BATTLE_ARMORS.get(store.equipped_armor), BATTLE_WEAPONS.get(store.equipped_weapon)):
-            if layer:
-                if layer in ("sword.png", "spear.png") and store.equipped_armor == "chainmail":
-                    # The off hand lies in front of the mail/belt, not behind it.
-                    parts.extend([(385, 370), Crop((385, 370, 85, 70), Transform(BATTLE_LAYER_ROOT + "base.png", size=(1024, 1024)))])
-                offset, dimensions = registrations[layer]
-                parts.extend([offset, Transform(BATTLE_LAYER_ROOT + layer, size=dimensions, rotate=7 if layer == "spear.png" else 0, rotate_pad=False)])
-        if store.equipped_weapon is None and store.equipped_armor == "chainmail":
-            parts.extend([(385, 370), Crop((385, 370, 85, 70), Transform(BATTLE_LAYER_ROOT + "base.png", size=(1024, 1024)))])
-        return Composite((1024, 1024), *parts)
+        parts = []
+        for layer in battle_actor_layers(store.equipped_weapon, store.equipped_armor):
+            parts.extend([(0, 0), BATTLE_LAYER_ROOT + layer])
+        # Only the finished character is scaled by battle_actor. Never stretch
+        # an individual armor or hand to compensate for unregistered artwork.
+        return Composite((1254, 1254), *parts)
 
     def battle_demo_equip(item):
         equip_item(item)
