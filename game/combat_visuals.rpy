@@ -238,19 +238,46 @@ screen battle_visual_screen():
 screen battle_weapon_picker():
     modal True
     zorder 310
-    add Solid("#090806b8")
-    frame:
-        align (0.5, 0.5)
-        xsize 530
-        padding (36, 30)
-        background battle_ui_panel()
+    default selected_weapon = equipped_weapon if equipped_weapon else "iron_sword"
+    $ _weapon = items_database[selected_weapon]
+    $ _current = selected_weapon == equipped_weapon
+    $ _available = has_item(selected_weapon) and not _current
+    key "game_menu" action Hide("battle_weapon_picker")
+    add Solid("#050a10b8")
+    fixed:
+        pos (120, 60)
+        xysize (1040, 600)
+        add "images/battle/supplies-panel-v2.png" xysize (1040, 600)
+        text "更换武器" pos (44, 25) size 30 color "#e2dccf"
+        text ("当前：" + battle_gear_name("weapon")) pos (662, 38) size 16 color "#b6b9b6"
+        add battle_loadout_path(selected_weapon, equipped_armor) pos (44, 94) xysize (510, 420) fit "contain"
+        text "持握预览" pos (44, 103) size 16 color "#9fa9ab"
         vbox:
-            spacing 17
-            text "换武器" size 28 color "#ecd8b0"
-            text "换武器会消耗本回合" size 17 color "#bca987"
+            pos (662, 115)
+            spacing 12
             for item_id in ("iron_sword", "hunting_spear"):
-                textbutton items_database[item_id]["name"] style "battle_ui_button" xfill True action Function(battle_swap_weapon, item_id) sensitive has_item(item_id)
-            textbutton "返回" style "battle_ui_button" xfill True action Hide("battle_weapon_picker")
+                button:
+                    style "battle_ui_button"
+                    xysize (327, 60)
+                    selected selected_weapon == item_id
+                    action SetScreenVariable("selected_weapon", item_id)
+                    hbox:
+                        yalign 0.5
+                        spacing 20
+                        text items_database[item_id]["name"] size 23 color "#e2dccf" xsize 125
+                        text ("已装备" if item_id == equipped_weapon else ("可更换" if has_item(item_id) else "未持有")) size 16 color "#b6b9b6" yalign 0.5
+        text _weapon["desc"] pos (662, 287) xmaximum 327 size 18 color "#b3bcbd"
+        text ("武器伤害 +%d   命中 +%d" % (_weapon["stats"].get("damage", 0), _weapon["stats"].get("accuracy", 0))) pos (662, 365) size 18 color "#d0ba91"
+        text ("正在使用这把武器" if _current else ("换上武器会消耗本回合" if _available else "行囊中没有这把武器")) pos (662, 426) xmaximum 327 size 18 color "#d0ba91"
+        textbutton "换上武器":
+            style "battle_preview_primary"
+            pos (662, 535)
+            xysize (327, 44)
+            sensitive _available and combat_phase == "player"
+            insensitive_background Solid("#25313a")
+            text_insensitive_color "#858d90"
+            action Function(battle_swap_weapon, selected_weapon)
+        textbutton "返回" style "battle_preview_secondary" pos (44, 535) xysize (150, 44) action Hide("battle_weapon_picker")
 
 screen battle_demo_loadout():
     modal True

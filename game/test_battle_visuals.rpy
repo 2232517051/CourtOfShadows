@@ -29,6 +29,14 @@ testsuite test_battle_visuals:
         pause 0.3
         $ test_estate_capture("ui-weapon-picker")
         click "铁剑"
+        assert eval (equipped_weapon == "hunting_spear" and combat_turn == 2 and has_item("iron_sword"))
+        pause 0.3
+        $ test_estate_capture("weapon-selected-preview")
+        click "返回"
+        assert eval (equipped_weapon == "hunting_spear" and combat_turn == 2)
+        click "换武器"
+        click "铁剑"
+        click "换上武器"
         pause until eval (combat_turn == 3 and combat_phase == "player") timeout 5.0
         assert eval (equipped_weapon == "iron_sword" and has_item("hunting_spear") and not combat_player_first_strike)
         assert eval (combat_player_accuracy == calc_player_combat_stats()["accuracy"])
