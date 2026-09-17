@@ -96,7 +96,7 @@ init python:
             "name": "祝福战锤", "type": "weapon", "subtype": "mace",
             "stats": {"damage": 12, "accuracy": 3, "armor_break": 20, "faith_req": 40},
             "price": 150, "rarity": "rare",
-            "desc": "由主教亲自祝福的圣战锤。",
+            "desc": "锤头刻着圣徽，沉重的铁面可击破护甲。",
         },
 
         ## ═══ 矛类 (高命中, 先手) ═══

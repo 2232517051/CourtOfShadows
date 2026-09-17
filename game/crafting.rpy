@@ -108,7 +108,7 @@ init python:
             "name": "祝福战锤",
             "icon": "锤",
             "icon_color": "#ffd700",
-            "desc": "以圣水淬炼的铁锤，据说对邪恶之物有特殊效果。",
+            "desc": "用铁矿石锻造战锤，再以圣水祝祷。装备需要信仰40。",
             "materials": {"iron_ore": 3, "holy_water": 2},
             "skill_req": 35,
             "result_qty": 1,

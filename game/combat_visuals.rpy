@@ -5,7 +5,7 @@ default combat_visual_scene = None
 
 init python:
     BATTLE_LOADOUT_ROOT = "images/battle/loadouts_v3/"
-    BATTLE_WEAPONS = {None: "unarmed", "iron_sword": "sword", "hunting_spear": "spear", "knight_sword": "knight"}
+    BATTLE_WEAPONS = {None: "unarmed", "iron_sword": "sword", "hunting_spear": "spear", "knight_sword": "knight", "blessed_mace": "hammer"}
     BATTLE_ARMORS = {None: "tunic", "gambeson": "cloth", "leather_armor": "leather", "chainmail": "chain"}
 
     def battle_visual_supported(enemy_id=None):
@@ -66,14 +66,28 @@ init python:
     def battle_attack_name(attack_type):
         if attack_type == "heavy":
             return "猛击"
+        if store.equipped_weapon == "blessed_mace":
+            return "锤击"
         return "突刺" if store.equipped_weapon == "hunting_spear" else ("拳击" if store.equipped_weapon is None else "斩击")
 
     def battle_gear_name(slot):
         item = get_equipped(slot)
         return items_database[item]["name"] if item else ("空手" if slot == "weapon" else "未着甲")
 
+    def battle_weapon_reason(item_id):
+        if item_id is None or item_id not in BATTLE_WEAPONS:
+            return "无法更换这把武器"
+        if item_id == store.equipped_weapon:
+            return "正在使用这把武器"
+        if not has_item(item_id):
+            return "行囊中没有这把武器"
+        required = items_database[item_id]["stats"].get("faith_req", 0)
+        if store.faith < required:
+            return "需要信仰 %d（当前 %d）" % (required, store.faith)
+        return ""
+
     def battle_swap_weapon(item_id):
-        if store.combat_phase != "player" or item_id not in BATTLE_WEAPONS or not has_item(item_id):
+        if not store.combat_active or store.combat_phase != "player" or battle_weapon_reason(item_id):
             return False
         old = store.equipped_weapon
         if not inventory_exchange({item_id: 1}, {old: 1} if old else {}):
@@ -254,7 +268,8 @@ screen battle_weapon_picker():
     default selected_weapon = equipped_weapon if equipped_weapon else "iron_sword"
     $ _weapon = items_database[selected_weapon]
     $ _current = selected_weapon == equipped_weapon
-    $ _available = has_item(selected_weapon) and not _current
+    $ _reason = battle_weapon_reason(selected_weapon)
+    $ _available = not _reason
     key "game_menu" action Hide("battle_weapon_picker")
     add Solid("#050a10b8")
     fixed:
@@ -267,21 +282,23 @@ screen battle_weapon_picker():
         text "持握预览" pos (44, 103) size 16 color "#9fa9ab"
         vbox:
             pos (662, 115)
-            spacing 8
-            for item_id in ("iron_sword", "hunting_spear", "knight_sword"):
+            spacing 6
+            for item_id in ("iron_sword", "hunting_spear", "knight_sword", "blessed_mace"):
                 button:
                     style "battle_ui_button"
-                    xysize (327, 50)
+                    xysize (327, 42)
                     selected selected_weapon == item_id
                     action SetScreenVariable("selected_weapon", item_id)
                     hbox:
                         yalign 0.5
                         spacing 20
                         text items_database[item_id]["name"] size 23 color "#e2dccf" xsize 125
-                        text ("已装备" if item_id == equipped_weapon else ("可更换" if has_item(item_id) else "未持有")) size 16 color "#b6b9b6" yalign 0.5
-        text _weapon["desc"] pos (662, 307) xmaximum 327 size 18 color "#b3bcbd"
+                        text ("已装备" if item_id == equipped_weapon else ("未持有" if not has_item(item_id) else ("条件不足" if battle_weapon_reason(item_id) else "可更换"))) size 16 color "#b6b9b6" yalign 0.5
+        text _weapon["desc"] pos (662, 319) xmaximum 327 size 18 color "#b3bcbd"
         text ("武器伤害 +%d   命中 +%d" % (_weapon["stats"].get("damage", 0), _weapon["stats"].get("accuracy", 0))) pos (662, 365) size 18 color "#d0ba91"
-        text ("正在使用这把武器" if _current else ("换上武器会消耗本回合" if _available else "行囊中没有这把武器")) pos (662, 426) xmaximum 327 size 18 color "#d0ba91"
+        if _weapon["stats"].get("armor_break"):
+            text ("忽略 %d 点防御" % _weapon["stats"]["armor_break"]) pos (662, 395) size 18 color "#d0ba91"
+        text (_reason or "换上武器会消耗本回合") pos (662, 445) xmaximum 327 size 18 color "#d0ba91"
         textbutton "换上武器":
             style "battle_preview_primary"
             pos (662, 535)

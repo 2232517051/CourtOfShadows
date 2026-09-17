@@ -80,7 +80,7 @@ init python:
                 assert renpy.loadable(clear) and renpy.loadable(scar)
                 assert renpy.image_size(scar) == (1254, 1254)
                 paths.add(scar)
-        assert len(paths) == 16
+        assert len(paths) == len(BATTLE_ARMORS) * len(BATTLE_WEAPONS)
 
     def test_scarred_load():
         if not renpy.session.get("scarred_load", False):

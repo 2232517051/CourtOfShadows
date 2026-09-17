@@ -1,0 +1,60 @@
+{
+  "tool": "subscription image_gen.imagegen; exact model version not returned",
+  "assets": [
+    {
+      "key": "icon",
+      "path": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-ba21113e-4d07-4291-aaad-8e8753676ca7.png",
+      "destination": "game/images/items/blessed_mace.png"
+    },
+    {
+      "key": "chain",
+      "path": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-f1577be5-b031-47dd-8499-9bbf1a570793.png",
+      "destination": "game/images/battle/loadouts_v3/chain-hammer.png"
+    },
+    {
+      "key": "cloth",
+      "path": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-e41f185e-75fd-4b29-87ad-89eca21dff4c.png",
+      "destination": "game/images/battle/loadouts_v3/cloth-hammer.png"
+    },
+    {
+      "key": "leather",
+      "path": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-16d6bffb-3048-474b-b8b0-753e67ba3589.png",
+      "destination": "game/images/battle/loadouts_v3/leather-hammer.png"
+    },
+    {
+      "key": "tunic",
+      "path": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-20c11772-6f2b-461a-b251-00cc68afd603.png",
+      "destination": "game/images/battle/loadouts_v3/tunic-hammer.png"
+    },
+    {
+      "key": "scar_chain",
+      "path": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-31786e5e-63c6-48aa-ac36-9fddf46a34a0.png",
+      "destination": "game/images/battle/loadouts_scarred/chain-hammer.png"
+    },
+    {
+      "key": "scar_cloth",
+      "path": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-1c7c016f-836a-47e7-b0ac-b91c43c7dd9b.png",
+      "destination": "game/images/battle/loadouts_scarred/cloth-hammer.png"
+    },
+    {
+      "key": "scar_leather",
+      "path": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-3dab1d2d-00d4-4797-9b14-a04243918546.png",
+      "destination": "game/images/battle/loadouts_scarred/leather-hammer.png"
+    },
+    {
+      "key": "scar_tunic",
+      "path": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-ba5ab5c3-b17e-4868-bbce-2132ed3b3111.png",
+      "destination": "game/images/battle/loadouts_scarred/tunic-hammer.png"
+    }
+  ],
+  "prompts": {
+    "icon": [
+      "Use case: stylized-concept. Asset type: single transparent inventory icon for original medieval political RPG. One blessed WAR HAMMER, a practical blunt rectangular iron hammer head with two flat striking faces, short thick ashwood haft wrapped in dark blue leather, simple dull brass bands and a small engraved cross on the iron head, NO spikes, NO magic, NO glow, NO ornate fantasy gems. Worn realistic early medieval hand forged steel texture, restrained liturgical engraving. Diagonal lower left handle to upper right hammer head, entire weapon visible in generous transparent margins on square canvas, painterly realistic 2D game rendering, diffuse daylight, strong readable silhouette at 64 pixels. No background, no floor or cast shadow, actual alpha transparency, no text, no watermark. This exact head and grip design will be used in character equipment sprites."
+    ],
+    "chain": "Edit target Image 1: existing full-body player sprite. Supporting Image 2: exact war hammer design. Change ONLY his sword into a one-handed war hammer matching Image 2: blunt rectangular iron double-faced head, small brass cross, blue-wrapped ashwood shaft. Keep hammer practical scale: head about half the width of the man's face, shaft about forearm length, diagonal up to right. Right hand firmly wraps the blue grip, no sword blade/pommel/guard remains. Left hand stays raised and open. Preserve EXACT face, hairstyle, expression, chainmail armour, sleeves, belt, trousers, boots, body proportions, pose, feet position, canvas framing, diffuse lighting and painterly style of Image 1. Complete unified character sprite, NOT detached overlay parts. Transparent alpha background, square1254 canvas, no background/text/shadows. Ensure no missing fingers or detached grips.",
+    "cloth": "Edit target Image 1: player with hammer. Reference Image 2: desired quilted gambeson armour. Change ONLY chest armour from chainmail to exactly the dark navy diamond-quilted cotton gambeson of Image2. Remove all metal chain links, preserve cotton quilting thickness and hem. Preserve Image1 EXACT hammer shape and scale, hand grip, raised hand, face, expression, hairstyle, belt, trousers, boots, stance, silhouette, foot positions, lighting, original square canvas and transparency. One coherent complete sprite, real alpha transparency, no text.",
+    "leather": "Edit target Image 1: complete player holding war hammer. Reference Image 2: desired brown buckled leather armour over quilted navy sleeves. Change ONLY torso armour/clothing to exactly Image2 including hem. Preserve Image1 EXACT hammer head shape/cross/scale, blue haft grip and right hand, raised open left hand, face, hair, expression, belt, trousers, boots, stance, feet position, lighting, painterly rendering, original square canvas and actual alpha transparency. One complete coherent full-body sprite, not overlays. No text/background.",
+    "tunic": "Edit target Image 1: complete player holding war hammer. Reference Image 2: desired thin plain unpadded navy cloth tunic, NO quilting, NO chainmail or leather cuirass. Change ONLY torso armour/clothing to exactly Image2 including hem. Preserve Image1 EXACT hammer head shape/cross/scale, blue haft grip and right hand, raised open left hand, face, hair, expression, belt, trousers, boots, stance, feet position, lighting, painterly rendering, original square canvas and actual alpha transparency. One complete coherent full-body sprite, not overlays. No text/background.",
+    "scar": "Edit target Image1: full-body player holding war hammer. Reference Image2: ONLY the healed diagonal scar on the visible cheek. Add the same narrow healed cheek scar to Image1, match reference scar location, direction and subtle pale reddish appearance. Change NOTHING else. Preserve exact identity, pose, clothing, hammer, grip, hands, face proportions, boots, frame/canvas, full-body alpha silhouette. No blood, no bandage, no other scars. Return complete full-body transparent PNG on original square canvas."
+  }
+}
