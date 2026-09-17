@@ -1916,7 +1916,7 @@ label _random_event_handler(event_data=None):
         ## 应用效果
         $ _re_applied = _apply_effects(_re_outcome.get("effects", []))
         while not _re_applied:
-            call screen event_item_delivery_problem
+            call screen event_item_delivery_problem(_re_outcome.get("effects", []), event_data["title"])
             if _return == "cancel":
                 return
             $ _re_applied = _apply_effects(_re_outcome.get("effects", []))
@@ -1937,19 +1937,67 @@ label _random_event_handler(event_data=None):
 ## 物品背包界面和 I 键绑定由 inventory.rpy 提供
 
 
-screen event_item_delivery_problem():
+init python:
+    def event_delivery_status(effects):
+        take, give = {}, {}
+        for kind, item, qty in effects:
+            if kind == "item" and qty:
+                batch = give if qty > 0 else take
+                batch[item] = batch.get(item, 0) + abs(qty)
+        for item, qty in take.items():
+            if not has_item(item, qty):
+                return give, "还缺%s ×%d" % (items_database[item]["name"], qty - get_item_qty(item)), False
+        projected = get_inventory().copy()
+        for item, qty in take.items():
+            projected[item] -= qty
+            if projected[item] == 0:
+                del projected[item]
+        projected.update({item: projected.get(item, 0) + qty for item, qty in give.items()})
+        count = sum(1 for item in projected if not items_database[item].get("quest_item", False))
+        shortage = count - max(get_max_inventory_slots(), get_inventory_count())
+        if shortage > 0:
+            return give, "还需腾出 %d 格" % shortage, False
+        return give, "空间已足够，可以交接", True
+
+screen event_item_delivery_problem(effects, source):
     modal True
     zorder 140
+    $ _incoming, _reason, _ready = event_delivery_status(effects)
     add Solid("#050a10b8")
-    frame:
-        align (0.5, 0.5)
-        xsize 620
-        padding (36, 30)
-        background battle_ui_panel()
-        vbox:
-            spacing 18
-            text "物品尚未交接" size 30 color "#e2dccf"
-            text "请检查行囊容量和需要交出的物品。此次交接尚未扣除资源，也未发放奖励。" size 20 xmaximum 548 color "#b6b9b6"
-            textbutton "整理行囊" style "battle_preview_secondary" xfill True action Show("inventory_screen")
-            textbutton "重新交接" style "battle_preview_primary" xfill True action Return("retry")
-            textbutton "取消交接" style "battle_preview_secondary" xfill True action Return("cancel")
+    fixed:
+        pos (120, 60)
+        xysize (1040, 600)
+        add "images/battle/supplies-panel-v2.png" xysize (1040, 600)
+        text "待收物品" pos (44, 25) size 30 color "#e2dccf"
+        text source pos (662, 38) size 16 color "#b6b9b6"
+        text "本次交接" pos (44, 105) size 21 color "#b6b9b6"
+        vpgrid:
+            pos (44, 154)
+            xysize (548, 338)
+            cols 2
+            spacing 16
+            mousewheel True
+            draggable True
+            for _item, _qty in _incoming.items():
+                fixed:
+                    xysize (260, 265)
+                    add Solid("#15212c90")
+                    fixed:
+                        pos (36, 15)
+                        xysize (188, 182)
+                        if _item in BATTLE_SUPPLY_ORDER:
+                            add battle_supply_icon(_item, 172) align (0.5, 0.5)
+                        elif _item == "medicinal_herbs":
+                            add "images/battle/medicinal-herbs-v1.png" xysize (172, 172) fit "contain" align (0.5, 0.5)
+                        else:
+                            use item_art(_item, 172)
+                    text items_database[_item]["name"] xcenter 130 ypos 205 size 23 color "#e2dccf"
+                    text ("×%d" % _qty) xcenter 130 ypos 239 size 17 color "#d0ba91"
+        text "行囊容量" pos (662, 115) size 22 color "#b6b9b6"
+        text ("%d / %d" % (get_inventory_count(), get_max_inventory_slots())) pos (662, 156) size 38 color "#e2dccf"
+        bar value StaticValue(get_inventory_count(), max(get_inventory_count(), get_max_inventory_slots(), 1)) pos (662, 220) xysize (327, 5) left_bar Solid("#b59c70") right_bar Solid("#26343c")
+        text _reason pos (662, 250) size 24 color "#d0ba91" xmaximum 327
+        text "资源尚未扣除。\n整理好行囊后，一次完成交接。" pos (662, 310) size 18 color "#aab6b8"
+        textbutton "整理行囊" style "battle_preview_primary" pos (662, 418) xysize (327, 48) action Show("inventory_screen")
+        textbutton "重新交接" style "battle_preview_secondary" pos (662, 535) xysize (327, 44) action Return("retry")
+        textbutton "取消交接" style "battle_preview_secondary" pos (44, 535) xysize (150, 44) action Return("cancel")

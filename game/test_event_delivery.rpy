@@ -14,11 +14,13 @@ testsuite test_event_delivery:
         click "购买药草「采购药材物资」"
         pause until screen "event_item_delivery_problem" timeout 5.0
         assert eval (wealth == 40 and not has_item("bandage") and not has_item("medicinal_herbs"))
+        assert eval (event_delivery_status(_random_events["wandering_merchant"]["choices"][0]["success"]["effects"])[1] == "还需腾出 2 格")
         $ test_estate_capture("event-delivery-full")
         click "整理行囊"
         pause until screen "inventory_screen" timeout 5.0
         click "X"
         $ remove_item(inventory_items[0][0])
+        assert eval (event_delivery_status(_random_events["wandering_merchant"]["choices"][0]["success"]["effects"])[1] == "还需腾出 1 格")
         click "重新交接"
         pause until screen "event_item_delivery_problem" timeout 5.0
         assert eval (wealth == 40 and not has_item("bandage") and not has_item("medicinal_herbs"))
