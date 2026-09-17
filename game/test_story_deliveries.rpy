@@ -48,6 +48,29 @@ testsuite test_story_deliveries:
         $ _test.claimed = claim_story_delivery("elena_twilight_dew")
         assert eval (_test.claimed and get_item_qty("twilight_dew") == 1 and not story_delivery_pending)
 
+    testcase choose_pending_batch:
+        run Start("test_story_delivery_choice")
+        advance until screen "inventory_screen" timeout 10.0
+        click "待领物品 3"
+        pause until screen "event_item_delivery_problem" timeout 5.0
+        assert eval (renpy.get_screen("event_item_delivery_problem").scope["pending_source"] == "returned_gear")
+        click "重新交接"
+        assert eval (len(story_delivery_pending) == 3 and not has_item("knight_sword"))
+        click "下一份"
+        assert eval (renpy.get_screen("event_item_delivery_problem").scope["pending_source"] == "ore_reward")
+        $ test_estate_capture("story-delivery-choice")
+        click "重新交接"
+        pause until eval (not renpy.get_screen("event_item_delivery_problem")) timeout 5.0
+        assert eval (get_item_qty("iron_ore") == 3 and len(story_delivery_pending) == 2 and not _story_delivery_done)
+        click "待领物品 2"
+        click "上一份"
+        assert eval (renpy.get_screen("event_item_delivery_problem").scope["pending_source"] == "dew_reward")
+        click "下一份"
+        assert eval (renpy.get_screen("event_item_delivery_problem").scope["pending_source"] == "returned_gear")
+        click "暂不领取"
+        assert eval (not has_item("knight_sword") and not has_item("chainmail") and not has_item("twilight_dew"))
+        assert eval (not claim_story_delivery("ore_reward") and get_item_qty("iron_ore") == 3)
+
     testcase combat_guard:
         run Start("test_story_delivery_companion")
         advance until screen "inventory_screen" timeout 10.0
@@ -76,6 +99,17 @@ label test_story_delivery_companion:
     $ dismiss_companion("comp_captain")
     show screen inventory_screen
     pause
+    return
+
+label test_story_delivery_choice:
+    call test_story_delivery_setup
+    $ deliver_story_items("returned_gear", "队长雷恩归还的装备", {"knight_sword": 1, "chainmail": 1})
+    $ deliver_story_items("ore_reward", "收到的铁矿石", {"iron_ore": 3})
+    $ deliver_story_items("dew_reward", "留下的暮色之露", {"twilight_dew": 1})
+    $ remove_item(inventory_items[0][0])
+    show screen inventory_screen
+    pause
+    $ _story_delivery_done = True
     return
 
 label test_story_delivery_rewards:

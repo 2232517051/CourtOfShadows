@@ -1969,8 +1969,16 @@ screen event_item_delivery_problem(effects, source, pending_source=None):
         xysize (1040, 600)
         add "images/battle/supplies-panel-v2.png" xysize (1040, 600)
         text "待收物品" pos (44, 25) size 30 color "#e2dccf"
-        text source pos (662, 38) size 16 color "#b6b9b6"
+        text source pos (662, 26) size 16 color "#b6b9b6" xmaximum 327
         text "本次交接" pos (44, 105) size 21 color "#b6b9b6"
+        if pending_source in story_delivery_pending and len(story_delivery_pending) > 1:
+            $ _delivery_index = list(story_delivery_pending).index(pending_source) + 1
+            hbox:
+                pos (276, 99)
+                spacing 10
+                textbutton "上一份" style "battle_preview_secondary" xysize (90, 38) padding (6, 4) text_size 17 action Function(switch_story_delivery, pending_source, -1)
+                text ("%d / %d" % (_delivery_index, len(story_delivery_pending))) size 18 color "#d0ba91" yalign 0.5 xsize 68 text_align 0.5
+                textbutton "下一份" style "battle_preview_secondary" xysize (90, 38) padding (6, 4) text_size 17 action Function(switch_story_delivery, pending_source, 1)
         vpgrid:
             pos (44, 154)
             xysize (548, 338)

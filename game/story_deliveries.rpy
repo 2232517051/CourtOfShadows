@@ -34,13 +34,23 @@ init python:
         renpy.notify("物品已放入行囊。")
         return True
 
-    def open_story_delivery():
+    def open_story_delivery(source=None):
         if not store.story_delivery_pending or getattr(store, "combat_active", False):
             return
-        source = next(iter(store.story_delivery_pending))
+        if source is None:
+            source = next(iter(store.story_delivery_pending))
+        if source not in store.story_delivery_pending:
+            return
         entry = store.story_delivery_pending[source]
         effects = [("item", item, qty) for item, qty in entry["items"].items()]
         renpy.show_screen("event_item_delivery_problem", effects=effects, source=entry["title"], pending_source=source, _zorder=410)
+
+    def switch_story_delivery(source, direction):
+        sources = list(store.story_delivery_pending)
+        if source not in sources or direction not in (-1, 1):
+            return
+        index = (sources.index(source) + direction) % len(sources)
+        open_story_delivery(sources[index])
 
     def claim_story_delivery_ui(source):
         # Function actions must not return the boolean and end the story interaction.
