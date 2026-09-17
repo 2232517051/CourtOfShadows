@@ -1,0 +1,19 @@
+{
+  "date": "2026-09-17",
+  "tool": "subscription built-in image_gen",
+  "exact_model_verified": false,
+  "status": "Assets staged; story duel not yet connected",
+  "cedric": {
+    "prompt": "Use case: stylized-concept. Asset type: transparent full-body battle opponent sprite for original medieval political RPG Court of Shadows. Reference image is ONLY a style and scale reference, NOT the same character. Create Cedric, a handsome self-assured silver eagle free knight, mature adult with short dark blond hair and close beard, silver polished early 14th-century transitional armour with mail joints and modest steel plates, no late gothic fantasy spikes. Facing LEFT toward his opponent, three-quarter side fighting stance, right hand holding a straight knightly sword pointing diagonally upper LEFT, left arm holding a compact dark shield with a clearly painted SILVER spread-wing eagle. No gold eagle. Full coherent anatomically plausible hands/grips, two legs/feet fully visible. Match the reference painterly realistic 2D game rendering, diffuse daylight, crisp silhouette and subtle worn material texture. One complete figure centered in a square canvas, generous clear margins all sides including sword tip, feet baseline at 94 percent canvas height. Actual transparent alpha background, no ground, no scenery, no labels, no lettering, no decorative frame, no blood.",
+    "source": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-6851db2f-5395-443f-a32c-b051ca8a8f75.png",
+    "destination": "game/images/battle/cedric-v1.png"
+  },
+  "courtyard": {
+    "prompt": "Use case: historical-scene. Asset type: 16:9 battle background for Court of Shadows, a medieval political RPG. Supporting reference: existing castle exterior establishes architecture/materials/autumn setting, NOT exact framing. Move camera down into a spacious level forecourt directly in front of this inland medieval stone castle, camera at human chest height, side-on arena composition for two full-body combatants later composited left and right. Foreground and middle ground must be an empty unobstructed horizontal packed-earth and worn cobblestone fighting surface, especially lower 60 percent. Background: castle entrance, low wall, muted northern hills and bare or autumn trees. A few small distant townspeople watching safely from far background sides near walls, no large foreground people, no guards in fighting area, no horses or weapons lying on ground. Soft overcast afternoon daylight, painterly realistic detailed game illustration matching reference mood, restrained gray stone and earth browns, clearly readable ground plane. Do NOT draw fighters, UI, bars, frame, text, logos, signatures or watermarks. Original non-magical 14th-century setting, no sea, no modern elements. Landscape 16:9.",
+    "correction": "Edit target: the supplied castle forecourt battle background. Change ONLY ALL heraldic flags/banners: replace every red/brown banner and every lion or other emblem, including the tiny flag on the high tower, with plain muted deep navy blue cloth with ABSOLUTELY NO symbols or insignia. Keep all castle geometry, camera, flat empty ground, spectators, autumn landscape, lighting, painterly rendering, image dimensions and composition exactly unchanged. No lettering, no watermark.",
+    "rejected_source": "exec-0432f15b-1bf9-445a-ba6e-5cd1cc327f38.png",
+    "source": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-dcd9c276-3f65-4e17-b9dd-e3cf4e2a6c22.png",
+    "destination": "game/images/battle/castle-duel-v1.png",
+    "reason": "Removed noncanonical lion flags; plain navy cloth avoids false house heraldry"
+  }
+}
