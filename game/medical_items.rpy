@@ -64,27 +64,33 @@ init 5 python:
 screen vera_medicine_screen():
     modal True
     zorder 140
-    add Solid("#0a0812dd")
-    frame:
-        xalign 0.5
-        yalign 0.5
-        xsize 760
-        padding (28, 24)
-        background Solid("#171322")
+    add Solid("#050a10b8")
+    fixed:
+        pos (120, 60)
+        xysize (1040, 600)
+        add "images/battle/supplies-panel-v2.png" xysize (1040, 600)
+        text "薇拉的药桌" pos (44, 25) size 30 color "#e2dccf"
+        hbox:
+            pos (44, 136)
+            spacing 20
+            for medicine in ("lily_antidote", "shadowleaf_antidote"):
+                fixed:
+                    xysize (245, 300)
+                    use item_art(medicine, 220)
+                    text items_database[medicine]["name"] xcenter 110 ypos 238 size 24 color "#e2dccf"
+                    text ("×%d" % get_item_qty(medicine)) xcenter 110 ypos 277 size 22 color "#d0ba91"
+        text "两种解药按瓶签分别保管；旧瓶不自动认作其中任何一种。" pos (662, 111) xmaximum 327 size 18 color "#b6b9b6"
         vbox:
+            pos (662, 222)
             spacing 18
-            text "薇拉的药桌" size 26 color "#d4a942"
-            $ _vera_bottles = get_item_qty("lily_antidote")
-            text "随身暗百合解药：[_vera_bottles] 瓶" size 20
-            text "两种解药按瓶签分别保管；旧瓶不自动认作其中任何一种。" size 18 color "#b9ab92"
-            textbutton "核对随身物品" action Show("inventory_screen")
+            textbutton "核对随身物品" style "battle_preview_secondary" xysize (327, 44) action Show("inventory_screen")
             if vera_antidote_learned:
-                textbutton "按薇拉的方子配药" action Return("craft")
+                textbutton "按薇拉的方子配药" style "battle_preview_secondary" xysize (327, 44) action Return("craft")
             else:
                 text "尚未学会薇拉的配方。" size 18 color "#b9ab92"
             if vera_practice_pending:
-                textbutton "领取薇拉留存的练习材料" action Return("claim")
-            textbutton "离开药桌" action Return(None)
+                textbutton "领取薇拉留存的练习材料" style "battle_preview_secondary" xysize (327, 44) text_size 18 action Return("claim")
+        textbutton "离开药桌" style "battle_preview_primary" pos (662, 535) xysize (327, 44) action Return(None)
     key "game_menu" action Return(None)
 
 label vera_medicine_workbench:

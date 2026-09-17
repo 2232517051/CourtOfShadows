@@ -1,0 +1,36 @@
+{
+  "tool": "subscription image_gen.imagegen; exact model unverified",
+  "entries": [
+    {
+      "id": "dark_lily_extract",
+      "name": "暗百合精华",
+      "category": "material",
+      "source_description": "暗百合花提炼的神秘液体。",
+      "target": "game/images/items/dark_lily_extract.png",
+      "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A compact faceted glass vial of nearly black plum liquid, tied with a dark dried lily sprig.",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-89e1346b-b592-4aa4-ac2a-ef76874158d2.png"
+    },
+    {
+      "id": "lily_antidote",
+      "name": "暗百合解药",
+      "category": "consumable",
+      "source_description": "薇拉调制，碧绿色药液，草药瓶签与浅色封蜡。",
+      "target": "game/images/items/lily_antidote.png",
+      "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A round-bellied clear bottle of jade green herbal medicine, pale wax seal, dried herb tied to its neck, no text.",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-c017008b-5a96-4790-9fd1-be6d709ac865.png"
+    },
+    {
+      "id": "shadowleaf_antidote",
+      "name": "影月草解毒剂",
+      "category": "consumable",
+      "source_description": "艾琳娜调制，细颈玻璃药瓶，叶形瓶签，与暗百合解药显著区分。",
+      "target": "game/images/items/shadowleaf_antidote.png",
+      "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A narrow clear apothecary vial of pale gold medicine, leaf-shaped silver tag and blue-gray wax seal, clearly different from green medicine.",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-c360980a-bcad-4f12-8835-0725790633e0.png"
+    }
+  ],
+  "shadowleaf_edit": {
+    "input": "exec-8f883601-e2bf-44fa-a65f-9b90020bd745.png",
+    "prompt": "Precise local edit of this transparent game item asset. Remove the fleur-de-lis emblem from the blue-gray wax seal. Leave that wax seal entirely plain, smooth unmarked wax, no crest or symbols. Preserve bottle shape, golden liquid, leaf-shaped silver tag, lighting, color, object position, scale, full transparent alpha background and all other details exactly. No letters, no watermark."
+  }
+}
