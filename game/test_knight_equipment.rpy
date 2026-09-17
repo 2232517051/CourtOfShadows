@@ -51,7 +51,7 @@ testsuite test_knight_equipment:
         assert eval (equipped_weapon == "knight_sword")
         $ test_estate_capture("knight-leather-loadout")
         click "卸下护甲"
-        assert eval (battle_actor_image().endswith("cloth-knight.png"))
+        assert eval (battle_actor_image().endswith("tunic-knight.png"))
         $ test_estate_capture("knight-cloth-loadout")
         click "锁子甲"
         $ test_estate_capture("knight-chain-loadout")

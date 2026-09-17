@@ -1,6 +1,6 @@
 ## Safe-location access to the existing inventory, market and workshop.
 init python:
-    ITEM_SUPPLY_STOCK = ["iron_sword", "hunting_spear", "leather_armor", "health_potion", "bandage", "stamina_potion", "war_paint", "smoke_bomb", "linen_cloth", "medicinal_herbs", "iron_ore", "leather_scraps", "waterskin", "holy_water"]
+    ITEM_SUPPLY_STOCK = ["iron_sword", "hunting_spear", "leather_armor", "gambeson", "health_potion", "bandage", "stamina_potion", "war_paint", "smoke_bomb", "linen_cloth", "medicinal_herbs", "iron_ore", "leather_scraps", "waterskin", "holy_water"]
 
 screen item_preparation_screen(place="castle"):
     modal True

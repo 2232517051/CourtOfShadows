@@ -1,0 +1,45 @@
+{
+  "date": "2026-09-17",
+  "tool": "subscription built-in image_gen",
+  "model": "Not independently verifiable",
+  "reason": "Distinguish no armor from equipped gambeson; retain original quilted sprites for gambeson.",
+  "assets": [
+    {
+      "variant": "spear",
+      "prompt": "Use case: identity-preserve. Asset: transparent PNG full-body 2D medieval RPG combat sprite. Edit target is the supplied male spear fighter. Change ONLY his blue quilted padded gambeson into a SIMPLE THIN unarmored dark-blue wool tunic with plain unquilted sleeves and plain unquilted skirt, natural soft folds, no quilting lines, no diamond stitching, no padding and no gold hem. Retain brown waist belt. Keep EXACT same face, hairstyle, bare hands, spear, grip, stance, legs, boots, proportions, canvas composition, scale, lighting and rendering style. Both feet and complete spear must remain within canvas. No armor, no additions, no text, no background. Preserve genuine alpha transparency.",
+      "reference": "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/cloth-spear.png",
+      "source": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-05a34be5-b8da-4cee-b357-2bbc8d42b8a9.png",
+      "destination": "game/images/battle/loadouts_v3/tunic-spear.png"
+    },
+    {
+      "variant": "sword",
+      "prompt": "Use case: identity-preserve. Asset: transparent PNG full-body 2D medieval RPG combat sprite. Image 1 is edit target, male IRON SWORD fighter. Image 2 is clothing reference ONLY. Change ONLY target's quilted blue gambeson to exactly the simple thin unarmored dark-blue wool tunic in image 2: plain soft folds, slit collar, no quilting, no padding, no gold hem. Retain belt. Keep target's EXACT face, hairstyle, sword, hands, grip, guard pose, legs, boots, lighting, proportions, composition and scale. Do NOT bring the spear into image 1. Complete sword and feet inside canvas. Transparent alpha background, no text.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/cloth-sword.png",
+        "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-05a34be5-b8da-4cee-b357-2bbc8d42b8a9.png"
+      ],
+      "source": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-7d41253a-5115-4613-a156-55964bcbc00c.png",
+      "destination": "game/images/battle/loadouts_v3/tunic-sword.png"
+    },
+    {
+      "variant": "knight",
+      "prompt": "Use case: identity-preserve. Asset: transparent PNG full-body 2D medieval RPG combat sprite. Image 1 edit target: male fighter holding ornate knight sword with gold eagle on blade, navy grip. Image 2 clothing reference ONLY. Change ONLY target's quilted gambeson to the same simple thin unarmored dark-blue wool tunic as image 2, plain soft folds, slit collar, no quilting stitching, no padding, no gold hem. Retain belt. Keep target's EXACT face, hairstyle, ornate sword (including gold eagle), hands, grip, guard pose, legs, boots, lighting, proportions, composition and scale. Do NOT copy spear. Complete blade and both feet inside canvas. Genuine transparent alpha background, no text.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/cloth-knight.png",
+        "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-05a34be5-b8da-4cee-b357-2bbc8d42b8a9.png"
+      ],
+      "source": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-3641cbc9-2874-47c4-8685-235e72ee92f9.png",
+      "destination": "game/images/battle/loadouts_v3/tunic-knight.png"
+    },
+    {
+      "variant": "unarmed",
+      "prompt": "Use case: identity-preserve. Asset: transparent PNG full-body 2D medieval RPG combat sprite. Image 1 is edit target, unarmed male fighter with both fists raised. Image 2 is clothing reference ONLY. Change ONLY target's quilted gambeson to exactly the simple thin unarmored dark-blue wool tunic in image 2, slit collar, natural soft folds, no quilting, no padding, no gold hem. Retain belt. Keep target's EXACT face, hairstyle, bare fists, arm and hand placement, guard pose, legs, boots, lighting, proportions, canvas composition and scale. Do NOT add a weapon. Full head and both feet inside canvas. Genuine transparent alpha background, no text.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/cloth-unarmed.png",
+        "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-05a34be5-b8da-4cee-b357-2bbc8d42b8a9.png"
+      ],
+      "source": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-9224d7be-1bf6-4651-8a34-f3fc90d8fb15.png",
+      "destination": "game/images/battle/loadouts_v3/tunic-unarmed.png"
+    }
+  ]
+}

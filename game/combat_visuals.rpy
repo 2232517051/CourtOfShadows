@@ -6,7 +6,7 @@ default combat_visual_scene = None
 init python:
     BATTLE_LOADOUT_ROOT = "images/battle/loadouts_v3/"
     BATTLE_WEAPONS = {None: "unarmed", "iron_sword": "sword", "hunting_spear": "spear", "knight_sword": "knight"}
-    BATTLE_ARMORS = {None: "cloth", "gambeson": "cloth", "leather_armor": "leather", "chainmail": "chain"}
+    BATTLE_ARMORS = {None: "tunic", "gambeson": "cloth", "leather_armor": "leather", "chainmail": "chain"}
 
     def battle_visual_supported(enemy_id=None):
         # Do not misrepresent unmade equipment or named opponents with a generic sprite.
@@ -92,7 +92,7 @@ init python:
         store.player_scarred = False
         store.injury_head = store.injury_body = store.injury_limb = 0
         init_starting_inventory()
-        for item in ("hunting_spear", "knight_sword", "chainmail", "smoke_bomb"):
+        for item in ("hunting_spear", "knight_sword", "gambeson", "chainmail", "smoke_bomb"):
             add_item(item)
         equip_item("iron_sword")
         equip_item("leather_armor")
@@ -311,8 +311,9 @@ screen battle_demo_loadout():
             hbox:
                 ypos 233
                 spacing 16
-                use battle_ui_equipment("leather_armor", equipped_weapon, "leather_armor")
-                use battle_ui_equipment("chainmail", equipped_weapon, "chainmail")
+                use battle_ui_equipment("leather_armor", equipped_weapon, "leather_armor", compact=True)
+                use battle_ui_equipment("gambeson", equipped_weapon, "gambeson", compact=True)
+                use battle_ui_equipment("chainmail", equipped_weapon, "chainmail", compact=True)
             hbox:
                 ypos 339
                 spacing 16
