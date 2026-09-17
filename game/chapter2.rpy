@@ -92,8 +92,7 @@ label ch2_preparation:
     scene bg study with dissolve
     $ unlock_gallery("bg_study")
 
-    call item_preparation("castle") from _call_item_preparation_ch2
-
+label _call_item_preparation_ch2:
     $ trigger_random_event("rest")
 
     "清晨的书房里，微弱的阳光从窗棂间漏进来，在地板上画出淡金色的格子。"
@@ -324,6 +323,8 @@ label ch2_preparation:
             "你带着教会的旗帜出发。一路上，沿途的百姓看到旗帜都跪下祈祷。"
 
     hide elena_img with dissolve
+
+    call ch2_journey_preparation from _call_ch2_journey_preparation
 
     ## ============================================================
     ## 场景1.5：前往哈伦堡的旅途
@@ -1109,6 +1110,7 @@ label ch2_preparation:
 
     hide elena_img with dissolve
 
+label ch2_road_approach:
     "第二天一早，队伍继续出发。"
 
     scene bg forest_path with dissolve
@@ -1139,6 +1141,8 @@ label ch2_preparation:
     hide captain_img with dissolve
 
     $ hide_all_chars()
+    call ch2_journey_encounter from _call_ch2_journey_encounter
+
     "穿过最后一道山坳，视野骤然开阔——"
 
     "哈伦堡出现在你的眼前。"
@@ -1166,6 +1170,8 @@ label ch2_preparation:
     "你拿出领主徽章——一只金色的鹰，抓着一柄铁锤——这是艾登堡的纹章。"
 
     soldier "确认无误。请进。领主大人的住处已经安排妥当。"
+
+    call ch2_journey_arrival from _call_ch2_journey_arrival
 
     "你的卫兵被安排在城门外的军营驻扎——这是规矩，各领主的私兵不得进城。只允许带五名贴身护卫入城。"
 

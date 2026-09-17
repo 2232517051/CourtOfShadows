@@ -5,22 +5,37 @@ init python:
 screen item_preparation_screen(place="castle"):
     modal True
     zorder 140
-    add Solid("#0a0812dd")
-    frame:
-        xalign 0.5
-        yalign 0.5
-        xsize 680
-        padding (30, 24)
-        background Solid("#171322")
+    add Solid("#050a10b8")
+    fixed:
+        pos (120, 60)
+        xysize (1040, 600)
+        add "images/battle/supplies-panel-v2.png" xysize (1040, 600)
+        text ("离开集市前" if place == "market" else "出发前整备") pos (44, 25) size 30 color "#e2dccf"
+        text ("集市 · 行装" if place == "market" else "赴哈伦堡 · 行装") pos (662, 38) size 16 color "#b6b9b6"
+        if equipped_weapon in BATTLE_WEAPONS and equipped_armor in BATTLE_ARMORS and not player_scarred:
+            add battle_loadout_path(equipped_weapon, equipped_armor) pos (44, 96) xysize (510, 414) fit "contain"
+        else:
+            text "当前装备" pos (110, 200) size 27 color "#e2dccf"
+            text (battle_gear_name("weapon") + "\n" + battle_gear_name("armor")) pos (110, 265) size 23 color "#b6b9b6"
+        text (battle_gear_name("weapon") + " · " + battle_gear_name("armor")) xcenter 312 ypos 542 size 22 color "#d0ba91"
+        text "随身补给" pos (662, 106) size 23 color "#e2dccf"
+        hbox:
+            pos (662, 154)
+            spacing 8
+            for _supply in ("health_potion", "bandage", "smoke_bomb"):
+                fixed:
+                    xysize (103, 122)
+                    add battle_supply_icon(_supply, 66) xcenter 51 ypos 0
+                    text items_database[_supply]["name"] xcenter 51 ypos 76 size 16 color "#b6b9b6"
+                    text ("×%d" % get_item_qty(_supply)) xcenter 51 ypos 100 size 16 color "#d0ba91"
+        text "检查行装，补齐需要的物品。" pos (662, 301) size 17 color "#b6b9b6"
         vbox:
-            spacing 18
-            text ("离开集市前" if place == "market" else "出发前整备") size 28 color "#d4a942"
-            text "检查随身装备，按需要购买补给或制作用品。整理完毕后继续行程。" size 20
-            text "开战前可换装；战斗中使用补给会占用一次行动。" size 18 color "#b9ab92"
-            textbutton "检查背包与装备" action Show("inventory_screen")
-            textbutton "购买与出售" action Return("shop")
-            textbutton "制作用品" action Return("craft")
-            textbutton "整备完毕，继续" action Return(None)
+            pos (662, 348)
+            spacing 12
+            textbutton "检查背包与装备" style "battle_preview_secondary" xysize (327, 44) action Show("inventory_screen")
+            textbutton "购买与出售" style "battle_preview_secondary" xysize (327, 44) action Return("shop")
+            textbutton "制作用品" style "battle_preview_secondary" xysize (327, 44) action Return("craft")
+        textbutton "整备完毕，继续" style "battle_preview_primary" pos (662, 535) xysize (327, 44) action Return(None)
     key "game_menu" action Return(None)
 
 label item_preparation(place="castle"):

@@ -1,0 +1,7 @@
+{
+  "tool": "subscription built-in image_gen",
+  "model": "Exact model not exposed by tool; prior user authorization retained",
+  "prompt": "Use case: ui-mockup. Production background art for a refined medieval narrative RPG encounter UI, landscape 16:9. Entire image is a flat full-screen composition. Left 47 percent: richly painted realistic early-winter oak woodland road in daylight, bare deciduous branches, fallen leaves, freshly cut thick fallen oak trunk obstructing the cart track in middle ground, gray overcast sky. No people, no creatures, no wagons, no blood. The trunk must clearly block the road, branching footpath visible beside it. Art evokes restrained historical book illustration with natural earthy tones, excellent texture, subdued contrast. Transition at center into a spacious dark ink-blue charcoal matte paper surface filling right 53 percent, completely empty, low contrast and suited for live UI text. Very fine warm pewter border around the outside and small engraved corner accents, sophisticated editorial composition, no chunky gold, no leather, no bevels. Top and bottom margins quiet. No text, no letters, no numbers, no symbols, no buttons, no cards. Engine will draw all Chinese labels and interactive controls.",
+  "source": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-337f6259-bf94-4ba1-810a-76688718d460.png",
+  "asset": "game/images/battle/journey-encounter-v1.png"
+}

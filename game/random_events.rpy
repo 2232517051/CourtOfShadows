@@ -1539,6 +1539,8 @@ init python:
         """获取当前可用的事件列表"""
         available = []
         for eid, ev in _random_events.items():
+            if eid == "road_bandits" and _get_current_chapter_num() == 2:
+                continue
             if eid in store.random_events_seen:
                 continue
             if context not in ev.get("context", []):
