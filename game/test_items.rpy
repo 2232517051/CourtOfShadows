@@ -212,6 +212,7 @@ testsuite test_item_gameplay:
         pause 0.7
         click "物品"
         click "烟雾弹"
+        click "使用"
         pause until screen "combat_retreat" timeout 5.0
         click "继续"
         advance until eval (_item_test_done) timeout 10.0

@@ -1,0 +1,13 @@
+{
+  "file": "game/images/battle/supplies-panel-v2.png",
+  "provider": "Codex built-in subscription image_gen",
+  "model": "not exposed; GPT Image 2.5 not independently verified",
+  "source": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-ea3b277e-4193-4671-a502-cf733c26c623.png",
+  "prompt": "Use case ui-mockup. Create ONE production background plate for an elegant medieval RPG inventory dialog, landscape 16:10, full rectangle. Dark ink blue and charcoal matte finely grained parchment material, understated antique warm gray hairline edge with tiny engraved corners, premium historical editorial art direction, no chunky leather or gold bevel. Divide the panel into a broad LEFT area (60 percent width) and narrower RIGHT detail area (40 percent) with exactly one faint vertical engraved line at x60 percent, starting y16 percent ending y84 percent. Very subtle soft lighter halo in upper right area to showcase a large item icon over it. Top 15 percent quiet space for title. Bottom 15 percent quiet space for buttons. All interior regions empty. No text, no letters, no numbers, no symbols, no objects, no characters, no inventory slots, no buttons: engine draws all interactive elements live. No forest or exterior. Entire plate flat front-facing, precise rectangular UI texture, no perspective, no drop shadow outside. Sophisticated muted material, fine restrained edge finish, clean legible backdrop.",
+  "sha256": "93b4c0a78d36bc5ff464e6c0f7ccec7255da83339f4cf5bb85d20cc5d0dc764f",
+  "size": [
+    1586,
+    992
+  ],
+  "status": "integrated; awaiting user visual review"
+}

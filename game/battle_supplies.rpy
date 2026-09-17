@@ -1,13 +1,13 @@
 init python:
     BATTLE_SUPPLY_ORDER = ("health_potion", "stamina_potion", "bandage", "war_paint", "smoke_bomb", "potent_medicine")
 
-    def battle_supply_icon(item):
+    def battle_supply_icon(item, size=88):
         if item not in BATTLE_SUPPLY_ORDER:
             return Null()
         index = BATTLE_SUPPLY_ORDER.index(item)
         edges = (0, 440, 815, 1254)
         col, row = index % 3, index // 3
-        return Transform(Crop((edges[col], row * 627, edges[col + 1] - edges[col], 627), "images/battle/supplies-v1.png"), xysize=(88, 88), fit="contain")
+        return Transform(Crop((edges[col], row * 627, edges[col + 1] - edges[col], 627), "images/battle/supplies-v1.png"), xysize=(size, size), fit="contain")
 
     def battle_supply_effect(item):
         reason = combat_item_reason(item)

@@ -43,6 +43,7 @@ testsuite test_battle_visuals:
         pause 0.3
         $ test_estate_capture("ui-items-picker")
         click "烟雾弹"
+        click "使用"
         pause until screen "combat_retreat" timeout 5.0
         click "继续"
         pause until screen "battle_demo_loadout" timeout 5.0

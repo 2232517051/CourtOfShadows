@@ -37,6 +37,7 @@ testsuite test_battle_story:
         pause until eval (battle_visual_enabled()) timeout 10.0
         click "物品"
         click "烟雾弹"
+        click "使用"
         pause until screen "combat_retreat" timeout 5.0
         click "继续"
         advance until eval (_item_test_done) timeout 5.0

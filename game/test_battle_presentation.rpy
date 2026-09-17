@@ -60,6 +60,7 @@ testsuite test_battle_presentation:
         pause 0.8
         click "物品"
         click "烟雾弹"
+        click "使用"
         pause until screen "combat_retreat" timeout 5.0
         pause 0.7
         $ test_estate_capture("presentation-retreat")

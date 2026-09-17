@@ -26,9 +26,11 @@ testsuite test_battle_supplies:
         assert eval ("10点生命" in battle_supply_effect("bandage") and "解除流血" in battle_supply_effect("bandage"))
         $ _test.bandages = get_item_qty("bandage")
         click "物品"
+        click "绷带"
         pause 0.4
         $ test_estate_capture("supplies-bandage-preview")
-        click "绷带"
+        assert eval (get_item_qty("bandage") == _test.bandages and combat_turn == 1)
+        click "使用"
         pause until eval (combat_turn == 2 and combat_phase == "player") timeout 5.0
         assert eval (combat_player_hp == combat_player_max_hp and combat_player_bleed_turns == 0)
         assert eval (get_item_qty("bandage") == _test.bandages - 1)
