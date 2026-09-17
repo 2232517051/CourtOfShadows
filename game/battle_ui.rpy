@@ -1,11 +1,11 @@
-## Image-generated brass/leather skin. All labels, values and hit targets are live.
+## Ink-blue presentation using the approved generated preview plate.
 init python:
     BATTLE_UI_SKIN = "images/battle/ui_v1/skin.png"
     BATTLE_UI_TILE_X = (99, 288, 482, 670, 850, 1028, 1217, 1409)
     BATTLE_UI_SLOT_X = (76, 221, 369, 513, 651, 787, 932, 1079)
 
     def battle_ui_panel():
-        return Frame(Transform(Crop((26, 30, 1204, 1192), "images/battle/ui_v1/panel.png"), xysize=(360, 360)), 24, 24)
+        return Solid("#0e1922f5")
 
     def battle_ui_tile(index, brightness=0.0):
         if index in (0, 1):
@@ -13,45 +13,44 @@ init python:
                 return Transform(Crop((118, 128, 1016, 995), "images/battle/ui_v1/unarmed.png"),
                                  xysize=(126, 127), matrixcolor=BrightnessMatrix(brightness))
             index = 0 if store.equipped_weapon == "hunting_spear" else 1
-        return Transform(Crop((BATTLE_UI_TILE_X[index], 659, 164, 166), BATTLE_UI_SKIN),
+        return Transform(Crop((BATTLE_UI_TILE_X[index] + 20, 675, 124, 108), BATTLE_UI_SKIN),
                          xysize=(126, 127), matrixcolor=BrightnessMatrix(brightness))
 
 style battle_ui_button is button:
-    background battle_ui_panel()
-    hover_background Transform(battle_ui_panel(), matrixcolor=BrightnessMatrix(0.12))
-    selected_background Transform(battle_ui_panel(), matrixcolor=TintMatrix("#ddbd7e"))
-    insensitive_background Transform(battle_ui_panel(), matrixcolor=BrightnessMatrix(-0.1))
+    background Solid("#1a2933ed")
+    hover_background Solid("#3b4b55")
+    selected_background Solid("#48545a")
+    insensitive_background Solid("#111b23b0")
     padding (20, 12)
 
 style battle_ui_button_text is button_text:
     font "msyh.ttf"
     size 21
-    color "#ddcaa4"
+    color "#dedbd1"
     hover_color "#fff1d0"
     selected_color "#ffdc88"
     insensitive_color "#8f826d"
-    outlines [(1, "#090806", 0, 1)]
+    outlines []
     xalign 0.5
     yalign 0.5
 
 screen battle_ui_command(index, caption, command, enabled=True, detail=""):
     button:
-        pos (BATTLE_UI_SLOT_X[index], 505)
-        xysize (126, 127)
+        style "battle_ui_button"
+        pos (BATTLE_UI_SLOT_X[index], 523)
+        xysize (126, 108)
         padding (0, 0)
-        background battle_ui_tile(index)
-        hover_background battle_ui_tile(index, 0.15)
-        insensitive_background battle_ui_tile(index, -0.3)
         sensitive enabled
         action command
+        add battle_ui_tile(index, 0.0 if enabled else -0.35) xysize (48, 48) xalign 0.5 ypos 5
         text caption:
             xalign 0.5
-            ypos 82
-            size 21
-            color ("#ecdbb9" if enabled else "#93846c")
-            outlines [(1, "#080604", 0, 1)]
+            ypos 58
+            size 20
+            color ("#e2dccf" if enabled else "#7f8789")
+            outlines []
         if detail:
-            text detail xalign 0.5 ypos 107 size 13 color "#c5b18b"
+            text detail xalign 0.5 ypos 86 size 13 color "#a7afb0"
 
 screen battle_ui_meter(amount, maximum, tint, caption):
     hbox:

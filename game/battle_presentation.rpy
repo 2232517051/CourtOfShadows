@@ -113,7 +113,7 @@ screen battle_result_panel(outcome):
                     text "回合数  [combat_turn]" size 18 color "#d8c8aa"
             null height 4
             textbutton ("忍辱负重，继续前行" if outcome == "defeat" else "继续"):
-                style "battle_ui_button"
+                style "battle_preview_primary"
                 xfill True
                 ysize 60
                 action Return(outcome + "_done")

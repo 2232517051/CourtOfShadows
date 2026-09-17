@@ -131,18 +131,20 @@ screen combat_screen():
         use combat_classic_screen
 
 screen battle_visual_screen():
-    add "images/battle/road.png" xysize (1280, 720)
-    add Solid("#11100d26")
+    add "images/battle/preview-v2.png" xysize (1280, 720)
     fixed:
         pos (225, 120)
         xysize (400, 400)
         use battle_actor(dimension=375)
     fixed:
-        pos (715, 108)
+        pos (715, 132)
         xysize (400, 400)
-        use battle_actor(enemy=True, dimension=380)
+        use battle_actor(enemy=True, dimension=356)
 
-    add BATTLE_UI_SKIN xysize (1280, 720)
+    add Solid("#101a23e8") pos (32, 17) xysize (365, 110)
+    add Solid("#101a23e8") pos (887, 17) xysize (365, 110)
+    add Solid("#a3917370") pos (48, 124) xysize (332, 1)
+    add Solid("#a3917370") pos (903, 124) xysize (332, 1)
     fixed:
         pos (48, 25)
         xysize (338, 90)
