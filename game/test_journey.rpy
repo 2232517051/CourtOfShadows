@@ -30,6 +30,13 @@ testsuite test_journey:
         assert eval (ch2_journey_done and ch2_journey_outcome == "detour" and wealth == 30)
         $ test_estate_capture("journey-arrival")
 
+    testcase deferred_care:
+        run Start("test_journey_deferred_care_fixture")
+        advance until eval (_journey_test_done) timeout 15.0
+        assert eval (ch2_journey_care_completed and not ch2_journey_bleeding)
+        assert eval (injury_body == 1 and get_item_qty("bandage") == 2 and wealth == 30)
+        assert eval (combat_player_bleed_turns == 0 and not ch2_journey_bandaged)
+
     testcase rollback_care:
         run Start("test_journey_care_fixture")
         advance until screen "choice" timeout 10.0
@@ -163,6 +170,7 @@ label test_journey_setup:
     $ ch2_journey_outcome = None
     $ ch2_journey_done = False
     $ ch2_journey_arrived = False
+    $ ch2_journey_care_completed = False
     $ ch2_journey_bleeding = False
     $ ch2_journey_bandaged = False
     $ injury_head = 0
@@ -201,3 +209,17 @@ init python:
         if not renpy.session.get("journey_rollback", False):
             renpy.session["journey_rollback"] = True
             renpy.rollback(force=True)
+
+
+label test_journey_deferred_care_fixture:
+    call test_journey_setup
+    $ ch2_journey_arrived = True
+    $ ch2_journey_bleeding = True
+    $ combat_player_bleed_turns = 2
+    $ combat_player_bleed_dmg = 2
+    $ injury_body = 1
+    call ch2_journey_settle_care
+    call ch2_journey_settle_care
+    $ _journey_test_done = True
+    pause
+    return

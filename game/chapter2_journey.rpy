@@ -4,6 +4,7 @@ default ch2_journey_bleeding = False
 default ch2_journey_bandaged = False
 default ch2_journey_done = False
 default ch2_journey_arrived = False
+default ch2_journey_care_completed = False
 
 init python:
     def journey_resolve(choice):
@@ -158,4 +159,21 @@ label ch2_journey_arrival:
     else:
         "到了城门前，雷恩让卫兵收好兵器，重新排齐队伍。你接过会议文书，等城里的卫兵引路。"
     $ ch2_journey_arrived = True
+    return
+
+
+label ch2_journey_settle_care:
+    if not ch2_journey_arrived or ch2_journey_care_completed:
+        return
+    $ hide_all_chars()
+    if ch2_journey_bleeding:
+        "出门前，随从请来的医师已经替你清理过伤口，重新包扎。血止住了，他却不肯让你就这么起身，直到看过你活动时的反应，才收拾东西离开。"
+        if injury_head or injury_body or injury_limb:
+            "伤处仍痛。你记下他的叮嘱，接下来的路慢慢走，不再催护卫赶上人群。"
+        $ ch2_journey_bleeding = False
+        $ combat_player_bleed_turns = 0
+        $ combat_player_bleed_dmg = 0
+    elif ch2_journey_bandaged:
+        "出门前，你查看过包扎的伤处。绷带还牢靠，不必拆掉重缠；行囊里用剩的伤药也已放回原处。"
+    $ ch2_journey_care_completed = True
     return

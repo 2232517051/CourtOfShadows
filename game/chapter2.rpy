@@ -1243,6 +1243,8 @@ label ch2_road_approach:
 
     "你换了一身整洁但不过分华丽的衣服，带着艾琳娜走进了哈伦堡的街道。"
 
+    call ch2_journey_settle_care from _call_ch2_journey_settle_care
+
     "走过集市的时候，你注意到一个摆着古董和书籍的摊位前，站着一位衣着考究的中年男人。"
 
     "他正专注地翻看一本泛黄的古籍，身边站着两个随从。"
