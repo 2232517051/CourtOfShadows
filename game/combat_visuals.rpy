@@ -168,6 +168,9 @@ screen battle_visual_screen():
                 text "防御中" size 13 color "#b0c6cd"
     text "第 [combat_turn] 回合" xcenter 640 ypos 54 size 20 color "#efdbb3" outlines [(1, "#100b06", 0, 1)]
 
+    if battle_feedback_event:
+        use battle_action_feedback(battle_feedback_event)
+
     if combat_player_bleed_turns or combat_defend_active or combat_dodge_bonus:
         text ("流血 %d   %s   %s" % (combat_player_bleed_turns, "防御中" if combat_defend_active else "", "闪避姿态" if combat_dodge_bonus else "")) xpos 242 ypos 456 size 16 color "#f0d7be" outlines [(2, "#111111", 0, 0)]
     if combat_show_damage:

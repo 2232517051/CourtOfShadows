@@ -465,6 +465,7 @@ init python:
         store.combat_player_armor_break = stats["armor_break"]
         store.combat_player_first_strike = stats["first_strike"]
         store.combat_visual_motion = ""
+        store.battle_feedback_event = None
         store.combat_opening_attack = False
         store.combat_buff_damage = 0
         store.combat_buff_turns = 0
@@ -683,6 +684,7 @@ init python:
 
         if not hit:
             battle_play_sound("miss")
+            battle_present_action(atk_name, part_name + " · 未命中")
             add_combat_log("你对%s使用%s —— 未命中！(%d%%)" % (part_name, atk_name, hit_chance))
             store.combat_enemy_dodge_bonus = 0
             store.combat_combo_count = 0  ## 连击中断
@@ -749,6 +751,8 @@ init python:
         store.combat_show_damage = True
         store.combat_damage_text = str(final_dmg)
         store.combat_damage_pos = "enemy"
+
+        battle_present_action(atk_name, "%s · %d伤害%s" % (part_name, final_dmg, " · 暴击" if is_crit else (" · 护甲减免" if armor_blocked else "")))
 
         ## 日志
         crit_text = "【暴击！】" if is_crit else ""
@@ -1863,7 +1867,7 @@ screen combat_items_panel():
 ## 7. 胜利界面
 ################################################################################
 
-screen combat_victory():
+screen combat_victory_classic():
     tag combat_result
     zorder 310
     modal True
@@ -1976,7 +1980,7 @@ screen combat_victory():
 ## 8. 失败界面
 ################################################################################
 
-screen combat_defeat():
+screen combat_defeat_classic():
     tag combat_result
     zorder 310
     modal True
@@ -2045,7 +2049,7 @@ screen combat_defeat():
 ## 9. 撤退结果界面
 ################################################################################
 
-screen combat_retreat():
+screen combat_retreat_classic():
     tag combat_result
     zorder 310
     modal True
@@ -2108,12 +2112,14 @@ init python:
     def player_defend_and_next():
         """玩家防御后切换到敌人回合"""
         player_defend()
+        battle_present_action("防御", "防御中", icon=2)
         store.combat_phase = "enemy"
         renpy.end_interaction("action")
 
     def dodge_stance_and_next():
         """玩家闪避姿态后切换到敌人回合"""
         player_dodge_stance()
+        battle_present_action("闪避", "闪避姿态", icon=3)
         store.combat_phase = "enemy"
         renpy.end_interaction("action")
 
