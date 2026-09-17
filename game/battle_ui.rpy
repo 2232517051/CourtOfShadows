@@ -69,7 +69,7 @@ screen battle_items_picker():
     add Solid("#090806b8")
     frame:
         align (0.5, 0.5)
-        xsize 600
+        xsize 760
         padding (36, 30)
         background battle_ui_panel()
         vbox:
@@ -79,20 +79,30 @@ screen battle_items_picker():
             if not _items:
                 text "没有可用的物品" size 18 color "#bba98b"
             viewport:
-                ymaximum 380
+                ymaximum 420
                 mousewheel True
                 draggable True
                 scrollbars "vertical"
                 vbox:
                     spacing 8
                     for _id, _name, _desc, _type, _value in _items:
+                        $ _reason = combat_item_reason(_id)
                         button:
                             style "battle_ui_button"
                             xfill True
+                            sensitive _reason is None
                             action [Hide("battle_items_picker"), Function(use_item_and_next, item_id=_id)]
-                            vbox:
-                                text (_name + " ×%d" % get_item_qty(_id)) size 21 color "#e7d4ad"
-                                text _desc size 15 color "#bba98b"
+                            hbox:
+                                spacing 18
+                                fixed:
+                                    xysize (88, 88)
+                                    add battle_supply_icon(_id) align (0.5, 0.5)
+                                vbox:
+                                    yalign 0.5
+                                    spacing 7
+                                    text (_name + " ×%d" % get_item_qty(_id)) size 21 color ("#e2dccf" if not _reason else "#899396")
+                                    text _desc size 14 color "#a7afb0" xmaximum 525
+                                    text battle_supply_effect(_id) size 15 color ("#c8b58d" if not _reason else "#899396") xmaximum 525
             textbutton "返回" style "battle_ui_button" xfill True action Hide("battle_items_picker")
 
 screen battle_ui_equipment(item, weapon, armor):

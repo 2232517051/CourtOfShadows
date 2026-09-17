@@ -1,0 +1,13 @@
+{
+  "file": "game/images/battle/supplies-v1.png",
+  "provider": "Codex built-in subscription image_gen",
+  "model": "not exposed; not verified as GPT Image 2.5",
+  "source": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-64ec939a-6593-48cc-9241-5cd4edeb31d4.png",
+  "prompt": "Production sprite atlas for a restrained realistic painted medieval RPG, ONE square image, exact evenly spaced 3 columns by 2 rows, six item icons with generous transparent margins per cell, all objects fully contained. Real transparent background, NO frames, no lettering, no numbers, no shadows outside cells. Row1 left: squat corked glass bottle dark red healing tonic. Row1 middle: slender corked bottle amber stamina tonic. Row1 right: neatly rolled off-white linen bandage with loose end. Row2 left: small open earthenware pot of dark red war paint and short wooden applicator. Row2 middle: round dark ceramic smoke bomb with short unlit rope fuse, medieval handmade, no explosion. Row2 right: ornate small dark green glass strong medicine flask with a silver neck band, distinct from healing bottle. Fine hand-painted materials, subdued colors, clear readable silhouette at 80 pixels, realistic medieval objects, soft upper-left lighting, match premium historical narrative RPG with charcoal blue UI. Each cell exactly one coherent item, uniform visual size. Six equal square cells aligned precisely. No extra objects beyond listed.",
+  "sha256": "6b0ff409725153a3c0d3835debb48a79e2f3ce53c46b039c087ab25056aa06ca",
+  "size": [
+    1254,
+    1254
+  ],
+  "mode": "RGBA"
+}
