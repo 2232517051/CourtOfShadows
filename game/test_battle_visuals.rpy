@@ -79,7 +79,7 @@ testsuite test_battle_visuals:
         click "战斗演练"
         pause until screen "battle_demo_loadout" timeout 10.0
 
-    testcase registered_layer_matrix:
+    testcase complete_loadout_matrix:
         run Start("battle_visual_demo") until screen "battle_demo_loadout" timeout 10.0
         click "卸下护甲"
         click "卸下武器"
@@ -111,7 +111,7 @@ testsuite test_battle_visuals:
         click "猎矛"
         pause 0.3
         $ test_estate_capture("registered-chain-spear")
-        $ test_registered_layer_contract()
+        $ test_complete_loadout_assets()
 
     testcase equipment_combinations:
         run Start("battle_visual_demo") until screen "battle_demo_loadout" timeout 10.0
@@ -136,20 +136,15 @@ testsuite test_battle_visuals:
         $ test_estate_capture("equipment-round-trips")
 
 init python:
-    def test_registered_layer_contract():
+    def test_complete_loadout_assets():
+        paths = set()
         for armor in BATTLE_ARMORS:
             for weapon in BATTLE_WEAPONS:
-                layers = battle_actor_layers(weapon, armor)
-                assert layers.count("hand_left.png") == 1
-                assert layers.count("hand_right.png") == 1
-                for layer in layers:
-                    path = BATTLE_LAYER_ROOT + layer
-                    assert renpy.loadable(path), path
-                    assert renpy.image_size(path) == (1254, 1254), path
-                if weapon:
-                    assert layers.index("hand_right.png") > layers.index(BATTLE_WEAPONS[weapon])
-                if weapon == "hunting_spear":
-                    assert layers.index("hand_left.png") > layers.index("spear.png")
+                path = battle_loadout_path(weapon, armor)
+                assert renpy.loadable(path), path
+                assert renpy.image_size(path) == (1254, 1254), path
+                paths.add(path)
+        assert len(paths) == 9
 
     def test_equipment_round_trips():
         items = ("iron_sword", "hunting_spear", "leather_armor", "chainmail")

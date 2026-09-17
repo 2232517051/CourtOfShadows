@@ -1,11 +1,11 @@
-## Registered paperdoll: all assets share a 1254 canvas and the same origin.
+## Authored complete loadouts: hands, sleeves and weapon form one coherent pose.
 default combat_visual_motion = ""
 default combat_visual_demo_mode = False
 
 init python:
-    BATTLE_LAYER_ROOT = "images/battle/paperdoll/"
-    BATTLE_WEAPONS = {None: None, "iron_sword": "sword.png", "hunting_spear": "spear.png"}
-    BATTLE_ARMORS = {None: None, "gambeson": None, "leather_armor": "leather.png", "chainmail": "chain.png"}
+    BATTLE_LOADOUT_ROOT = "images/battle/loadouts_v3/"
+    BATTLE_WEAPONS = {None: "unarmed", "iron_sword": "sword", "hunting_spear": "spear"}
+    BATTLE_ARMORS = {None: "cloth", "gambeson": "cloth", "leather_armor": "leather", "chainmail": "chain"}
 
     def battle_visual_supported():
         # Do not misrepresent unmade equipment or named opponents with a generic sprite.
@@ -14,31 +14,13 @@ init python:
                 and store.equipped_armor in BATTLE_ARMORS
                 and not getattr(store, "player_scarred", False))
 
-    def battle_actor_layers(weapon, armor):
-        # The body has no hands; weapons contain no limbs. Each hand is emitted
-        # exactly once. An empty fist and a gripping fist share the current
-        # authored pose, but occupy different positions in the layer stack.
-        layers = ["body.png"]
-        armor_layer = BATTLE_ARMORS[armor]
-        weapon_layer = BATTLE_WEAPONS[weapon]
-        if armor_layer:
-            layers.append(armor_layer)
-        if weapon == "iron_sword":
-            layers.append("hand_left.png")
-        if weapon_layer:
-            layers.append(weapon_layer)
-        if weapon != "iron_sword":
-            layers.append("hand_left.png")
-        layers.append("hand_right.png")
-        return tuple(layers)
+    def battle_loadout_path(weapon, armor):
+        # Unsupported equipment must not silently borrow an unrelated look.
+        return BATTLE_LOADOUT_ROOT + "%s-%s.png" % (BATTLE_ARMORS[armor], BATTLE_WEAPONS[weapon])
 
     def battle_actor_image():
-        parts = []
-        for layer in battle_actor_layers(store.equipped_weapon, store.equipped_armor):
-            parts.extend([(0, 0), BATTLE_LAYER_ROOT + layer])
-        # Only the finished character is scaled by battle_actor. Never stretch
-        # an individual armor or hand to compensate for unregistered artwork.
-        return Composite((1254, 1254), *parts)
+        # Select the finished pose atomically. No detached hand/armor patches.
+        return battle_loadout_path(store.equipped_weapon, store.equipped_armor)
 
     def battle_demo_equip(item):
         equip_item(item)
@@ -145,7 +127,7 @@ screen battle_visual_screen():
     add "images/battle/road.png" xysize (1280, 720)
     add Solid("#11151b45")
     fixed:
-        pos (108, 76)
+        pos (190, 76)
         xysize (520, 520)
         use battle_actor(dimension=450)
     fixed:

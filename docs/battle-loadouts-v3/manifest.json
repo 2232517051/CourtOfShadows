@@ -1,0 +1,183 @@
+{
+  "assets": [
+    {
+      "file": "game/images/battle/loadouts_v3/chain-spear.png",
+      "sha256": "7180d61a3cf0c643bede5650e358847076a150a01dfc032cd1edabafcb9bc21d",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "opaque_bounds": [
+        8,
+        46,
+        1245,
+        1205
+      ],
+      "provider": "Codex built-in image_gen subscription tool",
+      "model_id": "not verified as GPT Image 2.5",
+      "prompt_summary": "Use case: identity-preserve. Create a production-ready ORIGINAL medieval game full-body combat sprite of the young brown-haired man in the reference portrait. Preserve recognizable face and hairstyle, translate costume into practical battle gear. Single complete character, not a sheet. Square 1536x1536 canvas, genuinely transparent alpha background, no checkerboard painted into image, no lettering. Grounded hand-painted 2.5D strategy RPG aesthetic, clear simplified forms, restrained earth palette, cohesive soft upper-left light, not a photographic cutout. Full body, head at y=140 boots at y=1410, entire figure and weapon inside 100px margins. Facing screen RIGHT in three-quarter view, alert, weight balanced with bent knees and feet apart. He wears a fitted knee-length steel chainmail hauberk over muted dark blue quilted undergarment, leather belt, brown trousers and plain leather boots. No plate armor, cape, helmet, shield, scabbard or extra weapon. He holds a single long wooden hunting spear in TWO HANDS in a physically convincing low guard, shaft runs straight from lower screen-left to upper screen-right, left/front hand nearer the spearhead, right/rear hand near right hip. Both thumbs and fingers visibly wrap around the SAME cylindrical shaft, sensible wrists elbows and shoulders, no fused fingers, no extra hands. Spear point aimed toward opponent offscreen right at chest height. Draw body, forearms, chainmail sleeves, hands and spear together as a coherent complete illustration. Do not use portrait's decorative red court clothing. Clean readable silhouette at 400 pixels tall. No floor or background, subtle contact shadow only.",
+      "status": "complete loadout retry; demo only; no user visual acceptance"
+    },
+    {
+      "file": "game/images/battle/loadouts_v3/leather-spear.png",
+      "sha256": "b62848f8ce4d57b9262deb42c6dec8e1846b5bc0e1377f1f0c494840f5f9b176",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "opaque_bounds": [
+        7,
+        45,
+        1244,
+        1208
+      ],
+      "provider": "Codex built-in image_gen subscription tool",
+      "model_id": "not verified as GPT Image 2.5",
+      "prompt_summary": "Edit this original game sprite. Change ONLY its chainmail hauberk into a fitted brown leather sleeveless battle jerkin, with plain leather seams and modest buckles over the SAME dark blue quilted sleeves and undergarment. Remove all chainmail texture. Keep the exact face, hairstyle, spear, BOTH hands and grip positions, stance, boot positions, trousers, lighting, canvas dimensions and character scale. Full-body same original character, both hands correctly wrapped around the same spear. Genuine transparent background. No added props, text, borders or shadows beyond existing contact shadow. Preserve the full canvas framing without cropping or enlarging. This is a leather armor variant for the SAME game character.",
+      "status": "complete loadout retry; demo only; no user visual acceptance"
+    },
+    {
+      "file": "game/images/battle/loadouts_v3/cloth-spear.png",
+      "sha256": "c52a797bcee54e70044c1568fc8476e84f5a3370ad532e3ff64b619b8e925de6",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "opaque_bounds": [
+        8,
+        46,
+        1244,
+        1207
+      ],
+      "provider": "Codex built-in image_gen subscription tool",
+      "model_id": "not verified as GPT Image 2.5",
+      "prompt_summary": "Edit this original full-body game sprite to its plain cloth equipment variant. Remove ONLY all chainmail; replace the hauberk with a plain fitted dark navy blue padded cloth tunic with quilted sleeves, same hem length and belt, no metal or leather torso armor. Keep identical face, hairstyle, stance, body proportions, pants, boots and their exact pixel positions, spear and both hands. The fingers and thumbs must still correctly wrap around the same spear shaft. Preserve entire square framing and character scale; do not crop or zoom. Genuine transparent alpha background. Same restrained painted 2.5D medieval RPG style and soft upper-left lighting. No text, new props or scenery.",
+      "status": "complete loadout retry; demo only; no user visual acceptance"
+    },
+    {
+      "file": "game/images/battle/loadouts_v3/chain-sword.png",
+      "sha256": "362a4e44359de1aaa6cebbb728e4e0a475ff7468c2bcd282a30100d5f3d7d3b3",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "opaque_bounds": [
+        100,
+        44,
+        1009,
+        1208
+      ],
+      "provider": "Codex built-in image_gen subscription tool",
+      "model_id": "not verified as GPT Image 2.5",
+      "prompt_summary": "Edit this complete original game sprite into its ONE-HANDED SWORD combat stance. Remove the entire spear completely. Same character, exact face, hair, chainmail, belt, lower body, boots, leg positions, same square canvas, exact scale and feet coordinates. Change arms naturally: anatomical right hand (on screen LEFT) grips a simple medieval one-handed steel arming sword just above its pommel, crossguard visibly above knuckles, wrist neutral. Right elbow bends so the sword is held at waist/chest level, blade rising diagonally toward upper RIGHT, entirely inside canvas. Anatomical left hand (on screen RIGHT) is EMPTY and slightly open, kept near chest in a natural guarded position, never gripping blade. Hands forearms sleeves and weapon drawn as one coherent pose, fingers wrap leather hilt correctly, no spear remains. Same restrained hand-painted 2.5D game style, light and coloring. Genuine transparent alpha background, full body, no text, no zoom/crop, no extra props.",
+      "status": "complete loadout retry; demo only; no user visual acceptance"
+    },
+    {
+      "file": "game/images/battle/loadouts_v3/chain-unarmed.png",
+      "sha256": "43227e517010e6ce3e0d0763b3bde2fed3d7da5e462a6982d329a4879609c9f6",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "opaque_bounds": [
+        102,
+        44,
+        980,
+        1208
+      ],
+      "provider": "Codex built-in image_gen subscription tool",
+      "model_id": "not verified as GPT Image 2.5",
+      "prompt_summary": "Edit this game sprite to its UNARMED combat variant. Remove spear completely. Same young male face, hairstyle, proportions, chainmail, belt, trousers, boots, head and feet positions, camera and exact square framing. BOTH hands EMPTY in a credible unarmed guard: arms bent, loosely closed fists raised between waist and chest, elbows relaxed; no hands frozen in spear-gripping pose, no phantom handle, fingers and thumbs anatomically natural. Draw entire arm and sleeve transitions coherently. Keep identical full-body scale and lower-body stance. Genuine transparent background. Same hand-painted 2.5D medieval game style and upper-left light. No text, props, scenery, shields or weapons. Do not zoom or crop.",
+      "status": "complete loadout retry; demo only; no user visual acceptance"
+    },
+    {
+      "file": "game/images/battle/loadouts_v3/leather-sword.png",
+      "sha256": "bba57bfa7152f3dbec54adfc53e55231d7036669c8de9b1e2e5d3bde14f4236c",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "opaque_bounds": [
+        100,
+        43,
+        1011,
+        1209
+      ],
+      "provider": "Codex built-in image_gen subscription tool",
+      "model_id": "not verified as GPT Image 2.5",
+      "prompt_summary": "Edit ONLY the chainmail armor in this full-body sword game sprite to the exact leather armor design from second reference: sleeveless fitted brown leather jerkin, four small front buckles, navy quilted sleeves, brown waist belt, same hem. First image is the EDIT TARGET, second is armor DESIGN reference only. Preserve first image's exact sword pose, sword, grip, empty left hand, face, hair, pants, boots, proportions, lighting, entire square framing and pixel positions. No metal chain texture remains on clothing. Genuine transparent alpha background. No zoom, crop, text or added props.",
+      "status": "complete loadout retry; demo only; no user visual acceptance"
+    },
+    {
+      "file": "game/images/battle/loadouts_v3/cloth-sword.png",
+      "sha256": "eb549b3f8d1525ec9ff58c9268424c46481d87b6c21dd8a054f56ce45dacfa0e",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "opaque_bounds": [
+        99,
+        44,
+        1011,
+        1209
+      ],
+      "provider": "Codex built-in image_gen subscription tool",
+      "model_id": "not verified as GPT Image 2.5",
+      "prompt_summary": "Edit ONLY chainmail in first image into the plain navy blue padded cloth tunic from second image. First image is full-body sword character EDIT TARGET. Second is clothing DESIGN reference only. Remove every chainmail surface and use the same blue cloth torso and quilted sleeves, same brown waist belt, no torso armor. Keep EXACT sword pose, sword, right hand grip and empty left hand, face, hair, body proportions, boot positions, scale and full square framing of first image. Same upper-left light and painted 2.5D game style. Genuine transparent alpha, no background, no text, do not crop or zoom.",
+      "status": "complete loadout retry; demo only; no user visual acceptance"
+    },
+    {
+      "file": "game/images/battle/loadouts_v3/leather-unarmed.png",
+      "sha256": "96bc36e4d327c4f1cb8e5d4f3f910a79f417a6ccbb36192ac2094da3fd63f3d6",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "opaque_bounds": [
+        101,
+        43,
+        982,
+        1209
+      ],
+      "provider": "Codex built-in image_gen subscription tool",
+      "model_id": "not verified as GPT Image 2.5",
+      "prompt_summary": "Edit ONLY the chainmail in first image into the sleeveless brown leather jerkin from second image: fitted leather panels, front buckles, same waist belt over navy quilted sleeves and skirt. First is the UNARMED game sprite edit target; second is armor DESIGN reference only. Keep first image's BOTH EMPTY fists, exact guard pose, face, hair, proportions, legs, boot coordinates, scale and canvas. No chainmail texture remains. Do NOT copy the spear from second image; no weapons at all. Genuine transparent alpha background, same painted 2.5D RPG style and lighting. No crop, zoom, text or added scenery.",
+      "status": "complete loadout retry; demo only; no user visual acceptance"
+    },
+    {
+      "file": "game/images/battle/loadouts_v3/cloth-unarmed.png",
+      "sha256": "db306d7b6d55405f7b9d08709dde25485ba7aa11c4f36a6a063fdaa849fae85d",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "opaque_bounds": [
+        101,
+        41,
+        982,
+        1210
+      ],
+      "provider": "Codex built-in image_gen subscription tool",
+      "model_id": "not verified as GPT Image 2.5",
+      "prompt_summary": "Edit ONLY chainmail in first image into plain navy blue padded cloth tunic from second image, same brown waist belt, navy quilted sleeves and skirt, no torso armor. First image is the UNARMED full-body game sprite EDIT TARGET. Second is clothing DESIGN reference only; do NOT copy its spear. Preserve exact empty fists and unarmed guard pose, face, hair, body, trousers, boots, scale, pixel positions and full square framing of first image. Remove every chainmail texture. Genuine transparent alpha background. Same painted 2.5D RPG style and upper-left lighting. No weapons, text, crop, zoom or scenery.",
+      "status": "complete loadout retry; demo only; no user visual acceptance"
+    }
+  ],
+  "runtime": "RenPy 8.5.2",
+  "tests": {
+    "desktop": "6/6 passed",
+    "small": "6/6 passed; not mobile hardware"
+  },
+  "lint": "Only unreachable test-suite statements; --error-code returns 1",
+  "scans": "missing portraits 0; narration overlap 0; canon deviations 0",
+  "visual_limits": "Generated variants have small shape/detail drift. Enemy/background/UI still prototypes. No attack cut-ins added."
+}
