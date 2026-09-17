@@ -2371,9 +2371,7 @@ label ch5_final_choice:
             player "战场上的剑只能杀一个人。但一杯酒——可以让一整个家族在三个月内消失。"
             player "我母亲六岁就教会了我这个道理。"
             $ hide_all_chars()
-            "你慢慢站起来，走到书房深处的那个旧木柜前。"
-            "柜子最底层的暗格里，放着一个紫色的小瓶——你继任以来悄悄收集的「暮色之露」。"
-            "够用了。"
+            call borgia_prepare_poison from _call_borgia_prepare_poison
             call ending_decision_pause from _call_decision_pause_borgia
             jump ending_borgia
 
@@ -5868,6 +5866,9 @@ label truth_humble_epilogue:
 
 label ending_borgia:
 
+    # Old saves may enter this label without replaying the finale menu.
+    if borgia_poison_source is None:
+        call borgia_prepare_poison from _call_borgia_legacy_poison
     $ play_music("audio/music/conspiracy.ogg", fadein=2.0)
 
     scene black with fade
@@ -5915,6 +5916,7 @@ label ending_borgia:
     $ hide_all_chars()
     "你举起酒杯， 跟她碰了一下。两杯酒看起来一模一样。"
 
+    $ use_borgia_reserved_poison()
     "你母亲教过你——把毒下在自己的杯子里， 别人就永远不会怀疑。然后在敬酒的瞬间， 用袖口盖住交换。"
 
     "这是六岁那年她讲给你的故事里没说出口的最后一句。"
