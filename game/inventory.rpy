@@ -778,6 +778,13 @@ screen inventory_screen():
                         yalign 0.5
                         spacing 16
 
+                        if story_delivery_pending:
+                            textbutton ("待领物品 %d" % len(story_delivery_pending)):
+                                text_size 15
+                                text_color "#d4c198"
+                                sensitive not combat_active
+                                action Function(open_story_delivery)
+
                         ## 金币显示
                         hbox:
                             spacing 4

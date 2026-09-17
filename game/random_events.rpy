@@ -1959,7 +1959,7 @@ init python:
             return give, "还需腾出 %d 格" % shortage, False
         return give, "空间已足够，可以交接", True
 
-screen event_item_delivery_problem(effects, source):
+screen event_item_delivery_problem(effects, source, pending_source=None):
     modal True
     zorder 140
     $ _incoming, _reason, _ready = event_delivery_status(effects)
@@ -1997,7 +1997,7 @@ screen event_item_delivery_problem(effects, source):
         text ("%d / %d" % (get_inventory_count(), get_max_inventory_slots())) pos (662, 156) size 38 color "#e2dccf"
         bar value StaticValue(get_inventory_count(), max(get_inventory_count(), get_max_inventory_slots(), 1)) pos (662, 220) xysize (327, 5) left_bar Solid("#b59c70") right_bar Solid("#26343c")
         text _reason pos (662, 250) size 24 color "#d0ba91" xmaximum 327
-        text "资源尚未扣除。\n整理好行囊后，一次完成交接。" pos (662, 310) size 18 color "#aab6b8"
-        textbutton "整理行囊" style "battle_preview_primary" pos (662, 418) xysize (327, 48) action Show("inventory_screen")
-        textbutton "重新交接" style "battle_preview_secondary" pos (662, 535) xysize (327, 44) action Return("retry")
-        textbutton "取消交接" style "battle_preview_secondary" pos (44, 535) xysize (150, 44) action Return("cancel")
+        text ("物品已留存，不会丢失。\n腾出空间后，可整份放入行囊。" if pending_source else "资源尚未扣除。\n整理好行囊后，一次完成交接。") pos (662, 310) size 18 color "#aab6b8"
+        textbutton "整理行囊" style "battle_preview_primary" pos (662, 418) xysize (327, 48) action ([Hide("event_item_delivery_problem"), Show("inventory_screen")] if pending_source else Show("inventory_screen"))
+        textbutton "重新交接" style "battle_preview_secondary" pos (662, 535) xysize (327, 44) action (Function(claim_story_delivery_ui, pending_source) if pending_source else Return("retry"))
+        textbutton ("暂不领取" if pending_source else "取消交接") style "battle_preview_secondary" pos (44, 535) xysize (150, 44) action (Hide("event_item_delivery_problem") if pending_source else Return("cancel"))

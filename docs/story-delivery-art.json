@@ -1,0 +1,30 @@
+{
+  "tool": "subscription built-in image_gen",
+  "exact_model_verified": false,
+  "assets": [
+    {
+      "id": "knight_sword",
+      "prompt": "Create exactly ONE finished square inventory illustration for a grounded medieval political RPG. Realistic hand-painted still life, fine materials, muted antique palette, clean strong silhouette readable at 64px. Entire object centered filling 80% with safe margins. Genuine transparent background with alpha. No scenery, no ground plane, no text, no frame, no person or hands, no glowing magic, no watermark. Subject: A refined medieval straight steel longsword angled diagonally tip upper left, dark blue leather grip, simple restrained silver crossguard, a small gold eagle engraving near base of blade, functional weapon not ornament.",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-7644893f-7d2c-4029-ba92-a846bd475523.png",
+      "target": "game/images/items/knight_sword.png"
+    },
+    {
+      "id": "chainmail",
+      "prompt": "Create exactly ONE finished square inventory illustration for a grounded medieval political RPG. Realistic hand-painted still life, fine materials, muted antique palette, clean strong silhouette readable at 64px. Entire object centered filling 80% with safe margins. Genuine transparent background with alpha. No scenery, no ground plane, no text, no frame, no person or hands, no glowing magic, no watermark. Subject: A steel medieval chainmail hauberk with short sleeves and lower hem, convincing dense interlocking rings, empty no mannequin, front three-quarter view, readable folded sleeves and open collar.",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-526cc9a7-49f1-42db-8c6e-7e1d8e1079e9.png",
+      "target": "game/images/items/chainmail.png"
+    },
+    {
+      "id": "iron_ore",
+      "prompt": "Create ONE square finished inventory illustration for a grounded medieval RPG: three small irregular lumps of iron ore, rough dark charcoal and rusty hematite rock with subtle metallic patches. Not refined ingots, not gems, no tools. Realistic hand painted material texture, strong silhouette readable at 64px, warm soft upper-left light, fully contained centered cluster occupying 78% of canvas. Genuine transparent background with alpha; no floor or background, no letters, no border, no glow.",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-eafdb251-be59-40de-ab04-f3c09334b1e3.png",
+      "target": "game/images/items/iron_ore.png"
+    },
+    {
+      "id": "twilight_dew",
+      "prompt": "Create ONE square finished inventory illustration for a grounded medieval historical RPG: a small sealed apothecary glass vial containing opaque near-black purple poison, squat narrow bottle, worn brown cork covered in plain dark wax seal, thin hemp cord around neck with a tiny blank parchment tag, no writing or symbols. Distinct from a round red healing potion. Realistic hand painted material detail, muted medieval palette, strong silhouette readable at 64px, soft warm upper left light and faint cool rim, entire bottle centered within generous safe margins occupying 78 percent height. Genuine transparent background with alpha. No floor, no scene, no hand, no text, no frame, no magic glow, no skull.",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-40ebb12b-db3c-4e71-95c5-f687b8af31e7.png",
+      "target": "game/images/items/twilight_dew.png"
+    }
+  ]
+}

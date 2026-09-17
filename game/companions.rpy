@@ -159,19 +159,26 @@ init python:
 
     def dismiss_companion(comp_id):
         """解散同伴"""
+        if getattr(store, "combat_active", False):
+            return False
         if comp_id in store.recruited_companions:
+            equip = store.companion_equipment.get(comp_id, {})
+            returned = {}
+            for slot in ("weapon", "armor"):
+                item = equip.get(slot)
+                if item:
+                    returned[item] = returned.get(item, 0) + 1
+            if returned:
+                source = "companion_return_%d" % store.companion_return_serial
+                result = deliver_story_items(source, companion_data[comp_id]["name"] + "归还的装备", returned)
+                if result not in ("received", "pending"):
+                    return False
+                store.companion_return_serial += 1
             store.recruited_companions.discard(comp_id)
-            ## 从激活槽移除
             for idx in range(len(store.active_companions)):
                 if store.active_companions[idx] == comp_id:
                     store.active_companions[idx] = None
-            ## 卸下装备归还背包
             if comp_id in store.companion_equipment:
-                equip = store.companion_equipment[comp_id]
-                if equip.get("weapon"):
-                    add_item(equip["weapon"], 1)
-                if equip.get("armor"):
-                    add_item(equip["armor"], 1)
                 del store.companion_equipment[comp_id]
             name = companion_data[comp_id]["name"]
             renpy.show_screen("companion_toast", comp_name=name, is_recruit=False)

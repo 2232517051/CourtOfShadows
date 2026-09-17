@@ -1543,9 +1543,13 @@ label ch3_deep_cure_poison:
     $ change_stat("intrigue", 8)
     $ change_rel("rel_elena", -3)
     $ grant_medical_item("elena_cure", "shadowleaf_antidote")
-    $ add_item("twilight_dew", 1)
+    $ _poison_delivery = deliver_story_items("elena_twilight_dew", "艾琳娜配制的暮色之露", {"twilight_dew": 1})
+    if _poison_delivery == "pending":
+        "你的行囊已经装满。艾琳娜把毒药封好，注明瓶签，单独收进药箱，等你腾出位置再交给你。"
+    else:
+        "你收下毒药，照着瓶签把它与解毒剂分开放好。"
 
-    "（你同时拥有了解药和毒药。力量在手——但艾琳娜对你的信任出现了裂痕。）"
+    "艾琳娜收拾好药桌，没有再提你的保证。"
 
     jump ch3_deep_cure_end
 

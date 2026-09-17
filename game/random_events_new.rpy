@@ -562,7 +562,11 @@ label re_smuggler_buy:
     $ change_stat("wealth", 10)
     $ change_stat("power", 3)
     $ change_stat("reputation", -5)
-    $ add_item("iron_ore", 3)
+    $ _smuggler_delivery = deliver_story_items("smuggler_ore", "仓库分出的铁矿石", {"iron_ore": 3})
+    if _smuggler_delivery == "pending":
+        "仓库还分出了三份铁矿石。你的行囊装不下，便让侍从另行收好，等腾出位置再领。"
+    else:
+        "仓库分出的三份铁矿石装进了你的行囊，可以交给铁匠制作用品。"
     $ re_smuggler_met = True
     $ re_smuggler_outcome = "buy"
 
