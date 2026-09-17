@@ -181,10 +181,10 @@ init python:
                 assert renpy.loadable(path), path
                 assert renpy.image_size(path) == (1254, 1254), path
                 paths.add(path)
-        assert len(paths) == 9
+        assert len(paths) == 12
 
     def test_equipment_round_trips():
-        items = ("iron_sword", "hunting_spear", "leather_armor", "chainmail")
+        items = ("iron_sword", "hunting_spear", "knight_sword", "leather_armor", "chainmail")
         for repeat in range(30):
             for item in items:
                 assert equip_item(item)

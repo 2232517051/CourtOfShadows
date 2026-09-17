@@ -5,7 +5,7 @@ default combat_visual_scene = None
 
 init python:
     BATTLE_LOADOUT_ROOT = "images/battle/loadouts_v3/"
-    BATTLE_WEAPONS = {None: "unarmed", "iron_sword": "sword", "hunting_spear": "spear"}
+    BATTLE_WEAPONS = {None: "unarmed", "iron_sword": "sword", "hunting_spear": "spear", "knight_sword": "knight"}
     BATTLE_ARMORS = {None: "cloth", "gambeson": "cloth", "leather_armor": "leather", "chainmail": "chain"}
 
     def battle_visual_supported(enemy_id=None):
@@ -94,7 +94,7 @@ init python:
         store.player_scarred = False
         store.injury_head = store.injury_body = store.injury_limb = 0
         init_starting_inventory()
-        for item in ("hunting_spear", "chainmail", "smoke_bomb"):
+        for item in ("hunting_spear", "knight_sword", "chainmail", "smoke_bomb"):
             add_item(item)
         equip_item("iron_sword")
         equip_item("leather_armor")
@@ -259,11 +259,11 @@ screen battle_weapon_picker():
         text "持握预览" pos (44, 103) size 16 color "#9fa9ab"
         vbox:
             pos (662, 115)
-            spacing 12
-            for item_id in ("iron_sword", "hunting_spear"):
+            spacing 8
+            for item_id in ("iron_sword", "hunting_spear", "knight_sword"):
                 button:
                     style "battle_ui_button"
-                    xysize (327, 60)
+                    xysize (327, 50)
                     selected selected_weapon == item_id
                     action SetScreenVariable("selected_weapon", item_id)
                     hbox:
@@ -271,7 +271,7 @@ screen battle_weapon_picker():
                         spacing 20
                         text items_database[item_id]["name"] size 23 color "#e2dccf" xsize 125
                         text ("已装备" if item_id == equipped_weapon else ("可更换" if has_item(item_id) else "未持有")) size 16 color "#b6b9b6" yalign 0.5
-        text _weapon["desc"] pos (662, 287) xmaximum 327 size 18 color "#b3bcbd"
+        text _weapon["desc"] pos (662, 307) xmaximum 327 size 18 color "#b3bcbd"
         text ("武器伤害 +%d   命中 +%d" % (_weapon["stats"].get("damage", 0), _weapon["stats"].get("accuracy", 0))) pos (662, 365) size 18 color "#d0ba91"
         text ("正在使用这把武器" if _current else ("换上武器会消耗本回合" if _available else "行囊中没有这把武器")) pos (662, 426) xmaximum 327 size 18 color "#d0ba91"
         textbutton "换上武器":
@@ -307,8 +307,9 @@ screen battle_demo_loadout():
             hbox:
                 ypos 127
                 spacing 16
-                use battle_ui_equipment("iron_sword", "iron_sword", equipped_armor)
-                use battle_ui_equipment("hunting_spear", "hunting_spear", equipped_armor)
+                use battle_ui_equipment("iron_sword", "iron_sword", equipped_armor, compact=True)
+                use battle_ui_equipment("hunting_spear", "hunting_spear", equipped_armor, compact=True)
+                use battle_ui_equipment("knight_sword", "knight_sword", equipped_armor, compact=True)
             hbox:
                 ypos 233
                 spacing 16

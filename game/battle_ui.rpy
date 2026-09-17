@@ -63,20 +63,20 @@ screen battle_ui_meter(amount, maximum, tint, caption):
             bar value AnimatedValue(amount, max(1, maximum), 0.25) xysize (207, 8) left_bar Solid(tint) right_bar Solid("#181512")
         text ("%d/%d" % (amount, maximum)) size 13 color "#e2d3b5" xsize 75 text_align 1.0
 
-screen battle_ui_equipment(item, weapon, armor):
+screen battle_ui_equipment(item, weapon, armor, compact=False):
     $ _equipped = get_equipped(items_database[item]["type"]) == item
     button:
         style "battle_ui_button"
-        xysize (209, 96)
+        xysize (138 if compact else 209, 96)
         padding (8, 4)
         selected _equipped
         sensitive (has_item(item) or _equipped)
         action Function(battle_demo_equip, item)
         hbox:
-            add battle_loadout_path(weapon, armor) xysize (80, 80)
+            add battle_loadout_path(weapon, armor) xysize ((44, 80) if compact else (80, 80)) fit "contain"
             vbox:
                 yalign 0.5
                 spacing 7
-                text items_database[item]["name"] size 22 color "#ead5ad"
+                text items_database[item]["name"] size (18 if compact else 22) color "#ead5ad"
                 if _equipped:
                     text "已装备" size 14 color "#d9b56a"
