@@ -5,6 +5,7 @@ init python:
         "castle": ("出发前整备", "赴哈伦堡 · 行装", "出行补给"),
         "market": ("离开集市前", "集市 · 行装", "集市货摊"),
         "harrenburg_return": ("返程前整备", "哈伦堡 · 归途行装", "哈伦堡货摊"),
+        "forest_investigation": ("入林前整备", "失踪地点 · 行装", "城堡出行补给"),
     }
 
 screen item_preparation_screen(place="castle"):

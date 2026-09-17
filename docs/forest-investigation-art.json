@@ -1,0 +1,7 @@
+{
+  "tool": "subscription built-in imagegen",
+  "model": "not exposed",
+  "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-b14132de-82bc-4309-a54b-2c2ea3ad6164.png",
+  "destination": "game/images/battle/forest-fog-v1.png",
+  "prompt": "Create a premium illustrated historical medieval RPG side-view combat background, widescreen 16:9. No people, no animals, no interface, no text. A secluded Central European forest clearing in early winter, cold overcast daylight, low dense grey mist between bare oak and beech trunks. Wet brown fallen leaves, dark earth, scattered roots, a shallow narrow creek only in the far middle background. Critical combat composition: broad FLAT uninterrupted lateral strip of firmly walkable muddy ground spanning entire image from x=0 to x=100%, at y=62-78%; two full-body characters will stand facing each other at x=29% and x=72% with feet at y=67%. No foreground rocks, logs, water or bushes blocking those two positions. Background trees and fog provide depth but don't obscure foreground fighters. Eye-level lateral theatrical framing, not a top-down map or deep vanishing-point road. Realistic hand-painted painterly texture, restrained deep blue-grey and brown, clear natural lighting, detailed but quiet background. No fantasy magic or snowstorm, no buildings, no night lighting. Keep lower 20% darker and visually calm for combat interface overlay. Landscape image 1920x1080 or highest available 16:9."
+}

@@ -21,6 +21,7 @@ default crisis_courage_cost = 20     ## 迎接挑战消耗的勇气
 default crisis_courage_gain = 15     ## 退缩回复的勇气
 default crisis_allow_skip = True     ## 是否允许玩家退缩(False = 强制面对, 用于剧情上不能逃避的关键时刻)
 default crisis_result = ""           ## "success" / "fail" / "retreat"
+default crisis_failure_injury = True  ## False when a played encounter handles the physical consequences.
 default crisis_roll_value = 0        ## 骰子结果
 default crisis_injury_text = ""      ## 受伤描述
 default crisis_context_mods = []     ## 本次危机的语境修正 [(标签, 数值), ...], trigger_crisis 时生成
@@ -120,7 +121,7 @@ init python:
 
         return max(0, min(100, chance))
 
-    def trigger_crisis(crisis_type, difficulty, description, success_label, fail_label, courage_cost=20, courage_gain=15, allow_skip=True, context_mods=None):
+    def trigger_crisis(crisis_type, difficulty, description, success_label, fail_label, courage_cost=20, courage_gain=15, allow_skip=True, context_mods=None, failure_injury=True):
         """触发危机事件。allow_skip=False 强制玩家面对(隐藏退缩按钮), 用于剧情上不能逃避的关键时刻。
         context_mods: 额外语境修正 [(标签, 数值), ...], 叠加在自动修正之上,
         供调用点把「此时此地」的剧情状态写进判定(标签会逐条显示给玩家)。"""
@@ -133,6 +134,7 @@ init python:
         store.crisis_courage_cost = courage_cost
         store.crisis_courage_gain = courage_gain
         store.crisis_allow_skip = allow_skip
+        store.crisis_failure_injury = failure_injury
         store.crisis_context_mods = _auto_context_mods(crisis_type) + list(context_mods or [])
         store.crisis_success_chance = calculate_crisis_chance(crisis_type, difficulty)
         store.crisis_result = ""
@@ -178,8 +180,9 @@ init python:
             else:
                 ## 失败 — 受伤
                 store.crisis_result = "fail"
-                store.crisis_injuries += 1
-                _apply_injury(store.crisis_type)
+                if store.crisis_failure_injury:
+                    store.crisis_injuries += 1
+                    _apply_injury(store.crisis_type)
         else:
             ## 退缩
             store.crisis_result = "retreat"
@@ -584,13 +587,11 @@ label crisis_encounter:
         pause 2.5
         hide screen crisis_dice_result
 
-        ## 显示受伤界面
-        call screen injury_screen
-
-        ## 检查是否死亡
-        if is_dead():
-            call screen death_screen(cause=crisis_injury_text)
-            return
+        if crisis_failure_injury:
+            call screen injury_screen
+            if is_dead():
+                call screen death_screen(cause=crisis_injury_text)
+                return
 
         jump expression crisis_fail_label
 

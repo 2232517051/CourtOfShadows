@@ -269,10 +269,12 @@ label ch3_strange_signs:
             hide player_char_img with dissolve
 
             $ hide_all_chars()
+            "雷恩出去挑选随行的士兵。你趁备马的工夫检查兵器，把可能用到的伤药放在容易取出的地方。"
+            call item_preparation("forest_investigation") from _call_ch3_field_preparation
             $ trigger_crisis("intrigue", 4,
-                "你执意亲自前往森林边缘的失踪地点。雾深林密，任何蛛丝马迹都可能是陷阱——也都可能是暗百合留下的破绽。",
+                "你带人前往森林边缘的失踪地点。要在雾中辨认足迹，先得避开藏人的地方。调查失手会遭遇伏击，届时须设法从交锋中脱身。",
                 "ch3_dark_lily_field_win", "ch3_dark_lily_field_lose",
-                courage_cost=25)
+                courage_cost=25, failure_injury=False)
             call crisis_encounter from _call_crisis_ch3_field
 
             ## 退缩 fall-through
@@ -334,7 +336,7 @@ label ch3_dark_lily_field_win:
     jump ch3_after_field_choice
 
 label ch3_dark_lily_field_lose:
-    scene bg forest_path with dissolve
+    scene bg forest_investigation with dissolve
     $ unlock_gallery("bg_forest_path")
     $ set_mood("battle")
     $ set_weather("fog", "normal")
@@ -351,17 +353,13 @@ label ch3_dark_lily_field_lose:
 
     $ play_sound("audio/sfx/sword_draw.ogg")
 
-    "三个黑衣人从树上跃下。雷恩独自硬接，士兵们围上去厮杀。"
+    "三个黑衣人从树上跃下。雷恩带着士兵拦住其中两个，另一个绕过树干，朝你退去的方向逼来。"
 
     captain "走！这里我们顶住！"
 
     hide captain_img
     $ hide_all_chars()
-    "一个士兵把你拖回马背。回头一眼——黑衣人正撤进雾里，什么都没留下。"
-
-    "你来得太晚，什么也没看见。"
-
-    $ log_decision("第三章", "现场调查中伏，未获实证")
+    call ch3_field_escape from _call_ch3_field_escape
 
     jump ch3_after_field_choice
 
@@ -371,9 +369,9 @@ label ch3_after_field_choice:
     ## --- 村庄调查插曲 ---
 
     $ set_mood("mystery")
-    $ set_weather("fog", "normal")
-    scene bg forest_path with dissolve
-    $ unlock_gallery("bg_forest_path")
+    $ clear_weather()
+    scene bg castle_exterior with dissolve
+    $ unlock_gallery("bg_castle_exterior")
 
     "森林里的事还没完。"
 

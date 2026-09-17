@@ -2,6 +2,8 @@
 ## 图片定义 - 背景图 + 角色立绘（支持表情差分 & 日夜变体）
 ## ============================================================
 
+image bg forest_investigation = Transform("images/battle/forest-fog-v1.png", xysize=(1280, 720))
+
 init python:
     def safe_image(path, fallback=None):
         """如果图片存在则返回路径，否则返回 fallback"""

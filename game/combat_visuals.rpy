@@ -10,18 +10,20 @@ init python:
 
     def battle_visual_supported(enemy_id=None):
         # Do not misrepresent unmade equipment or named opponents with a generic sprite.
-        return ((enemy_id or store.combat_enemy_id) in ("bandit", "ambush_attacker")
+        return ((enemy_id or store.combat_enemy_id) in ("bandit", "ambush_attacker", "forest_attacker")
                 and store.equipped_weapon in BATTLE_WEAPONS
                 and store.equipped_armor in BATTLE_ARMORS)
 
     def battle_visual_enabled(enemy_id=None):
-        return (store.combat_visual_demo_mode or store.combat_visual_scene in ("road_bandits", "return_ambush")) and battle_visual_supported(enemy_id)
+        return (store.combat_visual_demo_mode or store.combat_visual_scene in ("road_bandits", "return_ambush", "forest_investigation")) and battle_visual_supported(enemy_id)
 
     def battle_background():
+        if store.combat_visual_scene == "forest_investigation":
+            return "images/battle/forest-fog-v1.png"
         return "images/battle/ambush-night-v1.png" if store.combat_visual_scene == "return_ambush" else "images/battle/preview-v2.png"
 
     def battle_enemy_image():
-        if store.combat_visual_scene == "return_ambush":
+        if store.combat_visual_scene in ("return_ambush", "forest_investigation"):
             return "images/battle/ambush-attacker-v1.png"
         return "images/battle/road-bandit-v1.png" if store.combat_visual_scene == "road_bandits" else "images/battle/bandit.png"
 
@@ -137,6 +139,8 @@ screen combat_screen():
 
 screen battle_visual_screen():
     add battle_background() xysize (1280, 720)
+    if combat_visual_scene == "forest_investigation":
+        add Crop((0, 500, 1280, 220), Transform("images/battle/preview-v2.png", xysize=(1280, 720))) pos (0, 500)
     fixed:
         pos (225, 120)
         xysize (400, 400)
