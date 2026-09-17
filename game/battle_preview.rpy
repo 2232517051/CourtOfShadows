@@ -31,9 +31,9 @@ screen battle_preview_stat(caption, value):
 screen battle_preview_v2(enemy_id):
     $ _enemy = ENEMY_DATABASE.get(enemy_id, {})
     $ _stats = calc_player_combat_stats()
-    add "images/battle/preview-v2.png" xysize (1280, 720)
+    add battle_background() xysize (1280, 720)
     text "战前准备" xcenter 640 ypos 35 size 35 color "#e9e2d5" outlines [(1, "#141b20", 0, 1)]
-    text ("路遇山贼" if combat_visual_scene == "road_bandits" else "战斗即将开始") xcenter 640 ypos 84 size 17 color "#b6b8b5" outlines [(1, "#141b20", 0, 1)]
+    text ("路遇山贼" if combat_visual_scene == "road_bandits" else ("归途夜袭" if combat_visual_scene == "return_ambush" else "战斗即将开始")) xcenter 640 ypos 84 size 17 color "#b6b8b5" outlines [(1, "#141b20", 0, 1)]
     fixed:
         pos (132, 121)
         xysize (378, 378)
@@ -46,7 +46,7 @@ screen battle_preview_v2(enemy_id):
     hbox:
         pos (80, 563)
         spacing 14
-        use battle_preview_stat("生命", _stats["max_hp"])
+        use battle_preview_stat("生命", max(1, _stats["max_hp"] - 8) if combat_visual_scene == "return_ambush" and not ch2_ambush_ready else _stats["max_hp"])
         use battle_preview_stat("攻击", _stats["attack"])
         use battle_preview_stat("防御", _stats["defense"])
         use battle_preview_stat("闪避", "%d%%" % _stats["dodge"])
@@ -59,7 +59,9 @@ screen battle_preview_v2(enemy_id):
         use battle_preview_stat("防御", _enemy.get("defense", 0))
         use battle_preview_stat("闪避", "%d%%" % _enemy.get("dodge", 0))
         use battle_preview_stat("暴击", "%d%%" % _enemy.get("crit", 0))
-    if injury_head or injury_body or injury_limb:
+    if combat_visual_scene == "return_ambush" and not ch2_ambush_ready:
+        text "弩箭擦伤：减少8点生命；开战后流血两回合" pos (80, 622) size 15 color "#d99e8d"
+    elif injury_head or injury_body or injury_limb:
         text "伤势未愈，战斗力受到影响" pos (80, 622) size 15 color "#d99e8d"
     textbutton "整理装备" style "battle_preview_secondary" pos (80, 657) xysize (180, 42) action Show("inventory_screen")
     textbutton "迎战" style "battle_preview_primary" pos (520, 650) xysize (240, 49) action [Hide("combat_preview"), Return("fight")]

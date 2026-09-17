@@ -1,0 +1,103 @@
+## Return ambush: opening facts persist; the played engagement decides the escape.
+image bg return_ambush = Transform("images/battle/ambush-night-v1.png", xysize=(1280, 720))
+default ch2_ambush_ready = False
+default ch2_ambush_outcome = None
+default ch2_ambush_captive = False
+default ch2_ambush_dead = 0
+default ch2_ambush_wounded = 0
+default ch2_ambush_captain_wounded = False
+default ch2_ambush_face_wounded = False
+default ch2_ambush_player_hurt = False
+default ch2_ambush_bandaged = False
+default ch2_ambush_bleeding = False
+
+init 10 python:
+    ENEMY_DATABASE["ambush_attacker"] = dict(ENEMY_DATABASE["dark_lily_assassin"],
+        name="黑衣袭击者", desc="持弯刀，堵住卫队侧翼", hp=70, attack=19,
+        dodge=14, crit=12, difficulty="危险", loot_power=(5, 5),
+        loot_wealth=(0, 0), loot_reputation=(0, 0),
+        loot_desc="你守住了侧翼，卫兵得以围住一个受伤的袭击者。")
+
+    def ch2_ambush_begin(ready):
+        store.ch2_ambush_ready = ready
+        store.ch2_ambush_outcome = None
+        store.ch2_ambush_captive = False
+        store.ch2_ambush_dead = 0 if ready else 1
+        store.ch2_ambush_captain_wounded = not ready
+        store.ch2_ambush_face_wounded = not ready
+        store.ch2_ambush_player_hurt = not ready
+        store.ch2_ambush_bandaged = False
+        store.ch2_ambush_bleeding = False
+
+    def ch2_ambush_resolve(outcome):
+        if store.ch2_ambush_outcome is not None or outcome not in ("victory", "retreat", "defeat"):
+            return False
+        store.ch2_ambush_outcome = outcome
+        store.assassination_survived = True
+        store.ch2_ambush_captive = outcome == "victory"
+        # Includes Rein among wounded in the surprised route; excludes the player.
+        store.ch2_ambush_wounded = (3 if store.ch2_ambush_ready else 2) if outcome == "victory" else (4 if outcome == "retreat" else 5)
+        store.ch2_ambush_player_hurt = (store.ch2_ambush_face_wounded or
+            store.combat_player_hp < store.combat_player_max_hp or
+            bool(store.injury_head or store.injury_body or store.injury_limb))
+        store.ch2_ambush_bleeding = store.combat_player_bleed_turns > 0
+        return True
+
+    def ch2_ambush_bandage():
+        if not store.ch2_ambush_bleeding or store.ch2_ambush_bandaged or not has_item("bandage"):
+            return False
+        if not remove_item("bandage", 1):
+            return False
+        store.ch2_ambush_bandaged = True
+        store.ch2_ambush_bleeding = False
+        store.combat_player_bleed_turns = 0
+        store.combat_player_bleed_dmg = 0
+        return True
+
+label ch2_ambush_fight:
+    $ hide_all_chars()
+    call combat_with_preview("ambush_attacker", "return_ambush") from _call_return_ambush_combat
+    $ ch2_ambush_resolve(combat_result)
+    $ log_decision("第二章", "归途夜袭：" + {"victory": "守住侧翼，抓到俘虏", "retreat": "撤离，没有活口", "defeat": "被卫队救出，没有活口"}[ch2_ambush_outcome])
+    $ play_music("audio/music/night_mystery.ogg", fadein=1.0)
+    return
+
+label ch2_ambush_aftermath:
+    $ hide_all_chars()
+    if ch2_ambush_outcome == "victory":
+        "你逼退了面前的黑衣人。两名卫兵从盾阵里抢出来，将他压倒在地，踢开弯刀。雷恩立即叫人收拢队伍，不许追入林中。"
+        "其余袭击者撤进树后。卫兵用皮带捆住俘虏的双手，解下他的腰带，搜走了藏在靴筒里的短刀。"
+    elif ch2_ambush_outcome == "retreat":
+        "你退回盾牌后面，把路口让给卫兵。他们轮流掩护伤者往外走，直到林中的弩箭够不到你们，才停下来清点人数。"
+        "没有留下活口。断后的士兵又有两人受了伤，袭击者也没有追出树林。"
+    else:
+        "你的手臂已经抬不起来。雷恩叫人把你拖到盾后，两名卫兵顶上你原来的位置，另几人扶着伤者向路口退去。"
+        "等队伍重新聚拢，又有几件罩衣被血浸透。卫兵忙着救人，没能留下一个俘虏。"
+
+    if ch2_ambush_ready:
+        "雷恩逐个点过人。卫队没有死人，伤者共有[ch2_ambush_wounded]人。"
+    else:
+        "中第一箭的卫兵没能救回来。一匹马倒在林道上，队伍里另有[ch2_ambush_wounded]人受伤，雷恩也在其中。"
+        "你让士兵先处理雷恩的肩膀。剪开染血的衣料后，他坐在路边，用右手指着林道，仍在吩咐留人警戒。"
+        "士兵折断箭杆，小心处理伤口，给他的肩膀扎上了布。雷恩试着抬了抬左臂，又放了下去。"
+
+    if ch2_ambush_bleeding:
+        menu:
+            "用绷带止血（消耗一卷）" if has_item("bandage"):
+                $ ch2_ambush_bandage()
+                "你从行囊中取出绷带，压住伤处绕了几圈。血慢慢止住了，活动时却仍然疼。"
+            "用布压住伤口，回堡后请大夫处理":
+                "你接过卫兵递来的布，紧紧按住伤口。艾登堡已经不远，不能在这里久留。"
+
+    if ch2_ambush_captive:
+        jump ch2_ambush_interrogation
+
+    "一个断后的卫兵带来他在撤出林子前从尸体腕上抄下的图案：匕首刺穿百合花。他们穿着同样的黑衣，手腕上也有同样的刺青。"
+    $ collect_item("lily_symbol")
+    if father_death_known:
+        "和密信上的标记一样。信中请你赴约，这些人却在归途上设伏；你还不知道两者是否受同一个人指使。"
+    else:
+        "雷恩认出那是暗百合的标记。你把这张布收好，准备带回去给奥尔德里克看。"
+    if ch2_ambush_ready:
+        jump ch2_ambush_elena
+    jump ch2_end

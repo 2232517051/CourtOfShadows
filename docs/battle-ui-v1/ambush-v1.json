@@ -1,0 +1,59 @@
+{
+  "date": "2026-09-17",
+  "generation": "subscription built-in image_gen; exact GPT Image 2.5 model not independently verified",
+  "sources": {
+    "ambush-attacker-v1.png": "exec-dceddd89-9c01-41c3-9274-c708f5155ec7.png",
+    "ambush-night-v1.png": "exec-7fbba1f9-91f7-4cc2-9613-539acd70dbf7.png"
+  },
+  "references": [
+    "images/battle/road-bandit-v1.png",
+    "images/battle/preview-v2.png"
+  ],
+  "direction": "Anonymous masked swordsman, no faction insignia; night winter oak forest, same fighting plane and UI border. No text in generated assets.",
+  "assets": [
+    {
+      "path": "images/battle/ambush-attacker-v1.png",
+      "sha256": "8edceeeb69e1744cc787e69352faf137e9991f18eaff2e43e77eab99380a8bd0"
+    },
+    {
+      "path": "images/battle/ambush-night-v1.png",
+      "sha256": "794ddc5b2406178cdaa53c60bdc0afa482313f342e14ec9a76c07fb579cd4543"
+    },
+    {
+      "path": "audio/sfx/arrow_fly.ogg",
+      "sha256": "4ed248226c3fa71e8555ec85d5a7749ac616133630bcd1de15cfdf21307939b2"
+    },
+    {
+      "path": "audio/sfx/sword_draw.ogg",
+      "sha256": "eb4f99f81494680b5c5936fc8d234e097dbb874ab3a593faa4102db953ae6244"
+    },
+    {
+      "path": "audio/sfx/battle/impact.mp3",
+      "sha256": "ec9d4e1bca692b0885b1a944e9dbd723a593fd9f508b3e1f2304a3891c2a440c"
+    },
+    {
+      "path": "audio/sfx/battle/parry.mp3",
+      "sha256": "ecd89cb8da001bf78de3574d804e106b7505c99026f4c53c2944f00eb17e45bb"
+    },
+    {
+      "path": "audio/sfx/battle/miss.mp3",
+      "sha256": "7e301f8be923914072a0f24ead2650a9bea3a3567862d8047de2b20aaba70639"
+    },
+    {
+      "path": "audio/music/night_mystery.ogg",
+      "sha256": "73849885a26a6d412e705502bfe9b7f6051313209b1de389ea3b6488ccdf8b75"
+    },
+    {
+      "path": "audio/music/chase.ogg",
+      "sha256": "8b1a85963cb275eca6c1964b8b69634ab629d8e053c429fbc1f7d495fc725985"
+    },
+    {
+      "path": "audio/music/battle_prepare.ogg",
+      "sha256": "28a46d689166d136cac4f2ce98ce1972c0758aa20363666146b50fc180a69e7d"
+    },
+    {
+      "path": "audio/music/victory.ogg",
+      "sha256": "fe62352b5379a1048753f58484341a7d0932c535efacedc6508ee9431e1912cc"
+    }
+  ]
+}

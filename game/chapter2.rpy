@@ -2881,11 +2881,11 @@ label ch2_assassination:
         jump ch2_ambush_surprised
 
 label ch2_ambush_prepared:
-    $ change_stat("power", 10)
-    $ change_stat("loyalty", 10)
-    $ assassination_survived = True
+    $ ch2_ambush_begin(True)
+    scene bg return_ambush with dissolve
 
     $ play_music("audio/music/chase.ogg", fadein=0.5)
+    $ play_sound("audio/sfx/arrow_fly.ogg")
     "话音刚落，黑暗中射出数支弩箭！"
 
     "嗖嗖嗖——箭矢破空的声音在寂静的夜里格外刺耳。"
@@ -2909,15 +2909,7 @@ label ch2_ambush_prepared:
 
     $ play_sound("audio/sfx/sword_draw.ogg")
 
-    "你也拔出了剑。虽然你的剑术不如雷恩，但父亲从小就教过你——领主的剑不能只是装饰品。"
-
-    "一个黑衣人从侧面扑来，弯刀直劈你的脖颈。你本能地举剑格挡——"
-
-    "叮！"
-
-    "巨大的力量差点让你脱手。但你稳住了，随即用脚踹中对方的腹部。"
-
-    "黑衣人踉跄后退，被赶来的卫兵一刀劈倒。"
+    "你翻身下马，守住卫队侧面的一处空隙。一个黑衣人绕过盾牌，提着弯刀向你逼近。"
 
     show elena_img at right with dissolve
 
@@ -2930,10 +2922,10 @@ label ch2_ambush_prepared:
 
     hide elena_img with dissolve
 
-    "几分钟后，大部分袭击者被击退。残余的黑衣人消失在树林深处，像是来时一样无声无息。"
+    call ch2_ambush_fight from _call_ch2_prepared_fight
+    jump ch2_ambush_aftermath
 
-    "地上留下了五具尸体和一个受伤的俘虏。你的士兵也有伤亡——两人重伤，一人轻伤。"
-
+label ch2_ambush_interrogation:
     $ hide_all_chars("captain_img")
     show captain_img at left with dissolve
     captain "领主大人，抓到一个活的！"
@@ -2969,7 +2961,10 @@ label ch2_ambush_prepared:
     hide captain_img
     $ hide_all_chars("assassin_char_img")
     show assassin_char_img at left with dissolve
-    assassin "呵……你比你父亲机警。"
+    if ch2_ambush_ready:
+        assassin "呵……你比你父亲机警。"
+    else:
+        assassin "……居然没死。"
 
     "俘虏开口了。他的声音沙哑，像是嗓子受过伤。"
 
@@ -2994,7 +2989,10 @@ label ch2_ambush_prepared:
             show captain_img at left with dissolve
             captain "交给我，领主大人。我有的是办法让他开口。"
             $ hide_all_chars()
-            "雷恩的语气变平了。他把俘虏拖到一边，脚步声很快被林中的虫鸣吞没了。"
+            if ch2_ambush_captain_wounded:
+                "雷恩叫两个卫兵把俘虏带到树后。他用右手按着肩上的包扎，跟了过去。"
+            else:
+                "雷恩的语气变平了。他把俘虏拖到一边，脚步声很快被林中的虫鸣吞没了。"
             "不久后，你听到了一声压抑的惨叫。"
             "你知道雷恩的手段不会温柔。但在这个时候，你需要答案。"
             "半个时辰后，雷恩回来了。"
@@ -3017,7 +3015,10 @@ label ch2_ambush_prepared:
             hide captain_img
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
-            player "你的组织想杀我，同时又在一个月前邀请我去磨坊会面。这不矛盾吗？"
+            if father_death_known:
+                player "你们请我去磨坊会面，又在这里设伏。写信的人也知道这件事吗？"
+            else:
+                player "你们为什么要杀我？我父亲还在的时候，你们也在这片林子里等过他吗？"
             hide player_char_img
             $ hide_all_chars("assassin_char_img")
             show assassin_char_img at left with dissolve
@@ -3026,7 +3027,10 @@ label ch2_ambush_prepared:
             hide assassin_char_img
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
-            player "所以，派你来的人和写那封信的人，不是同一个人。暗百合内部有分歧。"
+            if father_death_known:
+                player "派你来的人和写信的人，不是同一个人？"
+            else:
+                player "你不肯说的是谁派你来的，还是你们为什么要杀我？"
             hide player_char_img
             $ hide_all_chars("assassin_char_img")
             show assassin_char_img at left with dissolve
@@ -3034,7 +3038,7 @@ label ch2_ambush_prepared:
             hide assassin_char_img
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
-            player "让我猜猜。你们中有人想让我活着，有人想让我死。而你属于后者。"
+            player "你现在落在我手里。派你来的人，还会来救你吗？"
             "刺客沉默了很久。"
             hide player_char_img
             $ hide_all_chars("assassin_char_img")
@@ -3092,12 +3096,17 @@ label ch2_ambush_prepared:
             player "一条用弩箭打不开的渠道。"
             "雷恩没再说话，但你看得出他不痛快。一个刚要你命的人，你却亲手割断了他的绳子——这事，他和他的弟兄们会记很久。"
 
+    if not ch2_ambush_ready:
+        jump ch2_end
+    jump ch2_ambush_elena
+
+label ch2_ambush_elena:
     hide captain_img with dissolve
 
     $ hide_all_chars()
     "战斗结束了。"
 
-    "你看着地上那些黑衣刺客的尸体。他们的装备精良，动作配合默契——这不是一般的盗匪。"
+    "你想起那些黑衣袭击者的身手。他们的装备精良，动作配合默契——这不是一般的盗匪。"
 
     "能训练出这种人的组织，不会只有今晚这几个杀手。"
 
@@ -3109,7 +3118,10 @@ label ch2_ambush_prepared:
     hide elena_img
     $ hide_all_chars("player_char_img")
     show player_char_img at left with dissolve
-    player "没事。你呢？"
+    if ch2_ambush_player_hurt:
+        player "受了些伤，回去再请大夫看。你呢？"
+    else:
+        player "没事。你呢？"
 
     hide player_char_img
     $ hide_all_chars("elena_img")
@@ -3175,7 +3187,9 @@ label ch2_ambush_prepared:
     jump ch2_end
 
 label ch2_ambush_surprised:
-    $ assassination_survived = True
+    $ ch2_ambush_begin(False)
+    scene bg return_ambush with dissolve
+    $ play_music("audio/music/chase.ogg", fadein=0.5)
 
     "一切发生在一瞬间。"
 
@@ -3183,6 +3197,7 @@ label ch2_ambush_surprised:
 
     "你还没来得及反应——"
 
+    $ play_sound("audio/sfx/arrow_fly.ogg")
     "树丛中突然射出数支弩箭！"
 
     "嗖——嗖——嗖——"
@@ -3234,105 +3249,9 @@ label ch2_ambush_surprised:
     hide elena_img with dissolve
 
     $ hide_all_chars()
-    "你拔出剑，和雷恩背靠背，在黑暗中厮杀。"
-
-    "刀锋划过空气的声音、金属碰撞的火花、喘息声和怒吼声——一切都混在一起，变成了一团嗜血的噩梦。"
-
-    "你挡住了一个黑衣人的劈砍，反手一剑，在他的手臂上划出一道深深的口子。"
-
-    "那人发出一声闷哼，后退了几步，黑得只能看见轮廓，然后连轮廓也没了。"
-
-    "又一个黑衣人从你的左侧冲过来。你来不及反应——"
-
-    "一把剑从你身后探出，挡住了那致命的一击。是雷恩。"
-
-    $ hide_all_chars("captain_img")
-    show captain_img at left with dissolve
-    captain "大人！注意左边！"
-
-    $ hide_all_chars()
-    "他单手举着盾牌，肩膀上的箭还插着，鲜血已经把半边铠甲都染红了。但他的剑依然凶猛。"
-
-    "不知过了多久，袭击者终于撤退了。"
-
-    "他们来得无声无息，去得也毫无征兆。"
-
-    "一瞬间，林中又恢复了死一般的寂静。只有伤者的呻吟和马匹的嘶鸣。"
-
-    "地上留下了三具黑衣人的尸体。没有活口。"
-
-    "你的队伍损失惨重——四人受伤，一匹马倒毙。那个中第一箭的士兵，已经没有了呼吸。"
-
-    "你蹲在他身边，看着他年轻的、永远定格在惊愕中的脸。他叫什么名字？你竟然不知道。"
-
-    "你蹲在那里没动。靴子在血泊边缘蹭了一下，留下一道红印。"
-
-    "但你在其中一具尸体的手腕上发现了一个刺青——"
-
-    "一把匕首刺穿一朵百合花。暗百合。"
-
-    if father_death_known:
-        "和那封密信上的标记一模一样。他们到底想要什么？"
-        "先是信件，后是刺客。暗百合对你的态度似乎并不统一。"
-    else:
-        "你从未见过这个标记，但本能告诉你它很重要。"
-        "你把那只手臂上的图案仔细记在了心里。"
-
-    $ hide_all_chars("captain_img")
-    show captain_img at left with dissolve
-    captain "领主大人，您的脸……让我处理伤口。"
-
-    hide captain_img
-    $ hide_all_chars("player_char_img")
-    show player_char_img at left with dissolve
-    player "先处理你的肩膀。"
-
-    hide player_char_img
-    $ hide_all_chars("captain_img")
-    show captain_img at left with dissolve
-    captain "小伤——"
-
-    hide captain_img
-    $ hide_all_chars("player_char_img")
-    show player_char_img at left with dissolve
-    player "那不是小伤。你肩膀上插着一支箭。"
-
-    "你叫来一个会基本包扎的士兵，帮雷恩处理了伤口。箭头拔出来的时候，雷恩连眉头都没皱一下。"
-
-    hide player_char_img
-    $ hide_all_chars("captain_img")
-    show captain_img at left with dissolve
-    captain "领主大人……是我失职。应该提前派斥候探路的。"
-
-    hide captain_img
-    $ hide_all_chars("player_char_img")
-    show player_char_img at left with dissolve
-    player "不怪你。我们都没料到会在自己的地盘附近遇袭。"
-
-    "你看着雷恩满是血污的脸，嗓子一紧，想说什么却卡在了喉咙里。"
-
-    player "雷恩。"
-
-    hide player_char_img
-    $ hide_all_chars("captain_img")
-    show captain_img at left with dissolve
-    captain "大人？"
-
-    hide captain_img
-    $ hide_all_chars("player_char_img")
-    show player_char_img at left with dissolve
-    player "谢谢你。"
-
-    hide player_char_img
-    $ hide_all_chars("captain_img")
-    show captain_img at left with dissolve
-    captain "……这是属下分内之事。"
-
-    "他别过头去。但你看到他的眼眶红了一瞬。"
-
-    hide captain_img with dissolve
-
-    jump ch2_end
+    "你退到雷恩身侧。一个黑衣人挡住了通往路口的空隙，弯刀在你面前晃动。身后的卫兵正扶起伤者，你得先挡住他。"
+    call ch2_ambush_fight from _call_ch2_surprised_fight
+    jump ch2_ambush_aftermath
 
     ## ============================================================
     ## 第二章结尾
@@ -3354,19 +3273,25 @@ label ch2_end:
     scene bg castle_exterior with dissolve
     $ unlock_gallery("bg_castle_exterior")
 
-    "你带着伤口和疑问回到了艾登堡。"
+    if ch2_ambush_player_hurt:
+        "你带着伤口和疑问回到了艾登堡。"
+    else:
+        "你随卫队回到艾登堡，先让门口的守卫去叫大夫。"
 
     "当城堡的轮廓出现在地平线上时，你长长地出了一口气。那座灰色的城堡从未像今天这样让你觉得亲切。"
 
     $ hide_all_chars("aldric_img")
     show aldric_img at left with dissolve
 
-    aldric "领主大人！您回来了！脸上的伤——"
+    if ch2_ambush_face_wounded:
+        aldric "领主大人！您回来了！脸上的伤——"
+    else:
+        aldric "领主大人！您回来了！怎么有这么多伤员？"
 
     hide aldric_img
     $ hide_all_chars("player_char_img")
     show player_char_img at left with dissolve
-    player "无碍。一点皮外伤。"
+    player "先让伤员进去，叫大夫来。"
 
     hide player_char_img
     $ hide_all_chars("aldric_img")
@@ -3401,12 +3326,12 @@ label ch2_end:
 
         "他的目光落在你身上，带着一种你熟悉的沉重——那是他在书房中向你坦白骑士团往事时同样的神情。"
 
-        aldric "领主大人，先让大夫处理您的伤口。今晚的事，明日再细细商议。"
+        aldric "领主大人，先让大夫照看伤者。今晚的事，明日再细细商议。"
     else:
         ## 安全兜底：若支线未触发
         aldric "领主大人，有些事……也许到了该告诉你的时候了。"
 
-        aldric "但不是现在。先让大夫处理您的伤口，好好休息一晚。明天，老臣有话对您说。"
+        aldric "但不是现在。先让大夫照看伤者，好好休息一晚。明天，老臣有话对您说。"
 
         hide aldric_img
         $ hide_all_chars("player_char_img")
@@ -3431,7 +3356,7 @@ label ch2_end:
                 $ hide_all_chars("player_char_img")
                 show player_char_img at left with dissolve
                 player "雷恩，让人都退下。"
-                player "奥尔德里克——「关于一切」，是什么意思？刚才那刀差点穿过我的喉咙。我想我有资格现在就听。"
+                player "奥尔德里克——「关于一切」，是什么意思？刚才有人在林子里设伏杀我。我想我有资格现在就听。"
 
                 hide player_char_img
                 $ hide_all_chars("aldric_img")
@@ -3482,19 +3407,19 @@ label ch2_end:
                 $ hide_all_chars("player_char_img")
                 show player_char_img at left with dissolve
                 player "雷恩，让人都退下。"
-                player "奥尔德里克——「关于一切」，是什么意思？刚才那刀差点穿过我的喉咙。我想我有资格现在就听。"
+                player "奥尔德里克——「关于一切」，是什么意思？刚才有人在林子里设伏杀我。我想我有资格现在就听。"
 
                 $ hide_all_chars()
                 "奥尔德里克沉默了几秒。他看着你，像在掂量什么——不是犹豫要不要说，是在判断你能不能接住。"
 
                 $ hide_all_chars("aldric_img")
                 show aldric_img at left with dissolve
-                aldric "……您的伤口还没处理。"
+                aldric "……大夫还在等着，您该先休息。"
 
                 hide aldric_img
                 $ hide_all_chars("player_char_img")
                 show player_char_img at left with dissolve
-                player "我问的不是伤口。"
+                player "我问的是今晚的伏击。"
 
                 hide player_char_img
                 $ hide_all_chars("aldric_img")
@@ -3510,7 +3435,7 @@ label ch2_end:
 
                 $ hide_all_chars()
                 "他的语气不是搪塞。他是真的觉得你还不到时候。"
-                "你想追问。但他已经在检查你肩上的绷带了，手势稳而仔细，像过去二十年照看你父亲时那样。你把话咽了回去——不是被说服了，是知道今晚撬不开他的嘴。"
+                "你还想追问，他却已经走到门外，问大夫先看过了哪几个伤员。你等了片刻，只好把话留到明日。"
 
         "尊重他——明日再说":
             $ change_stat("loyalty", 3)
@@ -3533,15 +3458,21 @@ label ch2_end:
 
     $ hide_all_chars("servant_marta_img")
     show servant_marta_img at left with dissolve
-    maid "领主大人！您受伤了！让我来……让我来处理……"
+    maid "领主大人，热水和药膏拿来了。"
 
     hide servant_marta_img
     $ hide_all_chars("player_char_img")
     show player_char_img at left with dissolve
-    player "不用紧张。只是擦伤。"
+    player "不用紧张。先把水放下。"
 
     $ hide_all_chars()
-    "你让她帮你清洗了脸上的伤口。药膏涂上去的时候，一阵刺痛让你咬紧了牙关。"
+    if ch2_ambush_player_hurt:
+        "大夫过来查看你的伤处，侍女在旁递水和干净的布。等清洗、上药都做完，你才重新坐下。"
+    else:
+        "你洗净手上的泥污，让她把剩下的热水送去给伤员用。"
+    $ ch2_ambush_bleeding = False
+    $ combat_player_bleed_turns = 0
+    $ combat_player_bleed_dmg = 0
 
     "侍女退下后，你独自坐在大厅的长椅上。壁炉里的火烧得很旺，但你觉得浑身发冷。"
 
@@ -3555,11 +3486,14 @@ label ch2_end:
     $ hide_all_chars("elena_img")
     show elena_img at left with dissolve
 
-    "艾琳娜端着一碗热气腾腾的汤药走过来。她换了一身干净的衣服，但右手虎口的伤口还缠着白布。"
+    "艾琳娜端着一只热气腾腾的碗走过来。她换了一身干净的衣服，但右手虎口还缠着白布。"
 
-    elena "领主大人，大夫配的汤药。说是活血化瘀的，趁热喝。"
+    if ch2_ambush_player_hurt:
+        elena "领主大人，大夫配的汤药。趁热喝。"
+    else:
+        elena "厨房还留着热汤。您晚饭没吃几口，喝一点吧。"
 
-    "你接过碗。药很苦，但热度从喉咙一路烧到胃里，冰冷的身体终于有了一丝暖意。"
+    "你接过碗喝了一口，又把冰冷的手指贴在碗壁上。"
 
     hide elena_img
     $ hide_all_chars("player_char_img")
@@ -3572,18 +3506,22 @@ label ch2_end:
     elena "已经处理过了。真的只是擦伤。"
 
     $ hide_all_chars()
-    "她在你旁边坐下，拿起一条干净的布巾，蘸了清水，轻轻擦拭你脸上伤口周围的血迹。"
+    if ch2_ambush_face_wounded:
+        "她在你旁边坐下，拿起一条干净的布巾，蘸了清水，轻轻擦拭你脸上伤口周围的血迹。"
 
-    "她的动作很轻，轻得几乎感觉不到。但每一次布巾碰到皮肤，你都能感受到她指尖传来的微微颤抖。"
+        "她的动作很轻，轻得几乎感觉不到。但每一次布巾碰到皮肤，你都能感受到她指尖传来的微微颤抖。"
 
-    $ hide_all_chars("elena_img")
-    show elena_img at left with dissolve
-    elena "会留疤吗？"
+        $ hide_all_chars("elena_img")
+        show elena_img at left with dissolve
+        elena "会留疤吗？"
 
-    hide elena_img
-    $ hide_all_chars("player_char_img")
-    show player_char_img at left with dissolve
-    player "大概会。"
+        hide elena_img
+        $ hide_all_chars("player_char_img")
+        show player_char_img at left with dissolve
+        player "大概会。"
+
+    else:
+        "她在旁边坐下，把干净的布巾放在你手边。你注意到她总用左手拿东西。"
 
     hide player_char_img
     $ hide_all_chars("elena_img")
@@ -3593,67 +3531,82 @@ label ch2_end:
     hide elena_img
     $ hide_all_chars("player_char_img")
     show player_char_img at left with dissolve
-    player "你已经说过了。不是你的错。"
+    player "你挡住了冲过来的那个人。我看见了。"
 
     $ hide_all_chars()
     "壁炉里的木柴发出一声脆响，火星四溅。"
 
-    "你看着跳动的火焰，脑海里闪过林中那些黑衣人冰冷的眼神，闪过第一个中箭倒下的士兵——你连他的名字都不知道。"
+    if ch2_ambush_dead:
+        "你看着跳动的火焰，脑海里闪过林中那些黑衣人冰冷的眼神，闪过第一个中箭倒下的士兵——你连他的名字都不知道。"
 
-    "你咬住腮帮肉，咬得嘴里泛起铁锈味。"
+        "你咬住腮帮肉，咬得嘴里泛起铁锈味。"
 
-    $ hide_all_chars("player_char_img")
-    show player_char_img at left with dissolve
-    player "今天……有人为我死了。"
+        $ hide_all_chars("player_char_img")
+        show player_char_img at left with dissolve
+        player "今天……有人为我死了。"
 
-    hide player_char_img
-    $ hide_all_chars("elena_img")
-    show elena_img at left with dissolve
-    elena "……是的。"
+        hide player_char_img
+        $ hide_all_chars("elena_img")
+        show elena_img at left with dissolve
+        elena "……是的。"
 
-    hide elena_img
-    $ hide_all_chars("player_char_img")
-    show player_char_img at left with dissolve
-    player "我甚至不知道他叫什么名字。一个为我卖命的人，我连他是谁都不知道。"
+        hide elena_img
+        $ hide_all_chars("player_char_img")
+        show player_char_img at left with dissolve
+        player "我甚至不知道他叫什么名字。一个为我卖命的人，我连他是谁都不知道。"
 
-    "你的声音在最后几个字上微微发颤。你没有隐藏。"
+        "你的声音在最后几个字上微微发颤。你没有隐藏。"
 
-    hide player_char_img
-    $ hide_all_chars("elena_img")
-    show elena_img at left with dissolve
-    elena "他叫吕克。二十三岁，北方边境的农家子弟。去年入伍，弓术很好。"
+        hide player_char_img
+        $ hide_all_chars("elena_img")
+        show elena_img at left with dissolve
+        elena "他叫吕克。二十三岁，北方边境的农家子弟。去年入伍，弓术很好。"
 
-    "你猛地转头看向她。"
+        "你猛地转头看向她。"
 
-    hide elena_img
-    $ hide_all_chars("player_char_img")
-    show player_char_img at left with dissolve
-    player "你认识他？"
+        hide elena_img
+        $ hide_all_chars("player_char_img")
+        show player_char_img at left with dissolve
+        player "你认识他？"
 
-    hide player_char_img
-    $ hide_all_chars("elena_img")
-    show elena_img at left with dissolve
-    elena "我记住了队伍里每一个人的名字和来历。这是我的习惯。"
+        hide player_char_img
+        $ hide_all_chars("elena_img")
+        show elena_img at left with dissolve
+        elena "我记住了队伍里每一个人的名字和来历。这是我的习惯。"
 
-    "她的眼眶微微泛红，但没有哭。她静静地看着你——不是旁观者的目光。"
+        "她的眼眶微微泛红，但没有哭。她静静地看着你——不是旁观者的目光。"
 
-    elena "领主大人，吕克的死不是你的错。战场上的事，谁都无法完全掌控。"
+        elena "领主大人，吕克的死不是你的错。战场上的事，谁都无法完全掌控。"
 
-    elena "但你记住了他。"
+        elena "但你记住了他。"
 
-    "你低下头，盯着碗里残余的药汤。深褐色的液面上映出你自己的倒影——疲惫的、带着伤疤的、年轻的脸。"
+        "你低下头，盯着碗里残余的药汤。深褐色的液面上映出你自己的倒影——疲惫的脸。"
+
+    else:
+        "走廊里有人叫大夫。你听了一会儿，等脚步声过去，才想起碗还握在手里。"
+        $ hide_all_chars("player_char_img")
+        show player_char_img at left with dissolve
+        player "雷恩说，人都回来了。"
+        $ hide_all_chars("elena_img")
+        show elena_img at left with dissolve
+        elena "都回来了。伤员已经安顿下，大夫还在看。"
+        $ hide_all_chars()
+        "你点了点头。还得等大夫看完，明早再问谁能下床、谁需要人照料。"
 
     menu:
         "向艾琳娜敞开心扉——『有时候，我真的不知道自己能不能扛住。』":
             $ change_rel("rel_elena", 15)
             $ change_stat("loyalty", 5)
-            $ log_decision("第二章", "在受伤后向艾琳娜敞开心扉")
+            $ log_decision("第二章", "在伏击后向艾琳娜敞开心扉")
             hide elena_img
             $ hide_all_chars("player_char_img")
             show player_char_img sad at left with dissolve
             player "艾琳娜……有时候，我真的不知道自己能不能扛住这一切。"
             player "父亲扛了三十年。他比我强太多了。而我——在王都当差学来的那点本领，还不够主持一个领地。"
-            player "我甚至不知道怎么给一个为我死去的士兵的家人写信。"
+            if ch2_ambush_dead:
+                player "我甚至不知道怎么给一个为我死去的士兵的家人写信。"
+            else:
+                player "他们跟着我出门，回来却要人扶着走。我还不知道该怎么跟他们家里交代。"
             $ hide_all_chars()
             "艾琳娜沉默了片刻。然后她做了一件意想不到的事——"
             "她伸出手，轻轻握住了你的手。"
@@ -3682,18 +3635,21 @@ label ch2_end:
         "保持距离——『你不需要担心我。我是领主，这是我的责任。』":
             $ change_stat("power", 5)
             $ change_stat("loyalty", 5)
-            $ log_decision("第二章", "在受伤后保持了领主的距离感")
+            $ log_decision("第二章", "在伏击后保持了领主的距离感")
             hide elena_img
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
-            player "你不需要担心我。这条疤会好的。吕克的事……我会记住，然后继续走下去。"
+            if ch2_ambush_dead:
+                player "你不需要担心我。吕克的事……我会记住，也会安排好他家里。"
+            else:
+                player "你不需要担心我。明早我去看看伤员，再听雷恩报今晚的事。"
             player "领主不能在下属面前露出软弱。这是父亲教我的第一课。"
             hide player_char_img
             $ hide_all_chars("elena_img")
             show elena_img at left with dissolve
             elena "……领主大人说得对。"
             "她收回了手中的布巾，重新恢复了那副公事公办的神情。但你没有错过她眼中一闪而过的失落。"
-            elena "那您早点休息。如果伤口有任何不适，随时叫我。"
+            elena "那您早点休息。若有什么不适，随时叫我。"
             hide elena_img
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
@@ -3707,10 +3663,10 @@ label ch2_end:
         "转移话题——『告诉我关于暗百合你知道的一切。』":
             $ change_stat("reputation", 5)
             $ change_rel("rel_elena", 5)
-            $ log_decision("第二章", "在受伤后追问暗百合的情报")
+            $ log_decision("第二章", "在伏击后追问暗百合的情报")
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
-            player "艾琳娜，别管伤口了。告诉我——暗百合，你知道多少？"
+            player "艾琳娜，告诉我——暗百合，你知道多少？"
             "艾琳娜的表情微微一变。她放下布巾，正视着你的眼睛。"
             hide player_char_img
             $ hide_all_chars("elena_img")
@@ -3757,7 +3713,7 @@ label ch2_end:
     hide player_char_img
     $ hide_all_chars("elena_img")
     show elena_img at left with dissolve
-    elena "领主大人，喝完药就去休息吧。明天还有得忙。"
+    elena "领主大人，喝完就去休息吧。明天还有得忙。"
 
     "她最后看了你一眼，然后轻轻地走了。"
 
@@ -3768,7 +3724,7 @@ label ch2_end:
     scene bg study with dissolve
     $ unlock_gallery("bg_study")
 
-    "你回到书房坐下。桌上的墨水瓶没盖盖子，边上的羊皮纸蜷了角。那道新鲜的伤痕在铜镜的反光中显得格外醒目。"
+    "你回到书房坐下。桌上的墨水瓶没盖盖子，边上的羊皮纸蜷了角。"
 
     "你拿起桌上的铜镜，仔细端详自己的面容。"
 

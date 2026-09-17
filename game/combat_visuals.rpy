@@ -10,15 +10,20 @@ init python:
 
     def battle_visual_supported(enemy_id=None):
         # Do not misrepresent unmade equipment or named opponents with a generic sprite.
-        return ((enemy_id or store.combat_enemy_id) == "bandit"
+        return ((enemy_id or store.combat_enemy_id) in ("bandit", "ambush_attacker")
                 and store.equipped_weapon in BATTLE_WEAPONS
                 and store.equipped_armor in BATTLE_ARMORS
                 and not getattr(store, "player_scarred", False))
 
     def battle_visual_enabled(enemy_id=None):
-        return (store.combat_visual_demo_mode or store.combat_visual_scene == "road_bandits") and battle_visual_supported(enemy_id)
+        return (store.combat_visual_demo_mode or store.combat_visual_scene in ("road_bandits", "return_ambush")) and battle_visual_supported(enemy_id)
+
+    def battle_background():
+        return "images/battle/ambush-night-v1.png" if store.combat_visual_scene == "return_ambush" else "images/battle/preview-v2.png"
 
     def battle_enemy_image():
+        if store.combat_visual_scene == "return_ambush":
+            return "images/battle/ambush-attacker-v1.png"
         return "images/battle/road-bandit-v1.png" if store.combat_visual_scene == "road_bandits" else "images/battle/bandit.png"
 
     def battle_loadout_path(weapon, armor):
@@ -131,7 +136,7 @@ screen combat_screen():
         use combat_classic_screen
 
 screen battle_visual_screen():
-    add "images/battle/preview-v2.png" xysize (1280, 720)
+    add battle_background() xysize (1280, 720)
     fixed:
         pos (225, 120)
         xysize (400, 400)
@@ -159,8 +164,8 @@ screen battle_visual_screen():
     fixed:
         pos (903, 25)
         xysize (338, 90)
-        text combat_enemy_name size 24 color "#f0dfbb"
-        text combat_enemy_desc xpos 91 ypos 9 xsize 239 size 12 color "#c7b18a"
+        text combat_enemy_name size 20 color "#f0dfbb"
+        text combat_enemy_desc xpos 157 ypos 6 xsize 178 size 12 color "#c7b18a"
         vbox:
             ypos 35
             spacing 5

@@ -523,6 +523,12 @@ init python:
         store.combat_reward_reputation = 0
         store.combat_reward_text = ""
 
+        if enemy_id == "ambush_attacker" and store.combat_visual_scene == "return_ambush":
+            if not store.ch2_ambush_ready:
+                store.combat_player_hp = max(1, store.combat_player_hp - 8)
+                store.combat_player_bleed_turns = 2
+                store.combat_player_bleed_dmg = 2
+
         add_combat_log("—— 战斗开始 ——")
         add_combat_log("你面对的是: %s" % enemy["name"])
 

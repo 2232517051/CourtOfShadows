@@ -72,7 +72,7 @@ screen combat_retreat():
         use combat_retreat_classic
 
 screen battle_result_panel(outcome):
-    add "images/battle/road.png" xysize (1280, 720)
+    add battle_background() xysize (1280, 720)
     add Solid("#0e0c09a8")
     fixed:
         pos (90, 117)

@@ -25,11 +25,12 @@ label chapter3_start:
 
     "暗杀事件后的第三天。"
 
-    $ player_scarred = True  ## 切换到带疤版立绘 (canon: ch3 遇刺)
+    $ player_scarred = player_scarred or ch2_ambush_face_wounded or ch2_ambush_outcome is None
 
-    "你的脸上留下了一道浅浅的疤痕。每次照镜子，都在提醒你——有人要你死。"
+    if ch2_ambush_face_wounded or ch2_ambush_outcome is None:
+        "你的脸上留下了一道浅浅的疤痕。每次照镜子，都在提醒你——有人要你死。"
 
-    "但你没有时间舔舐伤口。领地内的事务不会因为你的伤痛而停下。"
+    "领地内的事务还在等你处理。"
 
     "更何况，暗处的敌人也不会给你喘息的机会。"
 
@@ -1394,7 +1395,10 @@ label ch3_dark_lily_clues:
 
     "穿上这些衣服后，你照了照镜子。"
 
-    "镜子里的人看起来像一个普通的旅行者，或者一个落魄的商人。脸上的那道疤痕反而给你增添了几分风霜感。"
+    if ch2_ambush_face_wounded or ch2_ambush_outcome is None:
+        "镜子里的人看起来像一个普通的旅行者，或者一个落魄的商人。脸上的那道疤痕反而给你增添了几分风霜感。"
+    else:
+        "镜子里的人看起来像个普通的旅行者。"
 
     $ hide_all_chars("player_char_img")
     show player_char_img at left with dissolve
@@ -1861,7 +1865,10 @@ label ch3_no_passage:
 
     "你叫来了一个信得过的侍女，让她帮你找一套普通人的衣服——粗布衬衫、麻布裤子、一件带兜帽的旧斗篷。"
 
-    "穿上后，镜子里的人像一个落魄的旅行者。脸上的疤痕反而增添了几分风霜感。"
+    if ch2_ambush_face_wounded or ch2_ambush_outcome is None:
+        "穿上后，镜子里的人像一个落魄的旅行者。脸上的疤痕反而增添了几分风霜感。"
+    else:
+        "镜子里的人看起来像个普通的旅行者。"
 
     $ hide_all_chars("player_char_img")
     show player_char_img at left with dissolve
