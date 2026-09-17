@@ -1,0 +1,24 @@
+{
+  "tool": "subscription built-in image_gen",
+  "exact_model_verified": false,
+  "assets": [
+    {
+      "item": "hunting_spear",
+      "target": "game/images/items/hunting_spear.png",
+      "prompt": "Create a single transparent-background medieval inventory icon: one complete hunting spear. Reference image is ONLY the spear design and painterly game art style. Remove the person entirely. Plain warm brown straight wooden shaft, short socketed steel leaf spearhead exactly like reference, no ornamental gold, no crossbar, no text. Entire long spear diagonally from lower left to upper right, centered with 8 percent clear margins so butt and point fully inside square canvas. High quality realistic painted RPG object, crisp silhouette, steel highlights, readable at 64px. True transparent alpha, no floor, no cast ground shadow, no border, no labels.",
+      "hint": "Generated images are saved to C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9 as C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-76e571ad-20a0-42bb-bbe0-75b090306d30.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+    },
+    {
+      "item": "linen_cloth",
+      "target": "game/images/items/linen_cloth.png",
+      "prompt": "Single RPG inventory icon, clean folded undyed natural linen cloth for making bandages and padded armor. A compact stack of three folds, one corner gently turned, visible fine woven threads, warm ivory oatmeal color, thoroughly clean with no stains or blood. Three-quarter view, realistic painterly medieval game item illustration. NOT a rolled bandage. No hands, no body, no floor, no extra tools, no symbols, no labels or text, no border. True transparent alpha background. Center fully contained object occupying 78 percent square image, generous margins, legible distinct silhouette at 64 pixels, soft upper-left lighting.",
+      "hint": "Generated images are saved to C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9 as C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-cb4d9fd9-a7fd-48ad-85a2-04d9ed8d3738.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+    },
+    {
+      "item": "gambeson",
+      "target": "game/images/items/gambeson.png",
+      "prompt": "Create one isolated RPG inventory icon of the BLUE QUILTED GAMBESON worn in the reference. Reference is design/style only: remove person, spear, belt, trousers and boots. Empty wearable long-sleeved padded medieval cotton coat, dark desaturated navy blue, vertical quilting on torso, diamond-quilted sleeves, short standing collar, brown bound hem, split skirt reaching mid thigh. Match clothing proportions and construction in reference. Display complete empty coat front three-quarter, no mannequin or body visible inside, natural relaxed sleeves, recognizable at small icon size. Realistic painted historical RPG item, soft upper left highlights, transparent alpha background, no floor, no labels, no frame. Centered with generous margins, fully contained in square image.",
+      "hint": "Generated images are saved to C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9 as C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-d7a506ad-6912-441b-a41f-1158520df195.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+    }
+  ]
+}
