@@ -1,0 +1,166 @@
+{
+  "tool": "subscription built-in imagegen",
+  "model": "not exposed or verifiable",
+  "assets": [
+    {
+      "name": "leather-sword",
+      "prompt": "Use case: identity-preserve. Asset type: transparent full-body RPG combat sprite, 1254 square. Image 1 is edit target, KEEP it unchanged except add one narrow healed diagonal scar to the visible cheek below the outer corner of the eye, running down toward the jaw. Image 2 is scar-placement reference ONLY, do not copy that portrait's clothes, face, rendering or checkerboard. The scar is thin and pale reddish brown, healed, no fresh blood, no stitches, no eye injury. Preserve image 1's exact face identity, expression, head size, hair, equipment, hands, sword, boots, position, stance, style and alpha. Full body and weapon in same coordinates. No background, no text. This is a tiny cheek edit, nothing else.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/leather-sword.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/player_char_scarred.png"
+      ],
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-b525b1ed-f85a-44d6-9be6-a44e166d8461.png",
+      "destination": "game/images/battle/loadouts_scarred/leather-sword.png"
+    },
+    {
+      "name": "leather-unarmed",
+      "prompt": "Use case: identity-preserve. Asset: transparent full-body RPG combat sprite. Image 1 is the edit target leather-unarmed. Image 2 is scar reference ONLY. Make ONLY a tiny cheek edit: add the SAME thin healed diagonal scar as on the visible cheek of image 2, below the outer eye corner toward the jaw, pale reddish brown, no bleeding or stitches. Keep image 1's EXACT original face, hair, expression, all equipment, weapon design, hands, pose, proportions, lighting, scale, composition and coordinates unchanged. Do not copy armor or sword from image 2! If image 1 is unarmed keep fists empty. Entire head, both feet and any weapon fully visible. Preserve genuine alpha background. Do not add a background, text or checkerboard. Output 1254-square sprite matching target.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/leather-unarmed.png",
+        "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-b525b1ed-f85a-44d6-9be6-a44e166d8461.png"
+      ],
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-8585433b-806c-451f-80a5-cf438e5f73e8.png",
+      "destination": "game/images/battle/loadouts_scarred/leather-unarmed.png"
+    },
+    {
+      "name": "leather-spear",
+      "prompt": "Use case: identity-preserve. Asset: transparent full-body RPG combat sprite. Image 1 is the edit target leather-spear. Image 2 is scar reference ONLY. Make ONLY a tiny cheek edit: add the SAME thin healed diagonal scar as on the visible cheek of image 2, below the outer eye corner toward the jaw, pale reddish brown, no bleeding or stitches. Keep image 1's EXACT original face, hair, expression, all equipment, weapon design, hands, pose, proportions, lighting, scale, composition and coordinates unchanged. Do not copy armor or sword from image 2! If image 1 is unarmed keep fists empty. Entire head, both feet and any weapon fully visible. Preserve genuine alpha background. Do not add a background, text or checkerboard. Output 1254-square sprite matching target.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/leather-spear.png",
+        "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-b525b1ed-f85a-44d6-9be6-a44e166d8461.png"
+      ],
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-7ffe772a-c0e2-415d-a7dc-27fcdb0d3452.png",
+      "destination": "game/images/battle/loadouts_scarred/leather-spear.png"
+    },
+    {
+      "name": "leather-knight",
+      "prompt": "Use case: identity-preserve. Asset: transparent full-body RPG combat sprite. Image 1 is the edit target leather-knight. Image 2 is scar reference ONLY. Make ONLY a tiny cheek edit: add the SAME thin healed diagonal scar as on the visible cheek of image 2, below the outer eye corner toward the jaw, pale reddish brown, no bleeding or stitches. Keep image 1's EXACT original face, hair, expression, all equipment, weapon design, hands, pose, proportions, lighting, scale, composition and coordinates unchanged. Do not copy armor or sword from image 2! If image 1 is unarmed keep fists empty. Entire head, both feet and any weapon fully visible. Preserve genuine alpha background. Do not add a background, text or checkerboard. Output 1254-square sprite matching target.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/leather-knight.png",
+        "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-b525b1ed-f85a-44d6-9be6-a44e166d8461.png"
+      ],
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-d0ed5a25-32df-40a9-a87d-3628d5d15691.png",
+      "destination": "game/images/battle/loadouts_scarred/leather-knight.png"
+    },
+    {
+      "name": "chain-unarmed",
+      "prompt": "Use case: identity-preserve. Asset: transparent full-body RPG combat sprite. Image 1 is the edit target chain-unarmed. Image 2 is scar reference ONLY. Make ONLY a tiny cheek edit: add the SAME thin healed diagonal scar as on the visible cheek of image 2, below the outer eye corner toward the jaw, pale reddish brown, no bleeding or stitches. Keep image 1's EXACT original face, hair, expression, all equipment, weapon design, hands, pose, proportions, lighting, scale, composition and coordinates unchanged. Do not copy armor or sword from image 2! If image 1 is unarmed keep fists empty. Entire head, both feet and any weapon fully visible. Preserve genuine alpha background. Do not add a background, text or checkerboard. Output 1254-square sprite matching target.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/chain-unarmed.png",
+        "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-b525b1ed-f85a-44d6-9be6-a44e166d8461.png"
+      ],
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-1e365855-ba09-4298-b570-c185143e170c.png",
+      "destination": "game/images/battle/loadouts_scarred/chain-unarmed.png"
+    },
+    {
+      "name": "chain-sword",
+      "prompt": "Use case: identity-preserve. Asset: transparent full-body RPG combat sprite. Image 1 is the edit target chain-sword. Image 2 is scar reference ONLY. Make ONLY a tiny cheek edit: add the SAME thin healed diagonal scar as on the visible cheek of image 2, below the outer eye corner toward the jaw, pale reddish brown, no bleeding or stitches. Keep image 1's EXACT original face, hair, expression, all equipment, weapon design, hands, pose, proportions, lighting, scale, composition and coordinates unchanged. Do not copy armor or sword from image 2! If image 1 is unarmed keep fists empty. Entire head, both feet and any weapon fully visible. Preserve genuine alpha background. Do not add a background, text or checkerboard. Output 1254-square sprite matching target.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/chain-sword.png",
+        "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-b525b1ed-f85a-44d6-9be6-a44e166d8461.png"
+      ],
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-ba4d9c1c-6e98-4382-a14e-97dc25a258a9.png",
+      "destination": "game/images/battle/loadouts_scarred/chain-sword.png"
+    },
+    {
+      "name": "chain-spear",
+      "prompt": "Use case: identity-preserve. Asset: transparent full-body RPG combat sprite. Image 1 is the edit target chain-spear. Image 2 is scar reference ONLY. Make ONLY a tiny cheek edit: add the SAME thin healed diagonal scar as on the visible cheek of image 2, below the outer eye corner toward the jaw, pale reddish brown, no bleeding or stitches. Keep image 1's EXACT original face, hair, expression, all equipment, weapon design, hands, pose, proportions, lighting, scale, composition and coordinates unchanged. Do not copy armor or sword from image 2! If image 1 is unarmed keep fists empty. Entire head, both feet and any weapon fully visible. Preserve genuine alpha background. Do not add a background, text or checkerboard. Output 1254-square sprite matching target.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/chain-spear.png",
+        "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-b525b1ed-f85a-44d6-9be6-a44e166d8461.png"
+      ],
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-775c4c9c-5118-4c92-8b74-ffcf10296c39.png",
+      "destination": "game/images/battle/loadouts_scarred/chain-spear.png"
+    },
+    {
+      "name": "chain-knight",
+      "prompt": "Use case: identity-preserve. Asset: transparent full-body RPG combat sprite. Image 1 is the edit target chain-knight. Image 2 is scar reference ONLY. Make ONLY a tiny cheek edit: add the SAME thin healed diagonal scar as on the visible cheek of image 2, below the outer eye corner toward the jaw, pale reddish brown, no bleeding or stitches. Keep image 1's EXACT original face, hair, expression, all equipment, weapon design, hands, pose, proportions, lighting, scale, composition and coordinates unchanged. Do not copy armor or sword from image 2! If image 1 is unarmed keep fists empty. Entire head, both feet and any weapon fully visible. Preserve genuine alpha background. Do not add a background, text or checkerboard. Output 1254-square sprite matching target.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/chain-knight.png",
+        "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-b525b1ed-f85a-44d6-9be6-a44e166d8461.png"
+      ],
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-c15f4774-4628-4148-94c2-2b3a01e29801.png",
+      "destination": "game/images/battle/loadouts_scarred/chain-knight.png"
+    },
+    {
+      "name": "cloth-unarmed",
+      "prompt": "Use case: identity-preserve. Asset: transparent full-body RPG combat sprite. Image 1 is the edit target cloth-unarmed. Image 2 is scar reference ONLY. Make ONLY a tiny cheek edit: add the SAME thin healed diagonal scar as on the visible cheek of image 2, below the outer eye corner toward the jaw, pale reddish brown, no bleeding or stitches. Keep image 1's EXACT original face, hair, expression, all equipment, weapon design, hands, pose, proportions, lighting, scale, composition and coordinates unchanged. Do not copy armor or sword from image 2! If image 1 is unarmed keep fists empty. Entire head, both feet and any weapon fully visible. Preserve genuine alpha background. Do not add a background, text or checkerboard. Output 1254-square sprite matching target.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/cloth-unarmed.png",
+        "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-b525b1ed-f85a-44d6-9be6-a44e166d8461.png"
+      ],
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-14d97da2-ede2-4190-84a7-2246c56c5ab5.png",
+      "destination": "game/images/battle/loadouts_scarred/cloth-unarmed.png"
+    },
+    {
+      "name": "cloth-sword",
+      "prompt": "Use case: identity-preserve. Asset: transparent full-body RPG combat sprite. Image 1 is the edit target cloth-sword. Image 2 is scar reference ONLY. Make ONLY a tiny cheek edit: add the SAME thin healed diagonal scar as on the visible cheek of image 2, below the outer eye corner toward the jaw, pale reddish brown, no bleeding or stitches. Keep image 1's EXACT original face, hair, expression, all equipment, weapon design, hands, pose, proportions, lighting, scale, composition and coordinates unchanged. Do not copy armor or sword from image 2! If image 1 is unarmed keep fists empty. Entire head, both feet and any weapon fully visible. Preserve genuine alpha background. Do not add a background, text or checkerboard. Output 1254-square sprite matching target.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/cloth-sword.png",
+        "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-b525b1ed-f85a-44d6-9be6-a44e166d8461.png"
+      ],
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-1c9f4494-384f-4d99-a406-19cd38edb8fd.png",
+      "destination": "game/images/battle/loadouts_scarred/cloth-sword.png"
+    },
+    {
+      "name": "cloth-spear",
+      "prompt": "Use case: identity-preserve. Asset: transparent full-body RPG combat sprite. Image 1 is the edit target cloth-spear. Image 2 is scar reference ONLY. Make ONLY a tiny cheek edit: add the SAME thin healed diagonal scar as on the visible cheek of image 2, below the outer eye corner toward the jaw, pale reddish brown, no bleeding or stitches. Keep image 1's EXACT original face, hair, expression, all equipment, weapon design, hands, pose, proportions, lighting, scale, composition and coordinates unchanged. Do not copy armor or sword from image 2! If image 1 is unarmed keep fists empty. Entire head, both feet and any weapon fully visible. Preserve genuine alpha background. Do not add a background, text or checkerboard. Output 1254-square sprite matching target.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/cloth-spear.png",
+        "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-b525b1ed-f85a-44d6-9be6-a44e166d8461.png"
+      ],
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-2aa0b9df-4132-4de8-89fb-9cb3116971a7.png",
+      "destination": "game/images/battle/loadouts_scarred/cloth-spear.png"
+    },
+    {
+      "name": "cloth-knight",
+      "prompt": "Use case: identity-preserve. Asset: transparent full-body RPG combat sprite. Image 1 is the edit target cloth-knight. Image 2 is scar reference ONLY. Make ONLY a tiny cheek edit: add the SAME thin healed diagonal scar as on the visible cheek of image 2, below the outer eye corner toward the jaw, pale reddish brown, no bleeding or stitches. Keep image 1's EXACT original face, hair, expression, all equipment, weapon design, hands, pose, proportions, lighting, scale, composition and coordinates unchanged. Do not copy armor or sword from image 2! If image 1 is unarmed keep fists empty. Entire head, both feet and any weapon fully visible. Preserve genuine alpha background. Do not add a background, text or checkerboard. Output 1254-square sprite matching target.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/cloth-knight.png",
+        "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-b525b1ed-f85a-44d6-9be6-a44e166d8461.png"
+      ],
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-7ecabc6d-e47f-42d9-b080-d0be531d3fa1.png",
+      "destination": "game/images/battle/loadouts_scarred/cloth-knight.png"
+    },
+    {
+      "name": "tunic-unarmed",
+      "prompt": "Use case: identity-preserve. Asset: transparent full-body RPG combat sprite. Image 1 is the edit target tunic-unarmed. Image 2 is scar reference ONLY. Make ONLY a tiny cheek edit: add the SAME thin healed diagonal scar as on the visible cheek of image 2, below the outer eye corner toward the jaw, pale reddish brown, no bleeding or stitches. Keep image 1's EXACT original face, hair, expression, all equipment, weapon design, hands, pose, proportions, lighting, scale, composition and coordinates unchanged. Do not copy armor or sword from image 2! If image 1 is unarmed keep fists empty. Entire head, both feet and any weapon fully visible. Preserve genuine alpha background. Do not add a background, text or checkerboard. Output 1254-square sprite matching target.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/tunic-unarmed.png",
+        "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-b525b1ed-f85a-44d6-9be6-a44e166d8461.png"
+      ],
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-43d914d9-999b-411b-8c0f-9d79091acb3f.png",
+      "destination": "game/images/battle/loadouts_scarred/tunic-unarmed.png"
+    },
+    {
+      "name": "tunic-sword",
+      "prompt": "Use case: identity-preserve. Asset: transparent full-body RPG combat sprite. Image 1 is the edit target tunic-sword. Image 2 is scar reference ONLY. Make ONLY a tiny cheek edit: add the SAME thin healed diagonal scar as on the visible cheek of image 2, below the outer eye corner toward the jaw, pale reddish brown, no bleeding or stitches. Keep image 1's EXACT original face, hair, expression, all equipment, weapon design, hands, pose, proportions, lighting, scale, composition and coordinates unchanged. Do not copy armor or sword from image 2! If image 1 is unarmed keep fists empty. Entire head, both feet and any weapon fully visible. Preserve genuine alpha background. Do not add a background, text or checkerboard. Output 1254-square sprite matching target.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/tunic-sword.png",
+        "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-b525b1ed-f85a-44d6-9be6-a44e166d8461.png"
+      ],
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-726fcb49-b170-4684-8722-e00ef80e233d.png",
+      "destination": "game/images/battle/loadouts_scarred/tunic-sword.png"
+    },
+    {
+      "name": "tunic-spear",
+      "prompt": "Use case: identity-preserve. Asset: transparent full-body RPG combat sprite. Image 1 is the edit target tunic-spear. Image 2 is scar reference ONLY. Make ONLY a tiny cheek edit: add the SAME thin healed diagonal scar as on the visible cheek of image 2, below the outer eye corner toward the jaw, pale reddish brown, no bleeding or stitches. Keep image 1's EXACT original face, hair, expression, all equipment, weapon design, hands, pose, proportions, lighting, scale, composition and coordinates unchanged. Do not copy armor or sword from image 2! If image 1 is unarmed keep fists empty. Entire head, both feet and any weapon fully visible. Preserve genuine alpha background. Do not add a background, text or checkerboard. Output 1254-square sprite matching target.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/tunic-spear.png",
+        "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-b525b1ed-f85a-44d6-9be6-a44e166d8461.png"
+      ],
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-024c325c-560b-4ded-859d-da2950d6f103.png",
+      "destination": "game/images/battle/loadouts_scarred/tunic-spear.png"
+    },
+    {
+      "name": "tunic-knight",
+      "prompt": "Use case: identity-preserve. Asset: transparent full-body RPG combat sprite. Image 1 is the edit target tunic-knight. Image 2 is scar reference ONLY. Make ONLY a tiny cheek edit: add the SAME thin healed diagonal scar as on the visible cheek of image 2, below the outer eye corner toward the jaw, pale reddish brown, no bleeding or stitches. Keep image 1's EXACT original face, hair, expression, all equipment, weapon design, hands, pose, proportions, lighting, scale, composition and coordinates unchanged. Do not copy armor or sword from image 2! If image 1 is unarmed keep fists empty. Entire head, both feet and any weapon fully visible. Preserve genuine alpha background. Do not add a background, text or checkerboard. Output 1254-square sprite matching target.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/tunic-knight.png",
+        "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-b525b1ed-f85a-44d6-9be6-a44e166d8461.png"
+      ],
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-8f3d7d53-79b7-4bcb-be09-1a7903670aec.png",
+      "destination": "game/images/battle/loadouts_scarred/tunic-knight.png"
+    }
+  ]
+}

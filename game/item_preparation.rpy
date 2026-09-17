@@ -18,7 +18,7 @@ screen item_preparation_screen(place="castle"):
         add "images/battle/supplies-panel-v2.png" xysize (1040, 600)
         text _preparation_title pos (44, 25) size 30 color "#e2dccf"
         text _preparation_route pos (662, 38) size 16 color "#b6b9b6"
-        if equipped_weapon in BATTLE_WEAPONS and equipped_armor in BATTLE_ARMORS and not player_scarred:
+        if equipped_weapon in BATTLE_WEAPONS and equipped_armor in BATTLE_ARMORS:
             add battle_loadout_path(equipped_weapon, equipped_armor) pos (44, 96) xysize (510, 414) fit "contain"
         else:
             text "当前装备" pos (110, 200) size 27 color "#e2dccf"

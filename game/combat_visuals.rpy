@@ -12,8 +12,7 @@ init python:
         # Do not misrepresent unmade equipment or named opponents with a generic sprite.
         return ((enemy_id or store.combat_enemy_id) in ("bandit", "ambush_attacker")
                 and store.equipped_weapon in BATTLE_WEAPONS
-                and store.equipped_armor in BATTLE_ARMORS
-                and not getattr(store, "player_scarred", False))
+                and store.equipped_armor in BATTLE_ARMORS)
 
     def battle_visual_enabled(enemy_id=None):
         return (store.combat_visual_demo_mode or store.combat_visual_scene in ("road_bandits", "return_ambush")) and battle_visual_supported(enemy_id)
@@ -26,9 +25,12 @@ init python:
             return "images/battle/ambush-attacker-v1.png"
         return "images/battle/road-bandit-v1.png" if store.combat_visual_scene == "road_bandits" else "images/battle/bandit.png"
 
-    def battle_loadout_path(weapon, armor):
+    def battle_loadout_path(weapon, armor, scarred=None):
         # Unsupported equipment must not silently borrow an unrelated look.
-        return BATTLE_LOADOUT_ROOT + "%s-%s.png" % (BATTLE_ARMORS[armor], BATTLE_WEAPONS[weapon])
+        if scarred is None:
+            scarred = getattr(store, "player_scarred", False)
+        root = "images/battle/loadouts_scarred/" if scarred else BATTLE_LOADOUT_ROOT
+        return root + "%s-%s.png" % (BATTLE_ARMORS[armor], BATTLE_WEAPONS[weapon])
 
     def battle_actor_image():
         # Select the finished pose atomically. No detached hand/armor patches.

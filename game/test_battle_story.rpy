@@ -82,7 +82,7 @@ testsuite test_battle_story:
         assert eval (power == _test.power - 2 and injury_head + injury_body + injury_limb > 0)
         assert eval (combat_visual_scene is None and last_event_result == "路遇山贼 战败")
 
-    testcase unsupported_appearance:
+    testcase scarred_appearance:
         run Start("test_item_event_fixture") until screen "random_event_screen" timeout 10.0
         $ player_scarred = True
         click "迎战头目（回合战斗，可使用装备与补给）"
@@ -90,10 +90,11 @@ testsuite test_battle_story:
         click "迎战"
         pause until screen "combat_screen" timeout 5.0
         pause 0.8
-        assert eval (not battle_visual_enabled())
-        $ test_estate_capture("story-scar-fallback")
-        click "药 物品"
+        assert eval (battle_visual_enabled() and "loadouts_scarred" in battle_actor_image())
+        $ test_estate_capture("story-scar-battle")
+        click "物品"
         click "烟雾弹"
+        click "使用"
         pause until screen "combat_retreat" timeout 5.0
         click "继续"
         advance until eval (_item_test_done) timeout 5.0
