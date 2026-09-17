@@ -1,0 +1,66 @@
+## Cinematic preparation screen; all equipment, values and actions remain live.
+style battle_preview_secondary is button:
+    background Solid("#14212ac0")
+    hover_background Solid("#34434be8")
+    padding (22, 8)
+
+style battle_preview_secondary_text is button_text:
+    font "msyh.ttf"
+    size 18
+    color "#d5cebf"
+    hover_color "#ffffff"
+    outlines []
+    align (0.5, 0.5)
+
+style battle_preview_primary is battle_preview_secondary:
+    background Solid("#b9a17b")
+    hover_background Solid("#e0c99f")
+
+style battle_preview_primary_text is battle_preview_secondary_text:
+    size 23
+    color "#141b20"
+    hover_color "#141b20"
+
+screen battle_preview_stat(caption, value):
+    vbox:
+        xsize 88
+        spacing 4
+        text caption size 13 color "#a5adaf"
+        text str(value) size 25 color "#e2dccf"
+
+screen battle_preview_v2(enemy_id):
+    $ _enemy = ENEMY_DATABASE.get(enemy_id, {})
+    $ _stats = calc_player_combat_stats()
+    add "images/battle/preview-v2.png" xysize (1280, 720)
+    text "战前准备" xcenter 640 ypos 35 size 35 color "#e9e2d5" outlines [(1, "#141b20", 0, 1)]
+    text ("路遇山贼" if combat_visual_scene == "road_bandits" else "战斗即将开始") xcenter 640 ypos 84 size 17 color "#b6b8b5" outlines [(1, "#141b20", 0, 1)]
+    fixed:
+        pos (132, 121)
+        xysize (378, 378)
+        use battle_actor(preview=True, dimension=378)
+    add battle_enemy_image() pos (777, 121) xysize (378, 378)
+    text player_name pos (80, 520) size 26 color "#e9e2d5"
+    text (battle_gear_name("weapon") + " · " + battle_gear_name("armor")) pos (220, 531) size 15 color "#b4b5ac"
+    text _enemy.get("name", "") pos (730, 520) size 26 color "#e9e2d5"
+    text _enemy.get("difficulty", "") pos (1120, 530) size 15 color "#c7b08c"
+    hbox:
+        pos (80, 563)
+        spacing 14
+        use battle_preview_stat("生命", _stats["max_hp"])
+        use battle_preview_stat("攻击", _stats["attack"])
+        use battle_preview_stat("防御", _stats["defense"])
+        use battle_preview_stat("闪避", "%d%%" % _stats["dodge"])
+        use battle_preview_stat("暴击", "%d%%" % _stats["crit"])
+    hbox:
+        pos (730, 563)
+        spacing 14
+        use battle_preview_stat("生命", _enemy.get("hp", 0))
+        use battle_preview_stat("攻击", _enemy.get("attack", 0))
+        use battle_preview_stat("防御", _enemy.get("defense", 0))
+        use battle_preview_stat("闪避", "%d%%" % _enemy.get("dodge", 0))
+        use battle_preview_stat("暴击", "%d%%" % _enemy.get("crit", 0))
+    if injury_head or injury_body or injury_limb:
+        text "伤势未愈，战斗力受到影响" pos (80, 622) size 15 color "#d99e8d"
+    textbutton "整理装备" style "battle_preview_secondary" pos (80, 657) xysize (180, 42) action Show("inventory_screen")
+    textbutton "迎战" style "battle_preview_primary" pos (520, 650) xysize (240, 49) action [Hide("combat_preview"), Return("fight")]
+    textbutton "查看属性" style "battle_preview_secondary" pos (1020, 657) xysize (180, 42) action Show("stats_screen")

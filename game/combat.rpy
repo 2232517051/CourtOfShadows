@@ -2329,6 +2329,13 @@ screen combat_preview(enemy_id="bandit"):
     modal True
 
     if battle_visual_enabled(enemy_id):
+        use battle_preview_v2(enemy_id)
+    else:
+        use combat_preview_classic(enemy_id)
+
+screen combat_preview_classic(enemy_id="bandit"):
+
+    if battle_visual_enabled(enemy_id):
         add "images/battle/road.png" xysize (1280, 720)
         add Solid("#0e0c09a8")
     else:

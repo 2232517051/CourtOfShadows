@@ -1,0 +1,13 @@
+{
+  "asset": "game/images/battle/preview-v2.png",
+  "provider": "Codex built-in subscription image_gen",
+  "model": "not exposed; GPT Image 2.5 not independently verified",
+  "source": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-eb76bfd6-8a96-4377-8263-e576f57e0603.png",
+  "prompt": "Use case: ui-mockup. Production background plate for a premium medieval narrative RPG PRE-BATTLE SCREEN, landscape 16:9. Use the attached forest road as exact environmental reference. Redesign this as an elegant cinematic editorial game interface with superb hierarchy, restrained muted bone, charcoal, deep Prussian blue and antique brass accents. NOT a chunky gold leather window. No characters, NO TEXT, NO LETTERS OR NUMBERS anywhere: all text and character sprites will be rendered live by game. Upper two-thirds: desaturated softly misty forest road scene based on reference, with edge vignette, clear stage space for full-body fighters at x25% and75%, upper center dark quiet sky for title. Bottom third from y66%: seamlessly transition through a soft painted shadow into a nearly black blue ink/etched-paper material, very subtle fine texture. Exactly one fine warm gray horizontal hairline at y67%, inset 5% both sides, a tiny restrained medieval engraved cross at its center; otherwise lower area empty for crisp live data and buttons. Elegant historical engraved border ONLY tiny corner marks, no huge bevels, no thick frame, no glossy mobile fantasy gold. No fake UI widgets, no icons, no weapons, no placeholder boxes. Aim art-directed PC historical RPG, premium book typography would overlay, calm legible organized. Full bleed opaque background.",
+  "sha256": "570937de5017bac57b09978ac0de9d9bcff32d5c8770849f1eb51b1a321f79c0",
+  "size": [
+    1672,
+    941
+  ],
+  "status": "integrated; awaiting user visual feedback"
+}
