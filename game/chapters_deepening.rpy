@@ -1357,6 +1357,7 @@ label ch3_deep_cure:
     "她的动作极其谨慎——手里这东西，沾上一滴就能要人命。"
     "你在旁边帮忙递器具，同时也在学习整个过程。"
     $ ch3_antidote_learned = True
+    $ shadowleaf_antidote_learned = True
 
     hide elena_img
     $ hide_all_chars("player_char_img")
@@ -1443,7 +1444,7 @@ label ch3_deep_cure_keep:
 
     $ ch3_deep_cure_found = True
     $ change_stat("intrigue", 3)
-    $ add_item("antidote", 1)
+    $ grant_medical_item("elena_cure", "shadowleaf_antidote")
 
     "（你保留了这瓶珍贵的解药。在未来的某一天，它也许会成为你最后的生命线。）"
 
@@ -1476,7 +1477,7 @@ label ch3_deep_cure_share:
 
     $ ch3_deep_cure_found = True
     $ ch3_antidote_formula_shared = True
-    $ add_item("antidote", 1)
+    $ grant_medical_item("elena_cure", "shadowleaf_antidote")
     $ change_stat("loyalty", 8)
     $ change_stat("reputation", 3)
     $ change_rel("rel_elena", 5)
@@ -1541,7 +1542,7 @@ label ch3_deep_cure_poison:
     $ ch3_deep_cure_found = True
     $ change_stat("intrigue", 8)
     $ change_rel("rel_elena", -3)
-    $ add_item("antidote", 1)
+    $ grant_medical_item("elena_cure", "shadowleaf_antidote")
     $ add_item("twilight_dew", 1)
 
     "（你同时拥有了解药和毒药。力量在手——但艾琳娜对你的信任出现了裂痕。）"

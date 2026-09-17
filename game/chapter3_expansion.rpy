@@ -807,6 +807,7 @@ label ch3_exp_herbalist:
     scene bg healer_house with dissolve
     $ unlock_gallery("bg_healer_house")
     "你走进小屋。屋内的每一面墙上都挂着药草，架子上摆满了装着各色粉末和液体的瓶瓶罐罐。空气中弥漫着草药特有的清苦芬芳。"
+    $ hide_all_chars("herbalist_vera_img")
     show herbalist_vera_img at left with dissolve
 
     $ ch3_herbalist_met = True
@@ -871,9 +872,9 @@ label ch3_exp_herbalist:
             show herbalist_vera_img at left with dissolve
             herbalist_vera "有。但制作很复杂，需要几种稀有材料。"
 
-            "她列了一张清单——白松露、雪莲花露、银鱼肝油，以及一小块月光石。"
+            "她从药柜里挑出几包草药，又把装着暗百合精华的小瓶摆在一旁，在纸上记下配比。"
 
-            herbalist_vera "给我三天时间和这些材料。我可以制作出足以解除十人药效的解药。"
+            herbalist_vera "这些草药要先处理好，不能拿来就混在一起。给我三天，能配出供十人使用的药。到时还得看病人的情况，不能一律灌下去。"
 
             hide herbalist_vera_img
             $ hide_all_chars("player_char_img")
@@ -889,7 +890,8 @@ label ch3_exp_herbalist:
             "你同意了。"
 
             "三天后，薇拉如约交付了一小瓶碧绿色的解药。她让你完整看过最后一次调配，并把比例写在清单背面。以后只要有材料，你可以自己配，也可以让领地医师照方制作。"
-            $ add_item("antidote", 1)
+            $ vera_antidote_learned = True
+            $ grant_medical_item("vera_first_cure", "lily_antidote")
 
         "请教更多关于毒药的知识" if intrigue >= 45:
             $ change_stat("intrigue", 8)
@@ -913,10 +915,10 @@ label ch3_exp_herbalist:
 
             herbalist_vera "记住最重要的一条——大多数毒药都有气味。如果你的酒闻起来有杏仁味，不要喝。"
 
-            "黄昏前，你做出第一瓶合格的解药。薇拉把它和一份练习材料交给你；以后你可以亲手制作，也可以把配方交给可信的医师。"
-            $ add_item("antidote", 1)
-            $ add_item("medicinal_herbs", 3)
-            $ add_item("dark_lily_extract", 1)
+            "黄昏前，你做出第一瓶合格的解药。薇拉把药交给你，又留了一份练习材料，让你收拾好背包再拿。以后你可以亲手制作，也可以把配方交给可信的医师。"
+            $ vera_antidote_learned = True
+            $ grant_medical_item("vera_first_cure", "lily_antidote")
+            $ reserve_vera_practice_materials()
 
         "询问她是否知道暗百合组织的事":
             $ change_stat("loyalty", 5)
@@ -954,6 +956,8 @@ label ch3_exp_herbalist:
 
             $ hide_all_chars()
             "也许那一天，就是今天。"
+
+    call vera_medicine_workbench from _call_vera_medicine_workbench
 
     ## ── 草药师浪漫支线（可选） ──
 
@@ -1471,6 +1475,8 @@ label ch3_exp_confrontation:
             ## 分支 —— 隐身正是这条线的题眼。save_compat:120 的老档推断也因此恢复正确。
             $ iron_thorn_controlled = True
             $ ch3_cult_leader_fate = "replaced"
+
+    call vera_captive_recovery from _call_vera_captive_recovery
 
     ## ── 真相揭晓 ──
 

@@ -13,7 +13,7 @@ init python:
         assert get_equipment_bonuses()["damage"] > 0
         # A full bag can swap its last copy, but cannot orphan the old weapon.
         store.equipped_weapon = "iron_sword"
-        fillers = [i for i in items_database if i not in ("iron_sword", "hunting_spear", "linen_cloth", "bandage")]
+        fillers = [i for i in items_database if i not in ("iron_sword", "hunting_spear", "linen_cloth", "bandage") and not items_database[i].get("quest_item")]
         store.inventory_items = [("hunting_spear", 2)] + [(i, 1) for i in fillers[:get_max_inventory_slots()-1]]
         before = list(store.inventory_items)
         assert not equip_item("hunting_spear")
@@ -28,7 +28,7 @@ init python:
         store.recruited_companions = {"comp_captain"}
         store.companion_equipment = {"comp_captain": {"weapon": "blessed_mace", "armor": None}}
         # No room for the companion's returned weapon: leave it equipped.
-        store.inventory_items = [(i, 1) for i in items_database if i != "blessed_mace"][:get_max_inventory_slots()]
+        store.inventory_items = [(i, 1) for i in items_database if i != "blessed_mace" and not items_database[i].get("quest_item")][:get_max_inventory_slots()]
         assert not unequip_companion("comp_captain")
         assert store.companion_equipment["comp_captain"]["weapon"] == "blessed_mace"
         # Crafting can reuse a slot vacated by its materials.

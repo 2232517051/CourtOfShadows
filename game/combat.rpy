@@ -365,7 +365,7 @@ init python:
         return [(iid, items_database[iid]["name"], items_database[iid]["desc"], "item", 0)
                 for iid, qty in store.inventory_items
                 if qty > 0 and items_database.get(iid, {}).get("type") == "consumable"
-                and iid != "antidote"]
+                and not items_database[iid].get("stats", {}).get("cure_poison")]
 
     ## ──────────────── 疲劳系统 ────────────────
 

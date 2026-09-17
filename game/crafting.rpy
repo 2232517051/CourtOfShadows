@@ -38,16 +38,16 @@ init python:
             "category": "药剂",
         },
         "antidote": {
-            "name": "解毒药",
+            "name": "暗百合解药",
             "icon": "解",
             "icon_color": "#9b59b6",
-            "desc": "以毒攻毒的解药，使用暗百合提取物中和体内毒素。",
+            "desc": "薇拉针对暗百合迷药调配的药剂。须由她核对病情后使用，不能代替影月草解毒剂。",
             "materials": {"medicinal_herbs": 3, "dark_lily_extract": 1},
             "skill_req": 20,
             "result_qty": 1,
-            "result_id": "antidote",
+            "result_id": "lily_antidote",
             "category": "药剂",
-            "knowledge_flag": "ch3_antidote_learned",
+            "knowledge_flag": "vera_antidote_learned",
         },
         "bandage": {
             "name": "绷带",
@@ -228,7 +228,7 @@ init python:
 ## 制作界面
 ## ================================================================
 
-screen crafting_screen():
+screen crafting_screen(allowed_recipes=None):
     ## 去掉 tag menu — 避免与Ren'Py内置游戏菜单冲突，否则关闭后UI失效
     modal True
     zorder 150
@@ -334,7 +334,7 @@ screen crafting_screen():
 
                                     ## 按类别分组
                                     for _rc_cat, _rc_label in [("药剂", "药剂"), ("战斗", "战斗用品"), ("装备", "装备")]:
-                                        $ _rc_items = [(rid, r) for rid, r in crafting_recipes.items() if r.get("category", "") == _rc_cat and knows_recipe(rid)]
+                                        $ _rc_items = [(rid, r) for rid, r in crafting_recipes.items() if r.get("category", "") == _rc_cat and knows_recipe(rid) and (allowed_recipes is None or rid in allowed_recipes)]
 
                                         if _rc_items:
                                             text "* [_rc_label]" size 13 color "#6a5e48" font "msyh.ttf"
@@ -624,10 +624,10 @@ screen crafting_result_screen(recipe_name="", result_type="success", result_qty=
 ## 制作交互标签
 ## ================================================================
 
-label open_crafting:
+label open_crafting(allowed_recipes=None):
     ## 打开制作界面的循环
     label .loop:
-        call screen crafting_screen()
+        call screen crafting_screen(allowed_recipes)
 
         $ _craft_return = _return
 

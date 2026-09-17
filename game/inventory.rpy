@@ -376,7 +376,7 @@ init python:
 
     def get_inventory_count():
         """当前背包中不同物品的种类数"""
-        return len(store.inventory_items)
+        return sum(1 for iid, qty in store.inventory_items if not items_database.get(iid, {}).get("quest_item", False))
 
     def get_inventory():
         """返回背包字典 {item_id: qty}，供 crafting 等模块使用"""
@@ -406,7 +406,7 @@ init python:
         for iid, qty in give.items():
             result[iid] = result.get(iid, 0) + qty
         # Old saves can already exceed capacity; permit transfers that do not worsen it.
-        if len(result) > max(get_max_inventory_slots(), get_inventory_count()):
+        if sum(1 for iid in result if not items_database.get(iid, {}).get("quest_item", False)) > max(get_max_inventory_slots(), get_inventory_count()):
             return False
         if commit:
             store.inventory_items = list(result.items())
@@ -529,6 +529,8 @@ init python:
         info = items_database.get(item_id)
         if not info:
             return 0
+        if info.get("quest_item"):
+            return 0
         price = int(info["price"] * 0.6)
         # Even a double-yield craft must not turn unlimited shop stock into money.
         for recipe in crafting_recipes.values():
@@ -567,7 +569,7 @@ init python:
         返回: "ok" / "no_item" / "invalid"
         """
         info = items_database.get(item_id)
-        if not info:
+        if not info or info.get("quest_item"):
             return "invalid"
 
         if getattr(store, "combat_active", False):
@@ -769,7 +771,7 @@ screen inventory_screen():
                         ## 容量
                         $ _inv_count = get_inventory_count()
                         $ _inv_max = get_max_inventory_slots()
-                        text "([_inv_count]/[_inv_max])" size 14 color "#6a5e48" yalign 0.5
+                        text "（普通物品 [_inv_count]/[_inv_max]）" size 14 color "#6a5e48" yalign 0.5
 
                     hbox:
                         xalign 1.0
@@ -1064,15 +1066,18 @@ screen inventory_screen():
                                         $ _ssign = "+" if _sv > 0 else ""
                                         text "  [_sname] [_ssign][_sv]" size 13 color _scolor font "msyh.ttf"
 
-                            ## 价格
-                            null height 4
-                            hbox:
-                                spacing 8
-                                text "买入：" size 12 color "#6a5e48" font "msyh.ttf"
-                                text "[_sel_info[\"price\"]]金" size 12 color "#ffd866" font "msyh.ttf"
-                                text "卖出：" size 12 color "#6a5e48" font "msyh.ttf"
-                                $ _sell_p = get_sell_price(_inv_selected)
-                                text "[_sell_p]金" size 12 color "#ffd866" font "msyh.ttf"
+                            if _sel_info.get("quest_item"):
+                                text "剧情专用 · 不可出售或丢弃" size 12 color "#c8b890" font "msyh.ttf"
+                            else:
+                                ## 价格
+                                null height 4
+                                hbox:
+                                    spacing 8
+                                    text "买入：" size 12 color "#6a5e48" font "msyh.ttf"
+                                    text "[_sel_info[\"price\"]]金" size 12 color "#ffd866" font "msyh.ttf"
+                                    text "卖出：" size 12 color "#6a5e48" font "msyh.ttf"
+                                    $ _sell_p = get_sell_price(_inv_selected)
+                                    text "[_sell_p]金" size 12 color "#ffd866" font "msyh.ttf"
 
                             ## 持有数量
                             $ _sel_qty = get_item_qty(_inv_selected)
@@ -1142,7 +1147,7 @@ screen inventory_screen():
                                     action [Function(use_consumable, _inv_selected), SetScreenVariable("_inv_selected", None)]
 
                             ## 丢弃按钮
-                            if _sel_qty > 0:
+                            if _sel_qty > 0 and not _sel_info.get("quest_item"):
                                 null height 4
                                 textbutton "丢弃":
                                     xfill True
@@ -1315,7 +1320,7 @@ screen shop_screen():
                             if _shop_tab == "buy":
                                 ## ── 购买标签: 显示商店库存 ── ##
                                 for _s_item_id in _shop_stock:
-                                    if _s_item_id in items_database:
+                                    if _s_item_id in items_database and not items_database[_s_item_id].get("quest_item", False):
                                         $ _s_info = items_database[_s_item_id]
                                         $ _s_rcolor = get_rarity_color(_s_item_id)
                                         $ _s_price = _s_info["price"]
@@ -1383,7 +1388,7 @@ screen shop_screen():
                                     text "背包为空" size 14 color "#4a4030" font "msyh.ttf" xalign 0.5
 
                                 for _s_item_id, _s_qty in store.inventory_items:
-                                    if _s_item_id in items_database:
+                                    if _s_item_id in items_database and not items_database[_s_item_id].get("quest_item", False):
                                         $ _s_info = items_database[_s_item_id]
                                         $ _s_rcolor = get_rarity_color(_s_item_id)
                                         $ _s_sell_price = get_sell_price(_s_item_id)
