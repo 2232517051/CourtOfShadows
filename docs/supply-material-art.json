@@ -1,0 +1,41 @@
+{
+  "tool": "subscription image_gen.imagegen; exact model unverified",
+  "entries": [
+    {
+      "id": "antidote",
+      "name": "解毒药",
+      "category": "consumable",
+      "source_description": "用于对应毒性的救治；不能挽回已经发生的损伤，也不能随意服用。",
+      "target": "game/images/items/antidote.png",
+      "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A plain brown ceramic medicine bottle, sealed with a simple cork and undecorated parchment tag, no writing.",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-3d503d7a-42ab-4a65-b78a-4d1ea055e416.png"
+    },
+    {
+      "id": "leather_scraps",
+      "name": "皮革碎片",
+      "category": "material",
+      "source_description": "制甲剩余的皮革。",
+      "target": "game/images/items/leather_scraps.png",
+      "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: Several irregular scraps of russet tanned leather stacked loosely, visible cut edges and grain.",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-cf3f50be-0b36-44c2-b107-7f3d05e41339.png"
+    },
+    {
+      "id": "holy_water",
+      "name": "圣水",
+      "category": "material",
+      "source_description": "教堂祝福过的清水。",
+      "target": "game/images/items/holy_water.png",
+      "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A clear glass ampoule of clean water with silver cross-shaped stopper and simple metal foot.",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-a7f33a30-c0bf-4e98-87f1-c6129a930048.png"
+    },
+    {
+      "id": "waterskin",
+      "name": "水袋",
+      "category": "material",
+      "source_description": "装水用的皮袋。",
+      "target": "game/images/items/waterskin.png",
+      "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A practical stitched brown leather waterskin with wooden stopper and looped carrying strap.",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-21a62842-8c3d-455a-98b0-f34ba3bf079b.png"
+    }
+  ]
+}
