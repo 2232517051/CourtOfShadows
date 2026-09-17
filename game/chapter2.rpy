@@ -92,6 +92,8 @@ label ch2_preparation:
     scene bg study with dissolve
     $ unlock_gallery("bg_study")
 
+    call item_preparation("castle") from _call_item_preparation_ch2
+
     $ trigger_random_event("rest")
 
     "清晨的书房里，微弱的阳光从窗棂间漏进来，在地板上画出淡金色的格子。"

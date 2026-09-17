@@ -53,8 +53,8 @@ init python:
             "name": "绷带",
             "icon": "绷",
             "icon_color": "#ecf0f1",
-            "desc": "用皮革裁剪的简易绷带，可以止血包扎伤口。",
-            "materials": {"leather_scraps": 2},
+            "desc": "用干净麻布裁成的绷带，战斗中恢复15点生命并止血。",
+            "materials": {"linen_cloth": 2},
             "skill_req": 0,
             "result_qty": 2,
             "result_id": "bandage",
@@ -86,8 +86,8 @@ init python:
             "name": "棉甲",
             "icon": "甲",
             "icon_color": "#d2691e",
-            "desc": "多层皮革缝制的软甲，轻便灵活，提供基础防护。",
-            "materials": {"leather_scraps": 4, "iron_ore": 1},
+            "desc": "缝合多层麻布制成的软甲，以皮条系紧。",
+            "materials": {"linen_cloth": 4, "leather_scraps": 1},
             "skill_req": 20,
             "result_qty": 1,
             "result_id": "gambeson",
@@ -160,11 +160,10 @@ init python:
         knowledge_flag = recipe.get("knowledge_flag")
         if knowledge_flag and not getattr(store, knowledge_flag, False):
             return False
-        inv = get_inventory()
-        for mat_id, mat_qty in recipe["materials"].items():
-            if inv.get(mat_id, 0) < mat_qty:
-                return False
-        return True
+        if getattr(store, "combat_active", False):
+            return False
+        return inventory_exchange(recipe["materials"],
+                                  {recipe["result_id"]: recipe["result_qty"]}, commit=False)
 
     def knows_recipe(recipe_id):
         """剧情配方只在玩家实际学会后显示。"""
@@ -209,31 +208,19 @@ init python:
             materials_consumed.append((mat_id, mat_qty))
 
         if roll <= rate:
-            ## 成功！消耗所有材料
-            for mat_id, mat_qty in materials_consumed:
-                remove_item(mat_id, mat_qty)
-
-            ## 暴击判定: 技能 > 30 时有 10% 概率
-            crit_roll = renpy.random.randint(1, 100)
-            if skill > 30 and crit_roll <= 10:
-                ## 暴击！双倍产出
-                result_qty = recipe["result_qty"] * 2
-                add_item(recipe["result_id"], result_qty)
-                store.total_items_crafted += result_qty
-                return ("critical", result_qty)
-            else:
-                result_qty = recipe["result_qty"]
-                add_item(recipe["result_id"], result_qty)
-                store.total_items_crafted += result_qty
-                return ("success", result_qty)
+            critical = skill > 30 and renpy.random.randint(1, 100) <= 10
+            result_qty = recipe["result_qty"] * (2 if critical else 1)
+            if not inventory_exchange(recipe["materials"], {recipe["result_id"]: result_qty}):
+                return ("failure", [])
+            store.total_items_crafted += result_qty
+            return ("critical" if critical else "success", result_qty)
         else:
             ## 失败！损失50%的材料
             lost = []
             for mat_id, mat_qty in materials_consumed:
                 lost_qty = max(1, mat_qty // 2)
                 remove_item(mat_id, lost_qty)
-                if mat_id in _item_data:
-                    lost.append((_item_data[mat_id][0], lost_qty))
+                lost.append((items_database[mat_id]["name"], lost_qty))
             return ("failure", lost)
 
 
@@ -250,8 +237,8 @@ screen crafting_screen():
     default selected_recipe = None
 
     add Solid("#000000aa") at stats_overlay_show
-    key "K_ESCAPE" action Hide("crafting_screen")
-    key "game_menu" action Hide("crafting_screen")
+    key "K_ESCAPE" action Return(None)
+    key "game_menu" action Return(None)
 
     frame at stats_panel_show:
         xalign 0.5
@@ -298,7 +285,7 @@ screen crafting_screen():
                             text_size 20
                             text_color "#6a5e48"
                             text_hover_color "#d4a942"
-                            action Hide("crafting_screen")
+                            action Return(None)
 
             add Solid("#d4a94230") xsize 1.0 ysize 2
 
@@ -471,8 +458,8 @@ screen crafting_screen():
                                     for _mat_id, _mat_qty in _sel["materials"].items():
                                         $ _mat_have = get_item_count(_mat_id)
                                         $ _mat_enough = _mat_have >= _mat_qty
-                                        $ _mat_name = _item_data[_mat_id][0] if _mat_id in _item_data else _mat_id
-                                        $ _mat_icon = _item_data[_mat_id][2] if _mat_id in _item_data else "?"
+                                        $ _mat_name = items_database.get(_mat_id, {}).get("name", _mat_id)
+                                        $ _mat_icon = get_item_icon(_mat_id)
 
                                         hbox:
                                             spacing 8
@@ -540,14 +527,14 @@ screen crafting_screen():
                                     if _sel_skill > 30:
                                         text "技能 > 30 时有 10% 概率暴击（双倍产出）" size 11 color "#6a5e48"
                                     if not _sel_can:
-                                        text "！ 材料不足，无法制作" size 12 color "#e74c3c"
+                                        text "材料不足或背包空间不足，无法制作" size 12 color "#e74c3c"
                                     elif not _sel_skill_ok:
                                         text "！ 技能不足，成功率降低" size 12 color "#e67e22"
                                     if not _sel_can:
                                         ## 显示缺少的材料
                                         $ _missing = get_missing_materials(selected_recipe)
                                         for _miss_id, _miss_need, _miss_have in _missing:
-                                            $ _miss_name = _item_data[_miss_id][0] if _miss_id in _item_data else _miss_id
+                                            $ _miss_name = items_database.get(_miss_id, {}).get("name", _miss_id)
                                             text "  缺少 [_miss_name]: 需要[_miss_need]，拥有[_miss_have]" size 11 color "#e74c3c80"
 
                                     null height 8
@@ -571,7 +558,7 @@ screen crafting_screen():
                                             xpadding 40
                                             ypadding 10
                                             background Solid("#1a152830")
-                                            text "材料不足" size 16 color "#6a5e4880" font "msyh.ttf" xalign 0.5
+                                            text "暂时无法制作" size 16 color "#6a5e4880" font "msyh.ttf" xalign 0.5
 
 
 ## ================================================================

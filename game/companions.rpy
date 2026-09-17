@@ -269,6 +269,8 @@ init python:
 
     def equip_companion(comp_id, item_id, slot="weapon"):
         """给同伴装备物品。slot: weapon / armor"""
+        if getattr(store, "combat_active", False) or slot not in ("weapon", "armor"):
+            return False
         if comp_id not in store.recruited_companions:
             return False
         if not has_item(item_id):
@@ -280,13 +282,10 @@ init python:
 
         equip = store.companion_equipment.get(comp_id, {"weapon": None, "armor": None})
 
-        ## 卸下当前装备
         old_item = equip.get(slot)
-        if old_item:
-            add_item(old_item, 1)
-
-        ## 装备新物品
-        remove_item(item_id, 1)
+        if not inventory_exchange({item_id: 1}, {old_item: 1} if old_item else {}):
+            return False
+        equip = dict(equip)
         equip[slot] = item_id
         store.companion_equipment[comp_id] = equip
         return True
@@ -298,7 +297,9 @@ init python:
         equip = store.companion_equipment.get(comp_id, {"weapon": None, "armor": None})
         old_item = equip.get(slot)
         if old_item:
-            add_item(old_item, 1)
+            if getattr(store, "combat_active", False) or not add_item(old_item, 1):
+                return False
+            equip = dict(equip)
             equip[slot] = None
             store.companion_equipment[comp_id] = equip
             return True

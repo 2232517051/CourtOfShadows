@@ -1308,6 +1308,8 @@ label ch1_deep_market:
 
     hide elena_img with dissolve
 
+    call item_preparation("market") from _call_item_preparation_market
+
     scene bg castle_exterior with dissolve
 
     "你们从市场回来时，已经是下午了。阳光从西边斜照过来，把城堡的影子拉得老长。"

@@ -47,6 +47,11 @@ default combat_enemy_defend_active = False
 default combat_buff_damage = 0
 default combat_buff_turns = 0
 default combat_guaranteed_flee = False
+default combat_buff_applied_turn = 0
+default combat_opening_attack = False
+default combat_player_accuracy = 0
+default combat_player_armor_break = 0
+default combat_player_first_strike = False
 
 ## 战斗日志
 default combat_log = []
@@ -57,6 +62,7 @@ default combat_targeting = False
 default combat_attack_type = ""         ## "slash" / "heavy"
 
 ## 受伤系统 (章节内持续)
+default combat_injury_chapter = 1
 default injury_head = 0     ## 头部创伤剩余章节数
 default injury_body = 0     ## 躯干重伤剩余章节数
 default injury_limb = 0     ## 肢体受伤剩余章节数
@@ -118,7 +124,7 @@ init python:
             "loot_power": (3, 5),
             "loot_wealth": (2, 4),
             "loot_reputation": (1, 2),
-            "loot_desc": "你从流寇身上搜到了一些铜币和一把生锈的匕首。",
+            "loot_desc": "山贼退走后，你们收起了散落在路边的钱币。",
         },
         "bandit_leader": {
             "name": "流寇头目",
@@ -325,7 +331,7 @@ init python:
 ################################################################################
 
 init python:
-    import random as _combat_random
+    _combat_random = renpy.random
 
     ## ──────────────── 装备接口（从 inventory.rpy 获取） ────────────────
     def get_weapon_bonus():
@@ -356,23 +362,10 @@ init python:
         """获取背包中可用的战斗消耗品
         返回: [(item_id, name, desc, effect_type, effect_value), ...]
         """
-        result = []
-        try:
-            combat_consumables = {
-                "health_potion": ("治疗药水", "恢复 30 HP", "heal", 30),
-                "stamina_potion": ("耐力药水", "恢复 40 体力", "stamina", 40),
-                "bandage": ("绷带", "恢复 15 HP 并止血", "heal", 15),
-                "antidote": ("解毒药", "解除毒素", "cure", 0),
-                "war_paint": ("战争涂料", "3回合伤害+10", "buff_damage", 10),
-                "smoke_bomb": ("烟雾弹", "确保撤退成功", "guaranteed_flee", 0),
-                "potent_medicine": ("强效药剂", "恢复 50 HP", "heal", 50),
-            }
-            for item_id, (name, desc, etype, eval) in combat_consumables.items():
-                if has_item(item_id):
-                    result.append((item_id, name, desc, etype, eval))
-        except Exception:
-            pass
-        return result
+        return [(iid, items_database[iid]["name"], items_database[iid]["desc"], "item", 0)
+                for iid, qty in store.inventory_items
+                if qty > 0 and items_database.get(iid, {}).get("type") == "consumable"
+                and iid != "antidote"]
 
     ## ──────────────── 疲劳系统 ────────────────
 
@@ -438,8 +431,10 @@ init python:
         atk = int(p * 0.6 + i * 0.2) + get_weapon_bonus()
         dfn = int(p * 0.3 + f * 0.2) + get_armor_bonus()
         dodge = int(i * 0.4 + r * 0.1) + penalties.get("dodge", 0)
-        crit = int(i * 0.3)
-        max_hp = int(100 + p * 0.5)
+        bonuses = get_equipment_bonuses()
+        dodge += bonuses.get("dodge", 0)
+        crit = int(i * 0.3) + bonuses.get("crit", 0)
+        max_hp = int(100 + p * 0.5) + bonuses.get("hp_bonus", 0)
 
         return {
             "attack": max(1, atk),
@@ -447,6 +442,9 @@ init python:
             "dodge": max(0, min(80, dodge)),
             "crit": max(0, min(60, crit)),
             "max_hp": max(50, max_hp),
+            "accuracy": bonuses.get("accuracy", 0),
+            "armor_break": bonuses.get("armor_break", 0),
+            "first_strike": bool(bonuses.get("first_strike", False)),
         }
 
     ## ──────────────── 初始化战斗 ────────────────
@@ -463,6 +461,14 @@ init python:
         store.combat_player_defense = stats["defense"]
         store.combat_player_dodge = stats["dodge"]
         store.combat_player_crit = stats["crit"]
+        store.combat_player_accuracy = stats["accuracy"]
+        store.combat_player_armor_break = stats["armor_break"]
+        store.combat_player_first_strike = stats["first_strike"]
+        store.combat_opening_attack = False
+        store.combat_buff_damage = 0
+        store.combat_buff_turns = 0
+        store.combat_buff_applied_turn = 0
+        store.combat_guaranteed_flee = False
         store.combat_player_max_hp = stats["max_hp"]
         store.combat_player_hp = stats["max_hp"]
         store.combat_player_stamina = 100
@@ -635,6 +641,7 @@ init python:
         attack_type: "slash" / "heavy"
         body_part: "head" / "body" / "limbs" / "neck"
         """
+        store.combat_opening_attack = store.combat_turn == 1
         ## 姿态修正
         stance_dmg, stance_dodge, stance_stamina, _ = get_stance_mods()
 
@@ -658,7 +665,7 @@ init python:
 
         ## 基础命中率
         base_accuracy = 85 if attack_type == "slash" else 70
-        base_accuracy += part_acc_mod
+        base_accuracy += part_acc_mod + store.combat_player_accuracy
 
         ## 敌人闪避（含闪避姿态加成）——被眩晕时闪避为0
         if store.combat_enemy_stunned:
@@ -678,7 +685,7 @@ init python:
             return False
 
         ## 伤害计算（含姿态加成）
-        base_dmg = store.combat_player_attack
+        base_dmg = effective_player_attack()
         if attack_type == "heavy":
             base_dmg = int(base_dmg * 1.5)
         base_dmg = int(base_dmg * part_dmg_mult * dmg_mult * stance_dmg)
@@ -698,6 +705,7 @@ init python:
         if armor_blocked:
             reduction = int(reduction * 1.5)  ## 护甲激活，防御力×1.5
 
+        reduction = max(0, reduction - store.combat_player_armor_break)
         final_dmg = max(1, base_dmg - reduction)
 
         ## 随机浮动 +-15%
@@ -757,7 +765,7 @@ init python:
         store.combat_defend_active = False
 
         ## 轻微伤害（攻击力的30%）
-        bash_dmg = max(1, int(store.combat_player_attack * 0.3))
+        bash_dmg = max(1, int(effective_player_attack() * 0.3))
         store.combat_enemy_hp = max(0, store.combat_enemy_hp - bash_dmg)
 
         ## 削减敌人体力
@@ -805,38 +813,79 @@ init python:
 
     ## ──────────────── 使用物品 ────────────────
 
+    def effective_player_attack():
+        return store.combat_player_attack + (store.combat_buff_damage if store.combat_buff_turns > 0 else 0)
+
+    def finish_item_turn():
+        # The action spent applying paint does not consume one of its three turns.
+        if store.combat_buff_turns > 0 and store.combat_turn > store.combat_buff_applied_turn:
+            store.combat_buff_turns -= 1
+            if store.combat_buff_turns == 0:
+                store.combat_buff_damage = 0
+                add_combat_log("战争涂料的增益已结束。")
+
+    def combat_item_reason(item_id):
+        if not store.combat_active or store.combat_phase != "player":
+            return "现在不能使用。"
+        if not has_item(item_id):
+            return "没有这件补给。"
+        info = items_database.get(item_id, {})
+        stats = info.get("stats", {})
+        if info.get("type") != "consumable":
+            return "这不是战斗补给。"
+        if stats.get("cure_poison"):
+            return "需要确认毒性后救治，不能在这里随意服药。"
+        if stats.get("buff_damage"):
+            return "增益仍在持续，不会重复消耗。" if store.combat_buff_turns > 0 else None
+        if stats.get("guaranteed_flee"):
+            return None
+        useful = (stats.get("heal", 0) > 0 and store.combat_player_hp < store.combat_player_max_hp)
+        useful = useful or (stats.get("stamina_restore", 0) > 0 and store.combat_player_stamina < store.combat_player_max_stamina)
+        useful = useful or (stats.get("cure_bleed") and store.combat_player_bleed_turns > 0)
+        return None if useful else "目前不需要使用，不会消耗。"
+
     def use_combat_item(item_id):
-        """使用战斗物品并从背包中移除"""
-        items = get_combat_items()
-        for iid, name, desc, etype, evalue in items:
-            if iid == item_id:
-                if etype == "heal":
-                    store.combat_player_hp = min(store.combat_player_max_hp, store.combat_player_hp + evalue)
-                    add_combat_log("使用 %s —— 恢复 %d HP" % (name, evalue))
-                elif etype == "stamina":
-                    store.combat_player_stamina = min(store.combat_player_max_stamina, store.combat_player_stamina + evalue)
-                    add_combat_log("使用 %s —— 恢复 %d 体力" % (name, evalue))
-                elif etype == "buff_damage":
-                    store.combat_buff_damage = evalue
-                    store.combat_buff_turns = 3
-                    add_combat_log("使用 %s —— 伤害提升 %d（3回合）" % (name, evalue))
-                elif etype == "guaranteed_flee":
-                    add_combat_log("使用 %s —— 烟雾弥漫！" % name)
-                    store.combat_guaranteed_flee = True
-                elif etype == "cure":
-                    add_combat_log("使用 %s —— 毒素已清除" % name)
-                ## 从背包移除消耗品
-                try:
-                    remove_item(item_id, 1)
-                except Exception:
-                    pass
-                return True
-        return False
+        reason = combat_item_reason(item_id)
+        if reason:
+            add_combat_log(reason)
+            return False
+        stats = items_database[item_id]["stats"]
+        if not remove_item(item_id, 1):
+            return False
+        effects = []
+        hp = min(stats.get("heal", 0), store.combat_player_max_hp - store.combat_player_hp)
+        stamina = min(stats.get("stamina_restore", 0), store.combat_player_max_stamina - store.combat_player_stamina)
+        if hp > 0:
+            store.combat_player_hp += hp
+            effects.append("恢复%d点生命" % hp)
+        if stamina > 0:
+            store.combat_player_stamina += stamina
+            effects.append("恢复%d点体力" % stamina)
+        if stats.get("cure_bleed") and store.combat_player_bleed_turns > 0:
+            store.combat_player_bleed_turns = 0
+            store.combat_player_bleed_dmg = 0
+            effects.append("止住流血")
+        if stats.get("buff_damage"):
+            store.combat_buff_damage = stats["buff_damage"]
+            store.combat_buff_turns = stats.get("buff_turns", 3)
+            store.combat_buff_applied_turn = store.combat_turn
+            effects.append("接下来三个行动回合基础攻击增加%d" % stats["buff_damage"])
+        if stats.get("guaranteed_flee"):
+            store.combat_guaranteed_flee = True
+            attempt_retreat()
+            store.combat_phase = "retreat"
+            effects.append("借浓烟掩护撤退")
+        add_combat_log("使用%s：%s。" % (items_database[item_id]["name"], "，".join(effects)))
+        return True
 
     ## ──────────────── 撤退 ────────────────
 
     def attempt_retreat():
         """尝试撤退，返回是否成功"""
+        if store.combat_guaranteed_flee:
+            store.combat_guaranteed_flee = False
+            add_combat_log("浓烟遮住了敌人的视线，你趁机撤离。")
+            return True
         chance = min(90, 60 + int(store.intrigue * 0.3))
         roll = _combat_random.randint(1, 100)
         if roll <= chance:
@@ -854,6 +903,10 @@ init python:
         ai_type = enemy.get("ai", "balanced")
         has_shield = enemy.get("has_shield", False)
 
+        if store.combat_turn == 1 and store.combat_opening_attack and store.combat_player_first_strike:
+            store.combat_player_first_strike = False
+            add_combat_log("你用长柄武器逼住对手，抢得了再次行动的机会。")
+            return
         ## ── 眩晕检查 ──
         if store.combat_enemy_stunned:
             store.combat_enemy_stunned = False
@@ -980,7 +1033,7 @@ init python:
             ## ── 反击判定：守势+防御状态下25%概率反击 ──
             if store.combat_stance == "defensive" and store.combat_defend_active:
                 if _combat_random.randint(1, 100) <= 25:
-                    counter_dmg = max(1, int(store.combat_player_attack * 0.5))
+                    counter_dmg = max(1, int(effective_player_attack() * 0.5))
                     store.combat_enemy_hp = max(0, store.combat_enemy_hp - counter_dmg)
                     add_combat_log("反击！你趁机造成 %d 伤害！" % counter_dmg)
                     store.combat_enemy_hit_flash = True
@@ -1085,6 +1138,12 @@ init python:
             store.injury_body = 1
         elif injury_roll == 3 and store.injury_limb == 0:
             store.injury_limb = 1
+
+    def advance_combat_injuries(chapter):
+        if chapter > store.combat_injury_chapter:
+            if store.combat_injury_chapter > 0:
+                tick_injuries()
+            store.combat_injury_chapter = chapter
 
     def tick_injuries():
         """章节结束时调用，减少受伤持续时间"""
@@ -1764,13 +1823,13 @@ screen combat_items_panel():
                         ypadding 10
                         background Solid("#1a152840")
                         hover_background Solid("#1a152880")
-                        action [Function(use_item_and_next, item_id=_item_id), Hide("combat_items_panel")]
+                        action [Hide("combat_items_panel"), Function(use_item_and_next, item_id=_item_id)]
 
                         hbox:
                             spacing 12
                             yalign 0.5
 
-                            $ _item_icon = "药" if _item_type == "heal" else "草"
+                            $ _item_icon = {"bandage": "绷", "stamina_potion": "耐", "war_paint": "战", "smoke_bomb": "烟"}.get(_item_id, "药")
                             $ _item_color = "#2ecc71" if _item_type == "heal" else "#3498db"
                             frame:
                                 xsize 36
@@ -1780,7 +1839,11 @@ screen combat_items_panel():
 
                             vbox:
                                 spacing 2
-                                text _item_name size 16 color "#e0d8c8" font "msyh.ttf"
+                                hbox:
+                                    spacing 12
+                                    text _item_name size 16 color "#e0d8c8" font "msyh.ttf"
+                                    $ _item_quantity = get_item_qty(_item_id)
+                                    text "×[_item_quantity]" size 14 color "#c8b890"
                                 text _item_desc size 12 color "#8a7e60"
 
             null height 6
@@ -2036,19 +2099,19 @@ init python:
         else:
             store.combat_phase = "enemy"
 
-        renpy.restart_interaction()
+        renpy.end_interaction("action")
 
     def player_defend_and_next():
         """玩家防御后切换到敌人回合"""
         player_defend()
         store.combat_phase = "enemy"
-        renpy.restart_interaction()
+        renpy.end_interaction("action")
 
     def dodge_stance_and_next():
         """玩家闪避姿态后切换到敌人回合"""
         player_dodge_stance()
         store.combat_phase = "enemy"
-        renpy.restart_interaction()
+        renpy.end_interaction("action")
 
     def shield_bash_and_next():
         """盾击后切换到敌人回合"""
@@ -2057,7 +2120,7 @@ init python:
             store.combat_phase = "victory"
         else:
             store.combat_phase = "enemy"
-        renpy.restart_interaction()
+        renpy.end_interaction("action")
 
     def toggle_stance():
         """切换姿态： balanced -> offensive -> defensive -> balanced"""
@@ -2074,9 +2137,12 @@ init python:
 
     def use_item_and_next(item_id):
         """使用物品后切换到敌人回合"""
-        use_combat_item(item_id)
-        store.combat_phase = "enemy"
-        renpy.restart_interaction()
+        if use_combat_item(item_id):
+            if store.combat_phase != "retreat":
+                store.combat_phase = "enemy"
+            renpy.end_interaction("action")
+        else:
+            renpy.restart_interaction()
 
     def retreat_and_check():
         """尝试撤退"""
@@ -2084,7 +2150,7 @@ init python:
             store.combat_phase = "retreat"
         else:
             store.combat_phase = "enemy"
-        renpy.restart_interaction()
+        renpy.end_interaction("action")
 
 
 ################################################################################
@@ -2139,7 +2205,7 @@ label combat_start_internal:
 
         ## 敌人回合
         if combat_phase == "enemy":
-            $ renpy.pause(0.6, hard=True)
+            $ renpy.pause(0.6, hard=True, modal=False)
             $ enemy_turn()
 
             ## 检查玩家是否被击败
@@ -2148,6 +2214,7 @@ label combat_start_internal:
                 jump .combat_defeat
 
             ## 回合结束，回到玩家回合
+            $ finish_item_turn()
             $ combat_turn += 1
             $ combat_phase = "player"
             $ renpy.restart_interaction()
@@ -2164,6 +2231,9 @@ label combat_start_internal:
         $ _result = ui.interact()
         hide screen combat_victory
         $ apply_combat_victory()
+        $ combat_buff_damage = 0
+        $ combat_buff_turns = 0
+        $ combat_guaranteed_flee = False
         $ combat_active = False
         $ combat_result = "victory"
         return
@@ -2175,6 +2245,9 @@ label combat_start_internal:
         $ _result = ui.interact()
         hide screen combat_defeat
         $ apply_combat_defeat()
+        $ combat_buff_damage = 0
+        $ combat_buff_turns = 0
+        $ combat_guaranteed_flee = False
         $ combat_active = False
         $ combat_result = "defeat"
         return
@@ -2185,6 +2258,9 @@ label combat_start_internal:
         show screen combat_retreat
         $ _result = ui.interact()
         hide screen combat_retreat
+        $ combat_buff_damage = 0
+        $ combat_buff_turns = 0
+        $ combat_guaranteed_flee = False
         $ combat_active = False
         $ combat_result = "retreat"
         return
@@ -2331,6 +2407,11 @@ screen combat_preview(enemy_id="bandit"):
                     text_hover_color "#ffd866"
                     text_font "msyh.ttf"
                     action [Hide("combat_preview"), Return("fight")]
+
+                textbutton "整理装备":
+                    text_size 18
+                    text_color "#c8b890"
+                    action Show("inventory_screen")
 
                 textbutton "查看属性":
                     text_size 18

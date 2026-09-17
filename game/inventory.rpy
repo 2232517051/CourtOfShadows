@@ -104,13 +104,13 @@ init python:
             "name": "猎矛", "type": "weapon", "subtype": "spear",
             "stats": {"damage": 6, "accuracy": 12, "first_strike": True},
             "price": 18, "rarity": "common",
-            "desc": "猎人用的长矛，攻击距离远。",
+            "desc": "长柄便于拉开距离。首回合斩击或猛击后，敌人无法反击。",
         },
         "halberd": {
             "name": "戟", "type": "weapon", "subtype": "spear",
             "stats": {"damage": 14, "accuracy": 8, "first_strike": True},
             "price": 100, "rarity": "rare",
-            "desc": "兼具刺击和劈砍的长柄武器。",
+            "desc": "兼具刺击和劈砍。首回合斩击或猛击后，敌人无法反击。",
         },
 
         ## ═══ 匕首类 (高暴击) ═══
@@ -162,37 +162,37 @@ init python:
         ## ═══ 饰品 ═══
         "lucky_coin": {
             "name": "幸运金币", "type": "trinket",
-            "stats": {"crit": 8, "wealth_bonus": 3},
+            "stats": {"crit": 8},
             "price": 30, "rarity": "common",
             "desc": "据说能带来好运的古老金币。",
         },
         "war_medal": {
             "name": "战功勋章", "type": "trinket",
-            "stats": {"damage": 5, "power_bonus": 3},
+            "stats": {"damage": 5},
             "price": 50, "rarity": "rare",
             "desc": "战场上赢得的荣誉勋章。",
         },
         "holy_cross": {
             "name": "圣十字架", "type": "trinket",
-            "stats": {"defense": 5, "faith_bonus": 5},
+            "stats": {"defense": 5},
             "price": 45, "rarity": "rare",
             "desc": "教会赐予的护身圣物。",
         },
         "spy_ring": {
             "name": "密探戒指", "type": "trinket",
-            "stats": {"crit": 12, "intrigue_bonus": 5},
+            "stats": {"crit": 12},
             "price": 70, "rarity": "rare",
             "desc": "暗百合的身份信物，内藏毒针。",
         },
         "royal_signet": {
             "name": "王室印戒", "type": "trinket",
-            "stats": {"defense": 3, "reputation_bonus": 8},
+            "stats": {"defense": 3},
             "price": 100, "rarity": "legendary",
             "desc": "王室赐予的权力象征。",
         },
         "rabbit_foot": {
             "name": "兔足挂坠", "type": "trinket",
-            "stats": {"dodge": 10, "luck": 20},
+            "stats": {"dodge": 10},
             "price": 35, "rarity": "common",
             "desc": "毛茸茸的兔足，据说能逢凶化吉。",
         },
@@ -208,39 +208,47 @@ init python:
             "name": "治疗药水", "type": "consumable",
             "stats": {"heal": 30},
             "price": 10, "rarity": "common",
-            "desc": "能恢复体力的草药药水。",
+            "desc": "战斗中恢复30点生命，不超过生命上限。",
         },
         "stamina_potion": {
             "name": "耐力药水", "type": "consumable",
             "stats": {"stamina_restore": 40},
             "price": 12, "rarity": "common",
-            "desc": "提振精神的浓缩药剂。",
+            "desc": "战斗中恢复40点体力，不超过体力上限。",
         },
         "antidote": {
             "name": "解毒药", "type": "consumable",
             "stats": {"cure_poison": True},
             "price": 15, "rarity": "common",
-            "desc": "能解除大部分毒素。",
+            "desc": "用于对应毒性的救治；不能挽回已经发生的损伤，也不能随意服用。",
         },
         "bandage": {
             "name": "绷带", "type": "consumable",
             "stats": {"heal": 15, "cure_bleed": True},
             "price": 5, "rarity": "common",
-            "desc": "简单的止血绷带。",
+            "desc": "战斗中恢复15点生命，并解除流血。",
         },
         "war_paint": {
             "name": "战争涂料", "type": "consumable",
             "stats": {"buff_damage": 10, "buff_turns": 3},
             "price": 20, "rarity": "rare",
-            "desc": "涂抹后提升战斗力的特殊颜料。",
+            "desc": "使用后的三个行动回合内基础攻击增加10。重复使用不叠加。",
         },
         "smoke_bomb": {
             "name": "烟雾弹", "type": "consumable",
             "stats": {"guaranteed_flee": True},
             "price": 25, "rarity": "rare",
-            "desc": "点燃后能掩护撤退的烟雾装置。",
+            "desc": "战斗中使用后立即撤退，没有胜利奖励。",
         },
 
+        "potent_medicine": {
+            "name": "强效药剂", "type": "consumable", "stats": {"heal": 50},
+            "price": 25, "rarity": "rare", "desc": "战斗中恢复50点生命，不超过生命上限。",
+        },
+        "linen_cloth": {
+            "name": "干净麻布", "type": "material", "stats": {},
+            "price": 4, "rarity": "common", "desc": "清洗晾干的麻布，可裁成绷带，也可用于缝制软甲。",
+        },
         ## ═══ 制作材料 ═══
         "iron_ore": {
             "name": "铁矿石", "type": "material",
@@ -291,8 +299,8 @@ init python:
         "damage": "伤害",
         "accuracy": "命中",
         "crit": "暴击",
-        "armor_break": "破甲",
-        "first_strike": "先手",
+        "armor_break": "忽略防御",
+        "first_strike": "首击压制",
         "defense": "防御",
         "dodge": "闪避",
         "heal": "恢复",
@@ -381,44 +389,38 @@ init python:
                 return i
         return -1
 
+    def inventory_exchange(take=None, give=None, commit=True):
+        """Validate the whole transfer before changing any rollback-managed state."""
+        take, give = take or {}, give or {}
+        for batch in (take, give):
+            if any(iid not in items_database or isinstance(qty, bool) or
+                   not isinstance(qty, int) or qty <= 0 for iid, qty in batch.items()):
+                return False
+        result = get_inventory()
+        for iid, qty in take.items():
+            if result.get(iid, 0) < qty:
+                return False
+            result[iid] -= qty
+            if result[iid] == 0:
+                del result[iid]
+        for iid, qty in give.items():
+            result[iid] = result.get(iid, 0) + qty
+        # Old saves can already exceed capacity; permit transfers that do not worsen it.
+        if len(result) > max(get_max_inventory_slots(), get_inventory_count()):
+            return False
+        if commit:
+            store.inventory_items = list(result.items())
+        return True
+
     def add_item(item_id, qty=1):
         """
         将物品添加到背包。
         返回 True 表示成功, False 表示背包已满。
         """
-        if item_id not in items_database:
-            return False
-
-        idx = _find_inv_index(item_id)
-        if idx >= 0:
-            ## 已有该物品，增加数量
-            store.inventory_items[idx] = (item_id, store.inventory_items[idx][1] + qty)
-            return True
-        else:
-            ## 新物品，检查背包空间
-            if get_inventory_count() >= get_max_inventory_slots():
-                return False
-            store.inventory_items.append((item_id, qty))
-            return True
+        return inventory_exchange(give={item_id: qty})
 
     def remove_item(item_id, qty=1):
-        """
-        从背包移除物品。
-        返回 True 表示成功, False 表示数量不足。
-        """
-        idx = _find_inv_index(item_id)
-        if idx < 0:
-            return False
-
-        current_qty = store.inventory_items[idx][1]
-        if current_qty < qty:
-            return False
-
-        if current_qty == qty:
-            store.inventory_items.pop(idx)
-        else:
-            store.inventory_items[idx] = (item_id, current_qty - qty)
-        return True
+        return inventory_exchange(take={item_id: qty})
 
     def has_item(item_id, qty=1):
         """检查是否持有指定数量的物品"""
@@ -441,7 +443,7 @@ init python:
         装备物品。自动卸下同槽位旧装备放回背包。
         返回 True 成功, False 失败 (不在背包/类型不对/需求不满足)。
         """
-        if not has_item(item_id):
+        if getattr(store, "combat_active", False) or not has_item(item_id):
             return False
 
         info = items_database.get(item_id)
@@ -465,13 +467,9 @@ init python:
         else:
             return False  ## 消耗品和材料不能装备
 
-        ## 卸下旧装备
         old_item = getattr(store, slot)
-        if old_item is not None:
-            add_item(old_item, 1)
-
-        ## 装备新物品
-        remove_item(item_id, 1)
+        if not inventory_exchange({item_id: 1}, {old_item: 1} if old_item else {}):
+            return False
         setattr(store, slot, item_id)
         return True
 
@@ -481,6 +479,8 @@ init python:
         slot: "weapon" / "armor" / "trinket"
         返回 True 成功, False 槽位为空或背包满。
         """
+        if slot not in ("weapon", "armor", "trinket") or getattr(store, "combat_active", False):
+            return False
         attr_name = "equipped_" + slot
         current = getattr(store, attr_name, None)
         if current is None:
@@ -490,7 +490,8 @@ init python:
         if _find_inv_index(current) < 0 and get_inventory_count() >= get_max_inventory_slots():
             return False
 
-        add_item(current, 1)
+        if not add_item(current, 1):
+            return False
         setattr(store, attr_name, None)
         return True
 
@@ -517,44 +518,24 @@ init python:
         return bonuses
 
     def use_consumable(item_id):
-        """
-        使用消耗品。返回效果描述文字，失败返回 None。
-        """
-        if not has_item(item_id):
+        # Battle items share one implementation. Outside battle there is no persistent HP.
+        if not getattr(store, "combat_active", False):
+            renpy.notify("这件补给在战斗中使用，现在不会消耗。")
             return None
-
-        info = items_database.get(item_id)
-        if not info or info["type"] != "consumable":
-            return None
-
-        stats = info["stats"]
-        effects = []
-
-        if "heal" in stats:
-            effects.append("恢复了 %d 点生命" % stats["heal"])
-        if "stamina_restore" in stats:
-            effects.append("恢复了 %d 点耐力" % stats["stamina_restore"])
-        if stats.get("cure_poison"):
-            effects.append("解除了中毒状态")
-        if stats.get("cure_bleed"):
-            effects.append("止住了流血")
-        if "buff_damage" in stats:
-            effects.append("伤害提升 %d，持续 %d 回合" % (stats["buff_damage"], stats.get("buff_turns", 1)))
-        if stats.get("guaranteed_flee"):
-            effects.append("烟雾弥漫，可以安全撤退")
-
-        remove_item(item_id, 1)
-
-        if effects:
-            return "使用了%s: %s。" % (info["name"], "，".join(effects))
-        return "使用了%s。" % info["name"]
+        return use_item_and_next(item_id)
 
     def get_sell_price(item_id):
         """售出价格 = 买入价 * 60%"""
         info = items_database.get(item_id)
         if not info:
             return 0
-        return int(info["price"] * 0.6)
+        price = int(info["price"] * 0.6)
+        # Even a double-yield craft must not turn unlimited shop stock into money.
+        for recipe in crafting_recipes.values():
+            if recipe["result_id"] == item_id:
+                material_cost = sum(items_database[i]["price"] * q for i, q in recipe["materials"].items())
+                price = min(price, material_cost // (2 * recipe["result_qty"]))
+        return price
 
     def buy_item(item_id):
         """
@@ -573,8 +554,11 @@ init python:
         if _find_inv_index(item_id) < 0 and get_inventory_count() >= get_max_inventory_slots():
             return "bag_full"
 
+        if getattr(store, "combat_active", False) or item_id not in store._shop_stock:
+            return "invalid"
+        if not add_item(item_id, 1):
+            return "bag_full"
         modify_gold(-price)
-        add_item(item_id, 1)
         return "ok"
 
     def sell_item(item_id):
@@ -586,6 +570,8 @@ init python:
         if not info:
             return "invalid"
 
+        if getattr(store, "combat_active", False):
+            return "invalid"
         if not has_item(item_id):
             return "no_item"
 
@@ -593,6 +579,17 @@ init python:
         remove_item(item_id, 1)
         modify_gold(sell_price)
         return "ok"
+
+    def item_shop_action(item_id, buying=True):
+        result = buy_item(item_id) if buying else sell_item(item_id)
+        messages = {"ok": "购买成功。" if buying else "出售成功。", "bag_full": "背包已满，未扣款。", "no_gold": "金币不足，未购买。", "no_item": "已经没有这件物品。", "invalid": "现在无法交易这件物品。"}
+        renpy.set_screen_variable("_shop_msg", messages[result], screen="shop_screen")
+        renpy.set_screen_variable("_shop_msg_color", "#2ecc71" if result == "ok" else "#e74c3c", screen="shop_screen")
+
+    def item_equip_action(value, removing=False):
+        succeeded = unequip_slot(value) if removing else equip_item(value)
+        if not succeeded:
+            renpy.notify("无法换装：请检查背包空间、装备要求及是否已经开战。")
 
     def get_item_icon(item_id):
         """获取物品显示图标字符"""
@@ -722,7 +719,7 @@ style inv_section_text is default:
 
 screen inventory_screen():
     modal True
-    zorder 150
+    zorder 400
 
     default _inv_selected = None
 
@@ -1113,7 +1110,7 @@ screen inventory_screen():
                                             text_xalign 0.5
                                             background Solid("#d4a94220")
                                             hover_background Solid("#d4a94240")
-                                            action [Function(equip_item, _inv_selected), SetScreenVariable("_inv_selected", None)]
+                                            action [Function(item_equip_action, _inv_selected), SetScreenVariable("_inv_selected", None)]
                                 else:
                                     ## 卸下按钮
                                     textbutton "卸下":
@@ -1127,10 +1124,10 @@ screen inventory_screen():
                                         text_xalign 0.5
                                         background Solid("#d4a94220")
                                         hover_background Solid("#d4a94240")
-                                        action [Function(unequip_slot, _sel_type), SetScreenVariable("_inv_selected", None)]
+                                        action [Function(item_equip_action, _sel_type, True), SetScreenVariable("_inv_selected", None)]
 
                             ## 使用按钮 (消耗品)
-                            if _sel_type == "consumable" and _sel_qty > 0:
+                            if _sel_type == "consumable" and _sel_qty > 0 and combat_active:
                                 textbutton "使用":
                                     xfill True
                                     xpadding 0
@@ -1369,12 +1366,13 @@ screen shop_screen():
 
                                                     if _s_can_buy:
                                                         textbutton "购买":
+                                                            id ("item_buy_" + _s_item_id)
                                                             text_size 13
                                                             text_color "#e0d8c8"
                                                             text_hover_color "#2ecc71"
                                                             text_font "msyh.ttf"
                                                             yalign 0.5
-                                                            action [Function(buy_item, _s_item_id), SetScreenVariable("_shop_msg", "购买成功!"), SetScreenVariable("_shop_msg_color", "#2ecc71")]
+                                                            action Function(item_shop_action, _s_item_id)
                                                     else:
                                                         text "金币不足" size 12 color "#e74c3c60" font "msyh.ttf" yalign 0.5
 
@@ -1437,7 +1435,7 @@ screen shop_screen():
                                                         text_hover_color "#ffd866"
                                                         text_font "msyh.ttf"
                                                         yalign 0.5
-                                                        action [Function(sell_item, _s_item_id), SetScreenVariable("_shop_msg", "出售成功!"), SetScreenVariable("_shop_msg_color", "#ffd866")]
+                                                        action Function(item_shop_action, _s_item_id, False)
 
                 ## ─── 右侧: 物品详情 ─── ##
                 frame:
