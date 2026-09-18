@@ -988,6 +988,7 @@ label npc_bishop_confession:
 
             $ testament_original_obtained = True
             $ royal_private_seal_obtained = True
+            $ sync_testament_items()
 
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve

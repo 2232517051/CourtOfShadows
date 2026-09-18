@@ -3668,6 +3668,7 @@ label ch4_end:
 
             $ testament_original_obtained = True
             $ testament_from_bishop_hand = True
+            $ sync_testament_items()
 
             hide bishop_img
             $ hide_all_chars("player_char_img")

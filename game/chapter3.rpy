@@ -4825,6 +4825,7 @@ label ch3_bishop_take_to_vault:
     if not testament_original_obtained:
         $ testament_original_obtained = True
         $ royal_private_seal_obtained = True
+        $ sync_testament_items()
         $ hide_all_chars()
         "你小心翼翼地将遗诏收好，藏在贴身的衣物里。"
 

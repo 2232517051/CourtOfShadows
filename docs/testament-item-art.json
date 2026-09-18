@@ -1,0 +1,16 @@
+{
+  "tool": "subscription built-in image_gen",
+  "model": "not exposed",
+  "assets": [
+    {
+      "item": "royal_testament",
+      "source": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-b9722521-4f0d-4c21-8ffe-26a84fc740c5.png",
+      "prompt": "Single original medieval RPG inventory item icon, painterly realistic material rendering, transparent RGBA background, square composition, generous margins. A partly unrolled aged ivory parchment royal testament scroll with dark faded handwritten rows suggesting medieval Latin, no legible modern text, gold eagle crest subtly painted at top, attached small dull crimson wax seal and parchment ties. Historical fourteenth-century manuscript, sober valuable legal evidence, no magical effects, no crown floating above, no scenery, no hands, no tabletop. Whole object isolated and clearly legible in silhouette at 96px; soft neutral overhead daylight, restrained brown, ivory, muted gold. Three-quarter view, entire paper edges visible. Produce one item only."
+    },
+    {
+      "item": "royal_private_seal",
+      "source": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-7f8a8d03-5d87-4bc0-9cad-af17373ee933.png",
+      "prompt": "Single medieval RPG inventory item icon, painterly realism matching aged manuscript evidence, transparent RGBA background, square composition with generous margins. A solid old gold royal private seal matrix stamp, one compact artifact with short faceted tapered handle and round circular base. Laid at a three-quarter diagonal tilt so the underside engraved eagle with spread wings is clearly visible to camera; intricate but restrained engraving, aged gold patina in recessed lines, soft highlights. This is a fourteenth-century king's personal seal, no gemstones or magical glow, no modern rubber stamp, no wax puddle, no floating crown, no text, no hands or scenery or table. Entire artifact isolated and contained, silhouette clear at inventory 96 pixels. One stamp only, muted gold color, soft neutral daylight."
+    }
+  ]
+}

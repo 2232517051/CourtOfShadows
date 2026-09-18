@@ -13,6 +13,7 @@ testsuite test_testament_custody:
         pause 0.8
         pause until eval (renpy.session.get("loaded-custody-key", False)) timeout 10.0
         assert eval (bishop_gave_key and matthias_has_testament_known and not testament_original_obtained and not royal_private_seal_obtained)
+        assert eval (not has_item("royal_testament") and not has_item("royal_private_seal"))
 
     testcase vault_save_load:
         run Start("test_custody_vault") until screen "test_custody_screen" timeout 10.0
@@ -21,6 +22,7 @@ testsuite test_testament_custody:
         pause 0.8
         pause until eval (renpy.session.get("loaded-custody-vault", False)) timeout 10.0
         assert eval (testament_original_obtained and royal_private_seal_obtained and matthias_has_testament_known)
+        assert eval (get_item_qty("royal_testament") == 1 and get_item_qty("royal_private_seal") == 1)
 
     testcase scroll_only_save_load:
         run Start("test_custody_scroll") until screen "test_custody_screen" timeout 10.0
@@ -29,6 +31,7 @@ testsuite test_testament_custody:
         pause 0.8
         pause until eval (renpy.session.get("loaded-custody-scroll", False)) timeout 10.0
         assert eval (testament_original_obtained and testament_from_bishop_hand and not royal_private_seal_obtained)
+        assert eval (get_item_qty("royal_testament") == 1 and not has_item("royal_private_seal"))
 
 init python:
     def test_custody_load(slot):

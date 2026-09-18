@@ -13,6 +13,7 @@ init python:
             # handover records only a scroll and must not invent a seal.
             if not store.testament_from_bishop_hand:
                 store.royal_private_seal_obtained = True
+        sync_testament_items()
 
 label ch3_bishop_willing_handover:
     $ set_mood("tense")
@@ -36,6 +37,7 @@ label ch3_bishop_willing_handover:
     "你将三件物证包好收起。马修斯送你回到教堂，叫人取来纸笔。"
     $ testament_original_obtained = True
     $ royal_private_seal_obtained = True
+    $ sync_testament_items()
     $ testament_from_bishop_hand = True
     $ matthias_has_testament_known = True
     $ testament_forged_known = True

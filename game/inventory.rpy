@@ -1056,6 +1056,8 @@ screen inventory_screen():
                                                 text "消耗品" size 12 color "#6a5e48" font "msyh.ttf"
                                             elif _sel_type == "material":
                                                 text "材料" size 12 color "#6a5e48" font "msyh.ttf"
+                                            elif _sel_type == "evidence":
+                                                text "物证" size 12 color "#6a5e48" font "msyh.ttf"
 
                                 add Solid("#d4a94220") xsize 1.0 ysize 1
 
@@ -1160,6 +1162,7 @@ screen inventory_screen():
                                 if _sel_qty > 0 and not _sel_info.get("quest_item"):
                                     null height 4
                                     textbutton "丢弃":
+                                        id "inventory_discard"
                                         xfill True
                                         xpadding 0
                                         ypadding 8
