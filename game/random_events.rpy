@@ -1882,13 +1882,16 @@ label _random_event_handler(event_data=None):
             return
 
         ## 判定成功/失败
-        if _re_choice.get("duel_label"):
-            call expression _re_choice["duel_label"] from _call_random_playable_duel
+        if _re_choice.get("battle_label") or _re_choice.get("duel_label"):
+            call expression (_re_choice.get("battle_label") or _re_choice["duel_label"]) from _call_random_playable_duel
             $ _re_success = combat_result == "victory"
         else:
             $ _re_success = _check_choice_success(_re_choice)
 
-        if _re_success and _re_choice.get("success"):
+        if _re_choice.get("battle_label") and combat_result == "retreat" and _re_choice.get("retreat"):
+            $ _re_outcome = _re_choice["retreat"]
+            $ _re_is_success = False
+        elif _re_success and _re_choice.get("success"):
             $ _re_outcome = _re_choice["success"]
             $ _re_is_success = True
         elif not _re_success and _re_choice.get("failure"):

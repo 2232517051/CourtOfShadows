@@ -10,12 +10,12 @@ init python:
 
     def battle_visual_supported(enemy_id=None):
         # Do not misrepresent unmade equipment or named opponents with a generic sprite.
-        return ((enemy_id or store.combat_enemy_id) in ("bandit", "ambush_attacker", "forest_attacker", "cedric", "erik")
+        return ((enemy_id or store.combat_enemy_id) in ("bandit", "ambush_attacker", "forest_attacker", "cedric", "erik", "deserter")
                 and store.equipped_weapon in BATTLE_WEAPONS
                 and store.equipped_armor in BATTLE_ARMORS)
 
     def battle_visual_enabled(enemy_id=None):
-        return (store.combat_visual_demo_mode or store.combat_visual_scene in ("road_bandits", "return_ambush", "forest_investigation", "cedric_duel", "erik_duel")) and battle_visual_supported(enemy_id)
+        return (store.combat_visual_demo_mode or store.combat_visual_scene in ("road_bandits", "return_ambush", "forest_investigation", "cedric_duel", "erik_duel", "deserter_ambush")) and battle_visual_supported(enemy_id)
 
     def battle_background():
         if store.combat_visual_scene == "cedric_duel":
@@ -25,6 +25,8 @@ init python:
         return "images/battle/ambush-night-v1.png" if store.combat_visual_scene == "return_ambush" else "images/battle/preview-v2.png"
 
     def battle_enemy_image():
+        if store.combat_visual_scene == "deserter_ambush":
+            return "images/battle/deserter-v1.png"
         if store.combat_visual_scene == "erik_duel":
             return "images/battle/erik-v1.png"
         if store.combat_visual_scene == "cedric_duel":
