@@ -59,6 +59,7 @@ screen item_preparation_screen(place="castle"):
     key "game_menu" action Return(None)
 
 label item_preparation(place="castle"):
+    $ sync_guardian_badge()
     $ renpy.dynamic("item_preparation_place")
     $ item_preparation_place = place
     label .loop:

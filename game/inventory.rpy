@@ -160,6 +160,12 @@ init python:
         },
 
         ## ═══ 饰品 ═══
+        "guardian_badge": {
+            "name": "守护者徽章", "type": "trinket",
+            "stats": {"defense": 5},
+            "price": 50, "rarity": "rare",
+            "desc": "奥尔德里克交给你的银质剑盾徽章。背面刻着「守护者永不背弃」，佩戴时别在衣襟内侧。",
+        },
         "lucky_coin": {
             "name": "幸运金币", "type": "trinket",
             "stats": {"crit": 8},

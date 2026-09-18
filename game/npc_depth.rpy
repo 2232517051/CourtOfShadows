@@ -1106,7 +1106,7 @@ label npc_aldric_promise:
 
             aldric "守护者永不背弃。"
 
-            "你将徽章别在胸口内侧——贴着心脏的位置。"
+            "你把徽章放回锦盒，收在手边。"
 
             hide aldric_img
             show player_char_img at left with dissolve
@@ -1144,6 +1144,9 @@ label npc_aldric_promise:
             aldric "在您需要它的那一天——它一定在这里等您。"
 
     $ hide_all_chars()
+    $ sync_guardian_badge()
+    if "aldric_guardian_badge" in story_delivery_pending:
+        "行囊已经装满了。你请奥尔德里克暂时收好锦盒，等整理行装时再取。"
     "夜渐渐深了。奥尔德里克帮你续上茶，又往炉子里添了两块柴，然后向你行礼告退。"
 
     "走到门口时，他停下了脚步。"
