@@ -56,7 +56,10 @@ init 10 python:
 
 label ch2_ambush_fight:
     $ hide_all_chars()
+    label .retry:
     call combat_with_preview("ambush_attacker", "return_ambush") from _call_return_ambush_combat
+    if combat_result not in ("victory", "defeat", "retreat"):
+        jump .retry
     $ ch2_ambush_resolve(combat_result)
     $ log_decision("第二章", "归途夜袭：" + {"victory": "守住侧翼，抓到俘虏", "retreat": "撤离，没有活口", "defeat": "被卫队救出，没有活口"}[ch2_ambush_outcome])
     $ play_music("audio/music/night_mystery.ogg", fadein=1.0)

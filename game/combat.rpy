@@ -2503,6 +2503,7 @@ screen combat_preview_classic(enemy_id="bandit"):
 ################################################################################
 
 label combat_with_preview(enemy_id="bandit", visual_scene=None):
+    $ combat_result = None
     $ renpy.dynamic("combat_visual_scene", "quick_menu")
     $ combat_visual_scene = visual_scene
     $ quick_menu = False
