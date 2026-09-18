@@ -1,0 +1,121 @@
+{
+  "status": "partial_not_enabled",
+  "tool": "subscription built-in image_gen; exact model not exposed",
+  "normal_complete": [
+    "sword",
+    "unarmed",
+    "spear",
+    "knight"
+  ],
+  "normal_remaining": [
+    "hammer",
+    "ironhammer",
+    "axe",
+    "dagger",
+    "halberd",
+    "assassin"
+  ],
+  "scarred_remaining": "all ten weapon variants",
+  "story_source": "interludes.rpy economic-priority council branch explicitly opens a reserve containing two steel plate suits; personal allocation not implemented yet",
+  "validation": "Each generated image visually inspected individually; anatomy, original weapon, face and complete framing checked. Runtime armor map unchanged until full coverage is complete.",
+  "resources": "Existing plate_armor item icon is design reference. No new scene/audio/UI changes in this asset stage; existing battle sounds and music remain applicable.",
+  "assets": [
+    {
+      "name": "sword",
+      "source": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-b916650b-250b-4f08-a734-017e984bef41.png",
+      "prompt": "Edit image 1 as a production-ready transparent full-body medieval RPG combat sprite. Image 1 is the exact character, pose, face, hairstyle, sword, hand grip, proportions, framing and painted rendering to preserve. Image 2 is the armor design reference. Change only his armor from chainmail into the steel plate armor of image 2: weathered steel fitted breastplate with central ridge, restrained brass edge and rivets, articulated pauldrons, steel elbow and forearm protection, tassets, knee cops and greaves; chainmail only at flexible joints, dark blue padded underlayer. Keep his bare face unobstructed, no helmet, same youthful brown-haired man, no scar. Preserve his exact iron sword and guard pose; sword remains visibly in front of armor. Preserve boots/ground line and complete full-body framing, same square canvas, true transparent RGBA background, no floor, no backdrop, no UI, no letters, no logos, no extra weapons. Cohesive hand-painted realistic historical game asset, not 3D. This is the master PLATE-SWORD loadout; precision and matching the original silhouette are essential.",
+      "target": "game/images/battle/loadouts_v3/plate-sword.png",
+      "verification": {
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "visible_bbox_alpha_gt_32": [
+          98,
+          42,
+          1023,
+          1210
+        ],
+        "sha256": "688783cdb82445e57589fdde4925817c1626736bf2fe5d42f937a100994cca59"
+      }
+    },
+    {
+      "name": "unarmed",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-28f744a1-553b-442d-85c4-a2a586629d71.png",
+      "prompt": "Image 1 is the exact EDIT TARGET for a transparent full-body medieval game character sprite. Image 2 is the approved plate-armor master DESIGN reference, NOT a weapon reference. Change ONLY the armor on image 1 from chainmail to the same complete weathered steel plate suit as image 2: brass-edged central-ridge breastplate, articulated pauldrons, elbow/forearm plates, tassets, knee cops and greaves, mail at joints, dark blue padding, brown boots. Preserve exact face, youthful brown-haired man without scars, body proportions, stance, gaze, hand anatomy and original empty raised fists; NO WEAPONS from image 1. Do NOT copy the ordinary sword from image 2. Same square full-body composition, head to feet fully visible, weapon fits canvas, genuine transparent RGBA backdrop, no floor, shadow, scenery, text, frame, extra accessories or helmet. Painted realistic historical RPG sprite, match both references closely.",
+      "target": "game/images/battle/loadouts_v3/plate-unarmed.png",
+      "verification": {
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "visible_bbox_alpha_gt_32": [
+          97,
+          41,
+          1025,
+          1210
+        ],
+        "sha256": "e15ccf19a9bfbdeab0c52876bf195aa34ed7fc2f8ed982d6d847bbbf813358ee"
+      }
+    },
+    {
+      "name": "spear",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-254b7b23-cbbc-4dd6-b008-59cc7c5c71b4.png",
+      "prompt": "Image 1 is the exact EDIT TARGET for a transparent full-body medieval game character sprite. Image 2 is the approved plate-armor master DESIGN reference, NOT a weapon reference. Change ONLY the armor on image 1 from chainmail to the same complete weathered steel plate suit as image 2: brass-edged central-ridge breastplate, articulated pauldrons, elbow/forearm plates, tassets, knee cops and greaves, mail at joints, dark blue padding, brown boots. Preserve exact face, youthful brown-haired man without scars, body proportions, stance, gaze, hand anatomy and original wooden hunting spear held with both hands, entire shaft and point from image 1. Do NOT copy the ordinary sword from image 2. Same square full-body composition, head to feet fully visible, weapon fits canvas, genuine transparent RGBA backdrop, no floor, shadow, scenery, text, frame, extra accessories or helmet. Painted realistic historical RPG sprite, match both references closely.",
+      "target": "game/images/battle/loadouts_v3/plate-spear.png",
+      "verification": {
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "visible_bbox_alpha_gt_32": [
+          7,
+          43,
+          1246,
+          1208
+        ],
+        "sha256": "b0788d14f8747226fd3faaf22beea75b8e70783e9d997578aa2802c10cf3fac4"
+      }
+    },
+    {
+      "name": "knight",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-09a98bfe-4d5a-45c6-974d-4aa8144d266d.png",
+      "prompt": "Image 1 is the exact EDIT TARGET for a transparent full-body medieval game character sprite. Image 2 is the approved plate-armor master DESIGN reference, NOT a weapon reference. Change ONLY the armor on image 1 from chainmail to the same complete weathered steel plate suit as image 2: brass-edged central-ridge breastplate, articulated pauldrons, elbow/forearm plates, tassets, knee cops and greaves, mail at joints, dark blue padding, brown boots. Preserve exact face, youthful brown-haired man without scars, body proportions, stance, gaze, hand anatomy and original long knight sword with blue grip and gold bird insignia from image 1. Do NOT copy the ordinary sword from image 2. Same square full-body composition, head to feet fully visible, weapon fits canvas, genuine transparent RGBA backdrop, no floor, shadow, scenery, text, frame, extra accessories or helmet. Painted realistic historical RPG sprite, match both references closely.",
+      "target": "game/images/battle/loadouts_v3/plate-knight.png",
+      "verification": {
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "visible_bbox_alpha_gt_32": [
+          96,
+          41,
+          1018,
+          1211
+        ],
+        "sha256": "828f57625575502e99bd1bb0d2f460185c60f7d02d056aa73b171117a7fd1954"
+      }
+    }
+  ],
+  "alpha_note": "Some images contain near-transparent edge pixels. Visible alpha >32 silhouettes have top/bottom margins; individual visual inspection found no clipped head or boots. No post-generation pixel edits performed."
+}
