@@ -2732,7 +2732,7 @@ label ending_iron_lord:
     hide captain_img with dissolve
     $ play_sound("audio/sfx/sword_draw.ogg")
 
-    "你骑上战马，拔出佩剑，对着你的士兵们高声说道——"
+    "你骑上战马，对着你的士兵们高声说道——"
 
     $ hide_all_chars("player_char_img")
     show player_char_img at left with dissolve
@@ -2762,34 +2762,10 @@ label ending_iron_lord:
 
     "第一场小规模冲突爆发了。"
 
+label ch5_vanguard_choice:
     menu:
         "亲自率领前锋出击":
-            $ play_sound("audio/sfx/horse_gallop.ogg")
-            $ change_stat("power", 5)
-            $ change_stat("reputation", 3)
-            $ change_rel("rel_captain", -12)
-            "你策马冲在最前面，剑光划过空气。"
-            "敌军的斥候被你的气势震慑，很快溃散。"
-            "士兵们看到领主亲自冲锋，士气大振。"
-            $ hide_all_chars("captain_img")
-            show captain_img at left with dissolve
-            captain "领主大人！您不能这么冒险！"
-            hide captain_img
-            $ hide_all_chars("player_char_img")
-            show player_char_img at left with dissolve
-            player "我的士兵在流血，我怎么能躲在后面？"
-            $ hide_all_chars()
-            "消息传开后，你的军队士气暴涨，而敌军则开始恐惧——这个年轻的领主不是个花架子。"
-            "一个年轻的士兵——就是前夜篝火旁的汤姆——在你身边奋勇作战。"
-            "他的动作还生涩，手在抖——但没退。"
-            $ hide_all_chars("soldier_generic_img")
-            show soldier_generic_img at left with dissolve
-            young_soldier "领主大人！我掩护您！"
-            $ hide_all_chars("player_char_img")
-            show player_char_img at left with dissolve
-            player "好小子！跟紧我！"
-            $ hide_all_chars()
-            "乱军里你挨了一记。左臂的甲被劈开一道口子，血顺着护腕往下淌。你顾不上——但回阵时雷恩的脸，比挨了刀还难看。"
+            call ch5_vanguard_fight from _call_ch5_vanguard_fight
 
         "让雷恩指挥前锋，自己统领全局":
             $ change_stat("intrigue", 3)

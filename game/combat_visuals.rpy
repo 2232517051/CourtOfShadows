@@ -10,14 +10,16 @@ init python:
 
     def battle_visual_supported(enemy_id=None):
         # Do not misrepresent unmade equipment or named opponents with a generic sprite.
-        return ((enemy_id or store.combat_enemy_id) in ("bandit", "ambush_attacker", "forest_attacker", "cedric", "erik", "deserter", "study_assassin", "palace_guard")
+        return ((enemy_id or store.combat_enemy_id) in ("bandit", "ambush_attacker", "forest_attacker", "cedric", "erik", "deserter", "study_assassin", "palace_guard", "royal_scout")
                 and store.equipped_weapon in BATTLE_WEAPONS
                 and store.equipped_armor in BATTLE_ARMORS)
 
     def battle_visual_enabled(enemy_id=None):
-        return (store.combat_visual_demo_mode or store.combat_visual_scene in ("road_bandits", "return_ambush", "forest_investigation", "cedric_duel", "erik_duel", "deserter_ambush", "night_assassin", "prince_rescue")) and battle_visual_supported(enemy_id)
+        return (store.combat_visual_demo_mode or store.combat_visual_scene in ("road_bandits", "return_ambush", "forest_investigation", "cedric_duel", "erik_duel", "deserter_ambush", "night_assassin", "prince_rescue", "vanguard_skirmish")) and battle_visual_supported(enemy_id)
 
     def battle_background():
+        if store.combat_visual_scene == "vanguard_skirmish":
+            return "images/battle/vanguard-field-v1.png"
         if store.combat_visual_scene == "prince_rescue":
             return "images/battle/dungeon-passage-v1.png"
         if store.combat_visual_scene == "night_assassin":
@@ -29,6 +31,8 @@ init python:
         return "images/battle/ambush-night-v1.png" if store.combat_visual_scene == "return_ambush" else "images/battle/preview-v2.png"
 
     def battle_enemy_image():
+        if store.combat_visual_scene == "vanguard_skirmish":
+            return "images/battle/royal-scout-v1.png"
         if store.combat_visual_scene == "prince_rescue":
             return "images/battle/palace-guard-v1.png"
         if store.combat_visual_scene == "night_assassin":
@@ -177,7 +181,7 @@ screen combat_screen():
 
 screen battle_visual_screen():
     add battle_background() xysize (1280, 720)
-    if combat_visual_scene in ("forest_investigation", "cedric_duel"):
+    if combat_visual_scene in ("forest_investigation", "cedric_duel", "vanguard_skirmish"):
         add Crop((0, 500, 1280, 220), Transform("images/battle/preview-v2.png", xysize=(1280, 720))) pos (0, 500)
     fixed:
         pos (225, 120)

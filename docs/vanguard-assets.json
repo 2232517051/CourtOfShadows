@@ -1,0 +1,15 @@
+{
+  "tool": "subscription built-in imagegen; exact model unverifiable",
+  "assets": [
+    {
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-7f855557-f6d6-4b68-9e11-5b8763714f1b.png",
+      "target": "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/vanguard-field-v1.png",
+      "prompt": "Create a painterly realistic 14th century European battle game background, wide 16:9 composition. Early spring under cold grey overcast rain, muddy open farmland beside a shallow roadside drainage ditch, low bare hedgerows and trampled stubble. A distant small skirmish of medieval foot soldiers barely visible in soft atmospheric background, no identifiable banners. Foreground is empty broad level muddy ground for two full-body fighting characters, eye-level view, not overhead. No foreground people, horses, objects obscuring fighters, buildings, text, UI, fantasy or snow. Match grounded muted medieval oil-painted game art, detailed but low contrast background."
+    },
+    {
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-ad232077-1be5-4d65-9dab-47228cbbe2e4.png",
+      "target": "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/royal-scout-v1.png",
+      "prompt": "Create a transparent-background full-body game sprite of a medieval European enemy scout circa 1350, adult lean male with short dark hair and stubble, standing in combat ready stance facing to viewer left, three-quarter view. Dull worn iron open-faced helmet, modest short mail shirt over faded dark burgundy gambeson, brown leather belt, muddy wool hose and brown boots. Holding a plain short arming sword in right hand pointing toward left opponent and small round wooden buckler in left hand. Anatomically coherent hands grip weapon, both boots fully visible, stable wide stance, entire weapon contained. Painterly realistic illustrated game art, natural subdued daylight, clean silhouette. No cape, plume, invented heraldic emblems, text, glow, scene, floor or shadow. Genuine transparent alpha. Single character square canvas."
+    }
+  ]
+}
