@@ -41,6 +41,7 @@ label chapter5_start:
     ## 治理报告
     call estate_chapter_completion(5) from _call_estate_complete_5
     call gov_report(5) from _call_gov_rep5
+    call ch5_personal_preparation from _call_ch5_personal_preparation
 
     ## 场景事件：本章随机抽一个 (random_events_new.rpy)
     call re_scene_event(5) from _call_re_scene_ev5

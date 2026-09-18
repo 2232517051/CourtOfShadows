@@ -8,6 +8,7 @@ init python:
         "harrenburg_return": ("返程前整备", "哈伦堡 · 归途行装", "哈伦堡货摊"),
         "forest_investigation": ("入林前整备", "失踪地点 · 行装", "城堡出行补给"),
         "capital_departure": ("赴王都前整备", "艾登堡 · 五日行程", "艾登堡出行补给"),
+        "finale": ("战前整备", "艾登堡 · 随身装备与补给", "艾登堡城内货摊"),
     }
 
 screen item_preparation_screen(place="castle"):
