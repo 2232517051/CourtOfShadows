@@ -94,6 +94,9 @@ init python:
         required = items_database[item_id]["stats"].get("faith_req", 0)
         if store.faith < required:
             return "需要信仰 %d（当前 %d）" % (required, store.faith)
+        old = store.equipped_weapon
+        if not inventory_exchange({item_id: 1}, {old: 1} if old else {}, commit=False):
+            return "行囊已满，放不下换下的武器"
         return ""
 
     def battle_swap_weapon(item_id):
