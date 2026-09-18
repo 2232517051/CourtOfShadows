@@ -181,7 +181,7 @@ init python:
                 assert renpy.loadable(path), path
                 assert renpy.image_size(path) == (1254, 1254), path
                 paths.add(path)
-        assert len(paths) == 16
+        assert len(paths) == len(BATTLE_WEAPONS) * len(BATTLE_ARMORS)
 
     def test_equipment_round_trips():
         items = ("iron_sword", "hunting_spear", "knight_sword", "leather_armor", "chainmail")

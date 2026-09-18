@@ -1,0 +1,237 @@
+{
+  "tool": "subscription built-in image_gen; exact model not exposed",
+  "status": "integrated_verified_unreleased",
+  "assets": [
+    {
+      "armor": "tunic",
+      "scarred": false,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-736f6b67-35e5-4d56-97c5-bbcd7dbca89b.png",
+      "target": "game/images/battle/loadouts_v3/tunic-royal.png",
+      "prompt": "Use case: precise-object-edit. Production transparent full-body medieval RPG combat sprite. Image 1 is the edit target; image 2 is the exact replacement sword design. Change ONLY the knight sword held by the man in image 1 into the royal sword from image 2: bright steel straight double edged blade with central fuller, richly carved gold crossguard with curled terminals and ruby-red central shield inset, dark red leather grip with gold wire, round red gemstone pommel in gold. No golden eagle emblem on the new blade. Fit the sword to his EXISTING one-handed diagonal-up-right guard position, same weapon length and grip alignment. His hand must hold the grip below the guard, never the blade. Preserve exact young brown-haired man's face, hair, expression, clean unscarred cheek, stance, hands, tunic clothing/armor, boots, body proportions, square canvas and character placement from image 1. Realistic painterly game rendering matching image 1, not 3D. Entire head, boots, sword and tip inside frame. Genuine transparent RGBA background, no ground, scenery, UI, letters or extra weapons.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/tunic-knight.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/items/royal_blade.png"
+      ],
+      "sha256": "0f1e05c68b493566d61e89d749087854b0292b8295462746ef9154bf8fe3c659",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "visible_bbox": [
+        96,
+        39,
+        1020,
+        1212
+      ]
+    },
+    {
+      "armor": "cloth",
+      "scarred": false,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-c31cf544-42a8-4af5-acf0-9b21a9503160.png",
+      "target": "game/images/battle/loadouts_v3/cloth-royal.png",
+      "prompt": "Use case: precise-object-edit. Production transparent full-body medieval RPG combat sprite. Image 1 is the edit target; image 2 is the exact replacement sword design. Change ONLY the knight sword held by the man in image 1 into the royal sword from image 2: bright steel straight double edged blade with central fuller, richly carved gold crossguard with curled terminals and ruby-red central shield inset, dark red leather grip with gold wire, round red gemstone pommel in gold. No golden eagle emblem on the new blade. Fit the sword to his EXISTING one-handed diagonal-up-right guard position, same weapon length and grip alignment. His hand must hold the grip below the guard, never the blade. Preserve exact young brown-haired man's face, hair, expression, clean unscarred cheek, stance, hands, cloth clothing/armor, boots, body proportions, square canvas and character placement from image 1. Realistic painterly game rendering matching image 1, not 3D. Entire head, boots, sword and tip inside frame. Genuine transparent RGBA background, no ground, scenery, UI, letters or extra weapons.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/cloth-knight.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/items/royal_blade.png"
+      ],
+      "sha256": "acf84f884137db7a9baf20531418c9c17575743c8988b78ca80fb408538a5186",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "visible_bbox": [
+        95,
+        41,
+        1017,
+        1212
+      ]
+    },
+    {
+      "armor": "leather",
+      "scarred": false,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-cb1569c9-3877-4503-9c9c-c55c7311ea66.png",
+      "target": "game/images/battle/loadouts_v3/leather-royal.png",
+      "prompt": "Use case: precise-object-edit. Production transparent full-body medieval RPG combat sprite. Image 1 is the edit target; image 2 is the exact replacement sword design. Change ONLY the knight sword held by the man in image 1 into the royal sword from image 2: bright steel straight double edged blade with central fuller, richly carved gold crossguard with curled terminals and ruby-red central shield inset, dark red leather grip with gold wire, round red gemstone pommel in gold. No golden eagle emblem on the new blade. Fit the sword to his EXISTING one-handed diagonal-up-right guard position, same weapon length and grip alignment. His hand must hold the grip below the guard, never the blade. Preserve exact young brown-haired man's face, hair, expression, clean unscarred cheek, stance, hands, leather clothing/armor, boots, body proportions, square canvas and character placement from image 1. Realistic painterly game rendering matching image 1, not 3D. Entire head, boots, sword and tip inside frame. Genuine transparent RGBA background, no ground, scenery, UI, letters or extra weapons.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/leather-knight.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/items/royal_blade.png"
+      ],
+      "sha256": "93d051be4dac5c2c7a16b26b1f715e4ea38735a97dc34633b8193f405c1a6caf",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "visible_bbox": [
+        96,
+        40,
+        1019,
+        1213
+      ]
+    },
+    {
+      "armor": "chain",
+      "scarred": false,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-6a4ce300-d0a3-45e3-93da-565f3285b466.png",
+      "target": "game/images/battle/loadouts_v3/chain-royal.png",
+      "prompt": "Use case: precise-object-edit. Production transparent full-body medieval RPG combat sprite. Image 1 is the edit target; image 2 is the exact replacement sword design. Change ONLY the knight sword held by the man in image 1 into the royal sword from image 2: bright steel straight double edged blade with central fuller, richly carved gold crossguard with curled terminals and ruby-red central shield inset, dark red leather grip with gold wire, round red gemstone pommel in gold. No golden eagle emblem on the new blade. Fit the sword to his EXISTING one-handed diagonal-up-right guard position, same weapon length and grip alignment. His hand must hold the grip below the guard, never the blade. Preserve exact young brown-haired man's face, hair, expression, clean unscarred cheek, stance, hands, chain clothing/armor, boots, body proportions, square canvas and character placement from image 1. Realistic painterly game rendering matching image 1, not 3D. Entire head, boots, sword and tip inside frame. Genuine transparent RGBA background, no ground, scenery, UI, letters or extra weapons.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/chain-knight.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/items/royal_blade.png"
+      ],
+      "sha256": "835366d325a12e5d6ab4cf395a279e02b91be1b0d420a2faad022b2955196810",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "visible_bbox": [
+        98,
+        41,
+        1015,
+        1212
+      ]
+    },
+    {
+      "armor": "plate",
+      "scarred": false,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-eccd2354-885f-471c-8178-e2b82ceeb37c.png",
+      "target": "game/images/battle/loadouts_v3/plate-royal.png",
+      "prompt": "Use case: precise-object-edit. Production transparent full-body medieval RPG combat sprite. Image 1 is the edit target; image 2 is the exact replacement sword design. Change ONLY the knight sword held by the man in image 1 into the royal sword from image 2: bright steel straight double edged blade with central fuller, richly carved gold crossguard with curled terminals and ruby-red central shield inset, dark red leather grip with gold wire, round red gemstone pommel in gold. No golden eagle emblem on the new blade. Fit the sword to his EXISTING one-handed diagonal-up-right guard position, same weapon length and grip alignment. His hand must hold the grip below the guard, never the blade. Preserve exact young brown-haired man's face, hair, expression, clean unscarred cheek, stance, hands, plate clothing/armor, boots, body proportions, square canvas and character placement from image 1. Realistic painterly game rendering matching image 1, not 3D. Entire head, boots, sword and tip inside frame. Genuine transparent RGBA background, no ground, scenery, UI, letters or extra weapons.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/plate-knight.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/items/royal_blade.png"
+      ],
+      "sha256": "12695e0980dedfca1bde4c574c8030ae5e319be1adfeb2b08ac4c06a766b32fd",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "visible_bbox": [
+        94,
+        39,
+        1019,
+        1212
+      ]
+    },
+    {
+      "armor": "tunic",
+      "scarred": true,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-9344dcdd-d40a-47eb-ac9c-ec9557dbe8d5.png",
+      "target": "game/images/battle/loadouts_scarred/tunic-royal.png",
+      "prompt": "Precise identity-preserving edit of image 1. Change ONLY one detail: add a clearly visible narrow healed diagonal scar on the man's visible cheek, from below the outer corner of his eye toward the middle of his cheek, matching the scar location and appearance in image 2. Image 2 is a FACE-SCAR reference only; never copy its weapon or armor. Preserve absolutely everything else in image 1: same face identity, age, hair, expression, exact royal sword with ornate GOLD curled guard, RED shield inset, RED grip and RED jeweled round pommel, existing tunic outfit, pose, hands, proportions, square canvas and placement. Fully healed pale slightly pink scar, no blood or new injury. Full body with boots and sword tip completely visible. Same realistic hand-painted game sprite style. Genuine transparent RGBA background with no scenery, floor or text. No new weapons or accessories. Output only the edited full-body sprite.",
+      "references": [
+        "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-736f6b67-35e5-4d56-97c5-bbcd7dbca89b.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_scarred/leather-knight.png"
+      ],
+      "sha256": "0fb8f6e33ee23ab9e907c472bf34dc14c841de778cfdb1e1e9f6d384d9cc22e1",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "visible_bbox": [
+        95,
+        38,
+        1023,
+        1214
+      ]
+    },
+    {
+      "armor": "cloth",
+      "scarred": true,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-6780fa1a-52a7-4fbf-a61e-6cb1011eabf4.png",
+      "target": "game/images/battle/loadouts_scarred/cloth-royal.png",
+      "prompt": "Precise identity-preserving edit of image 1. Change ONLY one detail: add a clearly visible narrow healed diagonal scar on the man's visible cheek, from below the outer corner of his eye toward the middle of his cheek, matching the scar location and appearance in image 2. Image 2 is a FACE-SCAR reference only; never copy its weapon or armor. Preserve absolutely everything else in image 1: same face identity, age, hair, expression, exact royal sword with ornate GOLD curled guard, RED shield inset, RED grip and RED jeweled round pommel, existing cloth outfit, pose, hands, proportions, square canvas and placement. Fully healed pale slightly pink scar, no blood or new injury. Full body with boots and sword tip completely visible. Same realistic hand-painted game sprite style. Genuine transparent RGBA background with no scenery, floor or text. No new weapons or accessories. Output only the edited full-body sprite.",
+      "references": [
+        "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-c31cf544-42a8-4af5-acf0-9b21a9503160.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_scarred/leather-knight.png"
+      ],
+      "sha256": "b94654af9c82cf5be1e7077eb57aa8988b976cd4665b44c892313055cbb42d59",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "visible_bbox": [
+        95,
+        38,
+        1019,
+        1214
+      ]
+    },
+    {
+      "armor": "leather",
+      "scarred": true,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-4ddb2fa3-f02c-443c-adfd-e60cade861e2.png",
+      "target": "game/images/battle/loadouts_scarred/leather-royal.png",
+      "prompt": "Precise identity-preserving edit of image 1. Change ONLY one detail: add a clearly visible narrow healed diagonal scar on the man's visible cheek, from below the outer corner of his eye toward the middle of his cheek, matching the scar location and appearance in image 2. Image 2 is a FACE-SCAR reference only; never copy its weapon or armor. Preserve absolutely everything else in image 1: same face identity, age, hair, expression, exact royal sword with ornate GOLD curled guard, RED shield inset, RED grip and RED jeweled round pommel, existing leather outfit, pose, hands, proportions, square canvas and placement. Fully healed pale slightly pink scar, no blood or new injury. Full body with boots and sword tip completely visible. Same realistic hand-painted game sprite style. Genuine transparent RGBA background with no scenery, floor or text. No new weapons or accessories. Output only the edited full-body sprite.",
+      "references": [
+        "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-cb1569c9-3877-4503-9c9c-c55c7311ea66.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_scarred/leather-knight.png"
+      ],
+      "sha256": "67e027fd8ba3bf44898ab6bcd0745f0b9585986aaf263357b5385a2df95824cf",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "visible_bbox": [
+        94,
+        38,
+        1020,
+        1215
+      ]
+    },
+    {
+      "armor": "chain",
+      "scarred": true,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-ea2115c2-dd95-4d54-a9db-012f7f3a3a83.png",
+      "target": "game/images/battle/loadouts_scarred/chain-royal.png",
+      "prompt": "Precise identity-preserving edit of image 1. Change ONLY one detail: add a clearly visible narrow healed diagonal scar on the man's visible cheek, from below the outer corner of his eye toward the middle of his cheek, matching the scar location and appearance in image 2. Image 2 is a FACE-SCAR reference only; never copy its weapon or armor. Preserve absolutely everything else in image 1: same face identity, age, hair, expression, exact royal sword with ornate GOLD curled guard, RED shield inset, RED grip and RED jeweled round pommel, existing chain outfit, pose, hands, proportions, square canvas and placement. Fully healed pale slightly pink scar, no blood or new injury. Full body with boots and sword tip completely visible. Same realistic hand-painted game sprite style. Genuine transparent RGBA background with no scenery, floor or text. No new weapons or accessories. Output only the edited full-body sprite.",
+      "references": [
+        "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-6a4ce300-d0a3-45e3-93da-565f3285b466.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_scarred/leather-knight.png"
+      ],
+      "sha256": "78f1d366002c13761b01f202e127276b8e96e34eb09a81153a7588a6b50f25f7",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "visible_bbox": [
+        97,
+        40,
+        1017,
+        1214
+      ]
+    },
+    {
+      "armor": "plate",
+      "scarred": true,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-3787fbd0-3fe1-4bf9-a470-29fa15c3f358.png",
+      "target": "game/images/battle/loadouts_scarred/plate-royal.png",
+      "prompt": "Precise identity-preserving edit of image 1. Change ONLY one detail: add a clearly visible narrow healed diagonal scar on the man's visible cheek, from below the outer corner of his eye toward the middle of his cheek, matching the scar location and appearance in image 2. Image 2 is a FACE-SCAR reference only; never copy its weapon or armor. Preserve absolutely everything else in image 1: same face identity, age, hair, expression, exact royal sword with ornate GOLD curled guard, RED shield inset, RED grip and RED jeweled round pommel, existing plate outfit, pose, hands, proportions, square canvas and placement. Fully healed pale slightly pink scar, no blood or new injury. Full body with boots and sword tip completely visible. Same realistic hand-painted game sprite style. Genuine transparent RGBA background with no scenery, floor or text. No new weapons or accessories. Output only the edited full-body sprite.",
+      "references": [
+        "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-eccd2354-885f-471c-8178-e2b82ceeb37c.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_scarred/leather-knight.png"
+      ],
+      "sha256": "32bb455d995c6a8b7b3963f1a22d7295db92738ed9278ca1ab4e6a6ec3c48215",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "visible_bbox": [
+        93,
+        38,
+        1022,
+        1214
+      ]
+    }
+  ],
+  "validation": "See royal-equipment-integration.md for actual engine, visual, and scope evidence."
+}

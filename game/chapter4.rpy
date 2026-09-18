@@ -2775,6 +2775,8 @@ label ch4_elena:
     ## 新增场景：觐见之后的清晨——王子的信
     ## ============================================================
 
+label ch4_prince_morning_letter:
+
     scene bg royal_palace with dissolve
     $ unlock_gallery("bg_royal_palace")
     $ play_music("audio/music/castle_calm.ogg", fadein=2.0)
@@ -2783,8 +2785,8 @@ label ch4_elena:
 
     "你刚洗漱完毕，就听到门外有人轻叩。"
 
-    if prince_ally:
-        "是一个穿着普通仆人衣服的年轻人。他递给你一个蜡封的信封，然后迅速离去。"
+    if prince_ally and not prince_betrayed:
+        "是一个穿着普通仆人衣服的年轻人。他递给你一个蜡封的信封，把另一只手里的长布包放在门内，然后迅速离去。"
 
         "你拆开信封。里面是一张薄薄的纸——王子的笔迹，工整而有力。"
 
@@ -2800,6 +2802,7 @@ label ch4_elena:
 
         $ griffin_known = True
         $ collect_item("baron_pact")
+        call prince_royal_blade_delivery from _call_prince_royal_blade_letter
 
         menu:
             "将信件妥善保管，作为日后的证据":

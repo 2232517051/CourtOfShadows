@@ -60,10 +60,13 @@ testsuite test_reserve_equipment:
 
 screen test_reserve_gallery():
     add Solid("#1b2830")
-    grid 5 2:
+    $ _plate_cols = (len(BATTLE_WEAPONS) + 1) // 2
+    grid _plate_cols 2:
         align (0.5, 0.5)
         for weapon in BATTLE_WEAPONS:
-            add battle_loadout_path(weapon, "plate_armor", _plate_gallery_scar) xysize (245, 340) fit "contain"
+            add battle_loadout_path(weapon, "plate_armor", _plate_gallery_scar) xysize (1200 // _plate_cols, 340) fit "contain"
+        if len(BATTLE_WEAPONS) % 2:
+            null
 
 label test_reserve_setup:
     call test_journey_setup

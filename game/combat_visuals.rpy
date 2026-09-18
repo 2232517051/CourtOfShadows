@@ -5,7 +5,7 @@ default combat_visual_scene = None
 
 init python:
     BATTLE_LOADOUT_ROOT = "images/battle/loadouts_v3/"
-    BATTLE_WEAPONS = {None: "unarmed", "iron_sword": "sword", "hunting_spear": "spear", "knight_sword": "knight", "blessed_mace": "hammer", "iron_mace": "ironhammer", "battle_axe": "axe", "dagger": "dagger", "halberd": "halberd", "assassin_blade": "assassin"}
+    BATTLE_WEAPONS = {None: "unarmed", "iron_sword": "sword", "hunting_spear": "spear", "knight_sword": "knight", "blessed_mace": "hammer", "iron_mace": "ironhammer", "battle_axe": "axe", "dagger": "dagger", "halberd": "halberd", "assassin_blade": "assassin", "royal_blade": "royal"}
     BATTLE_ARMORS = {None: "tunic", "gambeson": "cloth", "leather_armor": "leather", "chainmail": "chain", "plate_armor": "plate"}
 
     def battle_visual_supported(enemy_id=None):
@@ -313,7 +313,7 @@ screen battle_weapon_picker():
             scrollbars "vertical"
             vbox:
                 spacing 6
-                for item_id in ("iron_sword", "hunting_spear", "knight_sword", "blessed_mace", "iron_mace", "battle_axe", "dagger", "halberd", "assassin_blade"):
+                for item_id in (item for item in BATTLE_WEAPONS if item is not None):
                     button:
                         style "battle_ui_button"
                         xysize (307, 42)
