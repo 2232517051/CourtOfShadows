@@ -1,7 +1,7 @@
 ## Safe-location access to the existing inventory, market and workshop.
 default item_preparation_place = None
 init python:
-    ITEM_SUPPLY_STOCK = ["iron_sword", "hunting_spear", "iron_mace", "battle_axe", "leather_armor", "gambeson", "health_potion", "bandage", "stamina_potion", "war_paint", "smoke_bomb", "linen_cloth", "medicinal_herbs", "iron_ore", "leather_scraps", "waterskin", "holy_water"]
+    ITEM_SUPPLY_STOCK = ["iron_sword", "hunting_spear", "iron_mace", "battle_axe", "dagger", "leather_armor", "gambeson", "health_potion", "bandage", "stamina_potion", "war_paint", "smoke_bomb", "linen_cloth", "medicinal_herbs", "iron_ore", "leather_scraps", "waterskin", "holy_water"]
     ITEM_PREPARATION_PLACES = {
         "castle": ("出发前整备", "赴哈伦堡 · 行装", "出行补给"),
         "market": ("离开集市前", "集市 · 行装", "集市货摊"),

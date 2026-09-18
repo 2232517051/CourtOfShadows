@@ -1,0 +1,47 @@
+{
+  "tool": "subscription built-in image_gen",
+  "model": "not exposed; user authorized built-in tool",
+  "prompt": "Edit this existing full-body game sprite. Keep EXACT same young man's face, hair, clothing, armor, proportions, pose, stance, hands, boots, framing, colors, lighting and transparent background. Change ONLY the weapon from a long sword to a plain practical medieval dagger: straight double-edged steel blade about 25cm long, small simple crossguard, brown leather grip, small round steel pommel. The gripping right hand stays exactly where it is; dagger points up and to the right along the old blade angle, but tip ends around lower chest height, never near the face. Correct closed hand grip, no detached elements, no second weapon. Output complete coherent full-body cutout PNG on genuine transparent alpha, square canvas, no text, no shadows on background. Preserve all original facial scars if present; add none if absent.",
+  "assets": [
+    {
+      "source": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-4eea6998-0030-484d-a6fc-ca6258f7a880.png",
+      "target": "game/images/battle/loadouts_v3/leather-dagger.png",
+      "reference": "game/images/battle/loadouts_v3/leather-sword.png"
+    },
+    {
+      "source": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-69244c68-87a3-4601-85f0-f68fda7dcf1f.png",
+      "target": "game/images/battle/loadouts_scarred/leather-dagger.png",
+      "reference": "game/images/battle/loadouts_scarred/leather-sword.png"
+    },
+    {
+      "source": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-7670d91c-b22e-477c-8af9-1880adb915b9.png",
+      "target": "game/images/battle/loadouts_v3/cloth-dagger.png",
+      "reference": "game/images/battle/loadouts_v3/cloth-sword.png"
+    },
+    {
+      "source": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-0497474b-cf29-4b38-b0f7-26ff8f0536b2.png",
+      "target": "game/images/battle/loadouts_scarred/cloth-dagger.png",
+      "reference": "game/images/battle/loadouts_scarred/cloth-sword.png"
+    },
+    {
+      "source": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-d1f8d20f-9d47-427d-9d28-537ee81d286f.png",
+      "target": "game/images/battle/loadouts_v3/chain-dagger.png",
+      "reference": "game/images/battle/loadouts_v3/chain-sword.png"
+    },
+    {
+      "source": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-7c317efc-baa8-4e1f-adc3-9e98e0539a18.png",
+      "target": "game/images/battle/loadouts_scarred/chain-dagger.png",
+      "reference": "game/images/battle/loadouts_scarred/chain-sword.png"
+    },
+    {
+      "source": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-bedc1346-be57-4183-b138-29c8d7bece68.png",
+      "target": "game/images/battle/loadouts_v3/tunic-dagger.png",
+      "reference": "game/images/battle/loadouts_v3/tunic-sword.png"
+    },
+    {
+      "source": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-daf4f3fa-937d-4f6c-83e9-e43ea2137a38.png",
+      "target": "game/images/battle/loadouts_scarred/tunic-dagger.png",
+      "reference": "game/images/battle/loadouts_scarred/tunic-sword.png"
+    }
+  ]
+}

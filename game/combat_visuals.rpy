@@ -5,7 +5,7 @@ default combat_visual_scene = None
 
 init python:
     BATTLE_LOADOUT_ROOT = "images/battle/loadouts_v3/"
-    BATTLE_WEAPONS = {None: "unarmed", "iron_sword": "sword", "hunting_spear": "spear", "knight_sword": "knight", "blessed_mace": "hammer", "iron_mace": "ironhammer", "battle_axe": "axe"}
+    BATTLE_WEAPONS = {None: "unarmed", "iron_sword": "sword", "hunting_spear": "spear", "knight_sword": "knight", "blessed_mace": "hammer", "iron_mace": "ironhammer", "battle_axe": "axe", "dagger": "dagger"}
     BATTLE_ARMORS = {None: "tunic", "gambeson": "cloth", "leather_armor": "leather", "chainmail": "chain"}
 
     def battle_visual_supported(enemy_id=None):
@@ -78,6 +78,8 @@ init python:
     def battle_attack_name(attack_type):
         if attack_type == "heavy":
             return "猛击"
+        if store.equipped_weapon == "dagger":
+            return "刺击"
         if store.equipped_weapon == "battle_axe":
             return "劈砍"
         if store.equipped_weapon in ("blessed_mace", "iron_mace"):
@@ -307,7 +309,7 @@ screen battle_weapon_picker():
             scrollbars "vertical"
             vbox:
                 spacing 6
-                for item_id in ("iron_sword", "hunting_spear", "knight_sword", "blessed_mace", "iron_mace", "battle_axe"):
+                for item_id in ("iron_sword", "hunting_spear", "knight_sword", "blessed_mace", "iron_mace", "battle_axe", "dagger"):
                     button:
                         style "battle_ui_button"
                         xysize (307, 42)
@@ -319,9 +321,11 @@ screen battle_weapon_picker():
                             text items_database[item_id]["name"] size 23 color "#e2dccf" xsize 125
                             text ("已装备" if item_id == equipped_weapon else ("未持有" if not has_item(item_id) else ("条件不足" if battle_weapon_reason(item_id) else "可更换"))) size 16 color "#b6b9b6" yalign 0.5
         text _weapon["desc"] pos (662, 319) xmaximum 327 size 18 color "#b3bcbd"
-        text ("武器伤害 +%d   命中 +%d" % (_weapon["stats"].get("damage", 0), _weapon["stats"].get("accuracy", 0))) pos (662, 365) size 18 color "#d0ba91"
+        text ("武器伤害 %+d   命中 %+d" % (_weapon["stats"].get("damage", 0), _weapon["stats"].get("accuracy", 0))) pos (662, 365) size 18 color "#d0ba91"
         if _weapon["stats"].get("armor_break"):
             text ("忽略 %d 点防御" % _weapon["stats"]["armor_break"]) pos (662, 395) size 18 color "#d0ba91"
+        elif _weapon["stats"].get("crit"):
+            text ("暴击率 +%d%%" % _weapon["stats"]["crit"]) pos (662, 395) size 18 color "#d0ba91"
         text (_reason or "换上武器会消耗本回合") pos (662, 445) xmaximum 327 size 18 color "#d0ba91"
         textbutton "换上武器":
             style "battle_preview_primary"
