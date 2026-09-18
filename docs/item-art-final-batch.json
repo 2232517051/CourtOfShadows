@@ -1,0 +1,52 @@
+{
+  "tool": "subscription built-in image_gen; exact model unverified",
+  "entries": [
+    {
+      "id": "executioner_axe",
+      "name": "行刑之斧",
+      "category": "weapon",
+      "source_description": "刽子手的专用武器，令人胆寒。",
+      "target": "game/images/items/executioner_axe.png",
+      "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A heavy executioner axe with a huge broad iron blade and long dark wood handle, no blood. No additional heraldic emblems or decorative symbols beyond those explicitly specified.",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-75632551-7c93-4deb-9f01-cee905cb371e.png"
+    },
+    {
+      "id": "spy_ring",
+      "name": "密探戒指",
+      "category": "trinket",
+      "source_description": "暗百合的身份信物，内藏毒针。",
+      "target": "game/images/items/spy_ring.png",
+      "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A dark iron signet ring with a subtle lily on the bezel and a tiny concealed pin barely revealed. No additional heraldic emblems or decorative symbols beyond those explicitly specified.",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-398bc728-4b23-4d69-ba93-85491605af2d.png"
+    },
+    {
+      "id": "royal_signet",
+      "name": "王室印戒",
+      "category": "trinket",
+      "source_description": "王室赐予的权力象征。",
+      "target": "game/images/items/royal_signet.png",
+      "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A weighty gold royal seal ring with engraved crown on dark red stone, no readable letters. No additional heraldic emblems or decorative symbols beyond those explicitly specified.",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-a56da31f-cc79-41ad-ae05-9aa3e734dd1c.png",
+      "edit_source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-d3df6d2b-6210-4cf1-9ee0-871be51f0669.png",
+      "edit_prompt": "Precise local edit of this transparent inventory illustration. Preserve the gold ring, red stone, size, composition, lighting and transparency. Replace the entire crown engraving on the stone with a simple medieval open crown with five straight triangular points, plain circular rivets and no other symbols. Remove ALL fleur-de-lis/lily shapes and flower shapes. No letters, no additional emblems. The crown must look engraved into the red stone, not a separate raised object."
+    },
+    {
+      "id": "rabbit_foot",
+      "name": "兔足挂坠",
+      "category": "trinket",
+      "source_description": "毛茸茸的兔足，据说能逢凶化吉。",
+      "target": "game/images/items/rabbit_foot.png",
+      "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: A small pale rabbit-foot charm on a leather thong with a plain bronze cap, clean, no gore. No additional heraldic emblems or decorative symbols beyond those explicitly specified.",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-862efcdb-821c-4f54-a6af-3bfde22f8688.png"
+    },
+    {
+      "id": "torture_mask",
+      "name": "苦行面具",
+      "category": "trinket",
+      "source_description": "苦修者的面具，承受痛苦换取坚韧。",
+      "target": "game/images/items/torture_mask.png",
+      "prompt": "Use case: stylized-concept. Asset type: finished inventory illustration for a medieval political RPG with dark plum and antique gold UI. Make exactly ONE square standalone asset of the following object. Hand-painted realistic fantasy still-life, convincing period materials, fine brush texture, strong clean silhouette readable at 56px, warm upper-left illumination and soft cool rim light. Object centered and fully visible occupying 78-85 percent of canvas, safe margins, no clipping. Genuine transparent background with alpha, no floor, scenery, hands, people, frame, border, letters, numbers, labels with text, watermark, neon or magic effects. This is finished game art, not a UI mockup. Subject: An austere dark iron penitential face mask with narrow eye openings and leather straps, empty, no face or gore. No additional heraldic emblems or decorative symbols beyond those explicitly specified.",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-6a466c42-daa9-4aeb-953f-9b76e670a28a.png"
+    }
+  ]
+}
