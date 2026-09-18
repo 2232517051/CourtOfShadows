@@ -3218,6 +3218,7 @@ label ch4_rescue_patrol:
 label ch4_rescue_aftermath:
     scene bg forest_path with dissolve
     $ unlock_gallery("bg_forest_path")
+    call ch4_rescue_aftercare from _call_ch4_rescue_aftercare
 
     if ch4_rescue_partial:
         ## 失败分支: 王子在艾登堡西边山林被神秘人放出, 跟主角会合后启程回艾登堡

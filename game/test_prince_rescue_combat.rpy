@@ -26,10 +26,18 @@ testsuite test_prince_rescue_combat:
         click "躯干"
         pause until eval (combat_turn == 2 and combat_phase == "player") timeout 5.0
         assert eval (combat_enemy_stamina == 100 and not combat_player_first_strike)
+        $ combat_player_bleed_turns = 2
+        $ combat_player_bleed_dmg = 3
         run Show("_test_finish_battle", outcome="victory")
         pause until screen "combat_victory" timeout 5.0
         click "继续"
         advance until screen "choice" timeout 15.0
+        assert eval (ch4_rescue_bleeding and not ch4_rescue_care_done)
+        pause until eval (renpy.get_screen_variable("choice_ready", screen="choice")) timeout 4.0
+        pause 0.5
+        click "用绷带包扎（消耗一卷，止血；不消除重伤）"
+        advance until screen "choice" timeout 15.0
+        assert eval (ch4_rescue_bandaged and ch4_rescue_care_done and not ch4_rescue_bleeding)
         assert "问他是否还有没说出口的理由"
         assert eval (ch4_rescue_combat_outcome == "victory" and power == 25 and wealth == 30 and loyalty == 50 and not ch4_rescue_partial and not combat_active)
 
@@ -76,6 +84,10 @@ label test_rescue_combat_entry:
     $ ch4_rescue_partial = False
     $ ch4_rescue_smoke_used = False
     $ ch4_rescue_combat_outcome = None
+    $ ch4_rescue_bleeding = False
+    $ ch4_rescue_bandaged = False
+    $ ch4_rescue_care_done = False
+    $ add_item("bandage")
     $ add_item("hunting_spear")
     $ equip_item("hunting_spear")
     scene bg dungeon
