@@ -18,7 +18,7 @@ init python:
         if event[3] == "captain":
             return "images/ui/avatar/captain.png"
         if event[3] == 0:
-            if event[4] in ("blessed_mace", "iron_mace", "battle_axe", "dagger", "halberd"):
+            if event[4] in ("blessed_mace", "iron_mace", "battle_axe", "dagger", "halberd", "assassin_blade"):
                 return get_item_art(event[4])
             if event[4] is None:
                 return Crop((118, 128, 1016, 995), "images/battle/ui_v1/unarmed.png")

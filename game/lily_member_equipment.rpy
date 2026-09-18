@@ -1,0 +1,18 @@
+## A member's field weapon, not the poisoned evidence from the night attack.
+label lily_member_blade_delivery:
+    if not dark_lily_joined or not lily_full_member or lily_traitor_fate not in ("released", "executed", "double_agent"):
+        return
+    if "lily_member_blade" in story_delivery_sources:
+        return
+    $ hide_all_chars()
+    "临走前，首领叫人取来一把带鞘的短刃，放在桌上。护手处刻着百合纹，握柄缠着黑皮。"
+    $ hide_all_chars("lily_master_img")
+    show lily_master_img at left with dissolve
+    lily_master "给你留的。带在身边，狭窄的地方比长剑好用。"
+    $ _lily_blade_delivery = deliver_story_items("lily_member_blade", "暗百合交付的短刃", {"assassin_blade": 1})
+    $ hide_all_chars()
+    if _lily_blade_delivery == "pending":
+        "你检查了刀鞘，行囊里却已经塞不下。首领让人替你收好，等你腾出地方再取。"
+    else:
+        "你试了试握柄，将短刃插回鞘里，收进行囊。"
+    return

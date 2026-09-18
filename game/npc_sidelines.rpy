@@ -1447,8 +1447,12 @@ label npc_baron_honor:
 
 label npc_lily_test:
 
-    if not dark_lily_joined:
-        "你尚未加入暗百合，无法触发此事件。"
+    if not dark_lily_joined or not lily_full_member:
+        "这场考验只对暗百合的正式成员开放。"
+        return
+
+    if lily_traitor_fate:
+        call lily_member_blade_delivery
         return
 
     scene bg dungeon with dissolve
@@ -1715,6 +1719,8 @@ label npc_lily_test:
 
             "使用她的时候，你需要格外小心。"
 
+    call lily_member_blade_delivery
+
     hide lily_master_img with dissolve
 
     "你从暗百合的据点出来，夜风吹在脸上，带来一丝清冷。"
@@ -1756,7 +1762,7 @@ label npc_sideline_menu:
         "前往暗百合据点" if not dark_lily_joined and not dark_lily_destroyed:
             "你尚未与暗百合建立联系。"
 
-        "前往暗百合据点" if dark_lily_joined and lily_traitor_fate == "":
+        "前往暗百合据点" if dark_lily_joined and lily_full_member and (lily_traitor_fate == "" or "lily_member_blade" not in story_delivery_sources):
             call npc_lily_test from _call_npc_lily_test
 
         "暂时不去找任何人":

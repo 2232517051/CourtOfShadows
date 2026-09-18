@@ -1,0 +1,55 @@
+{
+  "tool": "subscription built-in imagegen; exact model unverified",
+  "prompt": "Edit first image, full-body medieval game character sprite. Preserve precisely identity, pose, face, hairstyle, clothing, armor, boots, scale, framing and original scar status. Change ONLY weapon in his hand to the assassin dagger from second reference: tapered dark steel double-edged blade, black leather grip, small curved gold-edged crossguard and gold lily mark. Keep blade pointing same direction and a realistic short blade size slightly longer than current dagger, not sword. Hand grips hilt naturally. All boots and body in frame. Genuine transparent alpha background; no text, glow, ground, extra weapons. One square PNG.",
+  "scar_extra": "Preserve the visible healed diagonal cheek scar from the first image. No hood or cloak.",
+  "variants": [
+    {
+      "armor": "leather",
+      "scar": false,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-13a2b00b-4c48-4118-aba7-0ad50a44737b.png",
+      "target": "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/leather-assassin.png"
+    },
+    {
+      "armor": "tunic",
+      "scar": false,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-b856a7bf-673e-4646-8032-6f0a7a10559c.png",
+      "target": "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/tunic-assassin.png"
+    },
+    {
+      "armor": "cloth",
+      "scar": false,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-cfa55bf9-b443-4f6f-8c12-842bd204d35a.png",
+      "target": "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/cloth-assassin.png"
+    },
+    {
+      "armor": "chain",
+      "scar": false,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-d3f4b772-10b7-438f-b357-12252154d4c0.png",
+      "target": "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/chain-assassin.png"
+    },
+    {
+      "armor": "leather",
+      "scar": true,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-8ebfe486-d9de-434e-99f2-9ad854e09b24.png",
+      "target": "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_scarred/leather-assassin.png"
+    },
+    {
+      "armor": "tunic",
+      "scar": true,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-abc56358-3fef-43db-83c0-40e3af8a70bc.png",
+      "target": "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_scarred/tunic-assassin.png"
+    },
+    {
+      "armor": "cloth",
+      "scar": true,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-3de1a758-02a5-44dc-9b4e-6095345d5720.png",
+      "target": "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_scarred/cloth-assassin.png"
+    },
+    {
+      "armor": "chain",
+      "scar": true,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-469e2a42-2ad6-424c-b07f-fa5efd9ad91a.png",
+      "target": "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_scarred/chain-assassin.png"
+    }
+  ]
+}
