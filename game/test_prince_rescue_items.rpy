@@ -37,6 +37,7 @@ testsuite test_prince_rescue_items:
 
 label test_prince_rescue_supplied:
     call test_journey_setup
+    $ ch4_rescue_combat_outcome = None
     $ ch4_rescue_partial = False
     $ ch4_rescue_smoke_used = False
     $ inventory_items = [("smoke_bomb", 2)]
@@ -45,6 +46,7 @@ label test_prince_rescue_supplied:
 
 label test_prince_rescue_unsupplied:
     call test_journey_setup
+    $ ch4_rescue_combat_outcome = None
     $ ch4_rescue_partial = False
     $ ch4_rescue_smoke_used = False
     $ inventory_items = []

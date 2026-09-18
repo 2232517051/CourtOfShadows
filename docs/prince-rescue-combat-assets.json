@@ -1,0 +1,17 @@
+{
+  "tool": "subscription built-in image_gen",
+  "model": "Not exposed or verifiable; existing user authorization applies",
+  "assets": [
+    {
+      "target": "game/images/battle/palace-guard-v1.png",
+      "source": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-0f6b4d38-b4ec-472f-9548-0370795c5e9d.png",
+      "reference": "game/images/battle/cedric-v1.png",
+      "prompt": "Create a single original full-body enemy sprite for a medieval illustrated RPG, using reference only for painterly realism, grounded proportions and readable battle silhouette. A rank-and-file palace dungeon guard, 35-year-old weathered man, iron kettle helmet, chainmail with plain faded burgundy sleeveless surcoat, leather belt and boots, holding a plain worn steel arming sword in right hand and small plain dark wooden shield on left. No heraldic eagle or emblem. Faces LEFT, alert defensive fighting stance. Entire figure, boots, sword and shield inside square canvas with transparent background, no floor or cast shadow, no text. More modest armor than reference: NO plate suit, NO gilding, NO jewelry, NO noble likeness. Warm faint torchlight and neutral cool fill, realistic anatomy and correct weapon grip. Match existing sprite framing feet near bottom with small safety margin. Deliver PNG with real transparent alpha."
+    },
+    {
+      "target": "game/images/battle/dungeon-passage-v1.png",
+      "source": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-9f9ac843-faf4-4fd1-8cdb-1884f8be581b.png",
+      "prompt": "Wide 16:9 painterly realistic medieval RPG battle background, underground palace prison guardroom around 1347, no people, no text, no interface, no symbols or banners. A broad open rectangular flagstone floor fills lower two thirds, usable unobstructed lateral fighting space for two full-body sprites at x25% and x75%, their boots at y78%. Eye-level camera from one side of room, gently angled back wall, NOT a narrow tunnel receding down the middle. Massive rough dark grey stone arches in rear wall, recessed locked iron-barred prison cell doors far behind fighting area, a small side doorway at far left for escape. Two wall mounted torches provide restrained amber illumination, cool bluish shadows, subtle damp stone sheen, historically grounded wooden door and ironwork. Background detail behind sprites kept subdued. No chains or torture tools in foreground, no furniture in playable floor, no floating objects. Sophisticated oil illustration textures and muted slate/umber palette to match realistic illustrated character sprites. Bottom 20% slightly darker for HUD. Crisp readable stone geometry, no extreme darkness, no dramatic perspective distortion."
+    }
+  ]
+}

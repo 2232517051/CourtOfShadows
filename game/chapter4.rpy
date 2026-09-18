@@ -3177,7 +3177,7 @@ label ch4_rescue_inner:
     "雷恩砍断了牢门的铁链。你扶起王子，搭着他的肩膀向外走去。"
 
 label ch4_rescue_patrol:
-    if ch4_rescue_smoke_used:
+    if ch4_rescue_smoke_used or ch4_rescue_combat_outcome is not None:
         jump ch4_rescue_aftermath
     "在逃离的路上，你们遇到了一队巡逻的守卫。"
 
@@ -3197,26 +3197,7 @@ label ch4_rescue_patrol:
             $ log_decision("第四章", "用随身烟雾弹掩护王子撤离巡逻队")
 
         "硬闯——直接杀出去":
-            $ change_stat("power", 5)
-            hide captain_img
-            $ hide_all_chars("player_char_img")
-            show player_char_img at left with dissolve
-            player "抽剑！"
-            $ play_sound("audio/sfx/sword_draw.ogg")
-            $ hide_all_chars()
-            "你拔出剑，冲在最前面。"
-            "短暂而激烈的搏斗。火把被打翻，在地上滚动，光影混乱。"
-            "你的步法生疏，好几次被格挡得踉跄后退——但你没有退。"
-            "雷恩挡下了一记劈砍，反手一剑刺穿了对方的肩膀。"
-            "三分钟后，六个守卫全部倒下。没有人被杀死——你只用了剑背和剑柄。"
-            hide player_char_img
-            $ hide_all_chars("captain_img")
-            show captain_img at left with dissolve
-            captain "领主大人，您不杀他们？"
-            hide captain_img
-            $ hide_all_chars("player_char_img")
-            show player_char_img at left with dissolve
-            player "他们也是在执行命令。走。"
+            call ch4_rescue_personal_combat from _call_ch4_rescue_personal_combat
 
         "让艾琳娜想办法悄悄绕过" if intrigue >= 45:
             $ change_stat("intrigue", 8)
