@@ -5,7 +5,7 @@ default combat_visual_scene = None
 
 init python:
     BATTLE_LOADOUT_ROOT = "images/battle/loadouts_v3/"
-    BATTLE_WEAPONS = {None: "unarmed", "iron_sword": "sword", "hunting_spear": "spear", "knight_sword": "knight", "blessed_mace": "hammer"}
+    BATTLE_WEAPONS = {None: "unarmed", "iron_sword": "sword", "hunting_spear": "spear", "knight_sword": "knight", "blessed_mace": "hammer", "iron_mace": "ironhammer"}
     BATTLE_ARMORS = {None: "tunic", "gambeson": "cloth", "leather_armor": "leather", "chainmail": "chain"}
 
     def battle_visual_supported(enemy_id=None):
@@ -66,7 +66,7 @@ init python:
     def battle_attack_name(attack_type):
         if attack_type == "heavy":
             return "猛击"
-        if store.equipped_weapon == "blessed_mace":
+        if store.equipped_weapon in ("blessed_mace", "iron_mace"):
             return "锤击"
         return "突刺" if store.equipped_weapon == "hunting_spear" else ("拳击" if store.equipped_weapon is None else "斩击")
 
@@ -281,20 +281,26 @@ screen battle_weapon_picker():
         text ("当前：" + battle_gear_name("weapon")) pos (662, 38) size 16 color "#b6b9b6"
         add battle_loadout_path(selected_weapon, equipped_armor) pos (44, 94) xysize (510, 420) fit "contain"
         text "持握预览" pos (44, 103) size 16 color "#9fa9ab"
-        vbox:
+        viewport:
+            id "battle_weapon_scroll"
             pos (662, 115)
-            spacing 6
-            for item_id in ("iron_sword", "hunting_spear", "knight_sword", "blessed_mace"):
-                button:
-                    style "battle_ui_button"
-                    xysize (327, 42)
-                    selected selected_weapon == item_id
-                    action SetScreenVariable("selected_weapon", item_id)
-                    hbox:
-                        yalign 0.5
-                        spacing 20
-                        text items_database[item_id]["name"] size 23 color "#e2dccf" xsize 125
-                        text ("已装备" if item_id == equipped_weapon else ("未持有" if not has_item(item_id) else ("条件不足" if battle_weapon_reason(item_id) else "可更换"))) size 16 color "#b6b9b6" yalign 0.5
+            xysize (327, 192)
+            mousewheel True
+            draggable True
+            scrollbars "vertical"
+            vbox:
+                spacing 6
+                for item_id in ("iron_sword", "hunting_spear", "knight_sword", "blessed_mace", "iron_mace"):
+                    button:
+                        style "battle_ui_button"
+                        xysize (307, 42)
+                        selected selected_weapon == item_id
+                        action SetScreenVariable("selected_weapon", item_id)
+                        hbox:
+                            yalign 0.5
+                            spacing 12
+                            text items_database[item_id]["name"] size 23 color "#e2dccf" xsize 125
+                            text ("已装备" if item_id == equipped_weapon else ("未持有" if not has_item(item_id) else ("条件不足" if battle_weapon_reason(item_id) else "可更换"))) size 16 color "#b6b9b6" yalign 0.5
         text _weapon["desc"] pos (662, 319) xmaximum 327 size 18 color "#b3bcbd"
         text ("武器伤害 +%d   命中 +%d" % (_weapon["stats"].get("damage", 0), _weapon["stats"].get("accuracy", 0))) pos (662, 365) size 18 color "#d0ba91"
         if _weapon["stats"].get("armor_break"):

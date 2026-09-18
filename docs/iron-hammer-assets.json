@@ -1,0 +1,81 @@
+{
+  "tool": "subscription built-in image_gen; exact model unverified",
+  "entries": [
+    {
+      "folder": "loadouts_v3",
+      "armor": "tunic",
+      "prompt": "Edit the FIRST reference character sprite only. Replace ONLY his ornate blue-and-gold blessed hammer with the plain iron hammer from the SECOND reference: rectangular worn dark iron head with two rivets, brown wooden shaft, brown leather grip, no gold, no cross, no insignia. Keep weapon in the exact same hand, at the same diagonal angle and practical size as original. Preserve first reference character identity, facial expression, every facial scar if present, hair, hands, pose, armor/clothes, boots, lighting, full body scale and location on canvas exactly. Keep fingers wrapped naturally around the new grip and the other hand unchanged. Transparent RGBA background. No cropping, no text, no new symbols, no additional objects. Output one complete finished character sprite, not detached equipment.",
+      "source": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-de2eb4f1-c029-40c0-93ed-bb0f005dcb1e.png",
+      "target": "game/images/battle/loadouts_v3/tunic-ironhammer.png"
+    },
+    {
+      "folder": "loadouts_v3",
+      "armor": "cloth",
+      "prompt": "Edit the FIRST reference character sprite only. Replace ONLY his ornate blue-and-gold blessed hammer with the plain iron hammer from the SECOND reference: rectangular worn dark iron head with two rivets, brown wooden shaft, brown leather grip, no gold, no cross, no insignia. Keep weapon in the exact same hand, at the same diagonal angle and practical size as original. Preserve first reference character identity, facial expression, every facial scar if present, hair, hands, pose, armor/clothes, boots, lighting, full body scale and location on canvas exactly. Keep fingers wrapped naturally around the new grip and the other hand unchanged. Transparent RGBA background. No cropping, no text, no new symbols, no additional objects. Output one complete finished character sprite, not detached equipment.",
+      "source": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-ec5708a1-4a9a-462c-a16c-477e447628a9.png",
+      "target": "game/images/battle/loadouts_v3/cloth-ironhammer.png"
+    },
+    {
+      "folder": "loadouts_v3",
+      "armor": "leather",
+      "prompt": "Edit the FIRST reference character sprite only. Replace ONLY his ornate blue-and-gold blessed hammer with the plain iron hammer from the SECOND reference: rectangular worn dark iron head with two rivets, brown wooden shaft, brown leather grip, no gold, no cross, no insignia. Keep weapon in the exact same hand, at the same diagonal angle and practical size as original. Preserve first reference character identity, facial expression, every facial scar if present, hair, hands, pose, armor/clothes, boots, lighting, full body scale and location on canvas exactly. Keep fingers wrapped naturally around the new grip and the other hand unchanged. Transparent RGBA background. No cropping, no text, no new symbols, no additional objects. Output one complete finished character sprite, not detached equipment.",
+      "source": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-7b062341-26d0-43de-882d-538e4df9857d.png",
+      "target": "game/images/battle/loadouts_v3/leather-ironhammer.png"
+    },
+    {
+      "folder": "loadouts_scarred",
+      "armor": "chain",
+      "prompt": "Edit the FIRST reference character sprite only. Replace ONLY his ornate blue-and-gold blessed hammer with the plain iron hammer from the SECOND reference: rectangular worn dark iron head with two rivets, brown wooden shaft, brown leather grip, no gold, no cross, no insignia. Keep weapon in the exact same hand, at the same diagonal angle and practical size as original. Preserve first reference character identity, facial expression, every facial scar if present, hair, hands, pose, armor/clothes, boots, lighting, full body scale and location on canvas exactly. Keep fingers wrapped naturally around the new grip and the other hand unchanged. Transparent RGBA background. No cropping, no text, no new symbols, no additional objects. Output one complete finished character sprite, not detached equipment.",
+      "refs": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_scarred/chain-hammer.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/items/iron_mace.png"
+      ],
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-8c8d556a-c449-4736-8968-c7a2244e65b1.png",
+      "target": "game/images/battle/loadouts_scarred/chain-ironhammer.png"
+    },
+    {
+      "folder": "loadouts_scarred",
+      "armor": "cloth",
+      "prompt": "Edit the FIRST reference character sprite only. Replace ONLY his ornate blue-and-gold blessed hammer with the plain iron hammer from the SECOND reference: rectangular worn dark iron head with two rivets, brown wooden shaft, brown leather grip, no gold, no cross, no insignia. Keep weapon in the exact same hand, at the same diagonal angle and practical size as original. Preserve first reference character identity, facial expression, every facial scar if present, hair, hands, pose, armor/clothes, boots, lighting, full body scale and location on canvas exactly. Keep fingers wrapped naturally around the new grip and the other hand unchanged. Transparent RGBA background. No cropping, no text, no new symbols, no additional objects. Output one complete finished character sprite, not detached equipment.",
+      "refs": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_scarred/cloth-hammer.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/items/iron_mace.png"
+      ],
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-91c93fd6-6626-4027-a949-55e35bcb29ed.png",
+      "target": "game/images/battle/loadouts_scarred/cloth-ironhammer.png"
+    },
+    {
+      "folder": "loadouts_scarred",
+      "armor": "leather",
+      "prompt": "Edit the FIRST reference character sprite only. Replace ONLY his ornate blue-and-gold blessed hammer with the plain iron hammer from the SECOND reference: rectangular worn dark iron head with two rivets, brown wooden shaft, brown leather grip, no gold, no cross, no insignia. Keep weapon in the exact same hand, at the same diagonal angle and practical size as original. Preserve first reference character identity, facial expression, every facial scar if present, hair, hands, pose, armor/clothes, boots, lighting, full body scale and location on canvas exactly. Keep fingers wrapped naturally around the new grip and the other hand unchanged. Transparent RGBA background. No cropping, no text, no new symbols, no additional objects. Output one complete finished character sprite, not detached equipment.",
+      "refs": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_scarred/leather-hammer.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/items/iron_mace.png"
+      ],
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-27294a98-6d19-4ae3-8fc9-944d32ca7157.png",
+      "target": "game/images/battle/loadouts_scarred/leather-ironhammer.png"
+    },
+    {
+      "folder": "loadouts_scarred",
+      "armor": "tunic",
+      "prompt": "Edit the FIRST reference character sprite only. Replace ONLY his ornate blue-and-gold blessed hammer with the plain iron hammer from the SECOND reference: rectangular worn dark iron head with two rivets, brown wooden shaft, brown leather grip, no gold, no cross, no insignia. Keep weapon in the exact same hand, at the same diagonal angle and practical size as original. Preserve first reference character identity, facial expression, every facial scar if present, hair, hands, pose, armor/clothes, boots, lighting, full body scale and location on canvas exactly. Keep fingers wrapped naturally around the new grip and the other hand unchanged. Transparent RGBA background. No cropping, no text, no new symbols, no additional objects. Output one complete finished character sprite, not detached equipment.",
+      "refs": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_scarred/tunic-hammer.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/items/iron_mace.png"
+      ],
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-0a3f493a-349c-4028-b1f5-ecd7ae7c5223.png",
+      "target": "game/images/battle/loadouts_scarred/tunic-ironhammer.png"
+    },
+    {
+      "folder": "loadouts_v3",
+      "armor": "chain",
+      "prompt": "Edit the FIRST reference character sprite only. Replace ONLY his ornate blue-and-gold blessed hammer with the plain iron hammer from the SECOND reference: rectangular worn dark iron head with two rivets, brown wooden shaft, brown leather grip, no gold, no cross, no insignia. Keep weapon in the exact same hand, at the same diagonal angle and practical size as original. Preserve first reference character identity, facial expression, every facial scar if present, hair, hands, pose, armor/clothes, boots, lighting, full body scale and location on canvas exactly. Keep fingers wrapped naturally around the new grip and the other hand unchanged. Transparent RGBA background. No cropping, no text, no new symbols, no additional objects. Output one complete finished character sprite, not detached equipment.",
+      "refs": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/chain-hammer.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/items/iron_mace.png"
+      ],
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-a1aed5d6-17b8-438f-9dda-daa27730cdf3.png",
+      "target": "game/images/battle/loadouts_v3/chain-ironhammer.png"
+    }
+  ]
+}

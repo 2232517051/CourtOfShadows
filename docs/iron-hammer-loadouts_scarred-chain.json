@@ -1,0 +1,11 @@
+{
+  "folder": "loadouts_scarred",
+  "armor": "chain",
+  "prompt": "Edit the FIRST reference character sprite only. Replace ONLY his ornate blue-and-gold blessed hammer with the plain iron hammer from the SECOND reference: rectangular worn dark iron head with two rivets, brown wooden shaft, brown leather grip, no gold, no cross, no insignia. Keep weapon in the exact same hand, at the same diagonal angle and practical size as original. Preserve first reference character identity, facial expression, every facial scar if present, hair, hands, pose, armor/clothes, boots, lighting, full body scale and location on canvas exactly. Keep fingers wrapped naturally around the new grip and the other hand unchanged. Transparent RGBA background. No cropping, no text, no new symbols, no additional objects. Output one complete finished character sprite, not detached equipment.",
+  "refs": [
+    "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_scarred/chain-hammer.png",
+    "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/items/iron_mace.png"
+  ],
+  "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-8c8d556a-c449-4736-8968-c7a2244e65b1.png",
+  "target": "game/images/battle/loadouts_scarred/chain-ironhammer.png"
+}

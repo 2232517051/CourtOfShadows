@@ -9,8 +9,8 @@ init python:
 
     def battle_ui_tile(index, brightness=0.0):
         if index in (0, 1):
-            if store.equipped_weapon == "blessed_mace":
-                return Transform(get_item_art("blessed_mace"), xysize=(126, 127),
+            if store.equipped_weapon in ("blessed_mace", "iron_mace"):
+                return Transform(get_item_art(store.equipped_weapon), xysize=(126, 127),
                                  fit="contain", matrixcolor=BrightnessMatrix(brightness))
             if store.equipped_weapon is None:
                 return Transform(Crop((118, 128, 1016, 995), "images/battle/ui_v1/unarmed.png"),
