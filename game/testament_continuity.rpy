@@ -2,6 +2,18 @@
 default prince_testament_informed = False
 default royal_private_seal_obtained = False
 
+init python:
+    def reconcile_testament_custody():
+        # A key grants access, not possession. Preserve completed legacy pickups.
+        if store.bishop_gave_key:
+            store.matthias_has_testament_known = True
+        if store.testament_original_obtained:
+            store.matthias_has_testament_known = True
+            # Historical vault/key pickups include the seal. The chapter-four
+            # handover records only a scroll and must not invent a seal.
+            if not store.testament_from_bishop_hand:
+                store.royal_private_seal_obtained = True
+
 label ch3_bishop_willing_handover:
     $ set_mood("tense")
     $ play_music("audio/music/church_choir.ogg", fadein=2.0)

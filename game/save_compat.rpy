@@ -258,13 +258,8 @@ label after_load:
             prince_met = True
 
         ## ---- 遗诏原件持有追溯 ----
-        ## 主教醉酒忏悔里给了地下室钥匙 (bishop_gave_key=True)，
-        ## 或 chapter4 主教直接交出皮卷筒 (testament_original_obtained=True)
-        ## 都说明玩家实际持有原件。若老存档因版本旧丢失 flag，追溯补设。
-        if getattr(store, "bishop_gave_key", False):
-            testament_original_obtained = True
-            matthias_has_testament_known = True
-            royal_private_seal_obtained = True
+        ## 领到钥匙不等于已经打开铁箱。只依据实际完成的领取记录恢复物证。
+        reconcile_testament_custody()
 
         ## ---- 暮色之露认知追溯 ----
         ## 多条路径可触发首次接触: 卡尔情报(ch2_after_council)、暗百合磨坊(ch2_end)、
