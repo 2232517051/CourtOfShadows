@@ -2547,7 +2547,6 @@ label estate_choose_building(round_id):
     return
 
 label estate_chapter_completion(chapter):
-    $ advance_combat_injuries(chapter)
     $ _estate_completed = estate_enter_chapter(chapter)
     if not _estate_completed:
         return
