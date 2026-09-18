@@ -1564,6 +1564,11 @@ init python:
             rate = max(20, 60 - diff * 2)
         return renpy.random.randint(1, 100) <= rate
 
+    def available_event_choices(event):
+        # Preserve original indices: hidden item options must not shift Return values.
+        return [(index, choice) for index, choice in enumerate(event["choices"])
+                if not choice.get("held_item") or has_item(choice["held_item"])]
+
     def _apply_effects(effects):
         """Validate all item transfers before applying any event costs/rewards."""
         take, give = {}, {}
@@ -1703,7 +1708,7 @@ screen random_event_screen(event_data=None):
                         text "如何应对？" size 18 color "#d4a942" font "msyh.ttf"
 
                         ## 选项按钮
-                        for _ci, _choice in enumerate(event_data["choices"]):
+                        for _ci, _choice in available_event_choices(event_data):
                             $ _c_req = _choice.get("stat_req")
                             $ _c_req_met = True
                             $ _c_req_text = ""
@@ -1728,14 +1733,18 @@ screen random_event_screen(event_data=None):
 
                                 action Return(("choice", _ci))
 
-                                vbox:
-                                    spacing 4
-                                    text _choice["text"] size 16 color ("#e0d8c8" if _c_req_met else "#6a5e48") font "msyh.ttf"
-                                    if _c_req_text:
-                                        if _c_req_met:
-                                            text "V [_c_req_text]" size 12 color "#2ecc71"
-                                        else:
-                                            text "! [_c_req_text]（成功率降低）" size 12 color "#e67e22"
+                                hbox:
+                                    spacing 10
+                                    if _choice.get("held_item"):
+                                        use item_art(_choice["held_item"], 42)
+                                    vbox:
+                                        spacing 4
+                                        text _choice["text"] size 16 color ("#e0d8c8" if _c_req_met else "#6a5e48") font "msyh.ttf"
+                                        if _c_req_text:
+                                            if _c_req_met:
+                                                text "V [_c_req_text]" size 12 color "#2ecc71"
+                                            else:
+                                                text "! [_c_req_text]（成功率降低）" size 12 color "#e67e22"
 
 
 ## ================================================================
@@ -1829,11 +1838,15 @@ screen random_event_result_screen(event_title="", narration="", effects=None, is
                                     $ _eff_color = "#2ecc71" if _eff[2] > 0 else "#e74c3c"
                                     text "  [_eff_name]好感 [_eff_sign][_eff[2]]" size 14 color _eff_color
                                 elif _eff[0] == "item":
-                                    if _eff[1] in _item_data:
-                                        $ _eff_item_name = _item_data[_eff[1]][0]
-                                        $ _eff_qty_sign = "+" if _eff[2] > 0 else ""
+                                    if _eff[1] in items_database and _eff[2]:
+                                        $ _eff_item_name = items_database[_eff[1]]["name"]
+                                        $ _eff_item_action = "获得" if _eff[2] > 0 else "消耗"
+                                        $ _eff_item_qty = abs(_eff[2])
                                         $ _eff_item_color = "#d4a942" if _eff[2] > 0 else "#e74c3c"
-                                        text "  获得 [_eff_item_name] x[_eff[2]]" size 14 color _eff_item_color
+                                        hbox:
+                                            spacing 8
+                                            use item_art(_eff[1], 32)
+                                            text "[_eff_item_action] [_eff_item_name] ×[_eff_item_qty]" size 14 color _eff_item_color yalign 0.5
 
                         null height 8
 
