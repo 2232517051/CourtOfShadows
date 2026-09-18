@@ -76,7 +76,7 @@ testsuite test_captain_support:
 
     testcase classic_equipment_support:
         run Start("test_captain_support_fixture") until screen "combat_screen" timeout 10.0
-        $ equipped_weapon = "battle_axe"
+        $ equipped_weapon = "executioner_axe"
         run Function(renpy.restart_interaction)
         pause 0.8
         assert eval (not battle_visual_enabled() and captain_support_ready())

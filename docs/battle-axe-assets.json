@@ -1,0 +1,70 @@
+{
+  "tool": "subscription built-in image_gen",
+  "model": "not exposed; built-in tool authorized by user",
+  "assets": [
+    {
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-6c0bf7c0-c9ad-43d6-a56b-4c97739c104b.png",
+      "target": "game\\images\\battle\\loadouts_v3\\leather-axe.png",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-2e6d3e12-5a27-4415-8182-615dbeed9e54.png",
+      "target": "game\\images\\battle\\loadouts_v3\\tunic-axe.png",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-87f0b37d-b186-4945-8ac7-b7afcafd211a.png",
+      "target": "game\\images\\battle\\loadouts_v3\\cloth-axe.png",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-4d9be56d-843e-4f8f-9f23-73615499dba6.png",
+      "target": "game\\images\\battle\\loadouts_v3\\chain-axe.png",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-40398242-ab18-48f8-a85a-beacc8a42a54.png",
+      "target": "game\\images\\battle\\loadouts_scarred\\leather-axe.png",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-ddffc1a2-e7dc-45aa-bb25-04ca908e70d1.png",
+      "target": "game\\images\\battle\\loadouts_scarred\\tunic-axe.png",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-6837db43-8afd-40d5-bf28-bcfc4e08fd1d.png",
+      "target": "game\\images\\battle\\loadouts_scarred\\cloth-axe.png",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-1fc5b84c-c37a-43c0-b369-3feee4e7c1cb.png",
+      "target": "game\\images\\battle\\loadouts_scarred\\chain-axe.png",
+      "size": [
+        1254,
+        1254
+      ]
+    }
+  ]
+}
