@@ -27,6 +27,8 @@ label chapter4_start:
     call interlude_ch3_ch4 from _call_interlude34
     call interlude_ch3_ch4_confession from _call_interlude34_conf
 
+    call ch4_departure_preparation from _call_ch4_departure_preparation
+
     ## 章节过场动画 (启程: 城门开启 → 王都远景)
     call cinematic_chapter4 from _call_cinematic_ch4
 

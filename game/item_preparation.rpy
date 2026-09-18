@@ -7,6 +7,7 @@ init python:
         "market": ("离开集市前", "集市 · 行装", "集市货摊"),
         "harrenburg_return": ("返程前整备", "哈伦堡 · 归途行装", "哈伦堡货摊"),
         "forest_investigation": ("入林前整备", "失踪地点 · 行装", "城堡出行补给"),
+        "capital_departure": ("赴王都前整备", "艾登堡 · 五日行程", "艾登堡出行补给"),
     }
 
 screen item_preparation_screen(place="castle"):
