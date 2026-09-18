@@ -104,6 +104,17 @@ init python:
             "result_id": "chainmail",
             "category": "装备",
         },
+        "knight_sword": {
+            "name": "骑士长剑",
+            "icon": "剑",
+            "icon_color": "#bdc3c7",
+            "desc": "锻打长剑，配好剑柄与护手，再刻上家族纹章。可在出发前装备。",
+            "materials": {"iron_ore": 5, "leather_scraps": 2},
+            "skill_req": 40,
+            "result_qty": 1,
+            "result_id": "knight_sword",
+            "category": "装备",
+        },
         "blessed_mace": {
             "name": "祝福战锤",
             "icon": "锤",
