@@ -1,0 +1,30 @@
+{
+  "tool": "subscription built-in image_gen",
+  "model": "not exposed",
+  "assets": [
+    {
+      "file": "game/images/battle/study-assassin-v1.png",
+      "source": "exec-ddba2600-3bc2-4d20-8d78-b99b710594d7.png",
+      "referenced_image_paths": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/ambush-attacker-v1.png"
+      ],
+      "prompt": "Precise edit for a medieval RPG full-body enemy sprite. Preserve referenced masked hooded black quilted assassin identity, full stance facing left, body proportions, clothing, boots, hands, scale, painterly rendering. Replace the long curved sword with a short straight medieval steel dagger, blade about the length of the forearm, firmly gripped in the same hand and pointed toward upper left. No long sword remains. No magic glow, no blood, no extra limbs. Entire figure and weapon fully in canvas with modest clear margins, genuine transparent RGBA background. Square canvas."
+    },
+    {
+      "file": "game/images/battle/study-night-v1.png",
+      "source": "exec-0b6d8029-ac0f-4ab7-a17f-d5c5a3892154.png",
+      "initial": {
+        "referenced_image_paths": [
+          "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/bg_study_night.webp"
+        ],
+        "prompt": "Create a wide 16:9 medieval RPG side-view combat arena background using the reference as architectural and material inspiration. Same late medieval stone castle study at night, leaded pointed arched window with cool blue moonlight, dark wooden bookshelves, papers and small warm candle lights. Pull camera back substantially to show the entire room and a broad clear stone floor for two full-body fighters. Place the desk and chair at the back wall so no furniture occupies foreground or obscures fighter positions at 28% and 72% of width. Ground plane level, floor covers lower half, natural eye-level perspective, readable soft moonlight on clear foreground. Restrained painterly realism, sober medieval atmosphere, no characters, no weapons on floor, no text, no UI, no borders, no magic. This is an original empty battle backdrop, not a UI screenshot."
+      },
+      "correction": {
+        "referenced_image_paths": [
+          "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-0a35703b-556d-4a29-986a-de41f55ead19.png"
+        ],
+        "prompt": "Precise local edit: preserve this exact medieval night study architecture, furnishings, candles, moonlight, clear foreground, viewpoint, 16:9 composition and painterly textures. On BOTH hanging wall banners at far left and far right, REMOVE the golden fleur-de-lis heraldic symbols completely, leaving plain worn dark blue cloth banners with no symbol, insignia or pattern. This castle does not use lily heraldry. Everything else unchanged. No text or people."
+      }
+    }
+  ]
+}

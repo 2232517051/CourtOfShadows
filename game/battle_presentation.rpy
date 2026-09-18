@@ -109,7 +109,7 @@ screen battle_result_panel(outcome):
                     if combat_reward_reputation > 0:
                         text ("声望 %+d" % battle_stat_delta("reputation", combat_reward_reputation)) size 18 color "#e3c183"
             elif outcome == "defeat":
-                text ("权力 %+d，忠诚 %+d" % (battle_stat_delta("power", -2), battle_stat_delta("loyalty", -3))) size 20 color "#dda28b"
+                text combat_defeat_stat_text() size 20 color "#dda28b"
                 text "可能留下持续伤势" size 18 color "#caba9c"
             else:
                 text "虽然没有获得战利品，但保全了性命。" size 18 color "#caba9c" xmaximum 450

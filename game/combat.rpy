@@ -1165,12 +1165,21 @@ init python:
         change_stat("wealth", store.combat_reward_wealth)
         change_stat("reputation", store.combat_reward_reputation)
 
+    def combat_defeat_effects():
+        return ENEMY_DATABASE.get(store.combat_enemy_id, {}).get("defeat_stat_effects", {"power": -2, "loyalty": -3})
+
+    def combat_defeat_stat_text():
+        names = {"power": "权力", "loyalty": "忠诚", "wealth": "财富"}
+        return "，".join("%s %+d" % (names.get(stat, stat), battle_stat_delta(stat, amount))
+                         for stat, amount in combat_defeat_effects().items()) or "无属性扣除"
+
     def apply_combat_defeat():
         """应用失败惩罚"""
         if combat_is_sparring():
             return
-        change_stat("power", -2)
-        change_stat("loyalty", -3)
+        effects = combat_defeat_effects()
+        for stat, amount in effects.items():
+            change_stat(stat, amount)
         ## 随机受伤
         injury_roll = _combat_random.randint(1, 3)
         if injury_roll == 1 and store.injury_head == 0:
@@ -2053,7 +2062,7 @@ screen combat_defeat_classic():
                     hbox:
                         spacing 6
                         text "•" size 14 color "#6a5e48"
-                        text "权力 -2，忠诚 -3" size 14 color "#e67e22" font "msyh.ttf"
+                        text combat_defeat_stat_text() size 14 color "#e67e22" font "msyh.ttf"
                     hbox:
                         spacing 6
                         text "•" size 14 color "#6a5e48"
