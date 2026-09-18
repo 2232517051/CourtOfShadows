@@ -9,6 +9,18 @@ testsuite test_battle_story:
         $ persistent.privacy_agreed = _test.story_privacy
         $ persistent.difficulty = _test.story_difficulty
 
+    testcase road_choices_and_payment:
+        run Start("test_item_event_fixture") until screen "random_event_screen" timeout 10.0
+        assert eval (len(_random_events["road_bandits"]["choices"]) == 3 and sum(bool(c.get("combat_id")) for c in _random_events["road_bandits"]["choices"]) == 1)
+        assert eval (not any("拔剑迎战" in c["text"] for c in _random_events["road_bandits"]["choices"]))
+        $ _test.wealth = wealth
+        click "用金币打发「花钱消灾」"
+        pause until screen "random_event_result_screen" timeout 5.0
+        assert eval (wealth == _test.wealth - 8 and not combat_active)
+        click "继续"
+        advance until eval (_item_test_done) timeout 5.0
+        assert eval (last_event_result == "路遇山贼 成功")
+
     testcase road_retreat_persistence:
         run Start("test_item_event_fixture") until screen "random_event_screen" timeout 10.0
         $ quick_menu = True

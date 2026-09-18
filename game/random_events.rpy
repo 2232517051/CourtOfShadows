@@ -37,18 +37,6 @@ init python:
             "choices": [
                 {"text": "迎战头目（回合战斗，可使用装备与补给）", "stat_req": None, "combat_id": "bandit", "visual_scene": "road_bandits", "success": None, "failure": None},
                 {
-                    "text": "拔剑迎战「以武力驱散山贼」",
-                    "stat_req": ("power", 25),
-                    "success": {
-                        "narration": "你拔出佩剑，寒光一闪。领头的山贼还没反应过来，你已经踏步上前，一剑削断了他手中的柴刀。\n\n「艾登堡领主在此，尔等速速退去！」\n\n山贼们见你剑法凌厉，又听到「领主」二字，顿时面如土色，丢下武器四散奔逃。",
-                        "effects": [("stat", "power", 3), ("stat", "reputation", 5)],
-                    },
-                    "failure": {
-                        "narration": "你抽出佩剑，但手腕一阵发软——你毕竟不是久经沙场的战士。\n\n秃头大汉一棒打飞你的剑，众山贼哄堂大笑。所幸你的随从及时上前护驾，在一番混战后才将山贼赶跑，但你也因此丢了些财物。",
-                        "effects": [("stat", "wealth", -5), ("stat", "power", 1)],
-                    },
-                },
-                {
                     "text": "用金币打发「花钱消灾」",
                     "stat_req": None,
                     "success": {
@@ -1878,7 +1866,10 @@ label _random_event_handler(event_data=None):
         $ _re_choice = event_data["choices"][_re_choice_idx]
 
         if _re_choice.get("combat_id"):
-            "随从挡住了两侧的山贼，你握住武器，迎向拦路的头目。"
+            if equipped_weapon is None:
+                "随从挡住了两侧的山贼。你空着手走向头目，盯着他的柴刀，在他够不着的地方停下。"
+            else:
+                "随从挡住了两侧的山贼，你握住武器，迎向拦路的头目。"
             $ _item_previous_music = renpy.music.get_playing()
             call combat_with_preview(_re_choice["combat_id"], visual_scene=_re_choice.get("visual_scene")) from _call_item_road_combat
             if _item_previous_music:
