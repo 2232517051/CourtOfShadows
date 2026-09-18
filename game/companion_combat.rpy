@@ -31,7 +31,7 @@ init python:
         store.combat_player_first_strike = False
         store.combat_opening_attack = False
         store.combat_enemy_defend_active = False
-        add_combat_log("你让出一步，雷恩从侧面刺中袭击者，造成%d点伤害。" % damage)
+        add_combat_log("你让出一步，雷恩从侧面击中袭击者，造成%d点伤害。" % damage)
         battle_play_sound("impact")
         battle_present_action("雷恩 · 精准打击", "造成%d点伤害" % damage, "captain")
         store.combat_phase = "victory" if store.combat_enemy_hp <= 0 else "enemy"

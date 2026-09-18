@@ -16,6 +16,7 @@ testsuite test_return_preparation:
         click "购买与出售"
         pause until screen "shop_screen" timeout 5.0
         $ _test.gold = get_gold()
+        scroll pos (0.3, 0.6) amount 4
         click id "item_buy_smoke_bomb"
         assert eval (get_gold() == _test.gold - items_database["smoke_bomb"]["price"] and get_item_qty("smoke_bomb") == 1)
         click "X"

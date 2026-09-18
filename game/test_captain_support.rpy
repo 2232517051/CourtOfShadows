@@ -29,17 +29,50 @@ testsuite test_captain_support:
         assert eval (not captain_support_ready())
 
     testcase chapter_entry:
-        run Start("test_ambush_prepared")
-        advance until screen "combat_preview" timeout 20.0
-        $ recruited_companions = {"comp_captain"}
-        $ active_companions = ["comp_captain", None]
-        $ companion_skill_used = {"comp_captain"}
+        run Start("test_captain_departure")
+        advance until screen "item_preparation_screen" timeout 15.0
+        click "与雷恩安排协同"
+        pause until screen "captain_preparation_screen" timeout 5.0
+        assert eval (not recruited_companions and "comp_captain" not in active_companions)
+        click id "captain_assign"
+        assert eval ("comp_captain" in recruited_companions and "comp_captain" in active_companions)
+        click "装备猎矛"
+        assert eval (companion_equipment["comp_captain"]["weapon"] == "hunting_spear" and not has_item("hunting_spear"))
+        pause 0.6
+        $ test_estate_capture("captain-return-coordination")
+        click "返回整备"
+        click "整备完毕，继续"
+        advance until screen "choice" timeout 20.0
+        pause until eval (renpy.get_screen_variable("choice_ready", screen="choice")) timeout 4.0
+        click "立刻下令警戒"
+        advance until screen "combat_preview" timeout 15.0
         click "迎战"
         pause until screen "combat_screen" timeout 5.0
         assert eval (captain_support_ready() and not companion_skill_used)
         pause 0.8
         click id "captain_support"
         pause until eval ("comp_captain" in companion_skill_used) timeout 5.0
+
+    testcase preparation_guards:
+        run Start("test_captain_departure")
+        advance until screen "item_preparation_screen" timeout 15.0
+        $ rel_captain = 29
+        click "与雷恩安排协同"
+        run Function(captain_assign_support)
+        assert eval (not recruited_companions and "comp_captain" not in active_companions)
+        $ rel_captain = 30
+        run Function(renpy.restart_interaction)
+        click id "captain_assign"
+        assert eval ("comp_captain" in active_companions)
+        click id "captain_assign"
+        assert eval ("comp_captain" not in active_companions and "comp_captain" in recruited_companions)
+        $ combat_active = True
+        run Function(captain_assign_support)
+        assert eval ("comp_captain" not in active_companions)
+        $ combat_active = False
+        $ item_preparation_place = "market"
+        run Function(captain_assign_support)
+        assert eval ("comp_captain" not in active_companions)
 
     testcase classic_equipment_support:
         run Start("test_captain_support_fixture") until screen "combat_screen" timeout 10.0
@@ -60,6 +93,16 @@ testsuite test_captain_support:
         click "继续"
         pause until eval (_captain_test_done) timeout 5.0
         assert eval (ch2_ambush_captive and ch2_ambush_outcome == "victory" and not combat_active)
+
+label test_captain_departure:
+    call test_return_setup
+    $ recruited_companions = set()
+    $ active_companions = [None, None]
+    $ companion_equipment = {}
+    $ first_decree = "reduce_taxes"
+    $ story_chapter_num = 2
+    $ rel_captain = 40
+    jump ch2_assassination
 
 label test_captain_support_fixture:
     $ _new_run_bootstrap_done = True

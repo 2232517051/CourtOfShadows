@@ -1,4 +1,5 @@
 ## Safe-location access to the existing inventory, market and workshop.
+default item_preparation_place = None
 init python:
     ITEM_SUPPLY_STOCK = ["iron_sword", "hunting_spear", "iron_mace", "leather_armor", "gambeson", "health_potion", "bandage", "stamina_potion", "war_paint", "smoke_bomb", "linen_cloth", "medicinal_herbs", "iron_ore", "leather_scraps", "waterskin", "holy_water"]
     ITEM_PREPARATION_PLACES = {
@@ -20,11 +21,13 @@ screen item_preparation_screen(place="castle"):
         text _preparation_title pos (44, 25) size 30 color "#e2dccf"
         text _preparation_route pos (662, 38) size 16 color "#b6b9b6"
         if equipped_weapon in BATTLE_WEAPONS and equipped_armor in BATTLE_ARMORS:
-            add battle_loadout_path(equipped_weapon, equipped_armor) pos (44, 96) xysize (510, 414) fit "contain"
+            add battle_loadout_path(equipped_weapon, equipped_armor) pos (44, 96) xysize (510, 380 if place == "harrenburg_return" else 414) fit "contain"
         else:
             text "当前装备" pos (110, 200) size 27 color "#e2dccf"
             text (battle_gear_name("weapon") + "\n" + battle_gear_name("armor")) pos (110, 265) size 23 color "#b6b9b6"
-        text (battle_gear_name("weapon") + " · " + battle_gear_name("armor")) xcenter 312 ypos 542 size 22 color "#d0ba91"
+        text (battle_gear_name("weapon") + " · " + battle_gear_name("armor")) xcenter 312 ypos (493 if place == "harrenburg_return" else 542) size 22 color "#d0ba91"
+        if place == "harrenburg_return":
+            textbutton "与雷恩安排协同" style "battle_preview_secondary" pos (44, 535) xysize (548, 44) action Show("captain_preparation_screen")
         text "随身补给" pos (662, 106) size 23 color "#e2dccf"
         hbox:
             pos (662, 154)
@@ -54,6 +57,8 @@ screen item_preparation_screen(place="castle"):
     key "game_menu" action Return(None)
 
 label item_preparation(place="castle"):
+    $ renpy.dynamic("item_preparation_place")
+    $ item_preparation_place = place
     label .loop:
     call screen item_preparation_screen(place)
     if _return == "shop":
