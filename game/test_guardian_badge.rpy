@@ -57,6 +57,25 @@ testsuite test_guardian_badge:
         click "你留着吧，奥尔德里克。先王把它给了你，它属于你。"
         advance until screen "item_preparation_screen" timeout 30.0
         assert eval (not aldric_badge_given and not has_item("guardian_badge") and not story_delivery_pending and not story_delivery_sources)
+        $ _test.badge_rel, _test.badge_rep = rel_aldric, reputation
+        pause 0.5
+        $ test_estate_capture("guardian-badge-later-offer")
+        click id "guardian_badge_request"
+        assert eval (aldric_badge_given and get_item_qty("guardian_badge") == 1 and equipped_trinket is None)
+        assert eval (renpy.get_widget("item_preparation_screen", "guardian_badge_request") is None)
+        $ request_guardian_badge("castle")
+        assert eval (get_item_qty("guardian_badge") == 1 and (rel_aldric, reputation) == (_test.badge_rel, _test.badge_rep))
+
+    testcase later_offer_location_and_full_bag:
+        run Start("test_badge_later_full") until screen "item_preparation_screen" timeout 5.0
+        $ test_badge_location_guards()
+        click id "guardian_badge_request"
+        assert eval (aldric_badge_given and not has_item("guardian_badge") and "aldric_guardian_badge" in story_delivery_pending)
+        click id "preparation_pending_items"
+        pause until screen "event_item_delivery_problem" timeout 5.0
+        $ remove_item(inventory_items[0][0])
+        click "重新交接"
+        assert eval (get_item_qty("guardian_badge") == 1 and not story_delivery_pending)
 
     testcase legacy_save_and_no_respawn:
         run Start("test_badge_legacy") until screen "test_badge_wait" timeout 5.0
@@ -77,6 +96,22 @@ screen test_badge_wait():
     text "test" align (0.5, 0.5)
 
 init python:
+    def test_badge_location_guards():
+        for place in ("market", "harrenburg_return", "forest_investigation"):
+            assert not can_request_guardian_badge(place)
+            request_guardian_badge(place)
+            assert not store.aldric_badge_given
+        for place in ("castle", "capital_departure", "finale"):
+            assert can_request_guardian_badge(place)
+        store.combat_active = True
+        request_guardian_badge("castle")
+        assert not store.aldric_badge_given
+        store.combat_active = False
+        store.aldric_promise_done = False
+        request_guardian_badge("castle")
+        assert not store.aldric_badge_given
+        store.aldric_promise_done = True
+
     def test_badge_load():
         if not renpy.session.get("guardian_badge_loaded"):
             renpy.session["guardian_badge_loaded"] = True
@@ -86,6 +121,7 @@ label test_badge_setup:
     call test_journey_setup
     $ power = intrigue = faith = reputation = 50
     $ aldric_badge_given = False
+    $ aldric_promise_done = False
     $ aldric_personal_done = True
     $ queen_poisoned_king_known = True
     $ story_delivery_sources = set()
@@ -112,4 +148,11 @@ label test_badge_legacy:
     $ aldric_badge_given = True
     $ renpy.checkpoint()
     call screen test_badge_wait
+    return
+
+label test_badge_later_full:
+    call test_badge_setup
+    $ aldric_promise_done = True
+    $ inventory_items = [(iid, 1) for iid, info in items_database.items() if not info.get("quest_item") and iid != "guardian_badge"][:get_max_inventory_slots()]
+    call item_preparation("capital_departure")
     return

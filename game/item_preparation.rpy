@@ -15,6 +15,8 @@ screen item_preparation_screen(place="castle"):
     modal True
     zorder 140
     $ _preparation_title, _preparation_route, _preparation_shop = ITEM_PREPARATION_PLACES[place]
+    $ _badge_offer = can_request_guardian_badge(place)
+    $ _preparation_has_footer = place == "harrenburg_return" or _badge_offer
     add Solid("#050a10b8")
     fixed:
         pos (120, 60)
@@ -23,13 +25,25 @@ screen item_preparation_screen(place="castle"):
         text _preparation_title pos (44, 25) size 30 color "#e2dccf"
         text _preparation_route pos (662, 38) size 16 color "#b6b9b6"
         if equipped_weapon in BATTLE_WEAPONS and equipped_armor in BATTLE_ARMORS:
-            add battle_loadout_path(equipped_weapon, equipped_armor) pos (44, 96) xysize (510, 380 if place == "harrenburg_return" else 414) fit "contain"
+            add battle_loadout_path(equipped_weapon, equipped_armor) pos (44, 96) xysize (510, 380 if _preparation_has_footer else 414) fit "contain"
         else:
             text "当前装备" pos (110, 200) size 27 color "#e2dccf"
             text (battle_gear_name("weapon") + "\n" + battle_gear_name("armor")) pos (110, 265) size 23 color "#b6b9b6"
-        text (battle_gear_name("weapon") + " · " + battle_gear_name("armor")) xcenter 312 ypos (493 if place == "harrenburg_return" else 542) size 22 color "#d0ba91"
+        text (battle_gear_name("weapon") + " · " + battle_gear_name("armor")) xcenter 312 ypos (493 if _preparation_has_footer else 542) size 22 color "#d0ba91"
         if place == "harrenburg_return":
             textbutton "与雷恩安排协同" style "battle_preview_secondary" pos (44, 535) xysize (548, 44) action Show("captain_preparation_screen")
+        elif _badge_offer:
+            button:
+                id "guardian_badge_request"
+                style "battle_preview_secondary"
+                pos (44, 535)
+                xysize (548, 44)
+                action Function(request_guardian_badge, place)
+                hbox:
+                    align (0.5, 0.5)
+                    spacing 12
+                    use item_art("guardian_badge", 32)
+                    text "向奥尔德里克领取徽章" size 18 color "#d0ba91" yalign 0.5
         text "随身补给" pos (662, 106) size 23 color "#e2dccf"
         hbox:
             pos (662, 154)
