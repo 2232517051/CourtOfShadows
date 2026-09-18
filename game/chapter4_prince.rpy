@@ -112,7 +112,7 @@ label ch4_prince_farewell:
         "谋杀？你一直以为父亲是病死的。王子这句话，把你心里最后一点侥幸戳破了。"
         $ father_poisoned_known = True
 
-    prince "这些东西只存在于王宫深处。只有我能接触到。"
+    prince "那些经手的文书和证人还在宫里。我的人能查到他们。"
 
     ## 艾德蒙回响D(接管线): 两张网的镜像。知情圈之外谁也不能提。
     if iron_thorn_controlled:
@@ -122,6 +122,24 @@ label ch4_prince_farewell:
         "你没有说出口。有些牌，摊开了就没用了。"
 
     menu:
+        "告诉他：遗诏原件已经在我手里" if testament_original_obtained:
+            $ prince_testament_informed = True
+            $ hide_all_chars("player_char_img")
+            show player_char_img at left with dissolve
+            player "原始遗诏已经拿到了。你不必为它再回去冒险。"
+            if royal_private_seal_obtained:
+                player "先王的私印也在。有它，就能核对诏书上的印记。"
+            $ hide_all_chars("prince_img")
+            show prince_img wounded at left with dissolve
+            prince "在你手里？那就保管好，别带回王宫。"
+            prince "我要查的是经手的记录，也要护住留在宫里的人。原件交给你，宫里的事我来办。"
+            $ hide_all_chars("player_char_img")
+            show player_char_img at left with dissolve
+            player "那我们就别再各找一遍。我会核对手里的物证，你有了记录，把经手人的名字和日期一并送来。"
+            $ hide_all_chars("prince_img")
+            show prince_img wounded at left with dissolve
+            prince "好。"
+
         "问他是否还有没说出口的理由":
             $ change_stat("intrigue", 5)
             $ change_rel("rel_prince", 5)
@@ -185,7 +203,10 @@ label ch4_prince_farewell:
             hide prince_img
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
-            player "你在宫里找证据，我在外面备兵。这个计划可以继续。"
+            if prince_testament_informed:
+                player "遗诏由我保管，你去核实宫里的经手记录。我在外面备兵，这个计划可以继续。"
+            else:
+                player "你在宫里找证据，我在外面备兵。这个计划可以继续。"
             player "至于拥立——等你手里真有牌的时候，我们再谈。"
             hide player_char_img
             $ hide_all_chars("prince_img")
@@ -334,7 +355,7 @@ label ch5_prince_letter:
     prince "用它。在最需要的时候。"
 
     if griffin_known:
-        prince "还有那个「影子法官」格里芬——当年真正动手害你父亲的人。你不必再惦记他了。"
+        prince "还有那个「影子法官」格里芬——参与谋害你父亲的人。你不必再惦记他了。"
         prince "母后上个月以「渎职」为名把他下了狱，三天后狱卒报他「畏罪自尽」。"
         prince "她让格里芬替她杀人，回头又把格里芬除掉。她在一个个抹掉知道内情的人——这反倒成了我们的机会。"
 

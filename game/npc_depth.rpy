@@ -487,7 +487,10 @@ label npc_bishop_doubt:
 
     bishop "领主大人，我今天找您来，不是以主教的身份——而是以一个罪人的身份。"
 
-    if bishop_confession_done:
+    if testament_original_obtained:
+        bishop "遗诏已经交给你了。今天请你来，是想把我自己的事说清楚。"
+        bishop "当年我在场，却没有阻止老师。如今我愿意作证，不能让你拿着物证，还得替我的沉默找理由。"
+    elif bishop_confession_done:
         # 玩家已经在醉酒忏悔中得知遗诏真相，跳过重复叙述
         "他从法袍内取出一卷羊皮纸——你认出来了，那是先王遗诏的篡改版本。"
 

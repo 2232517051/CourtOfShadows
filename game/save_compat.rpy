@@ -264,6 +264,7 @@ label after_load:
         if getattr(store, "bishop_gave_key", False):
             testament_original_obtained = True
             matthias_has_testament_known = True
+            royal_private_seal_obtained = True
 
         ## ---- 暮色之露认知追溯 ----
         ## 多条路径可触发首次接触: 卡尔情报(ch2_after_council)、暗百合磨坊(ch2_end)、

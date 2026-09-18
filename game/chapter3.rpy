@@ -4212,6 +4212,9 @@ label ch3_truth_emerges:
             "你想起父亲在日记里写的：『证据还在。只要拿到手——他们编的那套说辞，就全完了。』原始遗诏——就是那份证据。"
 
         $ matthias_has_testament_known = True
+    elif bishop_confession_done or bishop_doubt_done:
+        $ hide_all_chars()
+        "马修斯已经向你承认了当年的事。口供还需要物证支持，你得再去一趟教堂，把遗诏交接清楚。"
     else:
         $ hide_all_chars("player_char_img")
         show player_char_img at left with dissolve
@@ -4297,6 +4300,9 @@ label ch3_truth_emerges:
 
         jump ch3_prepare_evidence
 
+    if bishop_confession_done or bishop_doubt_done:
+        jump ch3_bishop_willing_handover
+
     $ hide_all_chars()
     "你回忆与马修斯的每一次见面。他总是温和有礼，但有时候你能在他的眼中看到一丝……恐惧。"
 
@@ -4344,6 +4350,11 @@ label ch3_truth_emerges:
 
     ## --- 提前找主教 ---
 label ch3_confront_bishop_early:
+
+    if testament_original_obtained:
+        jump ch3_prepare_evidence
+    if bishop_confession_done or bishop_doubt_done:
+        jump ch3_bishop_willing_handover
 
     $ set_mood("tense")
     scene bg church_interior with dissolve
@@ -4813,6 +4824,7 @@ label ch3_bishop_take_to_vault:
 
     if not testament_original_obtained:
         $ testament_original_obtained = True
+        $ royal_private_seal_obtained = True
         $ hide_all_chars()
         "你小心翼翼地将遗诏收好，藏在贴身的衣物里。"
 
@@ -4915,7 +4927,10 @@ label ch3_prepare_evidence:
 
     $ hide_all_chars("player_char_img")
     show player_char_img at left with dissolve
-    player "还不够。我需要一个无法辩驳的铁证。"
+    if testament_original_obtained:
+        player "原件已经有了。还要把证词和物证逐一对上，不能让人抓住错处。"
+    else:
+        player "还不够。我需要一个无法辩驳的铁证。"
 
     "你沉思良久。"
 

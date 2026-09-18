@@ -987,6 +987,7 @@ label npc_bishop_confession:
             "你的手微微发抖。二十年的秘密，就躺在你手里。"
 
             $ testament_original_obtained = True
+            $ royal_private_seal_obtained = True
 
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve

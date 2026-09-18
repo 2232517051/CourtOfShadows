@@ -2010,11 +2010,17 @@ label ch4_garden:
 
     prince "比如……你父亲的案子。"
 
-    "你的心跳漏了一拍。"
+    if father_poison_executor_known:
+        "汉斯把毒递进了酒窖，这一环你已经查明。你等着王子继续说：他手里还有谁的名字，又有什么凭据？"
+    else:
+        "你的心跳漏了一拍。"
 
     prince "我知道他是怎么死的。"
 
-    "花园中只剩下喷泉的水声和你加速的心跳。"
+    if father_poison_executor_known:
+        "你没有急着应下。知道死因，与拿得出指认幕后人物的证据，是两回事。"
+    else:
+        "花园中只剩下喷泉的水声和你加速的心跳。"
 
     menu:
         "与王子结盟":
@@ -2035,7 +2041,10 @@ label ch4_garden:
             hide prince_img
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
-            player "成交。但我需要先看到诚意。"
+            if father_poison_executor_known:
+                player "汉斯的事我已经知道了。殿下若要拿父亲的案子谈合作，我要的是其他涉案人的证据。"
+            else:
+                player "成交。但我需要先看到诚意。"
             hide player_char_img
             $ hide_all_chars("prince_img")
             show prince_img at left with dissolve
@@ -2780,7 +2789,9 @@ label ch4_elena:
 
         "据王子所说，这三个人参与了对你父亲的谋害。"
 
-        "主教提供了宗教审判的借口，宰相负责执行，而格里芬——是实际动手的人。"
+        "主教提供了宗教审判的借口，宰相负责执行，而格里芬也参与了谋害。"
+        if father_poison_executor_known:
+            "这份名单没有抹去汉斯递毒的事实。格里芬究竟经手了哪一环，你还得拿王子的消息与已有的证词核对。"
 
         "信的最后一行写着：「这是我的诚意。现在，你愿意信任我了吗？」"
 
