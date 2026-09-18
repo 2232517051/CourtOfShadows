@@ -3176,6 +3176,9 @@ label ch4_rescue_inner:
     $ hide_all_chars()
     "雷恩砍断了牢门的铁链。你扶起王子，搭着他的肩膀向外走去。"
 
+label ch4_rescue_patrol:
+    if ch4_rescue_smoke_used:
+        jump ch4_rescue_aftermath
     "在逃离的路上，你们遇到了一队巡逻的守卫。"
 
     $ hide_all_chars("captain_img")
@@ -3184,6 +3187,15 @@ label ch4_rescue_inner:
     captain "领主大人！前面有六个人！"
 
     menu:
+        "用烟雾掩护众人撤离（烟雾弹 ×1）" if has_item("smoke_bomb"):
+            $ _rescue_smoke_ok = use_prince_rescue_smoke()
+            if not _rescue_smoke_ok:
+                jump ch4_rescue_patrol
+            $ hide_all_chars()
+            "你从行囊里取出烟雾弹，示意雷恩扶住王子，随后将它掷向巡逻队前方的石地。烟雾沿走廊散开，遮住了守卫手中的火把。"
+            "艾琳娜拉住你的袖口，带你们退向岔道。身后有人喝令停步，雷恩没有回头，扶着王子跟上你们，直到拐过两道墙角才稍稍放慢脚步。"
+            $ log_decision("第四章", "用随身烟雾弹掩护王子撤离巡逻队")
+
         "硬闯——直接杀出去":
             $ change_stat("power", 5)
             hide captain_img
