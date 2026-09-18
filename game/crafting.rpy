@@ -115,6 +115,12 @@ init python:
             "result_id": "knight_sword",
             "category": "装备",
         },
+        "halberd": {
+            "name": "戟", "icon": "矛", "icon_color": "#bdc3c7",
+            "desc": "锻好斧刃与尖头，固定在长柄上，再缠牢握处。可在出发前装备。",
+            "materials": {"iron_ore": 6, "leather_scraps": 3},
+            "skill_req": 45, "result_qty": 1, "result_id": "halberd", "category": "装备",
+        },
         "blessed_mace": {
             "name": "祝福战锤",
             "icon": "锤",
@@ -329,6 +335,7 @@ screen crafting_screen(allowed_recipes=None):
                             text "配方列表" size 14 color "#8a7e60" font "msyh.ttf" yalign 0.5
 
                         viewport:
+                            id "crafting_recipe_scroll"
                             xfill True
                             yfill True
                             mousewheel True

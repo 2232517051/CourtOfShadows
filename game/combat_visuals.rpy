@@ -5,7 +5,7 @@ default combat_visual_scene = None
 
 init python:
     BATTLE_LOADOUT_ROOT = "images/battle/loadouts_v3/"
-    BATTLE_WEAPONS = {None: "unarmed", "iron_sword": "sword", "hunting_spear": "spear", "knight_sword": "knight", "blessed_mace": "hammer", "iron_mace": "ironhammer", "battle_axe": "axe", "dagger": "dagger"}
+    BATTLE_WEAPONS = {None: "unarmed", "iron_sword": "sword", "hunting_spear": "spear", "knight_sword": "knight", "blessed_mace": "hammer", "iron_mace": "ironhammer", "battle_axe": "axe", "dagger": "dagger", "halberd": "halberd"}
     BATTLE_ARMORS = {None: "tunic", "gambeson": "cloth", "leather_armor": "leather", "chainmail": "chain"}
 
     def battle_visual_supported(enemy_id=None):
@@ -84,7 +84,7 @@ init python:
             return "劈砍"
         if store.equipped_weapon in ("blessed_mace", "iron_mace"):
             return "锤击"
-        return "突刺" if store.equipped_weapon == "hunting_spear" else ("拳击" if store.equipped_weapon is None else "斩击")
+        return "突刺" if store.equipped_weapon in ("hunting_spear", "halberd") else ("拳击" if store.equipped_weapon is None else "斩击")
 
     def battle_gear_name(slot):
         item = get_equipped(slot)
@@ -309,7 +309,7 @@ screen battle_weapon_picker():
             scrollbars "vertical"
             vbox:
                 spacing 6
-                for item_id in ("iron_sword", "hunting_spear", "knight_sword", "blessed_mace", "iron_mace", "battle_axe", "dagger"):
+                for item_id in ("iron_sword", "hunting_spear", "knight_sword", "blessed_mace", "iron_mace", "battle_axe", "dagger", "halberd"):
                     button:
                         style "battle_ui_button"
                         xysize (307, 42)

@@ -1,0 +1,83 @@
+{
+  "tool": "subscription built-in imagegen; exact model unverified",
+  "prompt": "Edit target: the supplied full-body transparent medieval game character sprite. Preserve exactly the same young man's identity, face, hair, armor, clothes, legs, hands, pose, framing and scale. Change ONLY the hunting spear into a plausible European medieval halberd: same diagonal wooden shaft and two-handed grip, steel thrusting spike aligned to shaft, broad compact axe blade on one side of its upper head and short rear hook opposite. Entire head must fit inside canvas, no giant fantasy blade, no glow. Keep painterly realistic game style. Full body including both boots. Genuine transparent alpha background, no ground, no text. Output one square PNG.",
+  "variants": [
+    {
+      "armor": "leather",
+      "scar": false,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-39fd1e5e-8442-4977-9e73-3c9f7b7828e5.png",
+      "target": "game/images/battle/loadouts_v3/leather-halberd.png",
+      "reference": "game/images/battle/loadouts_v3/leather-spear.png",
+      "weapon_reference": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-39fd1e5e-8442-4977-9e73-3c9f7b7828e5.png",
+      "extra_instruction": "Preserve first image armor and scar status. Second image only supplies consistent halberd design."
+    },
+    {
+      "armor": "leather",
+      "scar": true,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-8c710b38-a79a-48be-ae26-7e907ff10ffd.png",
+      "target": "game/images/battle/loadouts_scarred/leather-halberd.png",
+      "reference": "game/images/battle/loadouts_scarred/leather-spear.png",
+      "weapon_reference": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-39fd1e5e-8442-4977-9e73-3c9f7b7828e5.png",
+      "extra_instruction": "Preserve first image armor and scar status. Second image only supplies consistent halberd design."
+    },
+    {
+      "armor": "cloth",
+      "scar": false,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-18e94148-dbd1-45d5-9814-ca8aea04a70a.png",
+      "target": "game/images/battle/loadouts_v3/cloth-halberd.png",
+      "reference": "game/images/battle/loadouts_v3/cloth-spear.png",
+      "weapon_reference": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-39fd1e5e-8442-4977-9e73-3c9f7b7828e5.png",
+      "extra_instruction": "Preserve first image armor and scar status. Second image only supplies consistent halberd design."
+    },
+    {
+      "armor": "cloth",
+      "scar": true,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-945e6fd9-a27f-4197-8036-782d9cc78710.png",
+      "target": "game/images/battle/loadouts_scarred/cloth-halberd.png",
+      "reference": "game/images/battle/loadouts_scarred/cloth-spear.png",
+      "weapon_reference": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-39fd1e5e-8442-4977-9e73-3c9f7b7828e5.png",
+      "extra_instruction": "Preserve first image armor and scar status. Second image only supplies consistent halberd design."
+    },
+    {
+      "armor": "chain",
+      "scar": false,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-53f88728-ea62-4add-b106-b7693a963878.png",
+      "target": "game/images/battle/loadouts_v3/chain-halberd.png",
+      "reference": "game/images/battle/loadouts_v3/chain-spear.png",
+      "weapon_reference": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-39fd1e5e-8442-4977-9e73-3c9f7b7828e5.png",
+      "extra_instruction": "Preserve first image armor and scar status. Second image only supplies consistent halberd design."
+    },
+    {
+      "armor": "chain",
+      "scar": true,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-d714a89d-fe1c-48a7-a0d0-afdc967cdc99.png",
+      "target": "game/images/battle/loadouts_scarred/chain-halberd.png",
+      "reference": "game/images/battle/loadouts_scarred/chain-spear.png",
+      "weapon_reference": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-39fd1e5e-8442-4977-9e73-3c9f7b7828e5.png",
+      "extra_instruction": "Preserve first image armor and scar status. Second image only supplies consistent halberd design."
+    },
+    {
+      "armor": "tunic",
+      "scar": false,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-046496ed-d2bb-4e85-a569-51acf52d93ac.png",
+      "target": "game/images/battle/loadouts_v3/tunic-halberd.png",
+      "reference": "game/images/battle/loadouts_v3/tunic-spear.png",
+      "weapon_reference": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-39fd1e5e-8442-4977-9e73-3c9f7b7828e5.png",
+      "extra_instruction": "Preserve first image armor and scar status. Second image only supplies consistent halberd design."
+    },
+    {
+      "armor": "tunic",
+      "scar": true,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-4b30c794-29c8-4f8e-97db-89010209ca0f.png",
+      "target": "game/images/battle/loadouts_scarred/tunic-halberd.png",
+      "reference": "game/images/battle/loadouts_scarred/tunic-spear.png",
+      "weapon_reference": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-39fd1e5e-8442-4977-9e73-3c9f7b7828e5.png",
+      "extra_instruction": "Preserve first image armor and scar status. Second image only supplies consistent halberd design."
+    }
+  ],
+  "icon": {
+    "source": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-adf298e6-c98b-4771-9d3b-98fea1a8735f.png",
+    "target": "game/images/items/halberd.png",
+    "prompt": "Preserve diagonal isolated weapon composition; match plain steel halberd head and wooden shaft in the generated leather reference, remove gold ornament and bottom spike. Transparent PNG, no person."
+  }
+}
