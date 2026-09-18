@@ -3140,43 +3140,7 @@ label ironlord_post_left_flank:
 
     hide captain_img with dissolve
 
-    if elena_romance:
-        $ hide_all_chars("elena_img")
-        show elena_img at left with dissolve
-        elena "你受伤了。"
-        hide elena_img
-        $ hide_all_chars("player_char_img")
-        show player_char_img at left with dissolve
-        player "皮外伤。"
-        hide player_char_img
-        $ hide_all_chars("elena_img")
-        show elena_img at left with dissolve
-        elena "让我看看。"
-        "她的手轻轻地检查着你手臂上的伤口，动作很温柔。"
-        elena "你又没听我的话。说好了不当英雄的。"
-        hide elena_img
-        $ hide_all_chars("player_char_img")
-        show player_char_img at left with dissolve
-        player "我没当英雄。我只是在保护我的人。"
-        hide player_char_img
-        $ hide_all_chars("elena_img")
-        show elena_img at left with dissolve
-        elena "……我恨你。"
-        "但她的眼眶红了。"
-        hide elena_img with dissolve
-    else:
-        $ hide_all_chars("elena_img")
-        show elena_img at left with dissolve
-        elena "领主大人，您的手臂在流血。"
-        hide elena_img
-        $ hide_all_chars("player_char_img")
-        show player_char_img at left with dissolve
-        player "不碍事。先处理伤兵的事。"
-        hide player_char_img
-        $ hide_all_chars("elena_img")
-        show elena_img at left with dissolve
-        elena "……好吧。但之后必须让医官看看。"
-        hide elena_img with dissolve
+    call ch5_battlefield_care from _call_ch5_battlefield_care
 
     $ hide_all_chars()
     "战争结束了。你活了下来。"
