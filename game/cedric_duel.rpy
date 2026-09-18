@@ -27,9 +27,10 @@ label cedric_duel_fight:
     return
 
 screen duel_result_panel(outcome):
-    add "images/battle/castle-duel-v1.png" xysize (1280, 720)
+    $ _duel_text = ENEMY_DATABASE.get(combat_enemy_id, {}).get("duel_result_text", {"victory": "塞德里克退开一步，向你致意。", "defeat": "雷恩叫停了比武，塞德里克收回长剑。", "retreat": "塞德里克收住兵器，等你退出交锋。"})
+    add battle_background() xysize (1280, 720)
     add Solid("#0e0c09a8")
-    add "images/battle/cedric-v1.png" pos (65, 115) xysize (510, 510)
+    add battle_enemy_image() pos (65, 115) xysize (510, 510)
     frame:
         pos (680, 110)
         xysize (534, 480)
@@ -38,7 +39,7 @@ screen duel_result_panel(outcome):
         vbox:
             spacing 24
             text {"victory": "比武获胜", "defeat": "比武落败", "retreat": "你已认输"}[outcome] size 34 color "#edd4a0"
-            text {"victory": "塞德里克退开一步，向你致意。", "defeat": "雷恩叫停了比武，塞德里克收回长剑。", "retreat": "塞德里克收住兵器，等你退出交锋。"}[outcome] size 20 color "#d8c8aa" xmaximum 450
+            text _duel_text[outcome] size 20 color "#d8c8aa" xmaximum 450
             add Solid("#9a7d4d80") xysize (456, 1)
             text "这场比武不产生持续伤势，也不扣除忠诚。已有伤势仍需休养。" size 18 color "#caba9c" xmaximum 450
             text "回合数  [combat_turn]" size 18 color "#d8c8aa"
