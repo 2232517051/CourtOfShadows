@@ -71,6 +71,41 @@ testsuite test_story_deliveries:
         assert eval (not has_item("knight_sword") and not has_item("chainmail") and not has_item("twilight_dew"))
         assert eval (not claim_story_delivery("ore_reward") and get_item_qty("iron_ore") == 3)
 
+    testcase departure_pending_items:
+        run Start("test_story_delivery_departure") until screen "item_preparation_screen" timeout 10.0
+        assert eval (len(story_delivery_pending) == 1 and not has_item("knight_sword"))
+        $ test_estate_capture("departure-pending-items")
+        click id "preparation_pending_items"
+        pause until screen "event_item_delivery_problem" timeout 5.0
+        click "重新交接"
+        assert eval (len(story_delivery_pending) == 1 and not _story_delivery_done)
+        click "整理行囊"
+        pause until screen "inventory_screen" timeout 5.0
+        $ remove_item(inventory_items[0][0])
+        $ remove_item(inventory_items[0][0])
+        run Hide("inventory_screen")
+        click id "preparation_pending_items"
+        click "重新交接"
+        pause until eval (not renpy.get_screen("event_item_delivery_problem")) timeout 5.0
+        assert eval (not story_delivery_pending and has_item("knight_sword") and has_item("chainmail") and not _story_delivery_done)
+        click "检查背包与装备"
+        pause until screen "inventory_screen" timeout 5.0
+        pause 0.3
+        scroll pos (0.3, 0.6) amount 15
+        pause 0.6
+        $ test_estate_capture("departure-inventory-scroll")
+        click "骑士长剑"
+        click "装备"
+        click "锁子甲"
+        click "装备"
+        run Hide("inventory_screen")
+        assert eval (equipped_weapon == "knight_sword" and equipped_armor == "chainmail")
+        pause 0.6
+        $ test_estate_capture("departure-claimed-equipped")
+        click "整备完毕，继续"
+        pause until eval (_story_delivery_done) timeout 5.0
+        assert eval (not story_delivery_pending)
+
     testcase combat_guard:
         run Start("test_story_delivery_companion")
         advance until screen "inventory_screen" timeout 10.0
@@ -110,6 +145,17 @@ label test_story_delivery_choice:
     show screen inventory_screen
     pause
     $ _story_delivery_done = True
+    return
+
+label test_story_delivery_departure:
+    call test_story_delivery_setup
+    $ equipped_weapon = "iron_sword"
+    $ equipped_armor = "leather_armor"
+    $ deliver_story_items("returned_gear", "队长雷恩归还的装备", {"knight_sword": 1, "chainmail": 1})
+    scene bg castle_exterior
+    call item_preparation("castle")
+    $ _story_delivery_done = True
+    pause
     return
 
 label test_story_delivery_rewards:

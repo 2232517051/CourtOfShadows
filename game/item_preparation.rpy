@@ -35,7 +35,15 @@ screen item_preparation_screen(place="castle"):
                     add battle_supply_icon(_supply, 66) xcenter 51 ypos 0
                     text items_database[_supply]["name"] xcenter 51 ypos 76 size 16 color "#b6b9b6"
                     text ("×%d" % get_item_qty(_supply)) xcenter 51 ypos 100 size 16 color "#d0ba91"
-        text "检查行装，补齐需要的物品。" pos (662, 301) size 17 color "#b6b9b6"
+        if story_delivery_pending:
+            textbutton ("待领物品 %d" % len(story_delivery_pending)):
+                id "preparation_pending_items"
+                style "battle_preview_secondary"
+                pos (662, 291)
+                xysize (327, 40)
+                action Function(open_story_delivery)
+        else:
+            text "检查行装，补齐需要的物品。" pos (662, 301) size 17 color "#b6b9b6"
         vbox:
             pos (662, 348)
             spacing 12
