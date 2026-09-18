@@ -2437,6 +2437,11 @@ init python:
         change_stat(ESTATE_PREPARATION_STATS[action], 3)
         return action
 
+    def estate_deliver_medical_kit():
+        if not store.built_clinic or store.estate_preparation != "medicine" or not store.estate_preparation_settled:
+            return None
+        return deliver_story_items("estate_medical_kit", "诊所分出的随身药包", {"health_potion": 1, "bandage": 2})
+
     def estate_finale_snapshot():
         """Pure report data. Opening/reopening the report grants no stat bonus."""
         return {
@@ -2626,6 +2631,12 @@ label estate_finale_report:
         "粮仓提前备足的存粮省去了临时采买的周折，账上少花了一笔。"
     if estate_preparation == "medicine" and estate_preparation_settled:
         "诊所备齐的伤药和绷带摆在架上，守军知道受了伤有人接手，心里踏实不少。"
+        $ _estate_kit_new = "estate_medical_kit" not in story_delivery_sources
+        $ _estate_kit_delivery = estate_deliver_medical_kit()
+        if _estate_kit_new and _estate_kit_delivery == "received":
+            "分给你的随身药包里有一瓶治疗药水、两卷绷带，已收进行囊。其余药品留在诊所，供伤兵使用。"
+        elif _estate_kit_delivery == "pending":
+            "分给你的随身药包里有一瓶治疗药水、两卷绷带。行囊暂时装不下，这份药包先留存，腾出地方后便能领取。其余药品留在诊所，供伤兵使用。"
     if estate_preparation == "sentries" and estate_preparation_settled:
         "望楼日夜三班轮值不曾断过，旗语白天传讯、烽火夜间示警，动静第一时间报回。"
     if estate_preparation == "registers" and estate_preparation_settled:
