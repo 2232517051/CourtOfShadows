@@ -10,7 +10,7 @@ init 30 python:
         loot_desc="你逼退了持匕首的逃兵，随从正赶来接应。")
     _deserter_choice = _random_events["deserter_ambush"]["choices"][1]
     _deserter_choice["battle_label"] = "deserter_ambush_fight"
-    _deserter_choice["success"]["narration"] = "你挡住了面前的逃兵，赶来的随从将他按倒在地。灌木丛中的同伙也被挡回沟边，陆续丢下兵器。\n\n随从收拢俘虏，替受伤的人包扎。你留下人手看管他们，叫其余人把道路清出来。"
+    _deserter_choice["success"]["narration"] = "你挡住了面前的逃兵，赶来的随从将他按倒在地。灌木丛中的同伙也被挡回沟边，陆续丢下兵器。\n\n随从收拢俘虏，替受伤的人包扎。你留下人手看管他们，叫其余人把道路清出来。随从收起那把匕首，留给你作备用武器。"
     _deserter_choice["failure"] = {
         "narration": "你没能挡住他的进攻。随从赶来将你护在中间，边打边退，直到逃兵不再追赶。\n\n队伍停在一段开阔路面上。有人去找走散的马匹，其余人守住两头，等你处理伤口。",
         "effects": [],
@@ -32,6 +32,8 @@ label deserter_ambush_fight:
     if combat_result not in ("victory", "defeat", "retreat"):
         jump .retry
     $ deserter_ambush_outcome = combat_result
+    if combat_result == "victory":
+        $ deliver_story_items("deserter_dagger", "逃兵被俘后收缴的匕首", {"dagger": 1})
     if _deserter_previous_music:
         $ renpy.music.play(_deserter_previous_music, fadein=1.0)
     else:
