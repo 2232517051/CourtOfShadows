@@ -14,6 +14,9 @@ testsuite test_erik_duel:
         click "接受决斗，亲自迎战"
         advance until screen "combat_preview" timeout 10.0
         assert eval (battle_visual_enabled("erik") and battle_enemy_image().endswith("erik-v1.png"))
+        pause 0.5
+        assert eval (battle_preview_context("erik") == "骑士比武 · 禁用补给 · 可随时认输")
+        $ test_estate_capture("erik-duel-preview-rules")
         click "迎战"
         pause until screen "combat_screen" timeout 5.0
         assert eval (combat_is_sparring() and not ENEMY_DATABASE["erik"]["has_shield"])

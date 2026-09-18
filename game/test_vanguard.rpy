@@ -17,6 +17,9 @@ testsuite test_vanguard:
         click "亲自率领前锋出击"
         advance until screen "combat_preview" timeout 10.0
         assert eval (battle_visual_enabled("royal_scout") and battle_background().endswith("vanguard-field-v1.png"))
+        pause 0.5
+        assert eval (battle_preview_context("royal_scout") == "前锋交战 · 雷恩指挥队伍，你迎战沟边的斥候")
+        $ test_estate_capture("vanguard-preview-context")
         click "迎战"
         pause until screen "combat_turn_wait" timeout 5.0
         pause 0.5
