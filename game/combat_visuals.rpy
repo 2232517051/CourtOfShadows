@@ -154,6 +154,7 @@ screen combat_screen():
         use battle_visual_screen
     else:
         use combat_classic_screen
+    use captain_support_command
 
 screen battle_visual_screen():
     add battle_background() xysize (1280, 720)

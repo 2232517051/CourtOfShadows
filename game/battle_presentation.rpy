@@ -15,6 +15,8 @@ init python:
         store.battle_feedback_event = (store.battle_feedback_serial, title, detail, icon, store.equipped_weapon)
 
     def battle_feedback_icon(event):
+        if event[3] == "captain":
+            return "images/ui/avatar/captain.png"
         if event[3] == 0:
             if event[4] == "blessed_mace":
                 return get_item_art("blessed_mace")

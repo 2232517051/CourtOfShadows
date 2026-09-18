@@ -508,6 +508,7 @@ init python:
         store.combat_phase = "player"
         store.combat_log = []
         store.combat_result = ""
+        reset_companion_skills()
         store.combat_dodge_bonus = 0
         store.combat_defend_active = False
         store.combat_enemy_dodge_bonus = 0
