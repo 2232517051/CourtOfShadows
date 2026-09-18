@@ -6,7 +6,7 @@ default combat_visual_scene = None
 init python:
     BATTLE_LOADOUT_ROOT = "images/battle/loadouts_v3/"
     BATTLE_WEAPONS = {None: "unarmed", "iron_sword": "sword", "hunting_spear": "spear", "knight_sword": "knight", "blessed_mace": "hammer", "iron_mace": "ironhammer", "battle_axe": "axe", "dagger": "dagger", "halberd": "halberd", "assassin_blade": "assassin"}
-    BATTLE_ARMORS = {None: "tunic", "gambeson": "cloth", "leather_armor": "leather", "chainmail": "chain"}
+    BATTLE_ARMORS = {None: "tunic", "gambeson": "cloth", "leather_armor": "leather", "chainmail": "chain", "plate_armor": "plate"}
 
     def battle_visual_supported(enemy_id=None):
         # Do not misrepresent unmade equipment or named opponents with a generic sprite.

@@ -1086,6 +1086,7 @@ label interlude_ch4_ch5_council:
             "城堡地下室的尽头，一扇从未打开过的铁门在钥匙的转动下缓缓开启。"
             "里面是六箱金币、三箱银币，以及——"
             "一批密封完好的武器。长弓、连弩、甚至两套精钢板甲。"
+            call reserve_plate_delivery from _call_reserve_plate_delivery
             hide player_char_img
             show aldric_img at left with dissolve
             aldric "您的父亲……一直在为这一天做准备。"

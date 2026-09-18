@@ -1,5 +1,5 @@
 {
-  "status": "partial_not_enabled",
+  "status": "integrated_verified_unreleased",
   "tool": "subscription built-in image_gen; exact model not exposed",
   "normal_complete": [
     "sword",
@@ -14,9 +14,9 @@
     "assassin"
   ],
   "normal_remaining": [],
-  "scarred_remaining": "all ten weapon variants",
-  "story_source": "interludes.rpy economic-priority council branch explicitly opens a reserve containing two steel plate suits; personal allocation not implemented yet",
-  "validation": "Each generated image visually inspected individually; anatomy, original weapon, face and complete framing checked. Runtime armor map unchanged until full coverage is complete.",
+  "scarred_remaining": [],
+  "story_source": "Fourth-to-fifth chapter council, economic priority opens father reserve; one plate suit delivered, another assigned to captain.",
+  "validation": "All twenty sprites individually inspected; dimensions and alpha validated. Runtime validation tracked in reserve-equipment-integration.md.",
   "resources": "Existing plate_armor item icon is design reference. No new scene/audio/UI changes in this asset stage; existing battle sounds and music remain applicable.",
   "assets": [
     {
@@ -30,10 +30,6 @@
           1254
         ],
         "mode": "RGBA",
-        "alpha_extrema": [
-          0,
-          255
-        ],
         "visible_bbox_alpha_gt_32": [
           98,
           42,
@@ -54,10 +50,6 @@
           1254
         ],
         "mode": "RGBA",
-        "alpha_extrema": [
-          0,
-          255
-        ],
         "visible_bbox_alpha_gt_32": [
           97,
           41,
@@ -78,10 +70,6 @@
           1254
         ],
         "mode": "RGBA",
-        "alpha_extrema": [
-          0,
-          255
-        ],
         "visible_bbox_alpha_gt_32": [
           7,
           43,
@@ -102,10 +90,6 @@
           1254
         ],
         "mode": "RGBA",
-        "alpha_extrema": [
-          0,
-          255
-        ],
         "visible_bbox_alpha_gt_32": [
           96,
           41,
@@ -235,6 +219,206 @@
           1213
         ],
         "sha256": "534cf921c5c587d0818f501718d331d327cb66666197d8556cea701c9dcf8897"
+      }
+    },
+    {
+      "name": "assassin",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-6f3d9a6d-584b-40f1-a228-bd7e77768c6f.png",
+      "prompt": "Edit image 1 ONLY to add the healed diagonal facial scar from image 2, on the visible cheek below the outer eye. Image 1 is the full-body plate-armored sprite EDIT TARGET: preserve exact weapon, grip, armor, pose, face identity, body, framing, colors and true RGBA transparent background. Image 2 is ONLY a facial-scar reference. Do not copy its chainmail or sword. Keep the scar subtle, healed, no blood, no other marks; preserve youthful face. Entire body and original weapon remain fully visible. No text, backdrop, floor, extra accessory or weapon. Output same square full-body production game sprite.",
+      "target": "game/images/battle/loadouts_scarred/plate-assassin.png",
+      "verification": {
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "visible_bbox_alpha_gt_32": [
+          110,
+          36,
+          1058,
+          1215
+        ],
+        "sha256": "821c9f947bc1f596404ac700a0fec47e2b2c20e717813a7e04f548d213cde183"
+      }
+    },
+    {
+      "name": "axe",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-371f6a27-4fc3-41eb-a7af-0ff1b4ce557c.png",
+      "prompt": "Edit image 1 ONLY to add the healed diagonal facial scar from image 2, on the visible cheek below the outer eye. Image 1 is the full-body plate-armored sprite EDIT TARGET: preserve exact weapon, grip, armor, pose, face identity, body, framing, colors and true RGBA transparent background. Image 2 is ONLY a facial-scar reference. Do not copy its chainmail or sword. Keep the scar subtle, healed, no blood, no other marks; preserve youthful face. Entire body and original weapon remain fully visible. No text, backdrop, floor, extra accessory or weapon. Output same square full-body production game sprite.",
+      "target": "game/images/battle/loadouts_scarred/plate-axe.png",
+      "verification": {
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "visible_bbox_alpha_gt_32": [
+          96,
+          37,
+          1020,
+          1216
+        ],
+        "sha256": "11ff656947d75b91c65e73f9a73a22483e0882ac0ba88fab566f4ec9fba25ee9"
+      }
+    },
+    {
+      "name": "dagger",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-d60c24b8-594c-43ce-9252-709a4884d816.png",
+      "prompt": "Edit image 1 ONLY to add the healed diagonal facial scar from image 2, on the visible cheek below the outer eye. Image 1 is the full-body plate-armored sprite EDIT TARGET: preserve exact weapon, grip, armor, pose, face identity, body, framing, colors and true RGBA transparent background. Image 2 is ONLY a facial-scar reference. Do not copy its chainmail or sword. Keep the scar subtle, healed, no blood, no other marks; preserve youthful face. Entire body and original weapon remain fully visible. No text, backdrop, floor, extra accessory or weapon. Output same square full-body production game sprite.",
+      "target": "game/images/battle/loadouts_scarred/plate-dagger.png",
+      "verification": {
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "visible_bbox_alpha_gt_32": [
+          95,
+          39,
+          1027,
+          1214
+        ],
+        "sha256": "7f33155a9adcf9fb407f014ef3d01318948417f6fb282d3e5cb1a8bbe55d0be9"
+      }
+    },
+    {
+      "name": "halberd",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-a7f89951-f6e9-47da-ad93-df0c573a4829.png",
+      "prompt": "Edit image 1 ONLY to add the healed diagonal facial scar from image 2, on the visible cheek below the outer eye. Image 1 is the full-body plate-armored sprite EDIT TARGET: preserve exact weapon, grip, armor, pose, face identity, body, framing, colors and true RGBA transparent background. Image 2 is ONLY a facial-scar reference. Do not copy its chainmail or sword. Keep the scar subtle, healed, no blood, no other marks; preserve youthful face. Entire body and original weapon remain fully visible. No text, backdrop, floor, extra accessory or weapon. Output same square full-body production game sprite.",
+      "target": "game/images/battle/loadouts_scarred/plate-halberd.png",
+      "verification": {
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "visible_bbox_alpha_gt_32": [
+          11,
+          41,
+          1243,
+          1212
+        ],
+        "sha256": "c3bd234d42686e218902ede299272a250e3782446cee0fe8540d0e435b1ade3f"
+      }
+    },
+    {
+      "name": "hammer",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-a818f5cb-5e03-4344-9eb9-285de956d9f3.png",
+      "prompt": "Edit image 1 ONLY to add the healed diagonal facial scar from image 2, on the visible cheek below the outer eye. Image 1 is the full-body plate-armored sprite EDIT TARGET: preserve exact weapon, grip, armor, pose, face identity, body, framing, colors and true RGBA transparent background. Image 2 is ONLY a facial-scar reference. Do not copy its chainmail or sword. Keep the scar subtle, healed, no blood, no other marks; preserve youthful face. Entire body and original weapon remain fully visible. No text, backdrop, floor, extra accessory or weapon. Output same square full-body production game sprite.",
+      "target": "game/images/battle/loadouts_scarred/plate-hammer.png",
+      "verification": {
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "visible_bbox_alpha_gt_32": [
+          97,
+          40,
+          1025,
+          1215
+        ],
+        "sha256": "01a4acf4ef52857d33127427343c3e3646c35ce2cb4d6dadecf1a5b7774407be"
+      }
+    },
+    {
+      "name": "ironhammer",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-968fc45b-4f7a-4490-8ec9-4ee9492c0ab3.png",
+      "prompt": "Edit image 1 ONLY to add the healed diagonal facial scar from image 2, on the visible cheek below the outer eye. Image 1 is the full-body plate-armored sprite EDIT TARGET: preserve exact weapon, grip, armor, pose, face identity, body, framing, colors and true RGBA transparent background. Image 2 is ONLY a facial-scar reference. Do not copy its chainmail or sword. Keep the scar subtle, healed, no blood, no other marks; preserve youthful face. Entire body and original weapon remain fully visible. No text, backdrop, floor, extra accessory or weapon. Output same square full-body production game sprite.",
+      "target": "game/images/battle/loadouts_scarred/plate-ironhammer.png",
+      "verification": {
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "visible_bbox_alpha_gt_32": [
+          97,
+          39,
+          1027,
+          1216
+        ],
+        "sha256": "0d2df040ddc37dcddf09d7ed53083103251de5d6ef9b35b1c41d9f1f54ada158"
+      }
+    },
+    {
+      "name": "knight",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-f14d1ad1-44fe-4fd6-9f23-31fe95af81e8.png",
+      "prompt": "Edit image 1 ONLY to add the healed diagonal facial scar from image 2, on the visible cheek below the outer eye. Image 1 is the full-body plate-armored sprite EDIT TARGET: preserve exact weapon, grip, armor, pose, face identity, body, framing, colors and true RGBA transparent background. Image 2 is ONLY a facial-scar reference. Do not copy its chainmail or sword. Keep the scar subtle, healed, no blood, no other marks; preserve youthful face. Entire body and original weapon remain fully visible. No text, backdrop, floor, extra accessory or weapon. Output same square full-body production game sprite.",
+      "target": "game/images/battle/loadouts_scarred/plate-knight.png",
+      "verification": {
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "visible_bbox_alpha_gt_32": [
+          95,
+          40,
+          1019,
+          1213
+        ],
+        "sha256": "a1bbea3570f6c9c247474fc0a79acfe1766ca2362bdc261cfad105996a30a0c4"
+      }
+    },
+    {
+      "name": "unarmed",
+      "source": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-f1a711d7-dd5a-452b-b5db-da1e92fbbc88.png",
+      "target": "game/images/battle/loadouts_scarred/plate-unarmed.png",
+      "prompt": "Add established healed cheek scar using chain-sword scar reference; preserve plate loadout and weapon.",
+      "verification": {
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "visible_bbox_alpha_gt_32": [
+          96,
+          40,
+          1027,
+          1211
+        ],
+        "sha256": "3b9da981b8d2590acd9453932b53c74b8f676cc3b4a4efe534044f33c2bd6840"
+      }
+    },
+    {
+      "name": "sword",
+      "source": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-5ccb0f03-e5ac-4963-b490-152ea8c65b85.png",
+      "target": "game/images/battle/loadouts_scarred/plate-sword.png",
+      "prompt": "Add established healed cheek scar using chain-sword scar reference; preserve plate loadout and weapon.",
+      "verification": {
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "visible_bbox_alpha_gt_32": [
+          97,
+          41,
+          1025,
+          1211
+        ],
+        "sha256": "0b64c89185301be4178b91499e0b9b51bdf06bb5aed4744733b8ac8039d0fe37"
+      }
+    },
+    {
+      "name": "spear",
+      "source": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-a71640cc-74a9-4fbc-9593-d22b00881a57.png",
+      "target": "game/images/battle/loadouts_scarred/plate-spear.png",
+      "prompt": "Add established healed cheek scar using chain-sword scar reference; preserve plate loadout and weapon.",
+      "verification": {
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "visible_bbox_alpha_gt_32": [
+          7,
+          42,
+          1245,
+          1210
+        ],
+        "sha256": "851c902cc3802123c4a1a66c5be97f5fa48d5d1ef6111e6c79dd6978457f4369"
       }
     }
   ],
