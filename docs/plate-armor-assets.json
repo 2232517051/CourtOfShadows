@@ -5,9 +5,7 @@
     "sword",
     "unarmed",
     "spear",
-    "knight"
-  ],
-  "normal_remaining": [
+    "knight",
     "hammer",
     "ironhammer",
     "axe",
@@ -15,6 +13,7 @@
     "halberd",
     "assassin"
   ],
+  "normal_remaining": [],
   "scarred_remaining": "all ten weapon variants",
   "story_source": "interludes.rpy economic-priority council branch explicitly opens a reserve containing two steel plate suits; personal allocation not implemented yet",
   "validation": "Each generated image visually inspected individually; anatomy, original weapon, face and complete framing checked. Runtime armor map unchanged until full coverage is complete.",
@@ -114,6 +113,128 @@
           1211
         ],
         "sha256": "828f57625575502e99bd1bb0d2f460185c60f7d02d056aa73b171117a7fd1954"
+      }
+    },
+    {
+      "name": "hammer",
+      "prompt": "Production transparent medieval RPG full-body sprite edit. Image 1 is the exact character, weapon and pose EDIT TARGET. Image 2 is the established PLATE ARMOR reference, not the weapon reference. Replace ONLY chainmail outfit in image 1 with full steel plate armor matching image 2 exactly: brass-edged central-ridge breastplate, articulated pauldrons, elbow and forearm protection, tassets, knee cops, greaves; mail at joints, dark blue padding, brown boots. Preserve image 1 youthful face, brown hairstyle, no scar, anatomy, stance, exact hand grip, gaze, complete weapon (blessed war hammer with a gold cross and blue grip) and camera framing. Keep original weapon, do NOT copy sword from image 2. Hand-painted realistic sprite, same square canvas, entire body and weapon visible, true RGBA transparent background. No scenery, floor, shadow, text, logos, helmet, additional weapon. All armor parts belong to the same suit as image 2.",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-bf8bcab0-1b95-4331-bc09-488acf65c38b.png",
+      "target": "game/images/battle/loadouts_v3/plate-hammer.png",
+      "verification": {
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "visible_bbox_alpha_gt_32": [
+          97,
+          41,
+          1022,
+          1213
+        ],
+        "sha256": "cbf28bfb78784749ba3307adbc05c149eef31b6a8961d81278292a5f0c51490d"
+      }
+    },
+    {
+      "name": "ironhammer",
+      "prompt": "Production transparent medieval RPG full-body sprite edit. Image 1 is the exact character, weapon and pose EDIT TARGET. Image 2 is the established PLATE ARMOR reference, not the weapon reference. Replace ONLY chainmail outfit in image 1 with full steel plate armor matching image 2 exactly: brass-edged central-ridge breastplate, articulated pauldrons, elbow and forearm protection, tassets, knee cops, greaves; mail at joints, dark blue padding, brown boots. Preserve image 1 youthful face, brown hairstyle, no scar, anatomy, stance, exact hand grip, gaze, complete weapon (plain heavy iron hammer with rivets and brown leather grip) and camera framing. Keep original weapon, do NOT copy sword from image 2. Hand-painted realistic sprite, same square canvas, entire body and weapon visible, true RGBA transparent background. No scenery, floor, shadow, text, logos, helmet, additional weapon. All armor parts belong to the same suit as image 2.",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-3570e5f1-33db-456e-b14e-0cc333108f69.png",
+      "target": "game/images/battle/loadouts_v3/plate-ironhammer.png",
+      "verification": {
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "visible_bbox_alpha_gt_32": [
+          97,
+          40,
+          1027,
+          1215
+        ],
+        "sha256": "9fca6dd442a5157348c7c93845e0170e4d097366b61d76cc6241cb7bc3c1a696"
+      }
+    },
+    {
+      "name": "axe",
+      "prompt": "Production transparent medieval RPG full-body sprite edit. Image 1 is the exact character, weapon and pose EDIT TARGET. Image 2 is the established PLATE ARMOR reference, not the weapon reference. Replace ONLY chainmail outfit in image 1 with full steel plate armor matching image 2 exactly: brass-edged central-ridge breastplate, articulated pauldrons, elbow and forearm protection, tassets, knee cops, greaves; mail at joints, dark blue padding, brown boots. Preserve image 1 youthful face, brown hairstyle, no scar, anatomy, stance, exact hand grip, gaze, complete weapon (single broad-bladed battle axe with brown wooden haft) and camera framing. Keep original weapon, do NOT copy sword from image 2. Hand-painted realistic sprite, same square canvas, entire body and weapon visible, true RGBA transparent background. No scenery, floor, shadow, text, logos, helmet, additional weapon. All armor parts belong to the same suit as image 2.",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-60787beb-9948-4e18-9833-94953e925f9f.png",
+      "target": "game/images/battle/loadouts_v3/plate-axe.png",
+      "rejected_source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-1829e3a6-8f6c-458e-b912-79743a53f1b5.png",
+      "correction_prompt": "Precise correction to this transparent game sprite. There is a stray thin silver sword crossguard rising vertically from behind the gripping fist around the lower-left chest, beside the axe haft. REMOVE that stray sword fragment completely, replacing only that tiny area with continuous steel breastplate matching surroundings. The man must hold ONLY the existing battle axe. Preserve EVERYTHING else exactly: entire axe, both hands and all fingers, face, armor, stance, boots, full framing, lighting and original transparent RGBA background. No new weapon or accessory.",
+      "verification": {
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "visible_bbox_alpha_gt_32": [
+          96,
+          39,
+          1019,
+          1215
+        ],
+        "sha256": "b23ca0aca326692a418c5530d1d612672a11467a4c041b0b5c570033432a39dd"
+      }
+    },
+    {
+      "name": "dagger",
+      "prompt": "Production transparent medieval RPG full-body sprite edit. Image 1 is the exact character, weapon and pose EDIT TARGET. Image 2 is the established PLATE ARMOR reference, not the weapon reference. Replace ONLY chainmail outfit in image 1 with full steel plate armor matching image 2 exactly: brass-edged central-ridge breastplate, articulated pauldrons, elbow and forearm protection, tassets, knee cops, greaves; mail at joints, dark blue padding, brown boots. Preserve image 1 youthful face, brown hairstyle, no scar, anatomy, stance, exact hand grip, gaze, complete weapon (plain short steel dagger with straight guard) and camera framing. Keep original weapon, do NOT copy sword from image 2. Hand-painted realistic sprite, same square canvas, entire body and weapon visible, true RGBA transparent background. No scenery, floor, shadow, text, logos, helmet, additional weapon. All armor parts belong to the same suit as image 2.",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-81ce8f01-45f1-4300-b429-94b2c22dc9a3.png",
+      "target": "game/images/battle/loadouts_v3/plate-dagger.png",
+      "verification": {
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "visible_bbox_alpha_gt_32": [
+          96,
+          40,
+          1026,
+          1212
+        ],
+        "sha256": "de530349db6b98b97c6eefcf57a76bdae1de5cf902783250fdd5e6fd321d7142"
+      }
+    },
+    {
+      "name": "halberd",
+      "prompt": "Production transparent medieval RPG full-body sprite edit. Image 1 is the exact character, weapon and pose EDIT TARGET. Image 2 is the established PLATE ARMOR reference, not the weapon reference. Replace ONLY chainmail outfit in image 1 with full steel plate armor matching image 2 exactly: brass-edged central-ridge breastplate, articulated pauldrons, elbow and forearm protection, tassets, knee cops, greaves; mail at joints, dark blue padding, brown boots. Preserve image 1 youthful face, brown hairstyle, no scar, anatomy, stance, exact hand grip, gaze, complete weapon (long wooden polearm with steel spear point, broad axe blade and rear hook) and camera framing. Keep original weapon, do NOT copy sword from image 2. Hand-painted realistic sprite, same square canvas, entire body and weapon visible, true RGBA transparent background. No scenery, floor, shadow, text, logos, helmet, additional weapon. All armor parts belong to the same suit as image 2.",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-13fda633-2e9b-44b8-8d9d-df9585ac830f.png",
+      "target": "game/images/battle/loadouts_v3/plate-halberd.png",
+      "verification": {
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "visible_bbox_alpha_gt_32": [
+          11,
+          42,
+          1242,
+          1211
+        ],
+        "sha256": "e6ea51d0b785c7c461cc634a67985ba77cba990c53bc4ee4aa623aa9b6aac846"
+      }
+    },
+    {
+      "name": "assassin",
+      "prompt": "Production transparent medieval RPG full-body sprite edit. Image 1 is the exact character, weapon and pose EDIT TARGET. Image 2 is the established PLATE ARMOR reference, not the weapon reference. Replace ONLY chainmail outfit in image 1 with full steel plate armor matching image 2 exactly: brass-edged central-ridge breastplate, articulated pauldrons, elbow and forearm protection, tassets, knee cops, greaves; mail at joints, dark blue padding, brown boots. Preserve image 1 youthful face, brown hairstyle, no scar, anatomy, stance, exact hand grip, gaze, complete weapon (ornate short assassin blade with lily guard and dark grip) and camera framing. Keep original weapon, do NOT copy sword from image 2. Hand-painted realistic sprite, same square canvas, entire body and weapon visible, true RGBA transparent background. No scenery, floor, shadow, text, logos, helmet, additional weapon. All armor parts belong to the same suit as image 2.",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-d37ea5c0-c982-413a-85d5-f96098675208.png",
+      "target": "game/images/battle/loadouts_v3/plate-assassin.png",
+      "verification": {
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "visible_bbox_alpha_gt_32": [
+          111,
+          37,
+          1056,
+          1213
+        ],
+        "sha256": "534cf921c5c587d0818f501718d331d327cb66666197d8556cea701c9dcf8897"
       }
     }
   ],
