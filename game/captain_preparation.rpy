@@ -1,5 +1,27 @@
 ## A scene-local entrance, not a global recruitment menu for absent characters.
 init python:
+    def captain_return_journey_equipment():
+        # The return journey is over; no later public companion menu exists.
+        if store.combat_active or store.ch2_ambush_outcome is None:
+            return False
+        gear = store.companion_equipment.get("comp_captain", {})
+        returned = {}
+        for slot in ("weapon", "armor"):
+            item = gear.get(slot)
+            if item:
+                returned[item] = returned.get(item, 0) + 1
+        if not returned:
+            return False
+        source = "companion_return_%d" % store.companion_return_serial
+        result = deliver_story_items(source, "队长雷恩归还的装备", returned)
+        if result not in ("received", "pending"):
+            return False
+        store.companion_return_serial += 1
+        gear = dict(gear)
+        gear.update(weapon=None, armor=None)
+        store.companion_equipment["comp_captain"] = gear
+        return True
+
     def captain_preparation_available():
         return not store.combat_active and store.item_preparation_place == "harrenburg_return"
 

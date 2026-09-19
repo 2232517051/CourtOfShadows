@@ -3287,6 +3287,10 @@ label ch2_end:
 
     "当城堡的轮廓出现在地平线上时，你长长地出了一口气。那座灰色的城堡从未像今天这样让你觉得亲切。"
 
+    $ _captain_gear_returned = captain_return_journey_equipment()
+    if _captain_gear_returned:
+        "进堡后，雷恩把你交给他的装备一并交还，让卫兵送到你的住处。"
+
     $ hide_all_chars("aldric_img")
     show aldric_img at left with dissolve
 
