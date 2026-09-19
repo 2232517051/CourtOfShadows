@@ -117,6 +117,18 @@ init python:
             equip_companion(comp_id, item_id, slot)
         renpy.restart_interaction()
 
+    def companion_management_action(operation, comp_id, slot=0):
+        # UI operations must never return backend success/failure to Ren'Py.
+        if operation == "recruit":
+            if recruit_companion(comp_id):
+                renpy.set_screen_variable("selected_companion", comp_id, screen="companions_screen")
+        elif operation == "dismiss":
+            if dismiss_companion(comp_id):
+                renpy.set_screen_variable("selected_companion", None, screen="companions_screen")
+        elif operation == "assign":
+            set_active_companion(comp_id, slot)
+        renpy.restart_interaction()
+
     ## ================================================================
     ## 同伴核心函数
     ## ================================================================
@@ -667,10 +679,11 @@ screen companions_screen():
                                                             text "好感度： [_uc_rel]/[_uc_loyalty_req]" size 10 color "#4a4030"
                                                     else:
                                                         textbutton "招募":
+                                                            id ("companion_recruit_" + _ucid)
                                                             text_size 12
                                                             text_color "#d4a942"
                                                             text_hover_color "#ffd866"
-                                                            action [Function(recruit_companion, _ucid), SetScreenVariable("selected_companion", _ucid)]
+                                                            action Function(companion_management_action, "recruit", _ucid)
 
                 ## 分隔线
                 add Solid("#d4a94220") xsize 1 ysize 1.0
@@ -839,17 +852,20 @@ screen companions_screen():
                                                 text _slot0_name size 14 color ("#d4a942" if _slot0 else "#4a4030") font "msyh.ttf"
                                                 if not _slot0_is_this:
                                                     textbutton "设为槽位1":
+                                                        id "companion_assign_0"
                                                         sensitive not combat_active and not companion_story_requirement(selected_companion)
                                                         text_size 12
                                                         text_color "#d4a942"
                                                         text_hover_color "#ffd866"
-                                                        action [Function(set_active_companion, selected_companion, 0), Function(renpy.restart_interaction)]
+                                                        action Function(companion_management_action, "assign", selected_companion, 0)
                                                 else:
                                                     textbutton "移除":
+                                                        id "companion_remove_0"
+                                                        sensitive not combat_active
                                                         text_size 12
                                                         text_color "#e74c3c"
                                                         text_hover_color "#ff6b6b"
-                                                        action [Function(set_active_companion, None, 0), Function(renpy.restart_interaction)]
+                                                        action Function(companion_management_action, "assign", None, 0)
 
                                         ## 槽位2
                                         $ _slot1 = store.active_companions[1]
@@ -868,27 +884,32 @@ screen companions_screen():
                                                 text _slot1_name size 14 color ("#d4a942" if _slot1 else "#4a4030") font "msyh.ttf"
                                                 if not _slot1_is_this:
                                                     textbutton "设为槽位2":
+                                                        id "companion_assign_1"
                                                         sensitive not combat_active and not companion_story_requirement(selected_companion)
                                                         text_size 12
                                                         text_color "#d4a942"
                                                         text_hover_color "#ffd866"
-                                                        action [Function(set_active_companion, selected_companion, 1), Function(renpy.restart_interaction)]
+                                                        action Function(companion_management_action, "assign", selected_companion, 1)
                                                 else:
                                                     textbutton "移除":
+                                                        id "companion_remove_1"
+                                                        sensitive not combat_active
                                                         text_size 12
                                                         text_color "#e74c3c"
                                                         text_hover_color "#ff6b6b"
-                                                        action [Function(set_active_companion, None, 1), Function(renpy.restart_interaction)]
+                                                        action Function(companion_management_action, "assign", None, 1)
 
                                     null height 8
 
                                     ## ── 解散按钮 ──
                                     textbutton "解散同伴":
+                                        id "companion_dismiss"
+                                        sensitive not combat_active
                                         xalign 0.5
                                         text_size 14
                                         text_color "#e74c3c80"
                                         text_hover_color "#e74c3c"
-                                        action [Function(dismiss_companion, selected_companion), SetScreenVariable("selected_companion", None), Function(renpy.restart_interaction)]
+                                        action Function(companion_management_action, "dismiss", selected_companion)
 
 
 ## ================================================================
