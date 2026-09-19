@@ -1,0 +1,41 @@
+# Full engine integration audit (2026-09-19)
+
+The official Ren'Py 8.5.2 global run completed in 1110.500 seconds against
+game version 3.10.1: 295 cases, 276 passed, 17 failed, 2 not run. There was
+also one failed hook. This is not a passing integration result.
+
+Evidence: task workspace `work/global-runtime.txt`. The run reached every
+suite; chapters 3, 4 and 5 continuous routes passed. Chapter 2 timed out
+on a random-event screen after 150 seconds and still requires diagnosis.
+
+## Confirmed obsolete test assumptions repaired
+
+- Battle axe: the picker now contains ten weapons. The former scroll amount
+  of 500 is a mouse-wheel step count, not a pixel distance (verified in the
+  installed SDK's `renpy/test/testast.py`, Scroll.perform). It overshot the
+  axe. Scroll one step at a time until the actual axe label is visible.
+  The real purchase/equip/attack/swap/scarred-art path then passed: 2 cases,
+  6 assertions (`work/test_battle_axe-runtime.txt`). An intermediate attempt
+  using 80 steps also failed; it is not counted as a passing check.
+- Cedric fallback: royal_blade now has supported visual equipment. The
+  unsupported-art fixture now uses the database-only executioner_axe,
+  without exposing that dormant weapon to gameplay. All 5 Cedric cases and
+  18 assertions passed (`work/test_cedric_duel-runtime.txt`).
+
+## Remaining failures from the global run
+
+Chapter 2 continuous flow; resistance battle transition; two release metadata
+image comparisons; accessibility cleanup hook; guardian badge choice timing;
+equipment UI clicks in multiple suites; knight crafting; poisoned-well
+medicine. Some may share state or UI timing causes, but that has not been
+proved. Do not treat isolated passes or changed screenshot baselines as
+resolution of these failures. Preserve the global log and generated image
+differences for diagnosis. Revalidate previously unrun cases after cleanup.
+
+## Resources and scope
+
+Only test navigation and a fallback fixture changed. Existing axe loadouts,
+Cedric art, combat UI, music and sounds are reused unchanged. No new player
+copy, voice, illustrations, sound effects or music were needed or generated.
+No release or upload was performed. No new portrait show statements added.
+Portrait, narration-overlap and canon scans returned zero findings.

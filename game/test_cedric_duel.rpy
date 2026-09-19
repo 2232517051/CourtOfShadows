@@ -152,8 +152,9 @@ label test_cedric_rules:
 label test_cedric_classic:
     call test_cedric_setup
     $ combat_visual_scene = "cedric_duel"
-    $ add_item("royal_blade", 1)
-    $ equip_item("royal_blade")
+    # This database-only weapon has no visual loadout; royal_blade now does.
+    $ add_item("executioner_axe", 1)
+    $ equip_item("executioner_axe")
     $ init_combat("cedric")
     call combat_start_internal
     $ _cedric_test_done = True

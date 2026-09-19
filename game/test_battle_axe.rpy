@@ -35,7 +35,7 @@ testsuite test_battle_axe:
         assert eval (has_item("battle_axe") and combat_player_armor_break == 0)
         $ player_scarred = True
         click "换武器"
-        scroll id "battle_weapon_scroll" amount 500
+        scroll id "battle_weapon_scroll" amount 1 until "战斧" timeout 5.0
         click "战斧"
         pause 0.5
         $ test_estate_capture("battle-axe-picker")
