@@ -42,6 +42,25 @@ testsuite test_companion_story_gates:
         assert eval (is_companion_available("comp_elena") and set_active_companion("comp_elena", 0))
         assert eval (companion_visible_profile("comp_elena")["title"] == "暗影侍女")
 
+    testcase assigned_before_story_change:
+        run Start("test_companion_story_gates_fixture") until screen "companions_screen" timeout 10.0
+        $ recruited_companions = {"comp_elena", "comp_lily_agent"}
+        $ active_companions = ["comp_elena", "comp_lily_agent"]
+        $ companion_equipment = {"comp_elena": {"weapon": "hunting_spear"}}
+        assert eval (get_active_companions() == [])
+        assert eval (active_companions == ["comp_elena", "comp_lily_agent"] and companion_equipment["comp_elena"]["weapon"] == "hunting_spear")
+        run Function(renpy.restart_interaction)
+        click "艾琳娜"
+        pause 0.6
+        $ test_estate_capture("companion-assignment-paused")
+        $ elena_spy_known = True
+        $ dark_lily_joined = True
+        assert eval (get_active_companions() == ["comp_elena", "comp_lily_agent"])
+        $ dark_lily_destroyed = True
+        assert eval (get_active_companions() == ["comp_elena"])
+        $ _test.removed = set_active_companion(None, 1)
+        assert eval (_test.removed and active_companions[1] is None)
+
 label test_companion_story_gates_fixture:
     call test_journey_setup
     $ first_decree = "reduce_taxes"

@@ -210,7 +210,9 @@ init python:
 
     def get_active_companions():
         """获取当前激活的战斗同伴ID列表"""
-        return [cid for cid in store.active_companions if cid is not None]
+        return [cid for cid in store.active_companions
+                if cid in store.recruited_companions and cid in companion_data
+                and not companion_story_requirement(cid)]
 
     def set_active_companion(comp_id, slot):
         """设置战斗槽位（slot: 0 或 1）"""
@@ -597,7 +599,7 @@ screen companions_screen():
                                         $ _cdata = companion_visible_profile(_cid)
                                         $ _c_morale = get_companion_morale(_cid)
                                         $ _c_morale_label, _c_morale_color = get_morale_label(_c_morale)
-                                        $ _c_is_active = _cid in store.active_companions
+                                        $ _c_is_active = _cid in get_active_companions()
                                         $ _c_selected = (selected_companion == _cid)
 
                                         button:
@@ -626,6 +628,8 @@ screen companions_screen():
                                                             text "出战" size 10 color "#d4a942" yalign 0.5
 
                                                     text _cdata["title"] size 11 color "#6a5e48"
+                                                    if _cid in active_companions and companion_story_requirement(_cid):
+                                                        text "协同暂停" size 11 color "#d0ba91"
 
                                                 ## 士气
                                                 text "*" size 12 color _c_morale_color xalign 1.0 yalign 0.5
@@ -806,6 +810,8 @@ screen companions_screen():
 
                                     ## ── 装备 ──
                                     text "* 装备" size 15 color "#d4a942" font "msyh.ttf"
+                                    if companion_story_requirement(selected_companion):
+                                        text companion_story_requirement(selected_companion) size 13 color "#d0ba91"
 
                                     use companion_equipment_slot(selected_companion, "weapon", "武器")
                                     use companion_equipment_slot(selected_companion, "armor", "护甲")
@@ -833,6 +839,7 @@ screen companions_screen():
                                                 text _slot0_name size 14 color ("#d4a942" if _slot0 else "#4a4030") font "msyh.ttf"
                                                 if not _slot0_is_this:
                                                     textbutton "设为槽位1":
+                                                        sensitive not combat_active and not companion_story_requirement(selected_companion)
                                                         text_size 12
                                                         text_color "#d4a942"
                                                         text_hover_color "#ffd866"
@@ -861,6 +868,7 @@ screen companions_screen():
                                                 text _slot1_name size 14 color ("#d4a942" if _slot1 else "#4a4030") font "msyh.ttf"
                                                 if not _slot1_is_this:
                                                     textbutton "设为槽位2":
+                                                        sensitive not combat_active and not companion_story_requirement(selected_companion)
                                                         text_size 12
                                                         text_color "#d4a942"
                                                         text_hover_color "#ffd866"
