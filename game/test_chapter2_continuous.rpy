@@ -2,7 +2,9 @@ testsuite test_chapter2_continuous:
     before testcase:
         $ _test.privacy = persistent.privacy_agreed
         $ persistent.privacy_agreed = True
+        $ config.interact_callbacks.append(test_chapter2_ensure_driver)
     after testcase:
+        $ config.interact_callbacks.remove(test_chapter2_ensure_driver)
         run Hide("test_chapter2_driver")
         run MainMenu(confirm=False)
         $ persistent.privacy_agreed = _test.privacy
@@ -25,6 +27,12 @@ screen test_chapter2_driver():
     timer 0.03 repeat True action Function(test_chapter2_step, _update_screens=False)
 
 init python:
+    def test_chapter2_ensure_driver():
+        # Random events use call_in_new_context, which clears the screen layer.
+        # Reinstall only this test's input driver, never bypass the event itself.
+        if not renpy.get_screen("test_chapter2_driver"):
+            renpy.show_screen("test_chapter2_driver")
+
     def test_chapter2_buttons(displayable):
         result = []
         if isinstance(displayable, renpy.display.behavior.Button):
@@ -64,7 +72,11 @@ init python:
             caption = test_chapter2_text(chosen[0])
             store._ch2_actions.append((name, caption))
             print("CHAPTER2_CLICK", name, caption, flush=True)
-            result = renpy.run(chosen[1])
+            renpy.display.screen.push_current_screen(screen)
+            try:
+                result = renpy.run(chosen[1])
+            finally:
+                renpy.display.screen.pop_current_screen()
             if result is not None:
                 renpy.end_interaction(result)
             return

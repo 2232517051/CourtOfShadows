@@ -24,13 +24,24 @@ on a random-event screen after 150 seconds and still requires diagnosis.
 
 ## Remaining failures from the global run
 
-Chapter 2 continuous flow; resistance battle transition; two release metadata
+Resistance battle transition; two release metadata
 image comparisons; accessibility cleanup hook; guardian badge choice timing;
 equipment UI clicks in multiple suites; knight crafting; poisoned-well
 medicine. Some may share state or UI timing causes, but that has not been
 proved. Do not treat isolated passes or changed screenshot baselines as
 resolution of these failures. Preserve the global log and generated image
 differences for diagnosis. Revalidate previously unrun cases after cleanup.
+
+Chapter 2 follow-up: reproduced the timeout independently, then repaired the
+test driver disappearing across random-event `call_in_new_context`. A temporary
+interaction callback reinstalls the driver in that context and is removed by
+the test cleanup. The 150-second limit is unchanged. The resulting 131.577-second
+route passed all 6 assertions, including real random-event buttons, return
+ambush retreat, inventory state and the chapter boundary. See
+`chapter2-continuous-playthrough.md` for exact evidence and limits.
+
+Knight equipment passed independently (2 cases, 15 assertions); its global-run
+failure remains unexplained and is not marked resolved by that isolated pass.
 
 ## Resources and scope
 
