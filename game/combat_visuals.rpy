@@ -299,11 +299,15 @@ screen battle_visual_screen():
         use battle_ui_command(6, get_stance_name(), Function(toggle_stance), _ready)
         use battle_ui_command(7, "认输" if combat_is_sparring() else "撤退", Function(retreat_and_check), _ready)
 
-    vbox:
-        pos (50, 657)
-        spacing 3
-        for entry in combat_log[-2:]:
-            text entry size 15 color "#cdbb99" xmaximum 1170
+    frame:
+        pos (45, 652)
+        xsize 1190
+        padding (5, 5)
+        background Solid("#0b151fe8")
+        vbox:
+            spacing 3
+            for entry in combat_log[-2:]:
+                text entry size 15 color "#cdbb99" xmaximum 1170
 
 screen battle_weapon_picker():
     modal True

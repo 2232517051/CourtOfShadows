@@ -2,6 +2,19 @@
 
 ## Passing combined run at 243c5af
 
+Post-run visual correction: inspected the actual training battle, departure
+pending-items and return-preparation captures. On the bright training ground,
+the two combat-log lines blended into the leaves and dirt. Added a dark
+translucent backing to the existing log at the same text position, without
+changing messages or actions. `test_captain_training` then passed 4 cases and
+12 assertions. The new `outputs/combat-log-contrast/training-battle.png` was
+visually inspected at 1280x720: both lines remain legible and clear of command
+buttons. Portrait, narration and canon scans returned zero findings; lint
+still exits 1 for test-entry reachability warnings. No new show statements or
+text interpolation were introduced. This narrow UI change reuses a solid
+panel and existing art/audio; no generated assets are needed. The full run
+below predates this correction and was not repeated for this isolated backing.
+
 The third official Ren'Py 8.5.2 global run finished with PASSED in 994.880
 seconds: 78/78 suites, 295/295 cases, 526/526 hooks and 928/928 assertions.
 There were no failures, expected failures, skips or unrun cases. The runner
