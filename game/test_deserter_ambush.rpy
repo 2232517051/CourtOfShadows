@@ -2,12 +2,14 @@ testsuite test_deserter_ambush:
     before testcase:
         $ _test.privacy = persistent.privacy_agreed
         $ _test.difficulty = persistent.difficulty
+        $ _test.rng = _combat_random
         $ persistent.privacy_agreed = True
         $ persistent.difficulty = "normal"
     after testcase:
         run MainMenu(confirm=False)
         $ persistent.privacy_agreed = _test.privacy
         $ persistent.difficulty = _test.difficulty
+        $ _combat_random = _test.rng
 
     testcase victory:
         run Start("test_deserter_event") until screen "random_event_screen" timeout 10.0
@@ -19,6 +21,7 @@ testsuite test_deserter_ambush:
         assert eval (not combat_is_sparring() and not captain_support_present())
         pause 0.6
         $ test_estate_capture("deserter-combat")
+        $ _combat_random = __import__("random").Random(1)
         click "突刺"
         click "躯干"
         pause until eval (combat_turn == 2 and combat_phase == "player") timeout 5.0
@@ -93,6 +96,43 @@ testsuite test_deserter_ambush:
         $ deliver_story_items("deserter_dagger", "逃兵被俘后收缴的匕首", {"dagger": 1})
         assert eval (get_item_qty("dagger") == 1)
 
+    testcase wounded_retreat_bandage:
+        run Start("test_deserter_event") until screen "random_event_screen" timeout 10.0
+        click "上前救助「也许真有伤兵」"
+        advance until screen "combat_preview" timeout 10.0
+        click "迎战"
+        pause until screen "combat_screen" timeout 5.0
+        $ combat_player_bleed_turns = 2
+        $ combat_player_bleed_dmg = 3
+        $ injury_body = 1
+        $ add_item("bandage", 2)
+        $ _test.bandages = get_item_qty("bandage")
+        click "物品"
+        click "烟雾弹"
+        click "使用"
+        pause until screen "combat_retreat" timeout 5.0
+        click "继续"
+        pause until screen "random_event_result_screen" timeout 5.0
+        click "继续"
+        advance until screen "choice" timeout 5.0
+        pause until eval (renpy.get_screen_variable("choice_ready", screen="choice")) timeout 5.0
+        pause 0.5
+        click "用绷带止血（消耗一卷，不消除重伤）"
+        advance until eval (_deserter_test_done) timeout 5.0
+        assert eval (combat_player_bleed_turns == 0 and combat_player_bleed_dmg == 0 and injury_body == 1)
+        assert eval (get_item_qty("bandage") == _test.bandages - 1 and not has_item("smoke_bomb"))
+        assert eval (not bandage_deserter_wound() and get_item_qty("bandage") == _test.bandages - 1)
+
+    testcase no_bandage_aftercare:
+        run Start("test_deserter_aftercare_no_supplies")
+        advance until screen "choice" timeout 5.0
+        assert eval (len(renpy.get_screen("choice").scope["items"]) == 1)
+        pause until eval (renpy.get_screen_variable("choice_ready", screen="choice")) timeout 5.0
+        pause 0.5
+        click "请随从帮忙处理"
+        advance until eval (_deserter_test_done) timeout 5.0
+        assert eval (combat_player_bleed_turns == 0 and injury_body == 1 and not has_item("bandage"))
+
     testcase peaceful_surrender:
         run Start("test_deserter_event") until screen "random_event_screen" timeout 10.0
         $ loyalty = 60
@@ -100,6 +140,18 @@ testsuite test_deserter_ambush:
         click "以仁感化「喊话招降」"
         pause until screen "random_event_result_screen" timeout 5.0
         assert eval (deserter_ambush_outcome is None and not combat_active and power == 23 and loyalty == _test.expected_loyalty and reputation == 25)
+
+label test_deserter_aftercare_no_supplies:
+    call test_journey_setup
+    $ inventory_items = []
+    $ combat_player_bleed_turns = 2
+    $ combat_player_bleed_dmg = 3
+    $ injury_body = 1
+    $ _deserter_test_done = False
+    call deserter_ambush_aftercare
+    $ _deserter_test_done = True
+    pause
+    return
 
 label test_deserter_event:
     call test_journey_setup

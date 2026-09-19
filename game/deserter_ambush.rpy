@@ -10,6 +10,7 @@ init 30 python:
         loot_desc="你逼退了持匕首的逃兵，随从正赶来接应。")
     _deserter_choice = _random_events["deserter_ambush"]["choices"][1]
     _deserter_choice["battle_label"] = "deserter_ambush_fight"
+    _deserter_choice["aftercare_label"] = "deserter_ambush_aftercare"
     _deserter_choice["success"]["narration"] = "你挡住了面前的逃兵，赶来的随从将他按倒在地。灌木丛中的同伙也被挡回沟边，陆续丢下兵器。\n\n随从收拢俘虏，替受伤的人包扎。你留下人手看管他们，叫其余人把道路清出来。随从收起那把匕首，留给你作备用武器。"
     _deserter_choice["failure"] = {
         "narration": "你没能挡住他的进攻。随从赶来将你护在中间，边打边退，直到逃兵不再追赶。\n\n队伍停在一段开阔路面上。有人去找走散的马匹，其余人守住两头，等你处理伤口。",
@@ -38,4 +39,30 @@ label deserter_ambush_fight:
         $ renpy.music.play(_deserter_previous_music, fadein=1.0)
     else:
         stop music fadeout 1.0
+    return
+
+init python:
+    def bandage_deserter_wound():
+        if store.combat_active or store.combat_player_bleed_turns <= 0:
+            return False
+        if not remove_item("bandage", 1):
+            return False
+        store.combat_player_bleed_turns = 0
+        store.combat_player_bleed_dmg = 0
+        return True
+
+label deserter_ambush_aftercare:
+    if combat_active or combat_player_bleed_turns <= 0:
+        return
+    $ hide_all_chars()
+    "队伍停稳后，你松开按着伤口的手，衣料上又渗出血来。随从替你卸下行囊，让你坐到路边。"
+    menu:
+        "用绷带止血（消耗一卷，不消除重伤）" if has_item("bandage"):
+            $ _deserter_bandaged = bandage_deserter_wound()
+            if _deserter_bandaged:
+                "你取出绷带压住伤口，让随从帮你缠紧。等血不再渗出，你才试着站起来。"
+        "请随从帮忙处理":
+            "随从找来干净的布，帮你按住伤处。队伍在路边等了一阵，待血止住，才扶你重新上马。"
+            $ combat_player_bleed_turns = 0
+            $ combat_player_bleed_dmg = 0
     return

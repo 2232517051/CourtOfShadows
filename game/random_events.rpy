@@ -1922,6 +1922,9 @@ label _random_event_handler(event_data=None):
         ## 显示结果界面
         call screen random_event_result_screen(event_title=event_data["title"], narration=_re_outcome["narration"], effects=_re_outcome.get("effects", []), is_success=_re_is_success)
 
+        if _re_choice.get("battle_label") and _re_choice.get("aftercare_label"):
+            call expression _re_choice["aftercare_label"] from _call_random_battle_aftercare
+
     return
 
 
