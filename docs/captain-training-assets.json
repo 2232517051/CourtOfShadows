@@ -1,0 +1,66 @@
+{
+  "status": "assets_prepared_not_yet_integrated",
+  "tool": "subscription builtin image_gen",
+  "model": "not exposed; builtin use authorized by user",
+  "date": "2026-09-19",
+  "assets": [
+    {
+      "file": "game/images/battle/training-hero-v1.png",
+      "source": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-bbfc72a0-6432-4101-91dd-dc126dd0af4c.png",
+      "prompt": "Precise local edit, production RPG sprite. Replace ONLY the steel sword in this hero's hand with a blunt medieval wooden training sword of the same overall length, simple wooden crossguard, rounded wooden tip, brown leather wrapped grip, visible matte oak wood grain throughout the blade. No metal cutting edge or shine. Preserve exactly the man's face, clean cheek, brown hair, blue training tunic, pose, hands and grip, belt, legs, boots, body proportions, framing, full feet and painterly game style. He faces screen right. 1254x1254, transparent RGBA background, no ground or text.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/tunic-sword.png"
+      ],
+      "sha256": "38914005a40ed20bc7d7fde92f5e1a222a87cd3cf03fc3a8bc5abdb31cd1e2bb",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "file": "game/images/battle/training-captain-v1.png",
+      "source": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-7926495f-e7b0-456b-8092-5340b0e950dc.png",
+      "prompt": "Create a production medieval RPG full-body opponent sprite. Image 1 supplies Captain Raynne's identity, dark swept hair, strong clean-shaven face, blue-and-gold armor colors. He is a 39-year-old experienced guard captain, not an elderly man. Image 2 supplies ONLY painterly game rendering style, full-body scale and framing, and orientation toward screen LEFT; do not copy that man's face, silver-eagle shield or equipment. Captain stands in a balanced sparring guard facing left, holding a simple blunt oak wooden training sword in one hand, tip diagonally up left, free hand raised loosely. Brown leather grip, wooden crossguard and rounded wooden tip, no steel blade. Wears practical steel-and-dark-blue chest armor with restrained antique-gold trim over blue sleeves, brown belt, dark trousers and boots. No helmet, no shield, no cape, no additional weapon. Preserve recognizable face from image 1 with slightly mature lines. Entire head, wooden sword and both boots inside square canvas with safe margins, similar subject scale as image 2. 1254x1254 transparent RGBA, no ground, scenery, shadow, letters or UI.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/captain.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/cedric-v1.png"
+      ],
+      "sha256": "496a8a937fe85715eeffb6d497680a582d8d1fa01e24deb00f6d58649b2cb65d",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "file": "game/images/battle/training-yard-v1.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-dc507c07-c99d-42bc-99d0-54e00656587f.png",
+      "prompt": "Create a production 16:9 medieval RPG battle background. Reference supplies ONLY the painterly realistic style, autumn afternoon lighting and visual world. Depict a modest training yard BEHIND the same inland stone castle, not its formal entrance. Wide level compacted earth foreground, clear unobstructed ground across lower 55 percent for two full-body fighters. Midground simple weathered wooden rail fence enclosing the yard; at far sides wooden training swords in a rack, two worn straw practice dummies and a few guards in dark blue watching from behind the fence, small background scale. Background plain rear castle stone wall and one partial tower, no grand entry staircase or main gate, distant autumn treetops. Sober lived-in northern medieval atmosphere, cloudy afternoon with warm muted sunlight, muted earth and blue colors, believable perspective matching reference. No fighters in foreground, no UI, text, heraldic letters or modern equipment. Wide 16:9 composition.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/castle-duel-v1.png"
+      ],
+      "sha256": "ec22d24526eb3652af75187d830882617a1ce789b174b1641efea258bcfa5f8e",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB"
+    },
+    {
+      "file": "game/images/battle/training-hero-scar-v1.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-445710b9-6403-40a4-a6ad-3358b42bd39d.png",
+      "prompt": "Precise minimal edit of image 1, the hero holding a blunt wooden training sword. Add ONLY the healed cheek scar from image 2, same location and subtle shape on visible cheek. Image 2 is ONLY scar reference. Preserve every other feature of image 1: wooden sword with rounded tip, blue tunic with no armor, clean hair and face identity, pose, hands, grip, belt, legs and full boots, framing and painterly rendering. Do not transfer image 2 metal sword or leather armor. Transparent RGBA background, 1254x1254 square, no ground, text or shadows.",
+      "references": [
+        "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-bbfc72a0-6432-4101-91dd-dc126dd0af4c.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_scarred/leather-knight.png"
+      ],
+      "sha256": "fa5a62abd1df25b7707726cc0317a4e98ee58b5c9eb5a68cc5c3ea2fd3d79150",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA"
+    }
+  ]
+}
