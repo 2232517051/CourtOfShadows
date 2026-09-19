@@ -64,6 +64,7 @@ screen journey_choices():
         use journey_action("用烟雾掩护车队撤离", "烟雾弹 ×1 · 持有 %d%s" % (get_item_qty("smoke_bomb"), " · 缺少物品" if not has_item("smoke_bomb") else ""), "smoke", has_item("smoke_bomb"))
 
 label ch2_journey_preparation:
+    call ch1_campaign_equipment from _call_ch1_campaign_equipment
     $ hide_all_chars()
     "楼下传来车夫招呼牲口的声音。你把文书收好，雷恩进来禀报，说车轴和绑货的绳索都检查过了。你的行囊还放在书房门边，随时可以取出里面的东西。"
     $ hide_all_chars("captain_img")

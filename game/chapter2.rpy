@@ -53,6 +53,7 @@ label chapter2_start:
             "而那条密道的秘密，只有你和奥尔德里克知道。"
 
     call ch1_mercenary_campaign_report from _call_ch1_mercenary_campaign_report
+    call ch1_bandit_campaign_report from _call_ch1_bandit_campaign_report
 
     "今天，区域领主会议即将召开。这是你第一次以领主身份出席。"
 
