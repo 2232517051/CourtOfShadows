@@ -95,9 +95,9 @@ testsuite test_story_deliveries:
         pause 0.6
         $ test_estate_capture("departure-inventory-scroll")
         click "骑士长剑"
-        click "装备"
+        click id "inventory_equip"
         click "锁子甲"
-        click "装备"
+        click id "inventory_equip"
         run Hide("inventory_screen")
         assert eval (equipped_weapon == "knight_sword" and equipped_armor == "chainmail")
         pause 0.6

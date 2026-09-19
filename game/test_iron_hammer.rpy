@@ -15,7 +15,7 @@ testsuite test_iron_hammer:
         click "X"
         click "检查背包与装备"
         click "铁锤"
-        click "装备"
+        click id "inventory_equip"
         assert eval (equipped_weapon == "iron_mace" and has_item("iron_sword"))
         run Hide("inventory_screen")
         click "整备完毕，继续"

@@ -38,7 +38,7 @@ testsuite test_halberd_crafting:
         click "X"
         click "检查背包与装备"
         click "戟"
-        click "装备"
+        click id "inventory_equip"
         assert eval (equipped_weapon == "halberd" and has_item("iron_sword"))
         run Hide("inventory_screen")
         click "整备完毕，继续"

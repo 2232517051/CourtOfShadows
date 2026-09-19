@@ -21,9 +21,9 @@ testsuite test_capital_preparation:
         click "X"
         click "检查背包与装备"
         click "猎矛"
-        click "装备"
+        click id "inventory_equip"
         click "棉甲"
-        click "装备"
+        click id "inventory_equip"
         run Hide("inventory_screen")
         click "整备完毕，继续"
         advance until screen "random_event_screen" timeout 10.0

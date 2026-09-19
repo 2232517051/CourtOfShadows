@@ -63,6 +63,22 @@ and `work/test_knight_crafting-runtime.txt`. The hammer's earlier global failure
 at the inventory Equip button is a distinct unresolved intermittent failure;
 the scroll repair must not be reported as its fix.
 
+Inventory selector follow-up: inspected the rendered knight-sword detail at
+1280x720 and normal font size. Equip focus bounds were (766,598,258,35), fully
+visible; screenshot `outputs/knight-inventory-before-equip.png` was inspected.
+This does not prove all items/font sizes fit. SDK text selectors also examine
+default dialogue focus, so plain `click "装备"` is not an unambiguous button
+reference. Added `inventory_equip` to the actual enabled Equip button and
+changed 30 test clicks in 24 files to that identifier. No player-facing layout,
+text, action or inventory rule changed, and the diagnostic pause was removed.
+
+Six affected suites then passed: story deliveries, knight equipment, Lily
+equipment, royal equipment, return preparation and scarred equipment (20 cases,
+78 assertions). Each ran through actual UI actions in a separate engine run.
+This removes selector ambiguity, but does not yet prove the original intermittent
+global-run failures eliminated; the combined run still needs verification.
+No new art/audio/voice needed: the runtime change is an invisible widget id.
+
 ## Resources and scope
 
 Only test navigation and a fallback fixture changed. Existing axe loadouts,

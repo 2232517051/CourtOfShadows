@@ -27,7 +27,7 @@ testsuite test_finale_preparation:
         assert eval (get_item_qty("bandage") == 2 and get_item_qty("health_potion") == 1)
         click "检查背包与装备"
         click "铁剑"
-        click "装备"
+        click id "inventory_equip"
         assert eval (equipped_weapon == "iron_sword")
         run Hide("inventory_screen")
         click "整备完毕，继续"

@@ -1123,6 +1123,7 @@ screen inventory_screen():
                                                 sensitive False
                                         else:
                                             textbutton "装备":
+                                                id "inventory_equip"
                                                 xfill True
                                                 xpadding 0
                                                 ypadding 8

@@ -11,11 +11,11 @@ testsuite test_knight_equipment:
         assert eval (has_item("knight_sword") and has_item("chainmail"))
         $ _test.base = calc_player_combat_stats()
         click "骑士长剑"
-        click "装备"
+        click id "inventory_equip"
         assert eval (equipped_weapon == "knight_sword" and not has_item("knight_sword") and has_item("iron_sword"))
         assert eval (calc_player_combat_stats()["attack"] == _test.base["attack"] + 5 and calc_player_combat_stats()["accuracy"] == _test.base["accuracy"] + 3 and calc_player_combat_stats()["crit"] == _test.base["crit"] + 5)
         click "锁子甲"
-        click "装备"
+        click id "inventory_equip"
         assert eval (equipped_armor == "chainmail" and has_item("leather_armor") and not has_item("chainmail"))
         assert eval (calc_player_combat_stats()["defense"] == _test.base["defense"] + 7 and calc_player_combat_stats()["dodge"] == _test.base["dodge"] - 6)
         pause 0.5

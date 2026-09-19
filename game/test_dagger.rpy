@@ -16,7 +16,7 @@ testsuite test_dagger:
         click "X"
         click "检查背包与装备"
         click "匕首"
-        click "装备"
+        click id "inventory_equip"
         assert eval (equipped_weapon == "dagger" and has_item("iron_sword"))
         run Hide("inventory_screen")
         click "整备完毕，继续"

@@ -12,7 +12,7 @@ testsuite test_blessed_hammer:
         assert eval (not equip_item("blessed_mace") and equipped_weapon == "iron_sword")
         $ faith = 40
         click "祝福战锤"
-        click "装备"
+        click id "inventory_equip"
         assert eval (equipped_weapon == "blessed_mace" and has_item("iron_sword"))
         $ test_scarred_asset_matrix()
         $ test_estate_capture("hammer-inventory")

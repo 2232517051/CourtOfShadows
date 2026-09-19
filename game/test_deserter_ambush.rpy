@@ -34,7 +34,7 @@ testsuite test_deserter_ambush:
         assert eval (get_item_qty("dagger") == 1 and "deserter_dagger" in story_delivery_sources)
         run Show("inventory_screen")
         click "匕首"
-        click "装备"
+        click id "inventory_equip"
         assert eval (equipped_weapon == "dagger" and battle_loadout_path(equipped_weapon, equipped_armor).endswith("leather-dagger.png"))
         run Hide("inventory_screen")
         click "继续"

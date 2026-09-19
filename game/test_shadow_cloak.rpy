@@ -12,7 +12,7 @@ testsuite test_shadow_cloak:
         assert eval (get_item_qty("shadow_cloak") == 1 and equipped_armor == "leather_armor" and not lily_equipment_waiting())
         click "检查背包与装备"
         click "暗影斗篷"
-        click "装备"
+        click id "inventory_equip"
         assert eval (equipped_armor == "shadow_cloak" and has_item("leather_armor"))
         run Hide("inventory_screen")
         pause 0.5

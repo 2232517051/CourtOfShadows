@@ -16,7 +16,7 @@ testsuite test_reserve_equipment:
         assert eval (get_item_qty("plate_armor") == 1 and "father_reserve_plate" in story_delivery_sources)
         click "检查背包与装备"
         click "板甲"
-        click "装备"
+        click id "inventory_equip"
         assert eval (equipped_armor == "plate_armor" and has_item("leather_armor"))
         run Hide("inventory_screen")
         click "整备完毕，继续"

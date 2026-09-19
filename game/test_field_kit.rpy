@@ -19,9 +19,9 @@ testsuite test_field_kit:
         click "检查背包与装备"
         $ _test.base = calc_player_combat_stats()
         click "猎矛"
-        click "装备"
+        click id "inventory_equip"
         click "棉甲"
-        click "装备"
+        click id "inventory_equip"
         assert eval (equipped_weapon == "hunting_spear" and equipped_armor == "gambeson")
         assert eval (has_item("iron_sword") and has_item("leather_armor") and not has_item("gambeson"))
         assert eval (calc_player_combat_stats()["attack"] == _test.base["attack"] + 1 and calc_player_combat_stats()["accuracy"] == _test.base["accuracy"] + 7)

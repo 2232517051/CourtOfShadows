@@ -12,7 +12,7 @@ testsuite test_royal_equipment:
         assert eval (get_item_qty("royal_blade") == 1 and griffin_known and not prince_betrayed)
         run Show("inventory_screen")
         click "王室之刃"
-        click "装备"
+        click id "inventory_equip"
         assert eval (equipped_weapon == "royal_blade" and has_item("iron_sword"))
         run Hide("inventory_screen")
         run Jump("test_royal_battle")

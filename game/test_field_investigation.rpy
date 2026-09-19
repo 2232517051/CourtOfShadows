@@ -87,7 +87,7 @@ testsuite test_field_investigation:
         $ test_estate_capture("field-preparation")
         click "检查背包与装备"
         click "骑士长剑"
-        click "装备"
+        click id "inventory_equip"
         run Hide("inventory_screen")
         click "整备完毕，继续"
         advance until eval (_field_test_done) timeout 5.0

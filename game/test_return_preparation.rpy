@@ -23,9 +23,9 @@ testsuite test_return_preparation:
         pause until screen "item_preparation_screen" timeout 5.0
         click "检查背包与装备"
         click "猎矛"
-        click "装备"
+        click id "inventory_equip"
         click "棉甲"
-        click "装备"
+        click id "inventory_equip"
         run Hide("inventory_screen")
         click "整备完毕，继续"
         advance until screen "choice" timeout 20.0

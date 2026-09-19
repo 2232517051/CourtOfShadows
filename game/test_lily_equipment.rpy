@@ -16,7 +16,7 @@ testsuite test_lily_equipment:
         assert eval (lily_traitor_fate == "released" and get_item_qty("assassin_blade") == 1)
         click "检查背包与装备"
         click "刺客之刃"
-        click "装备"
+        click id "inventory_equip"
         assert eval (equipped_weapon == "assassin_blade" and has_item("iron_sword"))
         run Hide("inventory_screen")
         click "整备完毕，继续"

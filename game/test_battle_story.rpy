@@ -32,7 +32,7 @@ testsuite test_battle_story:
         assert eval (not combat_visual_demo_mode and not quick_menu)
         click "整理装备"
         click "铁剑"
-        click "装备"
+        click id "inventory_equip"
         click "X"
         pause 0.5
         $ test_estate_capture("story-preview")

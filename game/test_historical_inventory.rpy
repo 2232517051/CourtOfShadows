@@ -25,9 +25,9 @@ testsuite test_historical_inventory:
         pause 0.5
         $ test_estate_capture("historical393-inventory")
         click "铁剑"
-        click "装备"
+        click id "inventory_equip"
         click "皮甲"
-        click "装备"
+        click id "inventory_equip"
         assert eval (equipped_weapon == "iron_sword" and equipped_armor == "leather_armor")
         assert eval (get_item_qty("health_potion") == 2 and get_item_qty("bandage") == 2)
         run Hide("inventory_screen")

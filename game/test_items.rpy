@@ -204,7 +204,7 @@ testsuite test_item_gameplay:
         $ test_estate_capture("items-preview")
         click "整理装备"
         click "铁剑"
-        click "装备"
+        click id "inventory_equip"
         assert eval (equipped_weapon == "iron_sword" and not has_item("iron_sword"))
         click "X"
         click "迎战"

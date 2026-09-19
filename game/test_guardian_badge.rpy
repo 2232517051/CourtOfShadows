@@ -18,7 +18,7 @@ testsuite test_guardian_badge:
         click "守护者徽章"
         pause 0.5
         $ test_estate_capture("guardian-badge-inventory")
-        click "装备"
+        click id "inventory_equip"
         assert eval (equipped_trinket == "guardian_badge" and calc_player_combat_stats()["defense"] == _badge_base_defense + 5)
         run Hide("inventory_screen")
         click "整备完毕，继续"

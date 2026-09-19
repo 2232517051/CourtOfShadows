@@ -47,7 +47,7 @@ testsuite test_scarred_equipment:
         $ test_estate_capture("scarred-preparation")
         click "检查背包与装备"
         click "猎矛"
-        click "装备"
+        click id "inventory_equip"
         run Hide("inventory_screen")
         assert eval (battle_loadout_path(equipped_weapon, equipped_armor).endswith("loadouts_scarred/leather-spear.png"))
 
