@@ -24,7 +24,7 @@ on a random-event screen after 150 seconds and still requires diagnosis.
 
 ## Remaining failures from the global run
 
-Resistance battle transition; two release metadata
+Two release metadata
 image comparisons; accessibility cleanup hook; guardian badge choice timing;
 equipment UI clicks in multiple suites; knight crafting; poisoned-well
 medicine. Some may share state or UI timing causes, but that has not been
@@ -42,6 +42,15 @@ ambush retreat, inventory state and the chapter boundary. See
 
 Knight equipment passed independently (2 cases, 15 assertions); its global-run
 failure remains unexplained and is not marked resolved by that isolated pass.
+
+Resistance transition follow-up: the old test expected a story choice directly
+after personally leading the vanguard. It now enters the real scout battle,
+uses its fixture's one smoke bomb, checks consumption and retreat, and resumes
+the village choice and hard-mode army battle. The army score is asserted
+unchanged by the personal retreat, combat context is cleared, and the existing
+low-score army still reaches the fall ending. One case / 7 assertions passed
+in 9.971 seconds (`work/test_resistance_battle_transition-runtime.txt`). No
+combat result is injected and no production branch is changed for this test.
 
 ## Resources and scope
 

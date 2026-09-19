@@ -264,8 +264,21 @@ testsuite test_resistance_battle_transition:
         advance until screen "choice" timeout 30.0
         pause 1.0
         click "亲自率领前锋出击"
+        advance until screen "combat_preview" timeout 15.0
+        assert eval (battle_visual_enabled("royal_scout"))
+        $ _test.army_score = iron_war_score
+        click "迎战"
+        pause until screen "combat_turn_wait" timeout 5.0
+        click "物品"
+        click "烟雾弹"
+        click "使用"
+        pause until screen "combat_retreat" timeout 5.0
+        assert eval (not has_item("smoke_bomb"))
+        click "继续"
         pause 0.5
         advance until screen "choice" timeout 30.0
+        assert eval (ch5_vanguard_outcome == "retreat" and not combat_active and combat_visual_scene is None)
+        assert eval (iron_war_score == _test.army_score)
         pause 1.0
         click "记住这一切，继续前进"
         pause 0.5
@@ -535,6 +548,11 @@ label test_father_son_cg_atl_smoke_fixture:
 
 
 label test_resistance_battle_loss_fixture:
+    $ inventory_items = [("smoke_bomb", 1)]
+    $ equipped_weapon = None
+    $ equipped_armor = None
+    $ equipped_trinket = None
+    $ ch5_vanguard_outcome = None
     $ persistent.difficulty = "hard"
     $ power = 0
     $ intrigue = 0
