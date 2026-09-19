@@ -2905,7 +2905,8 @@ label ch2_ambush_prepared:
     captain "伏兵！保护领主！"
 
     $ hide_all_chars()
-    "雷恩的声音如同雷鸣。他抽出长剑，翻身下马，挡在你前面。"
+    $ _captain_ambush_weapon = items_database.get(companion_equipment.get("comp_captain", {}).get("weapon"), {}).get("name", "长剑")
+    "雷恩翻身下马，握紧[_captain_ambush_weapon]，挡在你前面。"
 
     "一场混战在黑暗中爆发。"
 

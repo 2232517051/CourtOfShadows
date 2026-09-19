@@ -49,6 +49,10 @@ testsuite test_captain_support:
         advance until screen "choice" timeout 20.0
         pause until eval (renpy.get_screen_variable("choice_ready", screen="choice")) timeout 4.0
         click "立刻下令警戒"
+        advance until eval (any("握紧猎矛" in entry.what for entry in _history_list)) timeout 15.0
+        assert eval (_captain_ambush_weapon == "猎矛")
+        pause 0.6
+        $ test_estate_capture("captain-spear-story")
         advance until screen "combat_preview" timeout 15.0
         click "迎战"
         pause until screen "combat_screen" timeout 5.0
