@@ -29,7 +29,17 @@ are in `full-integration-audit.md`.
   and the ambush retreat persisted. Both chapter summaries and chapter 3's
   investigation choice were traversed. The information branch occurred rather
   than forest combat. Log: task `work/test_chapter23_carryover-runtime.txt`.
-  This still is not a prologue-to-credits save or an Android run.
+  The test was subsequently extended through chapters 4 and 5 to credits.
+  That run passed 12 assertions in 588.939 seconds, without resetting inventory,
+  stats or story flags between chapters. It traversed the actual prince rescue
+  combat (retreat), selected the possession-gated option telling the prince the
+  testament was already held, retained the sworn commitment, retreated from the
+  vanguard encounter without smoke, and reached iron_lord via the northern
+  self-rule option. Smoke remained zero and iron sword/leather armor remained
+  equipped. Archived log: task `work/chapter25-carryover-pass-20260919.txt`.
+  This is one chapter-2-fixture-to-credits route, not every branch, a prologue
+  start, a save/load cycle, or an Android run. Previous separate save/load tests
+  remain the evidence for persistence across loading.
 - No Android device acceptance is claimed. Desktop and historical small-layout
   checks cannot substitute for it if an Android release is requested.
 - This checklist does not promise a new rescue-to-coup route, every dormant
