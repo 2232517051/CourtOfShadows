@@ -123,6 +123,19 @@ testsuite test_deserter_ambush:
         assert eval (get_item_qty("bandage") == _test.bandages - 1 and not has_item("smoke_bomb"))
         assert eval (not bandage_deserter_wound() and get_item_qty("bandage") == _test.bandages - 1)
 
+    testcase unarmed_entry:
+        run Start("test_deserter_event") until screen "random_event_screen" timeout 10.0
+        $ _test.unequipped = unequip_slot("weapon")
+        assert eval (_test.unequipped and equipped_weapon is None and has_item("hunting_spear"))
+        click "上前救助「也许真有伤兵」"
+        advance until screen "combat_preview" timeout 10.0
+        assert eval (any("空着的双手" in h.what for h in _history_list))
+        click "迎战"
+        pause until screen "combat_screen" timeout 5.0
+        assert eval (battle_actor_image().endswith("leather-unarmed.png") and not combat_player_first_strike)
+        pause 0.5
+        $ test_estate_capture("deserter-unarmed-entry")
+
     testcase no_bandage_aftercare:
         run Start("test_deserter_aftercare_no_supplies")
         advance until screen "choice" timeout 5.0

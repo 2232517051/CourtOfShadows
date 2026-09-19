@@ -27,7 +27,11 @@ label deserter_ambush_fight:
     $ deserter_ambush_outcome = None
     $ combat_result = None
     $ hide_all_chars()
-    "你让随从留意灌木丛，走近查看。地上的人忽然撑起身，藏在身下的匕首朝你挥来。你退开一步，握住兵器；身后已经响起随从与其他逃兵交手的声音。"
+    "你让随从留意灌木丛，走近查看。地上的人忽然撑起身，藏在身下的匕首朝你挥来。"
+    if equipped_weapon is None:
+        "你侧身退开，空着的双手无处抵挡，只能盯住他的匕首。身后已经响起随从与其他逃兵交手的声音。"
+    else:
+        "你退开一步，握住兵器。身后已经响起随从与其他逃兵交手的声音。"
     label .retry:
     call combat_with_preview("deserter", "deserter_ambush") from _call_deserter_personal_combat
     if combat_result not in ("victory", "defeat", "retreat"):

@@ -113,7 +113,7 @@ label ch2_journey_encounter:
         elif equipped_weapon is None:
             "你没有带出兵器，只能留意他的刀，等他靠近。"
         else:
-            "你拔出随身的兵器，在倒木旁站定。"
+            "你握稳随身的兵器，在倒木旁站定。"
         $ renpy.dynamic("_journey_music")
         $ _journey_music = renpy.music.get_playing()
         $ combat_result = None
