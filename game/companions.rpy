@@ -83,7 +83,7 @@ init python:
             "desc": "主教马修斯的贴身护卫，虔诚的圣骑士。擅长防御和治疗，信仰是他最强大的武器。",
         },
         "comp_lily_agent": {
-            "name": "影",
+            "name": "暗百合密探",
             "title": "暗百合密探",
             "char_color": "#2d1b4e",
             "rel_var": "rel_lily",
@@ -121,16 +121,35 @@ init python:
     ## 同伴核心函数
     ## ================================================================
 
+    def companion_story_requirement(comp_id):
+        if comp_id == "comp_elena" and not (store.elena_spy_known or store.elena_identity_exposed_known):
+            return "尚未确认她的身份"
+        if comp_id == "comp_lily_agent":
+            if store.dark_lily_destroyed:
+                return "暗百合已被摧毁"
+            if not store.dark_lily_joined:
+                return "尚未与暗百合建立联系"
+        return ""
+
+    def companion_visible_profile(comp_id):
+        data = dict(companion_data[comp_id])
+        if comp_id == "comp_elena" and companion_story_requirement(comp_id):
+            # Old saves may already have recruited her before the revelation.
+            # Keep equipment retrievable without leaking secret biography/skills.
+            data["title"] = "侍女"
+            data["desc"] = "随你处理日常事务的侍女。"
+            data["skill"] = ("尚未约定协同", "", "确认她的身份后，才能安排战斗协同。")
+        return data
+
     def is_companion_available(comp_id):
         """检查同伴是否可招募（章节 + 好感度 + 状态检查）"""
         data = companion_data.get(comp_id)
         if not data:
             return False
         ## 主菜单/游戏未开始时不可招募
-        if store.main_menu or not getattr(store, 'first_decree', ''):
+        if store.main_menu or store.combat_active or not getattr(store, 'first_decree', ''):
             return False
-        ## 暗百合密探：组织被摧毁则不可招募
-        if comp_id == "comp_lily_agent" and getattr(store, 'dark_lily_destroyed', False):
+        if companion_story_requirement(comp_id):
             return False
         ch = _get_current_chapter_num()
         if ch < data["recruit_chapter"]:
@@ -198,6 +217,8 @@ init python:
         if getattr(store, "combat_active", False) or slot < 0 or slot > 1:
             return False
         if comp_id is not None and comp_id not in store.recruited_companions:
+            return False
+        if comp_id is not None and companion_story_requirement(comp_id):
             return False
         ## 如果同伴已在另一个槽位，先移除
         if comp_id is not None:
@@ -570,10 +591,10 @@ screen companions_screen():
                                     if not _recruited:
                                         null height 30
                                         text "暂无同伴" size 14 color "#6a5e48" font "msyh.ttf" xalign 0.5
-                                        text "满足好感度条件后\n可招募角色为同伴" size 11 color "#4a4030" xalign 0.5 text_align 0.5
+                                        text "满足剧情与好感条件后\n可招募角色为同伴" size 11 color "#4a4030" xalign 0.5 text_align 0.5
 
                                     for _cid in _recruited:
-                                        $ _cdata = companion_data[_cid]
+                                        $ _cdata = companion_visible_profile(_cid)
                                         $ _c_morale = get_companion_morale(_cid)
                                         $ _c_morale_label, _c_morale_color = get_morale_label(_c_morale)
                                         $ _c_is_active = _cid in store.active_companions
@@ -634,7 +655,9 @@ screen companions_screen():
                                                     text _ucdata["name"] size 13 color ("#6a5e48" if not _uc_avail else "#d4a942") font "msyh.ttf"
                                                     if not _uc_avail:
                                                         $ _uc_ch_ok = _get_current_chapter_num() >= _ucdata["recruit_chapter"]
-                                                        if not _uc_ch_ok:
+                                                        if companion_story_requirement(_ucid):
+                                                            text companion_story_requirement(_ucid) size 10 color "#4a4030"
+                                                        elif not _uc_ch_ok:
                                                             text "需要： 第[_uc_recruit_chapter]章" size 10 color "#4a4030"
                                                         else:
                                                             text "好感度： [_uc_rel]/[_uc_loyalty_req]" size 10 color "#4a4030"
@@ -667,7 +690,7 @@ screen companions_screen():
                             text "选择一个同伴" size 16 color "#6a5e48" font "msyh.ttf" xalign 0.5
                             text "查看详细信息" size 12 color "#4a4030" xalign 0.5
                     else:
-                        $ _sc = companion_data[selected_companion]
+                        $ _sc = companion_visible_profile(selected_companion)
                         $ _sc_stats = get_companion_stats(selected_companion)
                         $ _sc_morale = get_companion_morale(selected_companion)
                         $ _sc_morale_label, _sc_morale_color = get_morale_label(_sc_morale)
@@ -776,7 +799,8 @@ screen companions_screen():
                                             spacing 4
                                             text _sc["skill"][0] size 16 color _sc["char_color"] font "msyh.ttf" bold True
                                             text _sc["skill"][2] size 13 color "#c8b890" font "msyh.ttf"
-                                            text "每场战斗可使用一次" size 11 color "#6a5e48"
+                                            if not companion_story_requirement(selected_companion):
+                                                text "须在剧情中到场，才能参与协同" size 11 color "#6a5e48"
 
                                     add Solid("#d4a94220") xsize 1.0 ysize 1
 
