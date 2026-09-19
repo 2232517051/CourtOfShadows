@@ -22,7 +22,14 @@ are in `full-integration-audit.md`.
 - The wooden parry sample has been presented for listening feedback. Do not
   claim subjective material or volume approval until it is actually received.
 - Chapters 2–5 were each played by continuous test drivers with separate
-  starting fixtures. This is not a single save from prologue to credits.
+  starting fixtures. An additional `test_chapter23_carryover` now follows the
+  actual chapter 2 -> chapter 3 -> chapter 4 entrance in one uninterrupted run,
+  without chapter-boundary inventory/stat resets. It passed 9 assertions in
+  297.289 seconds: smoke remained zero, iron sword/leather armor stayed equipped,
+  and the ambush retreat persisted. Both chapter summaries and chapter 3's
+  investigation choice were traversed. The information branch occurred rather
+  than forest combat. Log: task `work/test_chapter23_carryover-runtime.txt`.
+  This still is not a prologue-to-credits save or an Android run.
 - No Android device acceptance is claimed. Desktop and historical small-layout
   checks cannot substitute for it if an Android release is requested.
 - This checklist does not promise a new rescue-to-coup route, every dormant
