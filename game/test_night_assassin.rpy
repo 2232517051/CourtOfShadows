@@ -38,6 +38,9 @@ testsuite test_night_assassin:
         advance until screen "combat_preview" timeout 10.0
         click "迎战"
         pause until screen "combat_screen" timeout 5.0
+        $ combat_player_bleed_turns = 2
+        $ combat_player_bleed_dmg = 3
+        $ _test.bandages = get_item_qty("bandage")
         run Show("_test_finish_battle", outcome="defeat")
         pause until screen "combat_defeat" timeout 5.0
         assert eval (combat_defeat_stat_text() == "权力 -3")
@@ -47,6 +50,10 @@ testsuite test_night_assassin:
         pause until screen "random_event_result_screen" timeout 5.0
         assert eval (night_assassin_outcome == "defeat" and power == 17 and loyalty == 50 and wealth == 25 and assassination_survived)
         assert eval (injury_head + injury_body + injury_limb == 1 and not _re_is_success)
+        click "继续"
+        pause until eval (_night_test_done) timeout 5.0
+        assert eval (combat_player_bleed_turns == 0 and combat_player_bleed_dmg == 0)
+        assert eval (injury_head + injury_body + injury_limb == 1 and get_item_qty("bandage") == _test.bandages and wealth == 25)
 
     testcase smoke_retreat:
         run Start("test_night_assassin_event") until screen "random_event_screen" timeout 10.0
@@ -54,6 +61,11 @@ testsuite test_night_assassin:
         advance until screen "combat_preview" timeout 10.0
         click "迎战"
         pause until screen "combat_screen" timeout 5.0
+        $ combat_player_bleed_turns = 2
+        $ combat_player_bleed_dmg = 3
+        $ injury_body = 1
+        $ add_item("bandage", 2)
+        $ _test.bandages = get_item_qty("bandage")
         click "物品"
         click "烟雾弹"
         click "使用"
@@ -62,6 +74,37 @@ testsuite test_night_assassin:
         pause until screen "random_event_result_screen" timeout 5.0
         assert eval (night_assassin_outcome == "retreat" and not has_item("smoke_bomb") and power == 20 and wealth == 30 and loyalty == 50)
         assert eval (_re_outcome is _random_events["night_assassin"]["choices"][0]["retreat"] and not _re_is_success)
+        click "继续"
+        advance until screen "choice" timeout 5.0
+        pause until eval (renpy.get_screen_variable("choice_ready", screen="choice")) timeout 5.0
+        pause 0.5
+        click "用绷带止血（消耗一卷，不消除重伤）"
+        advance until eval (_night_test_done) timeout 5.0
+        assert eval (combat_player_bleed_turns == 0 and combat_player_bleed_dmg == 0 and injury_body == 1)
+        assert eval (get_item_qty("bandage") == _test.bandages - 1 and not bandage_night_assassin_wound())
+
+    testcase wounded_victory_physician:
+        run Start("test_night_assassin_event") until screen "random_event_screen" timeout 10.0
+        click "正面交锋「与刺客搏斗」"
+        advance until screen "combat_preview" timeout 10.0
+        click "迎战"
+        pause until screen "combat_screen" timeout 5.0
+        $ combat_player_bleed_turns = 2
+        $ combat_player_bleed_dmg = 3
+        $ injury_body = 1
+        $ remove_item("bandage", get_item_qty("bandage"))
+        run Show("_test_finish_battle", outcome="victory")
+        pause until screen "combat_victory" timeout 5.0
+        click "继续"
+        pause until screen "random_event_result_screen" timeout 5.0
+        click "继续"
+        advance until screen "choice" timeout 5.0
+        assert eval (len(renpy.get_screen("choice").scope["items"]) == 1)
+        pause until eval (renpy.get_screen_variable("choice_ready", screen="choice")) timeout 5.0
+        pause 0.5
+        click "让侍卫去请医师"
+        advance until eval (_night_test_done) timeout 5.0
+        assert eval (combat_player_bleed_turns == 0 and combat_player_bleed_dmg == 0 and injury_body == 1 and wealth == 30)
 
     testcase classic_defeat_display:
         run Start("test_night_assassin_event") until screen "random_event_screen" timeout 10.0
