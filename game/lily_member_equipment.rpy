@@ -1,4 +1,30 @@
-## A member's field weapon, not the poisoned evidence from the night attack.
+## Member equipment is separate from the poisoned evidence from the night attack.
+init python:
+    def lily_equipment_waiting():
+        return (store.dark_lily_joined and store.lily_full_member
+                and not store.dark_lily_destroyed
+                and (not store.lily_traitor_fate
+                     or any(source not in store.story_delivery_sources
+                            for source in ("lily_member_blade", "lily_member_cloak"))))
+
+label lily_member_cloak_delivery:
+    if not dark_lily_joined or not lily_full_member or dark_lily_destroyed or lily_traitor_fate not in ("released", "executed", "double_agent"):
+        return
+    if "lily_member_cloak" in story_delivery_sources:
+        return
+    $ hide_all_chars()
+    "门边的人递来一件折好的黑斗篷。你展开一角，里面是暗紫色的衬里，领口缀着一枚百合扣。"
+    $ hide_all_chars("lily_master_img")
+    show lily_master_img at left with dissolve
+    lily_master "还有这个。比甲轻，赶路方便。真要挨刀，它可挡不住。"
+    $ _lily_cloak_delivery = deliver_story_items("lily_member_cloak", "暗百合交付的斗篷", {"shadow_cloak": 1})
+    $ hide_all_chars()
+    if _lily_cloak_delivery == "pending":
+        "你的行囊已经装满，只好请对方先替你留着。"
+    else:
+        "你把斗篷重新叠好，收进行囊。"
+    return
+
 label lily_member_blade_delivery:
     if not dark_lily_joined or not lily_full_member or lily_traitor_fate not in ("released", "executed", "double_agent"):
         return

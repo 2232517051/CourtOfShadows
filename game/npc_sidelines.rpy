@@ -1453,6 +1453,7 @@ label npc_lily_test:
 
     if lily_traitor_fate:
         call lily_member_blade_delivery
+        call lily_member_cloak_delivery
         return
 
     scene bg dungeon with dissolve
@@ -1721,6 +1722,8 @@ label npc_lily_test:
 
     call lily_member_blade_delivery
 
+    call lily_member_cloak_delivery
+
     hide lily_master_img with dissolve
 
     "你从暗百合的据点出来，夜风吹在脸上，带来一丝清冷。"
@@ -1762,7 +1765,7 @@ label npc_sideline_menu:
         "前往暗百合据点" if not dark_lily_joined and not dark_lily_destroyed:
             "你尚未与暗百合建立联系。"
 
-        "前往暗百合据点" if dark_lily_joined and lily_full_member and (lily_traitor_fate == "" or "lily_member_blade" not in story_delivery_sources):
+        "前往暗百合据点" if lily_equipment_waiting():
             call npc_lily_test from _call_npc_lily_test
 
         "暂时不去找任何人":

@@ -1,0 +1,512 @@
+{
+  "tool": "subscription built-in image_gen; exact model not exposed",
+  "status": "integrated_verified_unreleased",
+  "assets": [
+    {
+      "weapon": "unarmed",
+      "scarred": false,
+      "source": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-1135869e-912d-4ab2-9c5f-d97a63032804.png",
+      "target": "game/images/battle/loadouts_v3/cloak-unarmed.png",
+      "prompt": "Edit image 1 into a production game sprite. Image 1 is the exact target hero and stance to preserve; image 2 is garment reference ONLY. Keep the same young man's face, hair, gaze to screen right, body proportions, unarmed raised fists, leg stance, boots, canvas and painterly realistic rendering. Add the lightweight dark charcoal cloak from image 2 over his plain blue tunic, replacing no body parts. It has muted plum lining, fine antique gold piping and a small lily-shaped clasp below the throat. HOOD DOWN behind shoulders so full hair and face remain visible. No leather breastplate, chainmail, plate, mask or weapons. The cloak is open in front, draped behind arms with both hands unobstructed, hanging to mid calf and swept naturally behind the legs, neither covering the boots nor touching the floor. Not a giant billowing cape. Preserve front-facing three-quarter stance, both complete feet and clean silhouette. Keep subject approximately same bounding box and scale as original. Transparent RGBA background, 1254x1254 square, no ground, shadow, text or extra objects.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/tunic-unarmed.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/items/shadow_cloak.png"
+      ],
+      "sha256": "4f286d3c3506bf2e51b8b551544335420b24a8fd20c80072b7e4240f32169be2",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "visible_bbox": [
+        98,
+        37,
+        1065,
+        1213
+      ]
+    },
+    {
+      "weapon": "sword",
+      "scarred": false,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-6f80d17d-42e2-4ae0-abe0-0a4eb7f192ec.png",
+      "target": "game/images/battle/loadouts_v3/cloak-sword.png",
+      "prompt": "Production game sprite edit. Image 1 is the exact target hero: preserve his face, hair, expression, gaze right, weapon design and size, hands gripping it, arm pose, legs, boots and full-body framing. Image 2 is garment reference ONLY: add exactly this lightweight open charcoal cloak, muted plum lining, fine antique gold edge and small lily clasp, hood DOWN behind shoulders. Cloak hangs behind arms and legs, knee-to-midcalf length, boots fully visible; no heavy armor, no mask, no added weapons. Keep image 1's weapon and hands fully unobstructed in front of cloak. Preserve original blue tunic, proportions, painterly style, 1254x1254 canvas and transparent RGBA background. No text, ground, cast shadow, border or extra objects. Do not replace the weapon stance with fists from image 2.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/tunic-sword.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/cloak-unarmed.png"
+      ],
+      "sha256": "87545b6d603cab958f56eaf550b52816fd51352472a48dec32b3de966afa7df5",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "visible_bbox": [
+        97,
+        40,
+        1074,
+        1213
+      ]
+    },
+    {
+      "weapon": "spear",
+      "scarred": false,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-37dc3725-5c32-49e0-8371-2fb4edb9907f.png",
+      "target": "game/images/battle/loadouts_v3/cloak-spear.png",
+      "prompt": "Production game sprite edit. Image 1 is the exact target hero: preserve his face, hair, expression, gaze right, weapon design and size, hands gripping it, arm pose, legs, boots and full-body framing. Image 2 is garment reference ONLY: add exactly this lightweight open charcoal cloak, muted plum lining, fine antique gold edge and small lily clasp, hood DOWN behind shoulders. Cloak hangs behind arms and legs, knee-to-midcalf length, boots fully visible; no heavy armor, no mask, no added weapons. Keep image 1's weapon and hands fully unobstructed in front of cloak. Preserve original blue tunic, proportions, painterly style, 1254x1254 canvas and transparent RGBA background. No text, ground, cast shadow, border or extra objects. Do not replace the weapon stance with fists from image 2.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/tunic-spear.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/cloak-unarmed.png"
+      ],
+      "sha256": "ee2cb41c2660d7c8bed716299ffe6ae8c64b6968d96440bb7fb083ea4a0450ee",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "visible_bbox": [
+        5,
+        41,
+        1246,
+        1211
+      ]
+    },
+    {
+      "weapon": "knight",
+      "scarred": false,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-685c96e8-e5f6-4059-84ea-c035090b2448.png",
+      "target": "game/images/battle/loadouts_v3/cloak-knight.png",
+      "prompt": "Production game sprite edit. Image 1 is the exact target hero: preserve his face, hair, expression, gaze right, weapon design and size, hands gripping it, arm pose, legs, boots and full-body framing. Image 2 is garment reference ONLY: add exactly this lightweight open charcoal cloak, muted plum lining, fine antique gold edge and small lily clasp, hood DOWN behind shoulders. Cloak hangs behind arms and legs, knee-to-midcalf length, boots fully visible; no heavy armor, no mask, no added weapons. Keep image 1's weapon and hands fully unobstructed in front of cloak. Preserve original blue tunic, proportions, painterly style, 1254x1254 canvas and transparent RGBA background. No text, ground, cast shadow, border or extra objects. Do not replace the weapon stance with fists from image 2.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/tunic-knight.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/cloak-unarmed.png"
+      ],
+      "sha256": "c47139a3677b46077775268838564fa773e8a7e4e1f8ebf4df1eef0536a3fe47",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "visible_bbox": [
+        128,
+        39,
+        1076,
+        1212
+      ]
+    },
+    {
+      "weapon": "hammer",
+      "scarred": false,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-619553d4-ad4d-48ce-8670-ba62b4725cfb.png",
+      "target": "game/images/battle/loadouts_v3/cloak-hammer.png",
+      "prompt": "Production game sprite edit. Image 1 is the exact target hero: preserve his face, hair, expression, gaze right, weapon design and size, hands gripping it, arm pose, legs, boots and full-body framing. Image 2 is garment reference ONLY: add exactly this lightweight open charcoal cloak, muted plum lining, fine antique gold edge and small lily clasp, hood DOWN behind shoulders. Cloak hangs behind arms and legs, knee-to-midcalf length, boots fully visible; no heavy armor, no mask, no added weapons. Keep image 1's weapon and hands fully unobstructed in front of cloak. Preserve original blue tunic, proportions, painterly style, 1254x1254 canvas and transparent RGBA background. No text, ground, cast shadow, border or extra objects. Do not replace the weapon stance with fists from image 2.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/tunic-hammer.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/cloak-unarmed.png"
+      ],
+      "sha256": "1760d5859c7188ee360bf567f2b0878d76ea81d103954b8a365d2634d23ce2ea",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "visible_bbox": [
+        109,
+        41,
+        1113,
+        1214
+      ]
+    },
+    {
+      "weapon": "ironhammer",
+      "scarred": false,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-81c06bee-75c8-4f18-93d2-a4dc1d0b858c.png",
+      "target": "game/images/battle/loadouts_v3/cloak-ironhammer.png",
+      "prompt": "Production game sprite edit. Image 1 is the exact target hero: preserve his face, hair, expression, gaze right, weapon design and size, hands gripping it, arm pose, legs, boots and full-body framing. Image 2 is garment reference ONLY: add exactly this lightweight open charcoal cloak, muted plum lining, fine antique gold edge and small lily clasp, hood DOWN behind shoulders. Cloak hangs behind arms and legs, knee-to-midcalf length, boots fully visible; no heavy armor, no mask, no added weapons. Keep image 1's weapon and hands fully unobstructed in front of cloak. Preserve original blue tunic, proportions, painterly style, 1254x1254 canvas and transparent RGBA background. No text, ground, cast shadow, border or extra objects. Do not replace the weapon stance with fists from image 2.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/tunic-ironhammer.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/cloak-unarmed.png"
+      ],
+      "sha256": "7eb5d76ff386c2f774c47b86344eeddbe66cc0a99d13f8ce1d1c4353331d3501",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "visible_bbox": [
+        95,
+        39,
+        1037,
+        1215
+      ]
+    },
+    {
+      "weapon": "axe",
+      "scarred": false,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-b3003513-359e-4d10-a195-22cac034c039.png",
+      "target": "game/images/battle/loadouts_v3/cloak-axe.png",
+      "prompt": "Production game sprite edit. Image 1 is the exact target hero: preserve his face, hair, expression, gaze right, weapon design and size, hands gripping it, arm pose, legs, boots and full-body framing. Image 2 is garment reference ONLY: add exactly this lightweight open charcoal cloak, muted plum lining, fine antique gold edge and small lily clasp, hood DOWN behind shoulders. Cloak hangs behind arms and legs, knee-to-midcalf length, boots fully visible; no heavy armor, no mask, no added weapons. Keep image 1's weapon and hands fully unobstructed in front of cloak. Preserve original blue tunic, proportions, painterly style, 1254x1254 canvas and transparent RGBA background. No text, ground, cast shadow, border or extra objects. Do not replace the weapon stance with fists from image 2.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/tunic-axe.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/cloak-unarmed.png"
+      ],
+      "sha256": "1c532b418a2d67eca9528dd06277f0ac94810e9151a301bc78ce31075c9b227c",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "visible_bbox": [
+        97,
+        36,
+        1081,
+        1222
+      ]
+    },
+    {
+      "weapon": "dagger",
+      "scarred": false,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-7aed42cb-c225-44ec-ab18-399ec9e766d1.png",
+      "target": "game/images/battle/loadouts_v3/cloak-dagger.png",
+      "prompt": "Production game sprite edit. Image 1 is the exact target hero: preserve his face, hair, expression, gaze right, weapon design and size, hands gripping it, arm pose, legs, boots and full-body framing. Image 2 is garment reference ONLY: add exactly this lightweight open charcoal cloak, muted plum lining, fine antique gold edge and small lily clasp, hood DOWN behind shoulders. Cloak hangs behind arms and legs, knee-to-midcalf length, boots fully visible; no heavy armor, no mask, no added weapons. Keep image 1's weapon and hands fully unobstructed in front of cloak. Preserve original blue tunic, proportions, painterly style, 1254x1254 canvas and transparent RGBA background. No text, ground, cast shadow, border or extra objects. Do not replace the weapon stance with fists from image 2.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/tunic-dagger.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/cloak-unarmed.png"
+      ],
+      "sha256": "2a8f3db14d627d357492bcd15a899868da8d3d884a993e23f5e786d4c29dad87",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "visible_bbox": [
+        102,
+        40,
+        1086,
+        1214
+      ]
+    },
+    {
+      "weapon": "halberd",
+      "scarred": false,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-1d84d182-28d5-4aa1-94c3-18f6c991d922.png",
+      "target": "game/images/battle/loadouts_v3/cloak-halberd.png",
+      "prompt": "Production game sprite edit. Image 1 is the exact target hero: preserve his face, hair, expression, gaze right, weapon design and size, hands gripping it, arm pose, legs, boots and full-body framing. Image 2 is garment reference ONLY: add exactly this lightweight open charcoal cloak, muted plum lining, fine antique gold edge and small lily clasp, hood DOWN behind shoulders. Cloak hangs behind arms and legs, knee-to-midcalf length, boots fully visible; no heavy armor, no mask, no added weapons. Keep image 1's weapon and hands fully unobstructed in front of cloak. Preserve original blue tunic, proportions, painterly style, 1254x1254 canvas and transparent RGBA background. No text, ground, cast shadow, border or extra objects. Do not replace the weapon stance with fists from image 2.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/tunic-halberd.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/cloak-unarmed.png"
+      ],
+      "sha256": "21e26573fd0d4642575a7e8ef33a993a3957ba9ff13fa1a497755dd46066616d",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "visible_bbox": [
+        11,
+        39,
+        1246,
+        1212
+      ]
+    },
+    {
+      "weapon": "assassin",
+      "scarred": false,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-f5890509-a1c8-47a4-8a32-b786c25eab76.png",
+      "target": "game/images/battle/loadouts_v3/cloak-assassin.png",
+      "prompt": "Production game sprite edit. Image 1 is the exact target hero: preserve his face, hair, expression, gaze right, weapon design and size, hands gripping it, arm pose, legs, boots and full-body framing. Image 2 is garment reference ONLY: add exactly this lightweight open charcoal cloak, muted plum lining, fine antique gold edge and small lily clasp, hood DOWN behind shoulders. Cloak hangs behind arms and legs, knee-to-midcalf length, boots fully visible; no heavy armor, no mask, no added weapons. Keep image 1's weapon and hands fully unobstructed in front of cloak. Preserve original blue tunic, proportions, painterly style, 1254x1254 canvas and transparent RGBA background. No text, ground, cast shadow, border or extra objects. Do not replace the weapon stance with fists from image 2.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/tunic-assassin.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/cloak-unarmed.png"
+      ],
+      "sha256": "efd1fd6a15ed4bc78b64fd01e0f24b46be2cca1d87dd79830c4168cc81b98dc7",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "visible_bbox": [
+        98,
+        37,
+        1078,
+        1217
+      ]
+    },
+    {
+      "weapon": "royal",
+      "scarred": false,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-b5d9b063-c674-4ac5-8086-435ed06b83bb.png",
+      "target": "game/images/battle/loadouts_v3/cloak-royal.png",
+      "prompt": "Production game sprite edit. Image 1 is the exact target hero: preserve his face, hair, expression, gaze right, weapon design and size, hands gripping it, arm pose, legs, boots and full-body framing. Image 2 is garment reference ONLY: add exactly this lightweight open charcoal cloak, muted plum lining, fine antique gold edge and small lily clasp, hood DOWN behind shoulders. Cloak hangs behind arms and legs, knee-to-midcalf length, boots fully visible; no heavy armor, no mask, no added weapons. Keep image 1's weapon and hands fully unobstructed in front of cloak. Preserve original blue tunic, proportions, painterly style, 1254x1254 canvas and transparent RGBA background. No text, ground, cast shadow, border or extra objects. Do not replace the weapon stance with fists from image 2.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/tunic-royal.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/cloak-unarmed.png"
+      ],
+      "sha256": "dfc2014358325c063cf567ac2d3d92dcf3e1e2bf41c159305c76bde634640a16",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "visible_bbox": [
+        113,
+        39,
+        1083,
+        1214
+      ]
+    },
+    {
+      "weapon": "unarmed",
+      "scarred": true,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-9327585c-881a-4a5d-a280-d41d5a102903.png",
+      "target": "game/images/battle/loadouts_scarred/cloak-unarmed.png",
+      "prompt": "Precise local edit for production game sprite. Image 1 is the exact edit target; change ONLY his visible cheek by adding a single narrow healed diagonal scar, matching the scar location and restrained appearance in image 2. Image 2 is scar reference ONLY; do NOT borrow its armor or weapon. Keep image 1's face identity, hair, expression, weapon, hands and grip, blue tunic, charcoal cloak with plum lining and gold lily clasp, legs, boots, pose, entire silhouette, scale, framing and painterly rendering unchanged. Scar is healed, not blood or an open injury, no eyepatch. Preserve transparent RGBA background, 1254x1254 square, no ground, text or extra objects.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/cloak-unarmed.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_scarred/leather-knight.png"
+      ],
+      "sha256": "1c1a5c9d29984297a8ebf5730647f68910c4d2c0d24035518f2febea776943ed",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "visible_bbox": [
+        97,
+        36,
+        1066,
+        1214
+      ]
+    },
+    {
+      "weapon": "sword",
+      "scarred": true,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-8849ec06-67a6-4537-8992-35d273d89e68.png",
+      "target": "game/images/battle/loadouts_scarred/cloak-sword.png",
+      "prompt": "Precise local edit for production game sprite. Image 1 is the exact edit target; change ONLY his visible cheek by adding a single narrow healed diagonal scar, matching the scar location and restrained appearance in image 2. Image 2 is scar reference ONLY; do NOT borrow its armor or weapon. Keep image 1's face identity, hair, expression, weapon, hands and grip, blue tunic, charcoal cloak with plum lining and gold lily clasp, legs, boots, pose, entire silhouette, scale, framing and painterly rendering unchanged. Scar is healed, not blood or an open injury, no eyepatch. Preserve transparent RGBA background, 1254x1254 square, no ground, text or extra objects.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/cloak-sword.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_scarred/leather-knight.png"
+      ],
+      "sha256": "833f5d9a9d5623ba535a33d4952a165ef6da55dbc60b7d6c4edc59501cac7b01",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "visible_bbox": [
+        97,
+        38,
+        1077,
+        1215
+      ]
+    },
+    {
+      "weapon": "spear",
+      "scarred": true,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-72340a9f-3fe7-4a3f-8edb-585de4b0e0fe.png",
+      "target": "game/images/battle/loadouts_scarred/cloak-spear.png",
+      "prompt": "Precise local edit for production game sprite. Image 1 is the exact edit target; change ONLY his visible cheek by adding a single narrow healed diagonal scar, matching the scar location and restrained appearance in image 2. Image 2 is scar reference ONLY; do NOT borrow its armor or weapon. Keep image 1's face identity, hair, expression, weapon, hands and grip, blue tunic, charcoal cloak with plum lining and gold lily clasp, legs, boots, pose, entire silhouette, scale, framing and painterly rendering unchanged. Scar is healed, not blood or an open injury, no eyepatch. Preserve transparent RGBA background, 1254x1254 square, no ground, text or extra objects.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/cloak-spear.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_scarred/leather-knight.png"
+      ],
+      "sha256": "770492e4a30098c9c6aa65b0b2e7a0ababc9e19cbdf84c38e99ab6f370a7b03b",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "visible_bbox": [
+        4,
+        40,
+        1250,
+        1212
+      ]
+    },
+    {
+      "weapon": "knight",
+      "scarred": true,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-83d87d6e-f5f2-4ef3-92aa-9b2fee4ae4c8.png",
+      "target": "game/images/battle/loadouts_scarred/cloak-knight.png",
+      "prompt": "Precise local edit for production game sprite. Image 1 is the exact edit target; change ONLY his visible cheek by adding a single narrow healed diagonal scar, matching the scar location and restrained appearance in image 2. Image 2 is scar reference ONLY; do NOT borrow its armor or weapon. Keep image 1's face identity, hair, expression, weapon, hands and grip, blue tunic, charcoal cloak with plum lining and gold lily clasp, legs, boots, pose, entire silhouette, scale, framing and painterly rendering unchanged. Scar is healed, not blood or an open injury, no eyepatch. Preserve transparent RGBA background, 1254x1254 square, no ground, text or extra objects.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/cloak-knight.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_scarred/leather-knight.png"
+      ],
+      "sha256": "e3f828cc8d2c0f05ad7ed7d7afff09a0e4fe5e3d32322a25376c22f907974fb7",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "visible_bbox": [
+        127,
+        39,
+        1077,
+        1214
+      ]
+    },
+    {
+      "weapon": "hammer",
+      "scarred": true,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-c3da942a-fb7f-4f02-ab75-c8bfdf4aa472.png",
+      "target": "game/images/battle/loadouts_scarred/cloak-hammer.png",
+      "prompt": "Precise local edit for production game sprite. Image 1 is the exact edit target; change ONLY his visible cheek by adding a single narrow healed diagonal scar, matching the scar location and restrained appearance in image 2. Image 2 is scar reference ONLY; do NOT borrow its armor or weapon. Keep image 1's face identity, hair, expression, weapon, hands and grip, blue tunic, charcoal cloak with plum lining and gold lily clasp, legs, boots, pose, entire silhouette, scale, framing and painterly rendering unchanged. Scar is healed, not blood or an open injury, no eyepatch. Preserve transparent RGBA background, 1254x1254 square, no ground, text or extra objects.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/cloak-hammer.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_scarred/leather-knight.png"
+      ],
+      "sha256": "5d6fb963fd1baccba3331f84709ae1bde50fcd5a403b3a4d2da31e7398e54245",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "visible_bbox": [
+        108,
+        39,
+        1115,
+        1215
+      ]
+    },
+    {
+      "weapon": "ironhammer",
+      "scarred": true,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-2107ce36-e66d-4df0-81e4-25472b46c6c1.png",
+      "target": "game/images/battle/loadouts_scarred/cloak-ironhammer.png",
+      "prompt": "Precise local edit for production game sprite. Image 1 is the exact edit target; change ONLY his visible cheek by adding a single narrow healed diagonal scar, matching the scar location and restrained appearance in image 2. Image 2 is scar reference ONLY; do NOT borrow its armor or weapon. Keep image 1's face identity, hair, expression, weapon, hands and grip, blue tunic, charcoal cloak with plum lining and gold lily clasp, legs, boots, pose, entire silhouette, scale, framing and painterly rendering unchanged. Scar is healed, not blood or an open injury, no eyepatch. Preserve transparent RGBA background, 1254x1254 square, no ground, text or extra objects.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/cloak-ironhammer.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_scarred/leather-knight.png"
+      ],
+      "sha256": "747823d7f3fdd2fa1a4b14fddb204a6a2610ea80e15fc096e0d84c34d2f87739",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "visible_bbox": [
+        94,
+        38,
+        1038,
+        1216
+      ]
+    },
+    {
+      "weapon": "axe",
+      "scarred": true,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-d0655979-d083-4305-a84a-5b63ca0e00ec.png",
+      "target": "game/images/battle/loadouts_scarred/cloak-axe.png",
+      "prompt": "Precise local edit for production game sprite. Image 1 is the exact edit target; change ONLY his visible cheek by adding a single narrow healed diagonal scar, matching the scar location and restrained appearance in image 2. Image 2 is scar reference ONLY; do NOT borrow its armor or weapon. Keep image 1's face identity, hair, expression, weapon, hands and grip, blue tunic, charcoal cloak with plum lining and gold lily clasp, legs, boots, pose, entire silhouette, scale, framing and painterly rendering unchanged. Scar is healed, not blood or an open injury, no eyepatch. Preserve transparent RGBA background, 1254x1254 square, no ground, text or extra objects.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/cloak-axe.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_scarred/leather-knight.png"
+      ],
+      "sha256": "9cfc491763be132f725b2d3794a1eaf76ecd2dd97a23e54ba31872d5ec888f94",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "visible_bbox": [
+        97,
+        36,
+        1081,
+        1223
+      ]
+    },
+    {
+      "weapon": "dagger",
+      "scarred": true,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-dfa80747-b683-48ea-94bc-5ada8629d379.png",
+      "target": "game/images/battle/loadouts_scarred/cloak-dagger.png",
+      "prompt": "Precise local edit for production game sprite. Image 1 is the exact edit target; change ONLY his visible cheek by adding a single narrow healed diagonal scar, matching the scar location and restrained appearance in image 2. Image 2 is scar reference ONLY; do NOT borrow its armor or weapon. Keep image 1's face identity, hair, expression, weapon, hands and grip, blue tunic, charcoal cloak with plum lining and gold lily clasp, legs, boots, pose, entire silhouette, scale, framing and painterly rendering unchanged. Scar is healed, not blood or an open injury, no eyepatch. Preserve transparent RGBA background, 1254x1254 square, no ground, text or extra objects.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/cloak-dagger.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_scarred/leather-knight.png"
+      ],
+      "sha256": "887e7bc32c8b2f6295274b8aa28a2f40c64cfe5c0d94a8b9f65b5fbce514f8f0",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "visible_bbox": [
+        101,
+        39,
+        1088,
+        1215
+      ]
+    },
+    {
+      "weapon": "halberd",
+      "scarred": true,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-92be010c-0e64-4021-aebd-06f7b4b27a6d.png",
+      "target": "game/images/battle/loadouts_scarred/cloak-halberd.png",
+      "prompt": "Precise local edit for production game sprite. Image 1 is the exact edit target; change ONLY his visible cheek by adding a single narrow healed diagonal scar, matching the scar location and restrained appearance in image 2. Image 2 is scar reference ONLY; do NOT borrow its armor or weapon. Keep image 1's face identity, hair, expression, weapon, hands and grip, blue tunic, charcoal cloak with plum lining and gold lily clasp, legs, boots, pose, entire silhouette, scale, framing and painterly rendering unchanged. Scar is healed, not blood or an open injury, no eyepatch. Preserve transparent RGBA background, 1254x1254 square, no ground, text or extra objects.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/cloak-halberd.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_scarred/leather-knight.png"
+      ],
+      "sha256": "d0d5e867228b4b6e3232ef9a7a2d1ca8cae3519c8bf66e4b8625812e4118c2c2",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "visible_bbox": [
+        11,
+        37,
+        1248,
+        1213
+      ]
+    },
+    {
+      "weapon": "assassin",
+      "scarred": true,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-886be11a-1e90-4fc9-9505-67ef91db1964.png",
+      "target": "game/images/battle/loadouts_scarred/cloak-assassin.png",
+      "prompt": "Precise local edit for production game sprite. Image 1 is the exact edit target; change ONLY his visible cheek by adding a single narrow healed diagonal scar, matching the scar location and restrained appearance in image 2. Image 2 is scar reference ONLY; do NOT borrow its armor or weapon. Keep image 1's face identity, hair, expression, weapon, hands and grip, blue tunic, charcoal cloak with plum lining and gold lily clasp, legs, boots, pose, entire silhouette, scale, framing and painterly rendering unchanged. Scar is healed, not blood or an open injury, no eyepatch. Preserve transparent RGBA background, 1254x1254 square, no ground, text or extra objects.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/cloak-assassin.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_scarred/leather-knight.png"
+      ],
+      "sha256": "a0f4ebd42c4fdf207d2be26e11d5309e81519951cba0bfbfc6dd44ea74e08c2e",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "visible_bbox": [
+        97,
+        35,
+        1080,
+        1218
+      ]
+    },
+    {
+      "weapon": "royal",
+      "scarred": true,
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-1c8ea97f-0295-4191-8bb4-c7520915fe07.png",
+      "target": "game/images/battle/loadouts_scarred/cloak-royal.png",
+      "prompt": "Precise local edit for production game sprite. Image 1 is the exact edit target; change ONLY his visible cheek by adding a single narrow healed diagonal scar, matching the scar location and restrained appearance in image 2. Image 2 is scar reference ONLY; do NOT borrow its armor or weapon. Keep image 1's face identity, hair, expression, weapon, hands and grip, blue tunic, charcoal cloak with plum lining and gold lily clasp, legs, boots, pose, entire silhouette, scale, framing and painterly rendering unchanged. Scar is healed, not blood or an open injury, no eyepatch. Preserve transparent RGBA background, 1254x1254 square, no ground, text or extra objects.",
+      "references": [
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_v3/cloak-royal.png",
+        "C:/Users/Administrator/Documents/Default Project/CourtOfShadows/game/images/battle/loadouts_scarred/leather-knight.png"
+      ],
+      "sha256": "d514eef1b541157ffb1036679891adbfc56308125bc3d2cd30aa473e4aa0c6e9",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "visible_bbox": [
+        113,
+        38,
+        1085,
+        1215
+      ]
+    }
+  ]
+}

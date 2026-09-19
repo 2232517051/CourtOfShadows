@@ -70,11 +70,11 @@ testsuite test_royal_equipment:
 
 screen test_royal_gallery():
     add Solid("#1b2830")
-    grid 5 2:
+    grid len(BATTLE_ARMORS) 2:
         align (0.5, 0.5)
         for scar in (False, True):
             for armor in BATTLE_ARMORS:
-                add battle_loadout_path("royal_blade", armor, scar) xysize (245, 340) fit "contain"
+                add battle_loadout_path("royal_blade", armor, scar) xysize (int(1230 / len(BATTLE_ARMORS)), 340) fit "contain"
 
 label test_royal_setup:
     call test_journey_setup
