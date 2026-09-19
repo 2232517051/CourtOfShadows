@@ -10,7 +10,7 @@ default ch1_exp_elena_impression = ""      # "kind" / "formal" / "curious"
 default ch1_exp_council_stance = ""        # "aggressive" / "cautious" / "balanced"
 default ch1_exp_tax_decision = ""          # "raise" / "lower" / "restructure"
 default ch1_exp_bandit_plan = ""           # "military" / "negotiate" / "ambush"
-default ch1_exp_sparring_result = ""       # "victory" / "defeat" / "draw"
+default ch1_exp_sparring_result = ""       # "victory" / "defeat" / "retreat" / legacy "draw"
 default ch1_exp_market_verdict = ""        # "merchant_side" / "farmer_side" / "compromise"
 default ch1_exp_toast_style = ""           # "humble" / "bold" / "cunning"
 default ch1_exp_secret_letter_found = False
@@ -1144,7 +1144,7 @@ label ch1_exp_training_yard:
     show captain_img at left with dissolve
     captain "只用木剑。撑不住就叫停，我们再看是哪一步出了问题。"
     call captain_training_fight from _call_ch1_captain_training
-    $ ch1_exp_sparring_result = "victory" if captain_training_outcome == "victory" else "defeat"
+    $ ch1_exp_sparring_result = captain_training_outcome
 
     if captain_training_outcome == "victory":
         $ hide_all_chars("captain_img")
@@ -1171,7 +1171,7 @@ label ch1_exp_training_yard:
                 show captain_img at left with dissolve
                 captain "可以。先歇一会儿，再来一轮。"
                 call captain_training_fight from _call_ch1_captain_training_retry
-                $ ch1_exp_sparring_result = "victory" if captain_training_outcome == "victory" else "defeat"
+                $ ch1_exp_sparring_result = captain_training_outcome
                 $ hide_all_chars("captain_img")
                 show captain_img at left with dissolve
                 if captain_training_outcome == "victory":
@@ -1197,7 +1197,9 @@ label ch1_exp_training_yard:
 
     $ hide_all_chars()
 
-    if prologue_study_focus == "commerce" and ch1_exp_sparring_result == "defeat":
+    "你把木剑放回架子，取回放在一旁的行装，离开了校场。"
+
+    if prologue_study_focus == "commerce" and ch1_exp_sparring_result in ("defeat", "retreat"):
         "离开校场的时候，你路过军械库。门敞开着，里面的情形一目了然——生锈的铁剑、开裂的盾牌、缝了又缝的皮甲。"
         "你驻足片刻，心中已经有了盘算。"
         $ hide_all_chars("player_char_img")
@@ -1205,20 +1207,20 @@ label ch1_exp_training_yard:
         player "（自言自语）北方集市上精铁的价格是一金币四磅，但如果从南方铁矿直接采买，能压到两银……"
         hide player_char_img with dissolve
         $ hide_all_chars()
+        scene bg study with dissolve
         "你回到书房，花了一个时辰重新核算了军械采购的账目。按你的方案，同样的预算至少能多装备三十人。"
         "你把方案交给奥尔德里克时，老骑士看了半天，抬起头来。"
         $ hide_all_chars("aldric_img")
         show aldric_img at left with dissolve
         aldric "少主……这比老领主的方案省了近四成。"
         hide aldric_img with dissolve
-        "剑术你不行。但算账——这是你的战场。"
+        "你把几处采购渠道圈出来，请奥尔德里克派人核实价格，再照核实后的账目订货。"
         $ change_stat("wealth", 5)
         $ change_stat("reputation", 3)
-    elif prologue_study_focus == "strategy" and ch1_exp_sparring_result == "defeat":
+    elif prologue_study_focus == "strategy" and ch1_exp_sparring_result in ("defeat", "retreat"):
         $ hide_all_chars()
-        "离开校场时，你的身体在疼，但脑子比任何时候都清醒。"
-        "你回想雷恩怎样逼你移动，再趁你站立不稳时出手。若只盯着他的剑，就顾不上自己的脚下。"
-        "你还不能说自己摸透了他的打法，不过已经有了明早想试的办法。"
+        "走出校场后，你还在想雷恩的站位。他举剑时留出了向两边移动的余地，你却一心想着如何挡住正面。"
+        "明早可以试试先稳住脚下，别急着迎上去。至于雷恩会怎样应对，还得等交上手才知道。"
         $ hide_all_chars("player_char_img")
         show player_char_img at left with dissolve
         player "（自言自语）如果我是指挥官，对付这种打法……应该先用轻步兵消耗他的第一波进攻，然后侧翼包抄。"
@@ -1226,22 +1228,20 @@ label ch1_exp_training_yard:
         "你把这个想法记了下来。"
         $ change_stat("intrigue", 3)
         $ change_stat("reputation", 3)
-    elif prologue_study_focus == "theology" and ch1_exp_sparring_result == "defeat":
+    elif prologue_study_focus == "theology" and ch1_exp_sparring_result in ("defeat", "retreat"):
         $ hide_all_chars()
         "离开校场的路上，几个年轻士兵在背后议论刚才的比试。你听见有人笑着说，领主明天还会不会来。"
         "你停下脚步，转过身。"
         $ hide_all_chars("player_char_img")
         show player_char_img at left with dissolve
         player "圣典上说：「谦卑的人有福了，因为他们将被高举。」"
-        player "我确实不会打仗。但我会学。就像你们每个人一样——从不会开始。"
+        player "明早我还来。雷恩答应教我，你们也照常练。"
         hide player_char_img with dissolve
         $ hide_all_chars()
         "窃窃私语停了。"
         "一个年轻士兵犹豫了一下，朝你敬了个礼。然后第二个，第三个。"
         $ change_stat("faith", 3)
         $ change_stat("loyalty", 3)
-
-    "你把木剑放回架子，取回放在一旁的行装，离开了校场。"
 
     jump ch1_exp_village_visit
 
