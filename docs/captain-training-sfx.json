@@ -1,0 +1,11 @@
+{
+  "file": "game/audio/sfx/battle/wood_parry.mp3",
+  "prompt": "One single dry close wooden sword parry: two solid oak practice swords strike each other with a crisp hollow wooden clack and short natural decay. No metal, no steel ring, no voices, no music, no ambience, no repeated hits.",
+  "provider": "ElevenLabs API",
+  "model": "eleven_text_to_sound_v2",
+  "duration": 0.7314285714285714,
+  "character_cost": "7",
+  "sha256": "d8655a0f677ea771ec5d6cda22db67189a36c9555a00d633d7b95e09bac38ec5",
+  "api_reference": "https://elevenlabs.io/docs/api-reference/text-to-sound-effects/convert",
+  "validation": "MP3 metadata decoded; subjective listening not yet verified"
+}

@@ -422,6 +422,8 @@ init python:
 
     def calc_player_combat_stats():
         """根据当前属性计算玩家战斗数值"""
+        if captain_training_active():
+            return captain_training_stats()
         penalties = get_injury_penalties()
         p = max(0, store.power + penalties.get("power", 0))
         i = max(0, store.intrigue + penalties.get("intrigue", 0))
@@ -1060,6 +1062,8 @@ init python:
 
         part_name = get_body_part_name(body_part)
         atk_name = "猛击" if is_heavy else "斩击"
+        if captain_training_active():
+            atk_name = "木剑重击" if is_heavy else "木剑击打"
 
         ## 消耗玩家闪避加成
         store.combat_dodge_bonus = 0
@@ -2224,7 +2228,7 @@ screen combat_turn_wait():
 
 label combat_start_internal:
     ## 播放战斗音乐
-    if renpy.loadable("audio/music/battle_prepare.ogg"):
+    if not captain_training_active() and renpy.loadable("audio/music/battle_prepare.ogg"):
         play music "audio/music/battle_prepare.ogg" fadein 1.0
 
     show screen combat_screen
@@ -2291,7 +2295,7 @@ label combat_start_internal:
 
     ## ── 胜利结算 ──
     label .combat_victory:
-        if renpy.loadable("audio/music/victory.ogg"):
+        if not captain_training_active() and renpy.loadable("audio/music/victory.ogg"):
             play music "audio/music/victory.ogg" fadein 0.5
         $ calc_combat_rewards()
         hide screen combat_screen

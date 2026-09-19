@@ -1,6 +1,8 @@
 ## Cinematic preparation screen; all equipment, values and actions remain live.
 init python:
     def battle_preview_context(enemy_id):
+        if enemy_id == "captain_training":
+            return "校场训练 · 使用木剑 · 禁用补给 · 可随时认输"
         # The preview precedes start_combat: consult its requested opponent,
         # not combat_enemy_id left over from the previous encounter.
         if ENEMY_DATABASE.get(enemy_id, {}).get("sparring", False):
@@ -82,6 +84,7 @@ screen battle_preview_v2(enemy_id):
         text "弩箭擦伤：减少8点生命；开战后流血两回合" pos (80, 622) size 15 color "#d99e8d"
     elif injury_head or injury_body or injury_limb:
         text "伤势未愈，战斗力受到影响" pos (80, 622) size 15 color "#d99e8d"
-    textbutton "整理装备" style "battle_preview_secondary" pos (80, 657) xysize (180, 42) action Show("inventory_screen")
+    if not captain_training_active():
+        textbutton "整理装备" style "battle_preview_secondary" pos (80, 657) xysize (180, 42) action Show("inventory_screen")
     textbutton "迎战" style "battle_preview_primary" pos (520, 650) xysize (240, 49) action [Hide("combat_preview"), Return("fight")]
     textbutton "查看属性" style "battle_preview_secondary" pos (1020, 657) xysize (180, 42) action Show("stats_screen")

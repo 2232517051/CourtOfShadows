@@ -1092,7 +1092,7 @@ label ch1_exp_training_yard:
 
     $ play_music("audio/music/main_theme.ogg", fadein=2.0)
 
-    scene bg castle_exterior with dissolve
+    scene expression "images/battle/training-yard-v1.png" with dissolve
 
     "午后。你换上了轻便的训练服，走向城堡后方的校场。"
 
@@ -1136,138 +1136,66 @@ label ch1_exp_training_yard:
     "你攥了攥剑柄，举起了剑。"
 
     if prologue_study_focus == "sword":
+        "你把前脚挪稳，压低重心。王廷骑士当年纠正过的姿势，如今还记得。"
+    else:
+        "你记得骑士教过的起手式，只是很久没有与人这样对练了。雷恩等你站稳，才举起木剑。"
 
-        "六年王廷侍从生涯里的剑术训练在这一刻被唤醒。你的身体记住了独眼骑士教给你的每一个动作——扎根、低重心、剑与前臂成一条直线。"
+    $ hide_all_chars("captain_img")
+    show captain_img at left with dissolve
+    captain "只用木剑。撑不住就叫停，我们再看是哪一步出了问题。"
+    call captain_training_fight from _call_ch1_captain_training
+    $ ch1_exp_sparring_result = "victory" if captain_training_outcome == "victory" else "defeat"
 
-        "雷恩先出手。他的攻击快如闪电，一剑直刺你的左肩。你侧身闪开，同时反手一撩——木剑划过他的胸前铠甲，发出清脆的撞击声。"
-
-        "他退了半步。眼中的审视变成了认真。"
-
-        hide player_char_img
+    if captain_training_outcome == "victory":
         $ hide_all_chars("captain_img")
         show captain_img at left with dissolve
-        captain "好。不是花架子。"
-
-        $ hide_all_chars()
-        "接下来的几分钟是一场真正的对决。你和雷恩你来我往，木剑的碰撞声在校场上回荡。泥土在你们的脚下被翻搅起来，汗水滴在干燥的地面上瞬间被吸收。"
-
-        "你的速度和技巧可以和雷恩抗衡，但他的力量和经验明显胜过你一筹。每次硬碰硬，你的虎口都会被震得发麻。"
-
-        "最终的结局在第三十七个回合——雷恩一记横扫突破了你的防线，木剑抵在了你的喉咙上。"
-
-        "但在同一瞬间，你的剑也抵在了他的腹部。"
-
-        $ hide_all_chars("captain_img")
-        show captain_img at left with dissolve
-        captain "……平手。"
-
-        "他看着你抵在他腹部的木剑，动作顿了顿，随即松开了握剑的手。"
-
-        captain "如果这是真剑，我们两个都会死。但说实话——能逼到我做这种交换的人，不多。"
-
-        $ ch1_exp_sparring_result = "draw"
+        captain "这一轮算您赢。明早还来吗？我想再试试您的步法。"
+        $ hide_all_chars("player_char_img")
+        show player_char_img at left with dissolve
+        player "来。到时还请你指出毛病。"
         $ change_stat("power", 5)
         $ change_stat("reputation", 5)
         $ change_rel("rel_captain", 10)
         $ ch1_exp_captain_respect = True
-
     else:
-
         $ hide_all_chars()
-        "你的剑术只是在王廷跟骑士学的基础——防守还行，进攻就差了不少。而雷恩是战场上摸爬滚打过来的老兵，每一剑都带着实战的杀意。"
-
-        "第一个回合，你就被打了个踉跄。他的攻击太快了，你的反应根本跟不上。"
-
-        "第二个回合，你好歹挡住了他的劈砍，但手腕被震得几乎失去知觉。"
-
-        "第三个回合——他虚晃一招，然后木剑轻巧地点在了你的肩膀上。"
-
-        $ hide_all_chars("captain_img")
-        show captain_img at left with dissolve
-        captain "结束了。"
-
-        $ hide_all_chars()
-        "你气喘吁吁地退了一步。三个回合，完败。"
-
-        "周围的士兵们没有嘲笑——他们见过太多初出茅庐的年轻贵族被雷恩三招放倒。但你还是觉得脸上火辣辣的。"
-
+        if captain_training_outcome == "retreat":
+            "你放低木剑，活动了一下握剑的手。雷恩站在原处，等你缓过气。"
+        else:
+            "雷恩收了剑。你喘着气回想刚才的交锋，旁边的卫兵给你们让开了些。"
         menu:
             "「再来一次。」":
                 $ change_courage(8)
+                $ log_decision("第一章扩展", "比武停手后要求再来")
+                $ hide_all_chars("captain_img")
+                show captain_img at left with dissolve
+                captain "可以。先歇一会儿，再来一轮。"
+                call captain_training_fight from _call_ch1_captain_training_retry
+                $ ch1_exp_sparring_result = "victory" if captain_training_outcome == "victory" else "defeat"
+                $ hide_all_chars("captain_img")
+                show captain_img at left with dissolve
+                if captain_training_outcome == "victory":
+                    captain "这轮您赢了。今天先到这里，明早把刚才的步法再练熟些。"
+                else:
+                    captain "今天先到这里。明早来校场，我陪您把步法拆开练。"
                 $ change_stat("power", 3)
-                $ log_decision("第一章扩展", "比武失败后要求再来")
-
-                "你把掉在地上的木剑捡起来。"
-
-                hide captain_img
-                $ hide_all_chars("player_char_img")
-                show player_char_img at left with dissolve
-                player "再来。"
-
-                "雷恩看了你一眼。"
-
-                hide player_char_img
-                $ hide_all_chars("captain_img")
-                show captain_img at left with dissolve
-                captain "您已经——"
-
-                hide captain_img
-                $ hide_all_chars("player_char_img")
-                show player_char_img at left with dissolve
-                player "再来。"
-
-                $ hide_all_chars()
-                "这一次你没赢。也没在三个回合就输。你撑了七个回合。"
-
-                "然后又来了一次。撑了十二个回合。"
-
-                "到第四次的时候，你的衣服已经被汗水浸透了，手臂酸痛得几乎抬不起来。雷恩终于收了剑。"
-
-                hide player_char_img
-                $ hide_all_chars("captain_img")
-                show captain_img at left with dissolve
-                captain "够了。您的底子不差，但缺实战经验。从明天起，每天来校场练一个时辰。三个月后，我保证您至少能撑二十个回合。"
-
-                $ hide_all_chars()
-                "你点了点头。嘴唇咸的——汗还是血？你没去管它。"
-
-                "士兵们看你的眼神变了。不是因为你赢了——你没赢。是因为你站起来了四次。"
-
-                $ ch1_exp_sparring_result = "defeat"
                 $ change_rel("rel_captain", 8)
                 $ ch1_exp_captain_respect = True
 
-            "「我输了。教我。」":
-                $ change_stat("reputation", 3)
-                $ change_stat("power", 2)
-                $ log_decision("第一章扩展", "虚心请教雷恩剑术")
-
-                "你把木剑放回架子，走到雷恩面前。"
-
-                hide captain_img
+            "「教我练吧。」":
                 $ hide_all_chars("player_char_img")
                 show player_char_img at left with dissolve
-                player "我的剑术不行。但我想学。你愿意教我吗？"
-
-                $ hide_all_chars()
-
-                "雷恩的表情柔和了一瞬。"
-
-                hide player_char_img
+                player "我想把刚才没应付好的地方再练一遍。你明早能抽出时间吗？"
                 $ hide_all_chars("captain_img")
                 show captain_img at left with dissolve
-                captain "……明天清晨，日出时分。别迟到。"
-
-                $ hide_all_chars()
-                "你点了点头。"
-
-                "周围的士兵面面相觑。"
-
-                $ ch1_exp_sparring_result = "defeat"
+                captain "日出时来。我在这里等您。"
+                $ change_stat("reputation", 3)
+                $ change_stat("power", 2)
                 $ change_rel("rel_captain", 10)
                 $ ch1_exp_captain_respect = True
+                $ log_decision("第一章扩展", "请雷恩继续指导剑术")
 
-    hide captain_img with dissolve
+    $ hide_all_chars()
 
     if prologue_study_focus == "commerce" and ch1_exp_sparring_result == "defeat":
         "离开校场的时候，你路过军械库。门敞开着，里面的情形一目了然——生锈的铁剑、开裂的盾牌、缝了又缝的皮甲。"
@@ -1289,8 +1217,8 @@ label ch1_exp_training_yard:
     elif prologue_study_focus == "strategy" and ch1_exp_sparring_result == "defeat":
         $ hide_all_chars()
         "离开校场时，你的身体在疼，但脑子比任何时候都清醒。"
-        "三个回合。雷恩的第一招永远是试探性的直刺，第二招是根据你的反应变招，第三招才是致命的。"
-        "你输在体术上，但你已经看穿了他的模式。"
+        "你回想雷恩怎样逼你移动，再趁你站立不稳时出手。若只盯着他的剑，就顾不上自己的脚下。"
+        "你还不能说自己摸透了他的打法，不过已经有了明早想试的办法。"
         $ hide_all_chars("player_char_img")
         show player_char_img at left with dissolve
         player "（自言自语）如果我是指挥官，对付这种打法……应该先用轻步兵消耗他的第一波进攻，然后侧翼包抄。"
@@ -1300,7 +1228,7 @@ label ch1_exp_training_yard:
         $ change_stat("reputation", 3)
     elif prologue_study_focus == "theology" and ch1_exp_sparring_result == "defeat":
         $ hide_all_chars()
-        "离开校场的路上，几个年轻士兵在背后窃窃私语。你听见了「三招」和「笑话」这两个词。"
+        "离开校场的路上，几个年轻士兵在背后议论刚才的比试。你听见有人笑着说，领主明天还会不会来。"
         "你停下脚步，转过身。"
         $ hide_all_chars("player_char_img")
         show player_char_img at left with dissolve
@@ -1313,7 +1241,7 @@ label ch1_exp_training_yard:
         $ change_stat("faith", 3)
         $ change_stat("loyalty", 3)
 
-    "离开校场的时候，你的全身都在疼。但你的脚步很稳。"
+    "你把木剑放回架子，取回放在一旁的行装，离开了校场。"
 
     jump ch1_exp_village_visit
 

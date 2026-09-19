@@ -12,9 +12,11 @@ init python:
             return
         store.battle_feedback_serial += 1
         # Snapshot equipment so subsequent swaps cannot rewrite past actions.
-        store.battle_feedback_event = (store.battle_feedback_serial, title, detail, icon, store.equipped_weapon)
+        store.battle_feedback_event = (store.battle_feedback_serial, title, detail, icon, "training_wood" if captain_training_active() else store.equipped_weapon)
 
     def battle_feedback_icon(event):
+        if event[3] == 0 and event[4] == "training_wood":
+            return "images/battle/training-sword-icon-v1.png"
         if event[3] == "captain":
             return "images/ui/avatar/captain.png"
         if event[3] == 0:

@@ -9,15 +9,21 @@ init python:
     BATTLE_ARMORS = {None: "tunic", "gambeson": "cloth", "leather_armor": "leather", "chainmail": "chain", "plate_armor": "plate", "shadow_cloak": "cloak"}
 
     def battle_visual_supported(enemy_id=None):
+        if (enemy_id or store.combat_enemy_id) == "captain_training":
+            return captain_training_active()
         # Do not misrepresent unmade equipment or named opponents with a generic sprite.
         return ((enemy_id or store.combat_enemy_id) in ("bandit", "ambush_attacker", "forest_attacker", "cedric", "erik", "deserter", "study_assassin", "palace_guard", "royal_scout")
                 and store.equipped_weapon in BATTLE_WEAPONS
                 and store.equipped_armor in BATTLE_ARMORS)
 
     def battle_visual_enabled(enemy_id=None):
+        if captain_training_active():
+            return battle_visual_supported(enemy_id)
         return (store.combat_visual_demo_mode or store.combat_visual_scene in ("road_bandits", "return_ambush", "forest_investigation", "cedric_duel", "erik_duel", "deserter_ambush", "night_assassin", "prince_rescue", "vanguard_skirmish")) and battle_visual_supported(enemy_id)
 
     def battle_background():
+        if captain_training_active():
+            return "images/battle/training-yard-v1.png"
         if store.combat_visual_scene == "vanguard_skirmish":
             return "images/battle/vanguard-field-v1.png"
         if store.combat_visual_scene == "prince_rescue":
@@ -31,6 +37,8 @@ init python:
         return "images/battle/ambush-night-v1.png" if store.combat_visual_scene == "return_ambush" else "images/battle/preview-v2.png"
 
     def battle_enemy_image():
+        if captain_training_active():
+            return "images/battle/training-captain-v1.png"
         if store.combat_visual_scene == "vanguard_skirmish":
             return "images/battle/royal-scout-v1.png"
         if store.combat_visual_scene == "prince_rescue":
@@ -55,6 +63,8 @@ init python:
         return root + "%s-%s.png" % (BATTLE_ARMORS[armor], BATTLE_WEAPONS[weapon])
 
     def battle_actor_image():
+        if captain_training_active():
+            return "images/battle/training-hero-scar-v1.png" if store.player_scarred else "images/battle/training-hero-v1.png"
         # Select the finished pose atomically. No detached hand/armor patches.
         return battle_loadout_path(store.equipped_weapon, store.equipped_armor)
 
@@ -68,6 +78,9 @@ init python:
         return max(5, (10 if attack_type == "slash" else 20) + get_stance_mods()[2])
 
     def battle_play_sound(name):
+        if captain_training_active() and name == "parry":
+            # Never use the steel clang for wooden training swords.
+            name = "wood_parry"
         path = "audio/sfx/battle/%s.mp3" % name
         if renpy.loadable(path):
             renpy.sound.play(path)
@@ -80,6 +93,8 @@ init python:
         return max(10, min(95, accuracy - penalty - dodge))
 
     def battle_attack_name(attack_type):
+        if captain_training_active():
+            return "木剑重击" if attack_type == "heavy" else "木剑击打"
         if attack_type == "heavy":
             return "猛击"
         if store.equipped_weapon in ("dagger", "assassin_blade"):
@@ -91,10 +106,14 @@ init python:
         return "突刺" if store.equipped_weapon in ("hunting_spear", "halberd") else ("拳击" if store.equipped_weapon is None else "斩击")
 
     def battle_gear_name(slot):
+        if captain_training_active():
+            return "训练木剑" if slot == "weapon" else "轻便训练服"
         item = get_equipped(slot)
         return items_database[item]["name"] if item else ("空手" if slot == "weapon" else "未着甲")
 
     def battle_weapon_reason(item_id):
+        if captain_training_active():
+            return "校场训练只使用木剑"
         if item_id is None or item_id not in BATTLE_WEAPONS:
             return "无法更换这把武器"
         if item_id == store.equipped_weapon:
@@ -276,7 +295,7 @@ screen battle_visual_screen():
         use battle_ui_command(2, "防御", Function(player_defend_and_next), _ready)
         use battle_ui_command(3, "闪避", Function(dodge_stance_and_next), _ready and combat_player_stamina >= 5, "体力 5")
         use battle_ui_command(4, "物品", Show("battle_items_picker"), _ready)
-        use battle_ui_command(5, "换武器", Show("battle_weapon_picker"), _ready)
+        use battle_ui_command(5, "换武器", Show("battle_weapon_picker"), _ready and not captain_training_active())
         use battle_ui_command(6, get_stance_name(), Function(toggle_stance), _ready)
         use battle_ui_command(7, "认输" if combat_is_sparring() else "撤退", Function(retreat_and_check), _ready)
 

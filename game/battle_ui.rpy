@@ -8,6 +8,8 @@ init python:
         return Solid("#0e1922f5")
 
     def battle_ui_tile(index, brightness=0.0):
+        if captain_training_active() and index in (0, 1):
+            return Transform("images/battle/training-sword-icon-v1.png", xysize=(126, 127), fit="contain", matrixcolor=BrightnessMatrix(brightness))
         if index in (0, 1):
             if store.equipped_weapon in ("blessed_mace", "iron_mace", "battle_axe", "dagger", "halberd", "assassin_blade", "royal_blade"):
                 return Transform(get_item_art(store.equipped_weapon), xysize=(126, 127),

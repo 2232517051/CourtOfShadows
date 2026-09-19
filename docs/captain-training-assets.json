@@ -1,5 +1,5 @@
 {
-  "status": "assets_prepared_not_yet_integrated",
+  "status": "integrated_unreleased; desktop and small runtime tested; subjective sound review pending",
   "tool": "subscription builtin image_gen",
   "model": "not exposed; builtin use authorized by user",
   "date": "2026-09-19",
@@ -61,6 +61,18 @@
         1254
       ],
       "mode": "RGBA"
+    },
+    {
+      "file": "game/images/battle/training-sword-icon-v1.png",
+      "source": "C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-d9d22939-d571-4390-a4c7-acb0698c8eb6.png",
+      "prompt": "Production medieval RPG inventory icon: ONE simple blunt oak wooden training sword, visible warm matte wood grain on straight thick blade with a fully rounded safe tip, wooden crossguard, dark brown leather wrapped grip, small wooden pommel. Diagonal from lower left to upper right, entirely visible with generous safe margins. Hand painted realistic game illustration, restrained warm highlights, dark fine contour, high legibility at 48 pixels. No steel blade, no metal edge, no blood, no hand, no person, no pedestal, no shadow, no text, no frame. Transparent RGBA background, 1024x1024 square.",
+      "references": [],
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "dbaad9047d31a0963376c6d32532c976106fa5f5e79fa737c1f07aacaf19edce"
     }
   ]
 }
