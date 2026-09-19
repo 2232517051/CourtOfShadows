@@ -1,0 +1,34 @@
+# Item and story combat acceptance — 2026-09-19
+
+This is the current requirement checklist, not a claim of final acceptance.
+Runtime baseline: 243c5af (global PASS), followed by 7a3a99b's log-contrast
+correction (targeted training PASS). Detailed counts, screenshots and limitations
+are in `full-integration-audit.md`.
+
+| User requirement | Current evidence | Assessment |
+| --- | --- | --- |
+| Items must have purposes in the story | Production deliveries include prince letter/royal blade, father's reserve/plate, Lily membership/cloak and blade, Aldric/badge, bandit campaign/armory, clinic/supplies. `story_deliveries.rpy` retains full-bag awards and prevents repeated grants. Corresponding suites passed in the combined run. | Implemented and tested for these sources. |
+| Knight sword, chainmail, spear and gambeson must be usable in combat | `combat_visuals.rpy` maps these equipment IDs to actual loadouts. Equipment suites exercise equip/attack/swap; direct screenshot review confirms spear/gambeson and illustrated knight/chain delivery. | Implemented; not inferred from icons alone. |
+| Combat must use character art reflecting equipment | Ten weapons plus unarmed, five armors plus unarmored, and scar variants are mapped. Ten authored encounter contexts have production calls, including training, journey, return ambush, forest, two duels, deserter, assassin, rescue and vanguard. | Implemented; asset counts do not by themselves certify every rendered combination. |
+| Replace placeholder item and battle UI | Actual handoff, supply, preparation and training captures inspected. Sword/armor glyph placeholders absent in handoff; quantity, effects and controls legible. Bright-ground combat log contrast repaired and rendered again. | Checked for the listed screens at desktop size. |
+| Ambush victory/defeat must affect injuries and captives | `chapter2_ambush.rpy` and `test_ambush.rpy`: prepared/surprised outcomes, actual smoke retreat, captive and casualty assertions, subsequent interrogation/aftercare. | Covered by combined run; deterministic finish fixtures are not balance tests. |
+| Supplies and wounds must persist beyond combat | Rescue aftercare consumes one bandage, clears bleeding, retains severe injury and survives save/load. Other care/item suites passed; chapter 4 and 5 continuous fixtures preserve actual retreat and consumption. | Implemented and tested for covered routes. |
+| Physical evidence must affect later dialogue | Testament and private seal synchronize independently; prince farewell checks possession; bishop prior-confession paths avoid repeating the acquisition challenge. Evidence items cannot be sold, discarded or equipped. | Production code checked; continuity/custody/items suites passed. |
+| Existing inventory, save/load and rollback must remain functional | Combined item, delivery, equipment and historical-inventory suites passed. Historical fixture is one 3.9.3 save, not every player save. | Covered within the recorded fixture limits. |
+| New resources must use the requested tools and fit their scenes | Art provenance records subscription built-in image generation under the user's explicit fallback authorization; exact model cannot be verified. Wooden parry provenance records ElevenLabs API; engine uses wood sound in training. No new music required by this audit. | Technical resource checks complete; wooden parry listening review remains open. |
+
+## Remaining acceptance evidence
+
+- The wooden parry sample has been presented for listening feedback. Do not
+  claim subjective material or volume approval until it is actually received.
+- Chapters 2–5 were each played by continuous test drivers with separate
+  starting fixtures. This is not a single save from prologue to credits.
+- No Android device acceptance is claimed. Desktop and historical small-layout
+  checks cannot substitute for it if an Android release is requested.
+- This checklist does not promise a new rescue-to-coup route, every dormant
+  database item, or universal companion support. Those are not silently marked
+  implemented by passing the inventory tests.
+
+No release, upload, new asset generation or charge was performed for this
+acceptance pass. The overall goal remains active until the outstanding
+acceptance scope is resolved with adequate evidence.
