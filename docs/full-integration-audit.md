@@ -1,5 +1,34 @@
 # Full engine integration audit (2026-09-19)
 
+## Passing combined run at 243c5af
+
+The third official Ren'Py 8.5.2 global run finished with PASSED in 994.880
+seconds: 78/78 suites, 295/295 cases, 526/526 hooks and 928/928 assertions.
+There were no failures, expected failures, skips or unrun cases. The runner
+exited with code 0. Archived evidence is in the task workspace:
+`work/global-pass-243c5af-20260919-runtime.txt`; screenshots are under
+`outputs/full-integration-final`.
+
+This combined run verifies the previously repaired inventory selectors,
+scroll navigation, metadata/review state isolation and guardian scene startup
+in the same engine process. Chapter 2 passed in 131.480 seconds, chapter 3 in
+171.809 seconds and chapter 4 in 148.384 seconds. Chapter 3 took the information
+branch (`None, True, smoke=1`), so this continuous route is not evidence of
+forest combat. Chapter 4 returned from personal retreat with the prince pact
+still sworn and smoke quantity 1. Chapter 5 used smoke and ended with
+`iron_lord, decisive, retreat, smoke=0`: personal retreat did not overwrite the
+army outcome.
+
+These are separate chapter fixtures, not one save played from the prologue to
+the ending. The suite also contains forced-result fixtures; passing it does
+not establish combat balance or every possible narrative route. No Android
+device test or subjective audio audition is claimed. The overall completion
+audit remains open; no release or upload was performed.
+
+This evidence update changes no runtime files, dialogue, graphics, music,
+sound or voice. Existing resources were exercised by the run; no new resource
+generation was required.
+
 ## Combined recheck at 6807244
 
 The second full run completed in 992.245 seconds: 295 cases, 293 passed,
