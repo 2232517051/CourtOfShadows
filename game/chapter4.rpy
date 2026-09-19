@@ -3222,7 +3222,6 @@ label ch4_rescue_patrol:
 label ch4_rescue_aftermath:
     scene bg forest_path with dissolve
     $ unlock_gallery("bg_forest_path")
-    call ch4_rescue_aftercare from _call_ch4_rescue_aftercare
 
     if ch4_rescue_partial:
         ## 失败分支: 王子在艾登堡西边山林被神秘人放出, 跟主角会合后启程回艾登堡
@@ -3248,6 +3247,8 @@ label ch4_rescue_aftermath:
         "当你终于站在城外的旷野上时，回头望了一眼灯火通明的王都。"
 
         "城墙上的信号灯亮了——他们已经发现了。"
+
+        call ch4_rescue_aftercare from _call_ch4_rescue_aftercare
 
     "但你知道，从这一刻起，你和王后之间再无回旋的余地。"
 
