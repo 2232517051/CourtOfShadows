@@ -1,5 +1,28 @@
 # Full engine integration audit (2026-09-19)
 
+## Item presentation check after the combined run
+
+Inspected these full-size 1280x720 engine captures from
+`outputs/full-integration-final` directly, not just file existence:
+
+- `story-delivery-companion.png`: the returned knight sword and chainmail
+  both use object illustrations, with separate names and quantities. The full
+  bag reads 20/20, needs two slots, and exposes arrange, retry and defer controls
+  without overlap. The former large sword/armor text placeholders are absent.
+- `supplies-bandage-preview.png`: the selected bandage has a highlighted tile
+  and a larger matching illustration. Normal healing (15) and actual capped
+  healing (10 at 102/112 HP) are distinguished; bleed removal and turn cost are
+  visible above the Use button. Six item tiles and the return/use controls fit.
+- `spear-gambeson-battle.png`: the hero holds a two-handed hunting spear and
+  wears the blue quilted armor named in the HUD; the weapon tip, hands and feet
+  are visible. Thrust/heavy commands use spear artwork. This checks that one
+  actual combination, not every pose or equipment combination.
+
+These captures predate only the subsequently added combat-log backing. No
+item-facing layout or asset changed during this inspection. No additional
+illustration, music, sound or voice generation was needed for these screens.
+Subjective audio review and final end-to-end acceptance remain unproven.
+
 ## Passing combined run at 243c5af
 
 Post-run visual correction: inspected the actual training battle, departure
