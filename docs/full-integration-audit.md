@@ -79,6 +79,21 @@ This removes selector ambiguity, but does not yet prove the original intermitten
 global-run failures eliminated; the combined run still needs verification.
 No new art/audio/voice needed: the runtime change is an invisible widget id.
 
+Metadata follow-up: visually compared the old/new About, scrolled About/license
+and privacy-version images. Differences are the expected 3.9.4 -> 3.10.1 version
+and the new battle-demo navigation entry, not broken text or controls. Updated
+those three screenshot baselines after inspection. Added metadata per-case
+cleanup: return from About's menu context before requesting MainMenu, and await
+the main-menu screen. Calling MainMenu directly from About was insufficient
+because that context is already marked as the main menu; that intermediate
+cleanup attempt timed out and was replaced. No runtime copy or legal text changed.
+
+Metadata now passes 2 cases / 7 assertions with 4 successful hooks. Accessibility
+settings passes independently (3 cases / 7 assertions). Poisoned-well medicine
+(3 / 10) and guardian badge (5 / 15) also pass independently, but their earlier
+combined-run failures still need combined verification. Baseline PNGs are real
+engine captures, not generated illustrations; no new media assets needed.
+
 ## Resources and scope
 
 Only test navigation and a fallback fixture changed. Existing axe loadouts,

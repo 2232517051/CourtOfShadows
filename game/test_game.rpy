@@ -586,6 +586,13 @@ testsuite test_release_metadata_render:
         $ _test.release_metadata_quick_menu_snapshot = quick_menu
         $ persistent.privacy_agreed = True
 
+    after testcase:
+        if screen "about":
+            run Return()
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu" timeout 4.0
+
     teardown:
         $ persistent.privacy_agreed = _test.release_metadata_persistent_snapshot["privacy_agreed"]
         $ quick_menu = _test.release_metadata_quick_menu_snapshot
