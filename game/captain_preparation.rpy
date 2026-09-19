@@ -3,8 +3,10 @@ init python:
     def captain_preparation_available():
         return not store.combat_active and store.item_preparation_place == "harrenburg_return"
 
-    def captain_assign_support():
+    def captain_assign_support(replace_slot=None):
         if not captain_preparation_available():
+            return
+        if replace_slot is not None and (type(replace_slot) is not int or replace_slot not in (0, 1)):
             return
         cid = "comp_captain"
         if cid in store.active_companions:
@@ -12,11 +14,12 @@ init python:
                 if active == cid:
                     set_active_companion(None, slot)
             return
-        if None not in store.active_companions:
+        if replace_slot is None and None not in store.active_companions:
             return
         if cid not in store.recruited_companions and not recruit_companion(cid):
             return
-        set_active_companion(cid, store.active_companions.index(None))
+        slot = replace_slot if replace_slot is not None else store.active_companions.index(None)
+        set_active_companion(cid, slot)
 
 screen captain_preparation_screen():
     modal True
@@ -52,6 +55,16 @@ screen captain_preparation_screen():
                     text "需要雷恩好感达到30。" size 18 color "#d0ba91"
                 elif not _captain_selected and None not in active_companions:
                     text "两个协同位置均已占用。" size 18 color "#d0ba91"
+                    text "选一个位置交给雷恩。原同伴仍保留已交装备，不会被解散。" size 16 color "#b6b9b6"
+                    for _slot in (0, 1):
+                        $ _occupant = companion_data.get(active_companions[_slot], {}).get("name", "原同伴")
+                        textbutton ("替换位置%d：%s" % (_slot + 1, _occupant)):
+                            id ("captain_replace_%d" % _slot)
+                            style "battle_preview_secondary"
+                            xysize (305, 48)
+                            text_size 16
+                            sensitive captain_preparation_available()
+                            action Function(captain_assign_support, _slot)
         textbutton ("取消协同" if _captain_selected else "约定协同"):
             id "captain_assign"
             style "battle_preview_primary"

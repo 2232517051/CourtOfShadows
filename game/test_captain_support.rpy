@@ -82,6 +82,35 @@ testsuite test_captain_support:
         run Function(captain_assign_support)
         assert eval ("comp_captain" not in active_companions)
 
+    testcase replace_full_assignments:
+        run Start("test_captain_departure")
+        advance until screen "item_preparation_screen" timeout 15.0
+        $ recruited_companions = {"comp_aldric", "comp_elena"}
+        $ active_companions = ["comp_aldric", "comp_elena"]
+        $ companion_equipment = {"comp_aldric": {"weapon": "knight_sword", "armor": "chainmail"}}
+        $ _test.items = list(inventory_items)
+        click "与雷恩安排协同"
+        pause 0.6
+        run Function(captain_assign_support)
+        assert eval (active_companions == ["comp_aldric", "comp_elena"])
+        run Function(captain_assign_support, -1)
+        run Function(captain_assign_support, 2)
+        assert eval ("comp_captain" not in recruited_companions)
+        $ test_estate_capture("captain-full-assignments")
+        click id "captain_replace_0"
+        assert eval (active_companions == ["comp_captain", "comp_elena"] and "comp_aldric" in recruited_companions)
+        assert eval (companion_equipment["comp_aldric"] == {"weapon": "knight_sword", "armor": "chainmail"} and inventory_items == _test.items)
+        assert eval (renpy.get_screen("captain_preparation_screen") and not ch2_return_prepared)
+        click "返回整备"
+        click "整备完毕，继续"
+        advance until screen "choice" timeout 20.0
+        pause until eval (renpy.get_screen_variable("choice_ready", screen="choice")) timeout 4.0
+        click "立刻下令警戒"
+        advance until screen "combat_preview" timeout 15.0
+        click "迎战"
+        pause until screen "combat_screen" timeout 5.0
+        assert eval (captain_support_ready())
+
     testcase classic_equipment_support:
         run Start("test_captain_support_fixture") until screen "combat_screen" timeout 10.0
         $ equipped_weapon = "executioner_axe"
