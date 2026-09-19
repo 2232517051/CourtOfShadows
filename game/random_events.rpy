@@ -1883,6 +1883,7 @@ label _random_event_handler(event_data=None):
             else:
                 "随从把你拖出了混战。你们绕开那棵倒木，摆脱了追赶的山贼。"
             $ last_event_result = event_data["title"] + {"victory": " 胜利", "retreat": " 撤退", "defeat": " 战败"}.get(combat_result, "")
+            call roadside_battle_aftercare from _call_random_road_aftercare
             return
 
         ## 判定成功/失败

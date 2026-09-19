@@ -52,6 +52,9 @@ init python:
         return True
 
 label deserter_ambush_aftercare:
+    jump roadside_battle_aftercare
+
+label roadside_battle_aftercare:
     if combat_active or combat_player_bleed_turns <= 0:
         return
     $ hide_all_chars()

@@ -218,6 +218,31 @@ testsuite test_item_gameplay:
         advance until eval (_item_test_done) timeout 10.0
         assert eval (last_event_result == "路遇山贼 撤退" and get_item_count("smoke_bomb") == 0)
 
+    testcase wounded_road_encounter:
+        run Start("test_item_event_fixture") until screen "random_event_screen" timeout 10.0
+        click "迎战头目（回合战斗，可使用装备与补给）"
+        advance until screen "combat_preview" timeout 10.0
+        click "迎战"
+        pause until screen "combat_screen" timeout 5.0
+        $ combat_player_bleed_turns = 2
+        $ combat_player_bleed_dmg = 3
+        $ injury_body = 1
+        $ add_item("bandage", 2)
+        $ _test.bandages = get_item_qty("bandage")
+        click "物品"
+        click "烟雾弹"
+        click "使用"
+        pause until screen "combat_retreat" timeout 5.0
+        click "继续"
+        advance until screen "choice" timeout 10.0
+        pause until eval (renpy.get_screen_variable("choice_ready", screen="choice")) timeout 5.0
+        pause 0.5
+        click "用绷带止血（消耗一卷，不消除重伤）"
+        advance until eval (_item_test_done) timeout 5.0
+        assert eval (last_event_result == "路遇山贼 撤退" and not has_item("smoke_bomb"))
+        assert eval (get_item_qty("bandage") == _test.bandages - 1 and injury_body == 1)
+        assert eval (combat_player_bleed_turns == 0 and combat_player_bleed_dmg == 0)
+
     testcase rollback:
         run Start("test_item_rollback_fixture") until screen "choice" timeout 10.0
         pause until eval (renpy.get_screen_variable("choice_ready", screen="choice")) timeout 4.0
