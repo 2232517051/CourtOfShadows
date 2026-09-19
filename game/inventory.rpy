@@ -869,8 +869,8 @@ screen inventory_screen():
                                             vbox:
                                                 xalign 0.5
                                                 yalign 0.5
-                                                text "剑" size 20 color "#2a2338" xalign 0.5
-                                                text "武器槽" size 11 color "#2a2338" font "msyh.ttf" xalign 0.5
+                                                add Transform(get_item_art("iron_sword"), xysize=(28, 28), fit="contain", alpha=0.55, matrixcolor=SaturationMatrix(0.0)) xalign 0.5
+                                                text "武器槽" size 11 color "#9fa9ab" font "msyh.ttf" xalign 0.5
 
                                 ## 护甲槽
                                 $ _eq_a = store.equipped_armor
@@ -906,8 +906,8 @@ screen inventory_screen():
                                             vbox:
                                                 xalign 0.5
                                                 yalign 0.5
-                                                text "甲" size 20 color "#2a2338" xalign 0.5
-                                                text "护甲槽" size 11 color "#2a2338" font "msyh.ttf" xalign 0.5
+                                                add Transform(get_item_art("leather_armor"), xysize=(28, 28), fit="contain", alpha=0.55, matrixcolor=SaturationMatrix(0.0)) xalign 0.5
+                                                text "护甲槽" size 11 color "#9fa9ab" font "msyh.ttf" xalign 0.5
 
                                 ## 饰品槽
                                 $ _eq_t = store.equipped_trinket
@@ -943,8 +943,8 @@ screen inventory_screen():
                                             vbox:
                                                 xalign 0.5
                                                 yalign 0.5
-                                                text "饰" size 20 color "#2a2338" xalign 0.5
-                                                text "饰品槽" size 11 color "#2a2338" font "msyh.ttf" xalign 0.5
+                                                add Transform(get_item_art("guardian_badge"), xysize=(28, 28), fit="contain", alpha=0.55, matrixcolor=SaturationMatrix(0.0)) xalign 0.5
+                                                text "饰品槽" size 11 color "#9fa9ab" font "msyh.ttf" xalign 0.5
 
                             null height 6
                             add Solid("#d4a94220") xsize 1.0 ysize 1
