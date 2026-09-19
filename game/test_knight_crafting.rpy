@@ -19,7 +19,7 @@ testsuite test_knight_crafting:
         click "X"
         assert eval (get_gold() == _test.gold - 18 and can_craft("knight_sword"))
         click "制作用品"
-        scroll pos (0.2, 0.65) amount 800
+        scroll id "crafting_recipe_scroll" amount 1 until "骑士长剑" timeout 5.0
         pause 0.5
         click "骑士长剑"
         pause 3.0

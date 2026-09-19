@@ -35,7 +35,7 @@ testsuite test_iron_hammer:
         assert eval (has_item("iron_mace") and combat_player_armor_break == 0)
         $ player_scarred = True
         click "换武器"
-        scroll id "battle_weapon_scroll" amount 500
+        scroll id "battle_weapon_scroll" amount 1 until "铁锤" timeout 5.0
         click "铁锤"
         pause 0.5
         $ test_estate_capture("iron-hammer-picker")

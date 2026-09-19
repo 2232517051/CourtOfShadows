@@ -26,7 +26,7 @@ on a random-event screen after 150 seconds and still requires diagnosis.
 
 Two release metadata
 image comparisons; accessibility cleanup hook; guardian badge choice timing;
-equipment UI clicks in multiple suites; knight crafting; poisoned-well
+equipment UI clicks in multiple suites; poisoned-well
 medicine. Some may share state or UI timing causes, but that has not been
 proved. Do not treat isolated passes or changed screenshot baselines as
 resolution of these failures. Preserve the global log and generated image
@@ -51,6 +51,17 @@ unchanged by the personal retreat, combat context is cleared, and the existing
 low-score army still reaches the fall ending. One case / 7 assertions passed
 in 9.971 seconds (`work/test_resistance_battle_transition-runtime.txt`). No
 combat result is injected and no production branch is changed for this test.
+
+Iron hammer / knight crafting follow-up: standalone reproduction showed both
+tests overscrolling their target entries with 500/800 wheel steps. They now
+scroll the named viewport one step at a time until the actual target is visible.
+Iron hammer: 2 cases / 6 assertions, including purchase, equip, attack, swap and
+scarred loadout. Knight crafting: 2 cases / 7 assertions, including story ore,
+additional material cost, recipe consumption, equipped combat stats and the
+failed-forging preservation case. Logs are `work/test_iron_hammer-runtime.txt`
+and `work/test_knight_crafting-runtime.txt`. The hammer's earlier global failure
+at the inventory Equip button is a distinct unresolved intermittent failure;
+the scroll repair must not be reported as its fix.
 
 ## Resources and scope
 
