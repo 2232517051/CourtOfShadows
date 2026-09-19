@@ -1,5 +1,33 @@
 # Full engine integration audit (2026-09-19)
 
+## Combined recheck at 6807244
+
+The second full run completed in 992.245 seconds: 295 cases, 293 passed,
+2 failed, none skipped/unrun; 524 hooks passed and 925 assertions passed.
+It remains FAILED, not a zero-failure run. The former inventory-click failures,
+metadata checks, accessibility hooks, crafting, medicine and chapter 2 now pass
+in the combined run. Chapters 2–5 continuous routes pass; chapter 3 used the
+information branch this time (no forest combat), while chapter 5 used its smoke
+bomb and reached the decisive iron-lord ending after personal retreat.
+
+Remaining failures were `test_review_ui`'s load screenshot and the first guardian
+badge case entering choice readiness before that screen existed. Visual review
+showed the load baseline had 150% text while the new render used normal text;
+this was not a changed-save-content discrepancy. Gallery captures also depended
+on accumulated unlocks. The review test now fixes font size and scene unlocks,
+then restores both in an after hook even if a screenshot comparison fails.
+Reviewed normal-size load and full-scene-gallery baselines are tracked in Git.
+Guardian tests explicitly return to main menu before starting a new fixture,
+preventing a preceding game-menu context from leaking into the scene startup.
+
+After these adjustments, review UI (1 case, both image comparisons) and guardian
+badge (5 cases, 15 assertions) pass independently. Another combined check is
+still needed for the remaining cross-test interaction; these isolated passes
+are not described as a passing whole run. No production dialogue, inventory
+rules, art/audio assets or user saves were changed.
+
+## First combined run and individual follow-ups
+
 The official Ren'Py 8.5.2 global run completed in 1110.500 seconds against
 game version 3.10.1: 295 cases, 276 passed, 17 failed, 2 not run. There was
 also one failed hook. This is not a passing integration result.

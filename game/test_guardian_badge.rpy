@@ -2,6 +2,9 @@ testsuite test_guardian_badge:
     before testcase:
         $ _test.privacy = persistent.privacy_agreed
         $ persistent.privacy_agreed = True
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu" timeout 5.0
     after testcase:
         run MainMenu(confirm=False)
         $ persistent.privacy_agreed = _test.privacy

@@ -905,22 +905,29 @@ label test_new_run_after_load_driver:
 
 
 ## 真渲染存档页与新增资源画廊，防止 screen 插值/资源后缀只在运行时崩溃
-testcase test_review_ui:
-    $ _review_gallery_original = set(persistent.gallery_unlocked)
-    $ persistent.gallery_unlocked.add("bg_battlefield_active")
-    $ persistent.gallery_unlocked.add("bg_iron_parade_winter")
+testsuite test_review_ui:
+    before testcase:
+        $ _test.review_gallery = set(persistent.gallery_unlocked)
+        $ _test.review_font = preferences.font_size
+        $ preferences.font_size = 1.0
+        $ persistent.gallery_unlocked = {name for name, title in gallery_images}
 
-    run ShowMenu("load")
-    pause until screen "load"
-    screenshot "review/load_screen.png"
-    run Return()
+    after testcase:
+        if screen "load" or screen "cg_gallery":
+            run Return()
+        $ persistent.gallery_unlocked = _test.review_gallery
+        $ preferences.font_size = _test.review_font
+        $ renpy.restart_interaction()
 
-    run ShowMenu("cg_gallery")
-    pause until screen "cg_gallery"
-    screenshot "review/gallery_screen.png"
-    run Return()
-
-    $ persistent.gallery_unlocked = _review_gallery_original
+    testcase render_load_and_gallery:
+        run ShowMenu("load") until screen "load" timeout 5.0
+        pause 0.3
+        screenshot "review/load_screen.png"
+        run Return()
+        run ShowMenu("cg_gallery") until screen "cg_gallery" timeout 5.0
+        pause 0.3
+        screenshot "review/gallery_screen.png"
+        run Return()
 
 
 ################################################################################
