@@ -511,6 +511,7 @@ init python:
         store.combat_log = []
         store.combat_result = ""
         reset_companion_skills()
+        store.captain_cover_pending = 0
         store.combat_dodge_bonus = 0
         store.combat_defend_active = False
         store.combat_enemy_dodge_bonus = 0
@@ -937,6 +938,9 @@ init python:
 
     def enemy_turn():
         """执行敌人回合"""
+        # One enemy opportunity only, including a miss, stun or defensive action.
+        cover = store.captain_cover_pending if captain_support_present() else 0
+        store.captain_cover_pending = 0
         enemy = ENEMY_DATABASE.get(store.combat_enemy_id, {})
         ai_type = enemy.get("ai", "balanced")
         has_shield = enemy.get("has_shield", False)
@@ -1015,6 +1019,9 @@ init python:
         if action == "shield_bash":
             store.combat_enemy_stamina = max(0, store.combat_enemy_stamina - 15)
             bash_dmg = max(1, int(store.combat_enemy_attack * 0.3))
+            bash_dmg = captain_cover_reduce(bash_dmg, cover)
+            if cover:
+                battle_play_sound("parry")
             store.combat_player_hp = max(0, store.combat_player_hp - bash_dmg)
             stamina_drain = _combat_random.randint(8, 16)
             store.combat_player_stamina = max(0, store.combat_player_stamina - stamina_drain)
@@ -1103,6 +1110,7 @@ init python:
         final_dmg = max(1, int(final_dmg * (100 + variance) / 100))
 
         ## 造成伤害
+        final_dmg = captain_cover_reduce(final_dmg, cover)
         store.combat_player_hp = max(0, store.combat_player_hp - final_dmg)
 
         ## ── 流血判定（颈部攻击25%概率）──
@@ -1136,7 +1144,7 @@ init python:
 
         ## 动画标记
         store.combat_hit_flash = True
-        battle_play_sound("parry" if store.combat_defend_active else "impact")
+        battle_play_sound("parry" if store.combat_defend_active or cover else "impact")
         store.combat_show_damage = True
         store.combat_damage_text = str(final_dmg)
         store.combat_damage_pos = "player"
@@ -2307,6 +2315,7 @@ label combat_start_internal:
         $ combat_guaranteed_flee = False
         $ combat_active = False
         $ combat_result = "victory"
+        $ captain_cover_pending = 0
         return
 
     ## ── 失败结算 ──
@@ -2320,6 +2329,7 @@ label combat_start_internal:
         $ combat_guaranteed_flee = False
         $ combat_active = False
         $ combat_result = "defeat"
+        $ captain_cover_pending = 0
         return
 
     ## ── 撤退结算 ──
@@ -2332,6 +2342,7 @@ label combat_start_internal:
         $ combat_guaranteed_flee = False
         $ combat_active = False
         $ combat_result = "retreat"
+        $ captain_cover_pending = 0
         return
 
 

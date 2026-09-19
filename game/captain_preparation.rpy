@@ -32,8 +32,8 @@ screen captain_preparation_screen():
         text "返程协同" pos (44, 25) size 30 color "#e2dccf"
         text "队长雷恩" pos (662, 38) size 20 color "#d0ba91"
         add "images/ui/avatar/captain.png" pos (172, 118) xysize (240, 240) fit "contain"
-        text "精准打击" pos (44, 390) size 24 color "#e2dccf"
-        text "交锋时可让雷恩从侧面支援一次，占用一次行动。须先稳住队伍；雷恩受伤时无法支援。" pos (44, 435) xmaximum 530 size 19 color "#b6b9b6"
+        text "打击或掩护" pos (44, 390) size 24 color "#e2dccf"
+        text "本场可请雷恩支援一次，占用一次行动：打击敌人，或以他一半的防御减少本回合伤害（最低1点）。须提前警戒，雷恩受伤时无法支援。" pos (44, 435) xmaximum 530 size 19 color "#b6b9b6"
         viewport:
             pos (662, 110)
             xysize (327, 392)
@@ -43,10 +43,11 @@ screen captain_preparation_screen():
             vbox:
                 spacing 12
                 if _captain_recruited:
-                    text "交给雷恩的武器" size 21 color "#e2dccf"
+                    text "交给雷恩的装备" size 21 color "#e2dccf"
                     use companion_equipment_slot("comp_captain", "weapon", "武器")
+                    use companion_equipment_slot("comp_captain", "armor", "护甲")
                 else:
-                    text "约好协同后，可将行囊中的武器交给雷恩。交出的物品会从你的行囊移走。" size 19 color "#b6b9b6"
+                    text "约好协同后，可将行囊中的武器或护甲交给雷恩。交出的物品会从你的行囊移走。" size 19 color "#b6b9b6"
                 if not _captain_recruited and not is_companion_available("comp_captain"):
                     text "需要雷恩好感达到30。" size 18 color "#d0ba91"
                 elif not _captain_selected and None not in active_companions:
