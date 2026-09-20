@@ -1201,7 +1201,7 @@ label first_night:
             hide player_char_img
             $ hide_all_chars("aldric_img")
             show aldric_img at left with dissolve
-            aldric "我知道的也不多。听说他们的成员里既有贵族，也有农夫，但谁也不肯公开承认。我没法凭这些传闻认出他们。"
+            aldric "我知道的也不多。听说他们的成员里既有贵族，也有农夫，但谁也不肯公开承认自己是暗百合的成员。我没法凭这些传闻认出他们。"
             aldric "您父亲收到过他们的信，不止一次。他没有让我看过里面的内容。"
             aldric "收到信以后，他常常独自在书房待很久。有几次我进去，看见他的脸色很难看，也就没敢多问。"
             hide aldric_img
