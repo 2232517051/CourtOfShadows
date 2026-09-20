@@ -726,6 +726,7 @@ style inv_section_text is default:
 ################################################################################
 
 screen inventory_screen():
+    default _inv_stat_hint = ""
     modal True
     zorder 400
 
@@ -791,11 +792,18 @@ screen inventory_screen():
                                 action Function(open_story_delivery)
 
                         ## 金币显示
-                        hbox:
-                            spacing 4
-                            text "金" size 16 color "#ffd700" yalign 0.5
-                            $ _gold = get_gold()
-                            text "[_gold]" size 16 color "#ffd866" bold True font "msyh.ttf" yalign 0.5
+                        button:
+                            padding (4, 4)
+                            yminimum 44
+                            background None
+                            hover_background Solid("#d4a94218")
+                            action Notify("金币")
+                            alt "金币 [get_gold()]"
+                            hbox:
+                                spacing 6
+                                add "images/items/lucky_coin.png" xysize (28, 28) fit "contain" yalign 0.5
+                                $ _gold = get_gold()
+                                text "[_gold]" size 18 color "#e5c77e" bold True font "msyh.ttf" yalign 0.5
 
                         textbutton "X":
                             text_size 20
@@ -823,15 +831,30 @@ screen inventory_screen():
                             fit "contain"
                             xalign 0.5
                     vbox:
-                        ypos 444
-                        spacing 8
+                        ypos 432
+                        spacing 5
                         text ((items_database[equipped_weapon]["name"] if equipped_weapon else "空手") + " · " + (items_database[equipped_armor]["name"] if equipped_armor else "未着甲")):
                             size 20
                             color "#ead5ad"
-                        text ("攻击 %d   防御 %d   闪避 %d%%" % (_inv_stats["attack"], _inv_stats["defense"], _inv_stats["dodge"])):
+                        hbox:
                             id "inventory_combat_stats"
-                            size 18
-                            color "#dedbd1"
+                            spacing 8
+                            for _stat_name, _stat_value, _stat_art in (("攻击", str(_inv_stats["attack"]), "images/items/iron_sword.png"), ("防御", str(_inv_stats["defense"]), Crop((502, 675, 124, 108), BATTLE_UI_SKIN)), ("闪避", str(_inv_stats["dodge"]) + "%", Crop((690, 675, 124, 108), BATTLE_UI_SKIN))):
+                                button:
+                                    xysize (102, 44)
+                                    padding (6, 4)
+                                    background Solid("#1a2933")
+                                    hover_background Solid("#30414c")
+                                    action SetScreenVariable("_inv_stat_hint", _stat_name + " " + _stat_value)
+                                    hovered SetScreenVariable("_inv_stat_hint", _stat_name + " " + _stat_value)
+                                    unhovered SetScreenVariable("_inv_stat_hint", "")
+                                    alt (_stat_name + " " + _stat_value)
+                                    hbox:
+                                        spacing 8
+                                        yalign 0.5
+                                        add _stat_art xysize (30, 30) fit "contain" yalign 0.5
+                                        text _stat_value size 19 color "#e5ddc9" yalign 0.5
+                        text _inv_stat_hint size 13 color "#bcb5a5" yminimum 18
 
                 ## ─── 左侧: 装备栏 + 物品网格 ─── ##
                 viewport:
@@ -1006,10 +1029,11 @@ screen inventory_screen():
                                                 ysize 112
                                                 action SetScreenVariable("_inv_selected", _item_id)
                                                 if _is_selected:
-                                                    background Solid("#d4a94230")
+                                                    background Solid("#393344")
+                                                    hover_background Solid("#433c50")
                                                 else:
                                                     background Solid("#1a1528")
-                                                hover_background Solid("#2a2338")
+                                                    hover_background Solid("#2a2338")
 
                                                 frame:
                                                     background None
@@ -1033,10 +1057,6 @@ screen inventory_screen():
                                                         ## 稀有度标签
                                                         text get_rarity_label(_item_id) size 9 color _item_rcolor
 
-                                                    ## 选中边框
-                                                    if _is_selected:
-                                                        add Solid(_item_rcolor + "40") xsize 2 ysize 1.0 xalign 0.0 yalign 0.0
-                                                        add Solid(_item_rcolor + "40") xsize 2 ysize 1.0 xalign 1.0 yalign 0.0
                                         else:
                                             ## 填充空位
                                             null xsize 112 ysize 112
