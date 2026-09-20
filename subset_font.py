@@ -3,7 +3,7 @@
 
 工作流:
 1. 递归扫描 game/ 下所有 .rpy/.rpym/.py/.txt/.json 的每一个字符
-2. 叠加 ASCII printable + CJK 标点 (U+3000-303F) + 全角 (U+FF00-FFEF) 兜底
+2. 叠加 ASCII、CJK 标点、全角字符和汉字基本区/扩展 A，保留玩家姓名用字
 3. 从 C:\Windows\Fonts\msyh.ttc[0] (全量 29905 字形) 子集化
 4. 覆盖写入 game/msyh.ttf
 5. 二次验证 — 若仍有非符号缺字，非零退出
@@ -69,6 +69,9 @@ def build_codepoint_set(used):
     # 全角符号/ASCII 全角
     for cp in range(0xFF00, 0xFFF0):
         cps.add(cp)
+    # Player names are dynamic: script-only subsetting drops valid name glyphs.
+    # Preserve every glyph supported by the source in CJK Extension A/basic.
+    cps.update(range(0x3400, 0xA000))
     return cps
 
 
