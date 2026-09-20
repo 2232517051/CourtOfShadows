@@ -772,7 +772,6 @@ screen inventory_screen():
 
                     hbox:
                         spacing 8
-                        text "*" size 20 color "#d4a942" yalign 0.5
                         text "背包" style "inv_title_text"
                         ## 容量
                         $ _inv_count = get_inventory_count()
@@ -1212,7 +1211,6 @@ screen inventory_screen():
                                 xalign 0.5
                                 yalign 0.5
                                 spacing 8
-                                text "*" size 32 color "#1a1528" xalign 0.5
                                 text "选择物品查看详情" size 14 color "#4a4030" font "msyh.ttf" xalign 0.5
 
                 ## ═══ 底部装备加成汇总 ═══
@@ -1278,7 +1276,6 @@ screen shop_screen():
 
                     hbox:
                         spacing 8
-                        text "*" size 20 color "#d4a942" yalign 0.5
                         text _shop_name style "inv_title_text"
 
                     hbox:
@@ -1534,7 +1531,6 @@ screen shop_screen():
                                 xalign 0.5
                                 yalign 0.5
                                 spacing 8
-                                text "*" size 32 color "#1a1528" xalign 0.5
                                 text "选择物品查看详情" size 14 color "#4a4030" font "msyh.ttf" xalign 0.5
 
 
