@@ -1136,23 +1136,25 @@ label ch1_exp_training_yard:
     "你攥了攥剑柄，举起了剑。"
 
     if prologue_study_focus == "sword":
-        "你把前脚挪稳，压低重心。王廷骑士当年替你纠正过这个姿势，隔了这么久，你倒还记得。"
+        "你把前脚挪稳，压低重心。当年在王廷练剑时，你总嫌骑士纠正步法太过啰嗦；如今雷恩就在对面，你倒恨不得把那些叮嘱全想起来。剑术毕竟是你花过心思的，你也想知道，自己究竟还剩下几分本事。"
     else:
-        "你记得骑士教过的起手式，只是很久没有与人这样对练了。雷恩等你站稳，才举起木剑。"
+        "你照着记忆摆好起手式，心里却没多少底。王廷的剑术课离你已经很远了，雷恩可不会因为你记得几个姿势就输给你。偏偏卫兵们都围了过来。方才邀他对练时，你倒没想到，被这么多人看着，连该把脚放在哪里都要犹豫。"
 
     $ hide_all_chars("captain_img")
     show captain_img at left with dissolve
-    captain "只用木剑。撑不住就叫停，我们再看是哪一步出了问题。"
+    captain "大人，撑不住就叫停。都是自己人，犯不着硬撑。"
     call captain_training_fight from _call_ch1_captain_training
     $ ch1_exp_sparring_result = captain_training_outcome
 
     if captain_training_outcome == "victory":
+        $ hide_all_chars()
+        "你竟然真赢了。方才还顾不上想，此刻停下手来，喜意才涌了上来。你想把笑容收住，免得显得太得意，可他已经看见了。"
         $ hide_all_chars("captain_img")
         show captain_img at left with dissolve
-        captain "这一轮算您赢。明早还来吗？我想再试试您的步法。"
+        captain "这一轮是您赢了。明早还来吗？我可得把这一轮赢回来。"
         $ hide_all_chars("player_char_img")
         show player_char_img at left with dissolve
-        player "来。到时还请你指出毛病。"
+        player "来。不过明早谁赢，还说不准呢。"
         $ change_stat("power", 5)
         $ change_stat("reputation", 5)
         $ change_rel("rel_captain", 10)
@@ -1160,9 +1162,9 @@ label ch1_exp_training_yard:
     else:
         $ hide_all_chars()
         if captain_training_outcome == "retreat":
-            "你放低木剑，活动了一下握剑的手。雷恩站在原处，等你缓过气。"
+            "你放低木剑，活动着握剑的手，心里还有些不甘。自己开口约的比试，却先叫了停，当着这么多卫兵的面，总觉得有些难堪。雷恩没有催你，只等你缓过气；你原先还怕他会劝你回去休息，仿佛你来校场只是图个新鲜。"
         else:
-            "雷恩收了剑。你喘着气回想刚才的交锋，围观的卫兵往后退了几步，给你们多留些空地。"
+            "雷恩收了剑，你还喘着气，脸上却已经热了起来。你知道自己未必能赢，可真输了，仍然不好受。周围没有人嘲笑，你也不大愿意抬头去看他们。刚才应付不来的那些招式还在脑子里转，你越想越不甘心就这么回去。"
         menu:
             "「再来一次。」":
                 $ change_courage(8)
