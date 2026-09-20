@@ -5410,7 +5410,7 @@ label ending_truth:
         show queen_img at left with dissolve
         queen "你父亲本该是摄政王。这件事我知道了二十年。"
 
-        queen "格里菲斯七世走得不安稳——这件事，也是我让的。"
+        queen "格里菲斯七世是被毒死的。我当时知情。"
 
         queen "下毒的命令不是我下的，但我知道是谁。我没有制止。"
 

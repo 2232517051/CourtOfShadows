@@ -89,7 +89,7 @@ testsuite test_battle_story:
         pause 0.8
         run Show("_test_finish_battle", outcome="defeat")
         pause until screen "combat_defeat" timeout 5.0
-        click "忍辱负重，继续前行"
+        click "继续"
         advance until eval (_item_test_done) timeout 5.0
         assert eval (power == _test.power - 2 and injury_head + injury_body + injury_limb > 0)
         assert eval (combat_visual_scene is None and last_event_result == "路遇山贼 战败")

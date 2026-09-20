@@ -79,7 +79,7 @@ screen vera_medicine_screen():
                     use item_art(medicine, 220)
                     text items_database[medicine]["name"] xcenter 110 ypos 238 size 24 color "#e2dccf"
                     text ("×%d" % get_item_qty(medicine)) xcenter 110 ypos 277 size 22 color "#d0ba91"
-        text "两种解药按瓶签分别保管；旧瓶不自动认作其中任何一种。" pos (662, 111) xmaximum 327 size 18 color "#b6b9b6"
+        text "两种解药用途不同，请按瓶签选用。没有标签的旧药不能代替。" pos (662, 111) xmaximum 327 size 18 color "#b6b9b6"
         vbox:
             pos (662, 222)
             spacing 18
@@ -115,11 +115,11 @@ label vera_captive_recovery:
     $ _vera_previous_music = renpy.music.get_playing()
     scene bg healer_house with dissolve
     $ play_music("audio/music/castle_calm.ogg", fadein=1.0)
-    "清点据点里的人时，卫队在失踪名单上找到了几个相同的名字。有人能说清自己如何入会，也有人连家住哪里都答不出来。你没有把他们一并当作教众审问，先让卫队带去见薇拉。"
-    "薇拉把问话清楚的人请到屋外，只留下仍然恍惚的病人。你交给她的布片、据点搜出的药瓶，都摊在桌上。"
+    "卫队清点据点里的人，发现其中几人在失踪名单上。有人能说清自己是怎么加入暗百合的，也有人连家住哪里都答不出来。你让卫队先把他们带去见薇拉，审问的事等看过病再说。"
+    "薇拉请那些能清楚回答问题的人先到屋外等候，留下神志仍然恍惚的人。你交给她的布片、据点搜出的药瓶，都摊在桌上。"
     $ hide_all_chars("herbalist_vera_img")
     show herbalist_vera_img at left with dissolve
-    herbalist_vera "症状和药瓶能对上，是那种暗百合迷药。有几个人反复服过，不是熬过一阵药效就算好了。我配的药能用，但清醒以后还得留下观察，不能急着送去问供。"
+    herbalist_vera "他们中的就是暗百合的迷药，搜来的药瓶里也有。有几个人服过不止一次，得用我配的解药。即使醒过来了，也先让他们在这里住下。我还要看一看恢复得怎么样，你们别急着审问。"
     $ vera_recovery_diagnosed = True
     $ hide_all_chars()
     label .choose:
@@ -135,15 +135,15 @@ label vera_captive_recovery:
             "请薇拉重新配药，留人照料（三天；完成后民生健康 +1）":
                 $ _vera_arranged = arrange_vera_recovery("commissioned")
     if vera_recovery_status == "supplied":
-        "你取出那瓶碧绿色的药，交到薇拉手里。她对过瓶签后才拆掉封蜡，逐一给病人用药。"
-        "入夜时，病人陆续能认出守在床边的家人了。薇拉仍不许他们离开，你让卫队把问话挪到病人休息之后，也把普通看守换成了照料的人手。"
+        "你取出那瓶碧绿色的药，交到薇拉手里。她核对过瓶签，才拆掉封蜡，逐一给病人用药。"
+        "入夜时，病人陆续能认出守在床边的家人了。薇拉仍不许他们离开，你让卫队等病人休息过后再来问话，另派人照料他们。"
     else:
         $ hide_all_chars("herbalist_vera_img")
         show herbalist_vera_img at left with dissolve
         herbalist_vera "我这里还有药材。先把他们安顿下来，你的人留下帮忙，别让病人独自出门。"
         $ hide_all_chars()
-        "你照她的安排留了人。三天后，新配的药送到床边；随后传回的消息说，病人已逐渐清醒，仍需留养观察。"
-    "卫队送来的名册上，薇拉逐人补上了病情。哪些人可以回家，哪些人还需要照料，都另外列了出来。你让人照这份名单通知家属。"
+        "你照她的安排留了人。三天后，新配的药送到床边；随后传回的消息说，病人已逐渐清醒，还要留在薇拉那里观察恢复的情况。"
+    "薇拉在卫队送来的名册上，逐一记下每个人的病情。哪些人可以回家，哪些人还需要照料，都另外列了出来。你让人照这份名单通知家属。"
     $ complete_vera_recovery()
     if _vera_previous_music:
         $ play_music(_vera_previous_music, fadein=1.0)

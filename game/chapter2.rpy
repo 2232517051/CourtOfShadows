@@ -2997,7 +2997,7 @@ label ch2_ambush_interrogation:
             captain "交给我，领主大人。我有的是办法让他开口。"
             $ hide_all_chars()
             if ch2_ambush_captain_wounded:
-                "雷恩叫两个卫兵把俘虏带到树后。他用右手按着肩上的包扎，跟了过去。"
+                "雷恩叫两个卫兵把俘虏带到树后。他用右手按着肩上的绷带，跟了过去。"
             else:
                 "雷恩的语气变平了。他把俘虏拖到一边，脚步声很快被林中的虫鸣吞没了。"
             "不久后，你听到了一声压抑的惨叫。"
@@ -3600,7 +3600,7 @@ label ch2_end:
         player "雷恩说，人都回来了。"
         $ hide_all_chars("elena_img")
         show elena_img at left with dissolve
-        elena "都回来了。伤员已经安顿下，大夫还在看。"
+        elena "都回来了。伤员已经安顿好了，大夫还在给他们看伤。"
         $ hide_all_chars()
         "你点了点头。还得等大夫看完，明早再问谁能下床、谁需要人照料。"
 
@@ -3653,7 +3653,7 @@ label ch2_end:
             if ch2_ambush_dead:
                 player "你不需要担心我。吕克的事……我会记住，也会安排好他家里。"
             else:
-                player "你不需要担心我。明早我去看看伤员，再听雷恩报今晚的事。"
+                player "你不需要担心我。明早我去看看伤员，再听雷恩禀报今晚的情况。"
             player "领主不能在下属面前露出软弱。这是父亲教我的第一课。"
             hide player_char_img
             $ hide_all_chars("elena_img")

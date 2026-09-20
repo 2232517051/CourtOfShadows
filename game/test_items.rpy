@@ -191,7 +191,7 @@ testsuite test_item_gameplay:
         run Start("test_item_defeat_fixture") until screen "combat_defeat" timeout 10.0
         pause 0.7
         $ test_estate_capture("items-defeat")
-        click "忍辱负重，继续前行"
+        click "继续"
         pause until eval (_item_test_done) timeout 5.0
         assert eval (combat_result == "defeat" and not combat_active)
         assert eval (injury_head + injury_body + injury_limb > 0)

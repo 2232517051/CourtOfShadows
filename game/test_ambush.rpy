@@ -83,7 +83,7 @@ testsuite test_ambush:
         $ test_estate_capture("ambush-prepared-fight")
         run Show("_test_finish_battle", outcome="defeat")
         pause until screen "combat_defeat" timeout 10.0
-        click "忍辱负重，继续前行"
+        click "继续"
         advance until screen "chapter_summary" timeout 30.0
         assert eval (ch2_ambush_outcome == "defeat" and ch2_ambush_captive == False)
         assert eval (ch2_ambush_dead == 0 and ch2_ambush_wounded == 5)
@@ -179,7 +179,7 @@ testsuite test_ambush:
         $ combat_player_bleed_turns = 3
         run Show("_test_finish_battle", outcome="defeat")
         pause until screen "combat_defeat" timeout 10.0
-        click "忍辱负重，继续前行"
+        click "继续"
         advance until screen "choice" timeout 20.0
         pause until eval (renpy.get_screen_variable("choice_ready", screen="choice")) timeout 4.0
         click "用绷带止血（消耗一卷）"

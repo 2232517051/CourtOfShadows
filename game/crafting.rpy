@@ -117,7 +117,7 @@ init python:
         },
         "halberd": {
             "name": "戟", "icon": "矛", "icon_color": "#bdc3c7",
-            "desc": "锻好斧刃与尖头，固定在长柄上，再缠牢握处。可在出发前装备。",
+            "desc": "将锻好的斧刃和尖头固定在长柄上，再用皮革缠紧手握的部位。可在出发前装备。",
             "materials": {"iron_ore": 6, "leather_scraps": 3},
             "skill_req": 45, "result_qty": 1, "result_id": "halberd", "category": "装备",
         },

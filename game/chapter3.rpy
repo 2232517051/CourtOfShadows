@@ -274,7 +274,7 @@ label ch3_strange_signs:
             "雷恩出去挑选随行的士兵。你趁备马的工夫检查兵器，把可能用到的伤药放在容易取出的地方。"
             call item_preparation("forest_investigation") from _call_ch3_field_preparation
             $ trigger_crisis("intrigue", 4,
-                "你带人前往森林边缘的失踪地点。要在雾中辨认足迹，先得避开藏人的地方。调查失手会遭遇伏击，届时须设法从交锋中脱身。",
+                "你带人前往森林边缘的失踪地点。雾气遮住了林间的小路，搜寻足迹时还得提防有人埋伏。调查失败后将进入战斗，需要设法突围。",
                 "ch3_dark_lily_field_win", "ch3_dark_lily_field_lose",
                 courage_cost=25, failure_injury=False)
             call crisis_encounter from _call_crisis_ch3_field
@@ -4215,7 +4215,7 @@ label ch3_truth_emerges:
         $ matthias_has_testament_known = True
     elif bishop_confession_done or bishop_doubt_done:
         $ hide_all_chars()
-        "马修斯已经向你承认了当年的事。口供还需要物证支持，你得再去一趟教堂，把遗诏交接清楚。"
+        "马修斯已经向你承认了当年的事，遗诏原件还在他手里。你得再去一趟教堂，请他把原件交给你。"
     else:
         $ hide_all_chars("player_char_img")
         show player_char_img at left with dissolve

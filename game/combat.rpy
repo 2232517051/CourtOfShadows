@@ -2087,7 +2087,7 @@ screen combat_defeat_classic():
             add Solid("#e74c3c30") xsize 350 ysize 1 xalign 0.5
             null height 6
 
-            textbutton "忍辱负重，继续前行":
+            textbutton "继续":
                 xalign 0.5
                 text_size 20
                 text_color "#d4a942"

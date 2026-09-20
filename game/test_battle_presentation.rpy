@@ -49,7 +49,7 @@ testsuite test_battle_presentation:
         pause until screen "combat_defeat" timeout 5.0
         pause 0.7
         $ test_estate_capture("presentation-defeat")
-        click "忍辱负重，继续前行"
+        click "继续"
         pause until screen "battle_demo_loadout" timeout 5.0
         assert eval (not combat_active)
 

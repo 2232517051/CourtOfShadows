@@ -112,7 +112,7 @@ label ch4_prince_farewell:
         "谋杀？你一直以为父亲是病死的。王子这句话，把你心里最后一点侥幸戳破了。"
         $ father_poisoned_known = True
 
-    prince "那些经手的文书和证人还在宫里。我的人能查到他们。"
+    prince "有关文书还在宫里，当年的事也有人可以作证。我的人能找到他们。"
 
     ## 艾德蒙回响D(接管线): 两张网的镜像。知情圈之外谁也不能提。
     if iron_thorn_controlled:
@@ -132,10 +132,10 @@ label ch4_prince_farewell:
             $ hide_all_chars("prince_img")
             show prince_img wounded at left with dissolve
             prince "在你手里？那就保管好，别带回王宫。"
-            prince "我要查的是经手的记录，也要护住留在宫里的人。原件交给你，宫里的事我来办。"
+            prince "那我就去查当年留下的记录。还有几个人留在宫里，我得护住他们。原件你继续保管，查到什么，我会设法送出来。"
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
-            player "那我们就别再各找一遍。我会核对手里的物证，你有了记录，把经手人的名字和日期一并送来。"
+            player "好。我会核对手里的物证。你若找到那些记录，把经手人的名字和日期也一并送来。"
             $ hide_all_chars("prince_img")
             show prince_img wounded at left with dissolve
             prince "好。"

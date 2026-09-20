@@ -1114,7 +1114,7 @@ label re_duel_accept:
     scene bg castle_exterior with dissolve
     "雷恩让卫兵把围观的人往外引，留出一片空地，又叫侍从取来你的行囊。你可以趁这会儿调整装备。"
     "塞德里克下马，提着盾走到场中。「谁招架不住就开口，别硬撑。」"
-    "雷恩站在一旁裁判，约定交锋点到为止，不许借补给拖延；有人认输，双方便须收手。"
+    "雷恩在一旁担任裁判，先向你们讲明规矩：点到为止，不许使用药剂或烟雾弹，有人认输就必须停手。"
     call cedric_duel_fight from _call_re_cedric_duel
     if cedric_duel_outcome == "victory":
         jump re_duel_win

@@ -874,7 +874,7 @@ label ch3_exp_herbalist:
 
             "她从药柜里挑出几包草药，又把装着暗百合精华的小瓶摆在一旁，在纸上记下配比。"
 
-            herbalist_vera "这些草药要先处理好，不能拿来就混在一起。给我三天，能配出供十人使用的药。到时还得看病人的情况，不能一律灌下去。"
+            herbalist_vera "这些草药得先处理，不能直接混在一起。给我三天，我能配出十个人的用量。不过，用药之前得让我看看病人，每个人该服多少，还要看中毒的轻重。"
 
             hide herbalist_vera_img
             $ hide_all_chars("player_char_img")

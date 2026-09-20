@@ -47,7 +47,7 @@ label ch4_rescue_personal_combat:
     $ play_music("audio/music/dungeon_drip.ogg", fadein=1.0)
     $ hide_all_chars()
     if combat_result == "victory":
-        "守卫踉跄着退到墙边。你让开门口，艾琳娜先扶王子过去，雷恩随后退入门内。你们一同推上门，插住横闩，没有留下来追击。"
+        "守卫踉跄着退到墙边。你让开门口，艾琳娜先扶王子过去，雷恩随后退入门内。你们一同关上门，插好横闩。"
     elif combat_result == "retreat":
         "你退回雷恩身边，把守卫引离门口。艾琳娜趁机扶王子穿过岔道，低声催你们跟上。雷恩挡开追来的剑，和你一起退到门后，合力顶住门，等艾琳娜插上横闩。"
     else:

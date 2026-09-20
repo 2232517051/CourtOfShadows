@@ -140,7 +140,7 @@ testsuite test_journey:
         $ combat_player_bleed_turns = 2
         run Show("_test_finish_battle", outcome="defeat")
         pause until screen "combat_defeat" timeout 10.0
-        click "忍辱负重，继续前行"
+        click "继续"
         advance until screen "choice" timeout 15.0
         pause until eval (renpy.get_screen_variable("choice_ready", screen="choice")) timeout 4.0
         click "先压住伤处，进城后求医"

@@ -124,7 +124,7 @@ screen battle_result_panel(outcome):
                     text "剩余HP  [combat_player_hp]/[combat_player_max_hp]" size 18 color "#d8c8aa"
                     text "回合数  [combat_turn]" size 18 color "#d8c8aa"
             null height 4
-            textbutton ("忍辱负重，继续前行" if outcome == "defeat" else "继续"):
+            textbutton ("继续" if outcome == "defeat" else "继续"):
                 style "battle_preview_primary"
                 xfill True
                 ysize 60

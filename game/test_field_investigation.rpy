@@ -72,7 +72,7 @@ testsuite test_field_investigation:
         $ combat_player_bleed_dmg = 3
         run Show("_test_finish_battle", outcome="defeat")
         pause until screen "combat_defeat" timeout 5.0
-        click "忍辱负重，继续前行"
+        click "继续"
         advance until screen "choice" timeout 10.0
         pause until eval (renpy.get_screen_variable("choice_ready", screen="choice")) timeout 4.0
         click "压住伤口，回堡处理"

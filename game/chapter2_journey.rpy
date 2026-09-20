@@ -66,10 +66,10 @@ screen journey_choices():
 label ch2_journey_preparation:
     call ch1_campaign_equipment from _call_ch1_campaign_equipment
     $ hide_all_chars()
-    "楼下传来车夫招呼牲口的声音。你把文书收好，雷恩进来禀报，说车轴和绑货的绳索都检查过了。你的行囊还放在书房门边，随时可以取出里面的东西。"
+    "楼下传来车夫招呼牲口的声音。你把文书收好，雷恩进来禀报，说车轴和绑货的绳索都检查过了。你的行囊还放在书房门边。"
     $ hide_all_chars("captain_img")
     show captain_img at left with dissolve
-    captain "沿途未必有地方补东西。您看看兵器和伤药还缺不缺，我让人等一会儿。"
+    captain "路上未必买得到东西。您看看兵器和伤药还缺什么，我让车夫等一会儿。"
     hide captain_img with dissolve
     call item_preparation("castle") from _call_journey_preparation_inventory
     return
@@ -79,10 +79,10 @@ label ch2_return_preparation:
         return
     scene bg market with dissolve
     $ hide_all_chars()
-    "送走几位领主后，你叫住了雷恩。明日动身要早，缺的东西得趁城里货摊还开着备齐。"
+    "送走几位领主后，你叫住了雷恩。明日一早就要动身，缺的东西得趁城里的货摊还没收摊备齐。"
     $ hide_all_chars("captain_img")
     show captain_img at left with dissolve
-    captain "我让人把您的行囊取来。去时用过的东西也核一遍，免得到了路上才发现没有。"
+    captain "我让人把您的行囊取来。来时路上用掉的东西，也看看要不要补上，免得半路要用却找不到。"
     hide captain_img with dissolve
     if injury_head or injury_body or injury_limb:
         "你试着提起行囊，伤处仍然疼，便把它放回车上，解开绑带，逐件检查里面的东西。"
@@ -111,7 +111,7 @@ label ch2_journey_encounter:
         if equipped_weapon == "hunting_spear":
             "你握稳猎矛，把矛尖朝向他的胸前。"
         elif equipped_weapon is None:
-            "你没有带出兵器，只能留意他的刀，等他靠近。"
+            "你手里没有兵器，只能盯着他的刀，等他靠近。"
         else:
             "你握稳随身的兵器，在倒木旁站定。"
         $ renpy.dynamic("_journey_music")
@@ -159,7 +159,7 @@ label ch2_journey_aftercare:
             "先压住伤处，进城后求医":
                 "你用手压着伤处，换了个能坐稳的位置，让车夫继续赶路。"
     if injury_head or injury_body or injury_limb:
-        "身上的伤痛并没有因歇下这片刻而消失。你没有催快车队，扶稳车沿，等这段颠簸的路过去。"
+        "车轮一颠，伤处又疼了起来。你扶住车沿，让车夫慢些走。"
     return
 
 label ch2_journey_arrival:
@@ -173,7 +173,7 @@ label ch2_journey_arrival:
     elif ch2_journey_outcome in ("detour", "smoke", "retreat"):
         "最后一辆辎重车跟上来，雷恩才报了平安。艾琳娜收起沿途用的路线图，从袋里取出了会议文书。"
     elif ch2_journey_outcome == "pay":
-        "随从把路上支出的财物记进账里。你核过数目，把账册交还给他，接过艾琳娜递来的会议文书。"
+        "随从把路上支出的财物记进账里。你核对过数目，把账册交还给他，接过艾琳娜递来的会议文书。"
     else:
         "到了城门前，雷恩让卫兵收好兵器，重新排齐队伍。你接过会议文书，等城里的卫兵引路。"
     $ ch2_journey_arrived = True
@@ -192,6 +192,6 @@ label ch2_journey_settle_care:
         $ combat_player_bleed_turns = 0
         $ combat_player_bleed_dmg = 0
     elif ch2_journey_bandaged:
-        "出门前，你查看过包扎的伤处。绷带还牢靠，不必拆掉重缠；行囊里用剩的伤药也已放回原处。"
+        "出门前，你查看过包扎的伤处。绷带还绑得牢靠，不必拆下来重新包扎；行囊里用剩的伤药也已放回原处。"
     $ ch2_journey_care_completed = True
     return
