@@ -1368,7 +1368,7 @@ label ch4_throne:
             queen "……你倒是真敢说。"
             "王后看了你许久，然后抬手招来侍从。"
             queen "再加五百金币，五十套军械。看你能不能把这份「民望」兑现成边境的安宁。"
-            "你谢过她，仍站在台阶下。多要来的军械让你心里一松，却还不能松得太早——她说过，今天要谈两件事。"
+            "你谢过王后，想到能多给五十名士兵配上军械，不免有些高兴。但她还有一件事没有说，你仍站在台阶下，等她继续。"
 
         "接受条件":
             $ court_aid_choice = "accepted"
@@ -1394,7 +1394,7 @@ label ch4_throne:
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
             if prologue_study_focus == "commerce":
-                player "陛下，艾登堡每年向王室缴纳六百金币，守卫北境却至少要花八百。这笔援助能解眼前的急，往后的军饷仍得另找。请您免去一年的贡款，让我把钱留下来养兵。"
+                player "陛下，艾登堡每年向王室缴纳六百金币，守卫北境却至少要花八百。这笔援助能解燃眉之急，但往后的军饷仍要另想办法筹措。请您免去一年的贡款，让我把钱留下来养兵。"
                 hide player_char_img
                 $ hide_all_chars("queen_img")
                 show queen_img happy at left with dissolve
