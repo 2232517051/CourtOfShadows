@@ -502,9 +502,11 @@ screen navigation():
                 text_size 26
                 text_font "msyh.ttf"
 
-            textbutton "战斗演练":
-                at menu_btn_hover
-                action Start("battle_visual_demo")
+            if config.developer:
+                textbutton "战斗演练":
+                    id "developer_battle_demo"
+                    at menu_btn_hover
+                    action Start("battle_visual_demo")
 
             textbutton _("章节选择"):
                 at menu_btn_hover

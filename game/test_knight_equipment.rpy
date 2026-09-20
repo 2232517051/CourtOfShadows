@@ -1,16 +1,34 @@
 testsuite test_knight_equipment:
     before testcase:
+        $ _test.developer = config.developer
         $ _test.privacy = persistent.privacy_agreed
         $ persistent.privacy_agreed = True
     after testcase:
+        $ config.developer = _test.developer
         run MainMenu(confirm=False)
         $ persistent.privacy_agreed = _test.privacy
 
+    testcase release_menu_hides_demo:
+        $ config.developer = False
+        $ renpy.restart_interaction()
+        pause 0.3
+        assert eval (renpy.get_widget("main_menu", "developer_battle_demo") is None)
+        $ config.developer = True
+        $ renpy.restart_interaction()
+        pause 0.3
+        assert eval (renpy.get_widget("main_menu", "developer_battle_demo") is not None)
+        run Start("test_knight_received") until screen "inventory_screen" timeout 10.0
+
     testcase received_gear_equips:
         run Start("test_knight_received") until screen "inventory_screen" timeout 10.0
+        pause 0.5
+        assert eval (renpy.get_widget("inventory_screen", "inventory_actor") is not None)
+        $ test_estate_capture("inventory-before-equip")
         assert eval (has_item("knight_sword") and has_item("chainmail"))
         $ _test.base = calc_player_combat_stats()
         click "骑士长剑"
+        pause 0.3
+        $ test_estate_capture("inventory-equipment-detail")
         click id "inventory_equip"
         assert eval (equipped_weapon == "knight_sword" and not has_item("knight_sword") and has_item("iron_sword"))
         assert eval (calc_player_combat_stats()["attack"] == _test.base["attack"] + 5 and calc_player_combat_stats()["accuracy"] == _test.base["accuracy"] + 3 and calc_player_combat_stats()["crit"] == _test.base["crit"] + 5)

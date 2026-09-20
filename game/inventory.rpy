@@ -751,7 +751,7 @@ screen inventory_screen():
             xsize 1.0
             ysize 1.0
         else:
-            xsize 820
+            xsize 1200
             ysize 620
         background Solid("#0f0d1af5")
 
@@ -809,6 +809,30 @@ screen inventory_screen():
             ## ═══ 主体内容 ═══
             hbox:
                 spacing 0
+
+                ## Use actual equipped gear, never the demo's reset or training override.
+                frame:
+                    xsize 380
+                    ysize 558
+                    padding (18, 12)
+                    background Solid("#101c25")
+                    $ _inv_stats = calc_player_combat_stats()
+                    if equipped_weapon in BATTLE_WEAPONS and equipped_armor in BATTLE_ARMORS:
+                        add battle_loadout_path(equipped_weapon, equipped_armor):
+                            id "inventory_actor"
+                            xysize (344, 438)
+                            fit "contain"
+                            xalign 0.5
+                    vbox:
+                        ypos 444
+                        spacing 8
+                        text ((items_database[equipped_weapon]["name"] if equipped_weapon else "空手") + " · " + (items_database[equipped_armor]["name"] if equipped_armor else "未着甲")):
+                            size 20
+                            color "#ead5ad"
+                        text ("攻击 %d   防御 %d   闪避 %d%%" % (_inv_stats["attack"], _inv_stats["defense"], _inv_stats["dodge"])):
+                            id "inventory_combat_stats"
+                            size 18
+                            color "#dedbd1"
 
                 ## ─── 左侧: 装备栏 + 物品网格 ─── ##
                 viewport:
