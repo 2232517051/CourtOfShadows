@@ -324,7 +324,7 @@ label southern_arc:
 
     aldric "到了。这就是潮汐港。"
 
-    aldric "我年轻时押过一趟货来这里。那时候也乱，可码头上总有人抢着干活。今天船都停着，人也不卸货……大人，先问清楚出了什么事。"
+    aldric "我年轻时押送货物来过这里。那时候虽然也乱，可码头上总有人抢着干活。不像今天，船都停着，却没人卸货……大人，我们还是先问清楚出了什么事。"
 
     $ hide_all_chars()
     "远处的码头拉着铁链，几艘船横在港口入口。没人卸货，也没人出海。"
@@ -3147,7 +3147,7 @@ label southern_act2:
     hide player_char_img
     $ hide_all_chars("aldric_img")
     show aldric_img at left with dissolve
-    aldric "再不走，港口一封就出不去了。艾登堡还等着人照管，我先回去，替您照管城堡里的事务。"
+    aldric "再不走，等港口封锁就出不去了。何况艾登堡还有事务等着我回去处理，我还是先回去，替您料理城堡里的事情。"
 
     hide aldric_img
     $ hide_all_chars()

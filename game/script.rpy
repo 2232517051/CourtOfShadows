@@ -188,7 +188,7 @@ label arrive_castle:
             hide player_char_img
             $ hide_all_chars("aldric_img")
             show aldric_img at left with dissolve
-            aldric "大人，我们先进去。您想知道的事，我会把自己知道的都告诉您。"
+            aldric "大人，我们先进去，等到了里面，我再把您父亲的事详细告诉您。"
             "他压低了声音，几乎只有你能听见。"
             aldric "城墙上有眼睛，路上有耳朵。领主大人，忍耐片刻。"
             $ father_death_known = True

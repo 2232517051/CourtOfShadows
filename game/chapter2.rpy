@@ -147,7 +147,7 @@ label _call_item_preparation_ch2:
     show aldric_img at left with dissolve
     aldric "这些人没有一个好对付的。领主大人多留个心眼。"
 
-    aldric "还有，两天的路不算太平，护卫一定要带足。别让那些人还没见到您，就先有了可乘之机。"
+    aldric "还有，路上要走两天，沿途又不太平，所以护卫一定要带足，免得有人趁您赶路时下手。"
 
     hide aldric_img
     $ hide_all_chars("player_char_img")
@@ -173,7 +173,7 @@ label _call_item_preparation_ch2:
     hide player_char_img
     $ hide_all_chars("aldric_img")
     show aldric_img at left with dissolve
-    aldric "我担心她会把会上听见的话送回王都。她替您办事，也可能仍替王后办事。您可以听她的意见，但别把这些顾虑忘了。"
+    aldric "虽然她如今替您办事，但未必已经与王后断了联系。我担心她会把会上听到的消息送回王都，所以您可以听她的意见，却不能什么事都告诉她。"
 
     hide aldric_img with dissolve
     $ hide_all_chars("elena_img")

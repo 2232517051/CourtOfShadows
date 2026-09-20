@@ -939,7 +939,7 @@ label ch5_military_deploy:
         aldric "军需采买由克劳斯的商会包办。价钱咬人，但货是真的齐。"
 
     if re_smuggler_outcome == "buy":
-        aldric "秘密仓库里那批精钢兵器也已经清点入册。您若不方便说来路，我就不问了，雷恩试过，说确实好用。"
+        aldric "秘密仓库里的那批精钢兵器也已经清点入册，雷恩试用过，觉得确实好用。至于这些兵器的来历，您若不方便说，我就不多问了。"
 
     hide aldric_img
     $ hide_all_chars("player_char_img")
