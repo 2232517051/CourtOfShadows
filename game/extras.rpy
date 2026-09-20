@@ -64,11 +64,6 @@ screen character_codex():
             ## 标题
             hbox:
                 spacing 8
-                $ _hdr_codex = ui_icon("ico_star", 22)
-                if _hdr_codex:
-                    add _hdr_codex yalign 0.5
-                else:
-                    text "*" size 24 color "#d4a942" yalign 0.5
                 text "角色图鉴" size 26 color "#d4a942" font "msyh.ttf"
 
             $ _codex_unlocked = len([1 for cid, *_ in codex_characters if is_codex_unlocked(cid)])
@@ -1042,7 +1037,7 @@ screen ng_plus_banner():
         vbox:
             spacing 4
             xalign 0.5
-            text "* New Game+" size 20 color "#ffd700" font "msyh.ttf" xalign 0.5
+            text "New Game+" size 20 color "#ffd700" font "msyh.ttf" xalign 0.5
             text "二周目加成已生效" size 14 color "#d4a942" xalign 0.5
             hbox:
                 spacing 16

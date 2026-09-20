@@ -355,7 +355,7 @@ screen crafting_screen(allowed_recipes=None):
                                         $ _rc_items = [(rid, r) for rid, r in crafting_recipes.items() if r.get("category", "") == _rc_cat and knows_recipe(rid) and (allowed_recipes is None or rid in allowed_recipes)]
 
                                         if _rc_items:
-                                            text "* [_rc_label]" size 13 color "#6a5e48" font "msyh.ttf"
+                                            text "[_rc_label]" size 13 color "#6a5e48" font "msyh.ttf"
                                             null height 2
 
                                             for _rid, _rdata in _rc_items:
@@ -397,8 +397,6 @@ screen crafting_screen(allowed_recipes=None):
                                                             $ _r_rate = get_success_rate(_rid)
                                                             text "成功率 [_r_rate]%" size 10 color _r_status_color
 
-                                                        ## 状态点
-                                                        text "*" size 10 color _r_status_color xalign 1.0 yalign 0.5
 
                                             null height 6
 

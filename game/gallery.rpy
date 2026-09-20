@@ -93,11 +93,6 @@ screen cg_gallery():
             ## ─── 场景 ───
             hbox:
                 spacing 8
-                $ _hdr_scene = ui_icon("ico_star", 22)
-                if _hdr_scene:
-                    add _hdr_scene yalign 0.5
-                else:
-                    text "*" size 20 color "#d4a942" yalign 0.5
                 text "场景画廊" size 22 color "#d4a942" font "msyh.ttf"
             $ scene_unlocked = len([x for x, _ in gallery_images if x in persistent.gallery_unlocked])
             text "已解锁 [scene_unlocked]/[len(gallery_images)] 幅场景" size 13 color "#6a5e48"
@@ -153,11 +148,6 @@ screen cg_gallery():
             ## ─── 角色 ───
             hbox:
                 spacing 8
-                $ _hdr_char = ui_icon("ico_star", 22)
-                if _hdr_char:
-                    add _hdr_char yalign 0.5
-                else:
-                    text "*" size 20 color "#d4a942" yalign 0.5
                 text "角色肖像" size 22 color "#d4a942" font "msyh.ttf"
             $ char_unlocked = len([x for x, _ in gallery_characters if x in persistent.gallery_unlocked])
             text "已解锁 [char_unlocked]/[len(gallery_characters)] 位角色" size 13 color "#6a5e48"
@@ -234,13 +224,13 @@ init python:
     ## 音乐曲目: (文件, 名称, 描述, 图标, 解锁条件章节)
     ## 解锁条件: None=默认解锁, "chapter1"=通过第一章后解锁, 以此类推
     music_tracks_data = [
-        ("audio/music/main_theme.ogg", "主旋律", "权谋之庭主题曲", "*", None),
+        ("audio/music/main_theme.ogg", "主旋律", "权谋之庭主题曲", "", None),
         ("audio/music/castle_calm.ogg", "城堡日常", "平静的领地生活", "城", None),
         ("audio/music/great_hall.ogg", "大厅", "庄严的议事氛围", "剑", "chapter1"),
         ("audio/music/tension.ogg", "暗流涌动", "紧张的阴谋时刻", "刃", "chapter2"),
         ("audio/music/battle_prepare.ogg", "战鼓雷鸣", "备战的号角声", "剑", "chapter2"),
         ("audio/music/night_mystery.ogg", "夜之谜", "神秘的夜晚", "月", "chapter3"),
-        ("audio/music/victory.ogg", "凯旋", "胜利的欢呼", "*", "chapter5"),
+        ("audio/music/victory.ogg", "凯旋", "胜利的欢呼", "", "chapter5"),
         ("audio/music/sad.ogg", "悲歌", "悲伤的旋律", "泪", "chapter4"),
         ("audio/music/tavern_lively.ogg", "酒馆欢歌", "热闹的民谣与欢笑", "酒", "chapter2"),
         ("audio/music/forest_ambient.ogg", "密林低语", "自然的呼吸与鸟鸣", "林", "chapter2"),
@@ -473,8 +463,6 @@ screen achievement_screen():
                 $ _hdr_ach = ui_icon("ui_trophy", 26)
                 if _hdr_ach:
                     add _hdr_ach yalign 0.5
-                else:
-                    text "*" size 24 color "#d4a942" yalign 0.5
                 text "成就殿堂" size 26 color "#d4a942" font "msyh.ttf"
 
             $ ach_count = len(persistent.achievements) if persistent.achievements else 0
@@ -519,11 +507,11 @@ screen achievement_screen():
                             if _ab:
                                 add _ab xalign 0.5 yalign 0.5
                             elif unlocked:
-                                text "*" xalign 0.5 yalign 0.5 size 22 color "#ffd700"
+                                add ui_icon("ui_trophy", 36) xalign 0.5 yalign 0.5
                             elif a_hidden:
                                 text "？" xalign 0.5 yalign 0.5 size 22 color "#6a3080"
                             else:
-                                text "*" xalign 0.5 yalign 0.5 size 22 color "#2a2040"
+                                add ui_icon("ui_lock", 36) xalign 0.5 yalign 0.5
 
                         vbox:
                             spacing 2

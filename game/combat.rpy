@@ -1613,7 +1613,7 @@ screen combat_classic_screen():
                 ## 行动标题 + 姿态切换
                 hbox:
                     spacing 12
-                    text "* 行动" size 15 color "#d4a942" font "msyh.ttf" yalign 0.5
+                    text "行动" size 15 color "#d4a942" font "msyh.ttf" yalign 0.5
 
                     ## 姿态切换按钮（不消耗回合）
                     $ _st_c = get_stance_color()
@@ -1869,7 +1869,7 @@ screen combat_items_panel():
         vbox:
             spacing 12
 
-            text "* 物品" size 20 color "#d4a942" font "msyh.ttf" xalign 0.5
+            text "物品" size 20 color "#d4a942" font "msyh.ttf" xalign 0.5
 
             add Solid("#d4a94230") xsize 300 ysize 1 xalign 0.5
 
@@ -1939,7 +1939,7 @@ screen combat_victory_classic():
             xalign 0.5
 
             ## 标题
-            text "* 战斗胜利 *" size 36 color "#d4a942" font "msyh.ttf" xalign 0.5 outlines [(3, "#000000cc", 0, 0), (5, "#d4a94220", 0, 0)]
+            text "战斗胜利" size 36 color "#d4a942" font "msyh.ttf" xalign 0.5 outlines [(3, "#000000cc", 0, 0), (5, "#d4a94220", 0, 0)]
 
             add Solid("#d4a94240") xsize 350 ysize 1 xalign 0.5
 
@@ -1985,7 +1985,6 @@ screen combat_victory_classic():
                 if combat_reward_reputation > 0:
                     hbox:
                         spacing 4
-                        text "*" size 16 color "#2ecc71"
                         text "声望 +[combat_reward_reputation]" size 16 color "#2ecc71" font "msyh.ttf"
 
             null height 6
@@ -2424,7 +2423,7 @@ screen combat_preview_classic(enemy_id="bandit"):
             spacing 14
             xalign 0.5
 
-            text "* 战斗即将开始" size 26 color "#d4a942" font "msyh.ttf" xalign 0.5 outlines [(2, "#000000cc", 0, 0)]
+            text "战斗即将开始" size 26 color "#d4a942" font "msyh.ttf" xalign 0.5 outlines [(2, "#000000cc", 0, 0)]
 
             add Solid("#d4a94230") xsize 400 ysize 1 xalign 0.5
 

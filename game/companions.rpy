@@ -644,13 +644,13 @@ screen companions_screen():
                                                         text "协同暂停" size 11 color "#d0ba91"
 
                                                 ## 士气
-                                                text "*" size 12 color _c_morale_color xalign 1.0 yalign 0.5
+                                                text _c_morale_label size 12 color _c_morale_color xalign 1.0 yalign 0.5
 
                                     ## 可招募但未招募的同伴提示
                                     null height 12
                                     $ _unrecruited = [cid for cid in companion_data if cid not in store.recruited_companions]
                                     if _unrecruited:
-                                        text "* 可招募" size 13 color "#6a5e4880" font "msyh.ttf"
+                                        text "可招募" size 13 color "#6a5e4880" font "msyh.ttf"
                                         null height 4
 
                                         for _ucid in _unrecruited:
@@ -780,7 +780,7 @@ screen companions_screen():
                                     add Solid("#d4a94220") xsize 1.0 ysize 1
 
                                     ## ── 战斗属性 ──
-                                    text "* 战斗属性" size 15 color "#d4a942" font "msyh.ttf"
+                                    text "战斗属性" size 15 color "#d4a942" font "msyh.ttf"
 
                                     grid 3 2:
                                         spacing 8
@@ -804,7 +804,7 @@ screen companions_screen():
                                     add Solid("#d4a94220") xsize 1.0 ysize 1
 
                                     ## ── 特殊技能 ──
-                                    text "* 特殊技能" size 15 color "#d4a942" font "msyh.ttf"
+                                    text "特殊技能" size 15 color "#d4a942" font "msyh.ttf"
 
                                     frame:
                                         xfill True
@@ -822,7 +822,7 @@ screen companions_screen():
                                     add Solid("#d4a94220") xsize 1.0 ysize 1
 
                                     ## ── 装备 ──
-                                    text "* 装备" size 15 color "#d4a942" font "msyh.ttf"
+                                    text "装备" size 15 color "#d4a942" font "msyh.ttf"
                                     if companion_story_requirement(selected_companion):
                                         text companion_story_requirement(selected_companion) size 13 color "#d0ba91"
 
@@ -830,7 +830,7 @@ screen companions_screen():
                                     use companion_equipment_slot(selected_companion, "armor", "护甲")
 
                                     ## ── 出战控制 ──
-                                    text "* 出战管理" size 15 color "#d4a942" font "msyh.ttf"
+                                    text "出战管理" size 15 color "#d4a942" font "msyh.ttf"
 
                                     hbox:
                                         spacing 10

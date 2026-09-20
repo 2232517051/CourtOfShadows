@@ -9,7 +9,7 @@ init python:
         "wealth": ("金", "财富", "#f39c12"),
         "faith": ("十", "信仰", "#9b59b6"),
         "loyalty": ("盾", "忠诚", "#3498db"),
-        "reputation": ("*", "声望", "#2ecc71"),
+        "reputation": ("", "声望", "#2ecc71"),
         "intrigue": ("刃", "谋略", "#7f8c8d"),
     }
 
@@ -167,11 +167,6 @@ screen stats_screen():
                         ## ─── 核心属性 ─── ##
                         hbox:
                             spacing 6
-                            $ _hdr_stat = ui_icon("ico_star", 18)
-                            if _hdr_stat:
-                                add _hdr_stat yalign 0.5
-                            else:
-                                text "*" size 18 color "#d4a942" yalign 0.5
                             text "核心属性" size 18 color "#d4a942" font "msyh.ttf"
 
                         null height 4
@@ -322,7 +317,7 @@ screen stats_screen():
                                         add _si_reputation yalign 0.5
                                         text "声望" size 14 color "#e0d8c8" xsize 52
                                     else:
-                                        text "* 声望" size 14 color "#e0d8c8" xsize 70
+                                        text "声望" size 14 color "#e0d8c8" xsize 70
                                     $ _trend_reputation = get_stat_trend("reputation")
                                     if _trend_reputation == "up":
                                         $ _tu = ui_icon("ui_up", 13)
@@ -447,11 +442,6 @@ screen stats_screen():
                         ## ─── 人物关系 ─── ##
                         hbox:
                             spacing 6
-                            $ _hdr_rel = ui_icon("ico_star", 18)
-                            if _hdr_rel:
-                                add _hdr_rel yalign 0.5
-                            else:
-                                text "*" size 18 color "#d4a942" yalign 0.5
                             text "人物关系" size 18 color "#d4a942" font "msyh.ttf"
 
                         null height 6

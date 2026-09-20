@@ -199,7 +199,7 @@ screen balance_debug():
                 ## ──────────────────────────────────────
                 ## 区域A：核心属性一览
                 ## ──────────────────────────────────────
-                text "* 核心属性" size 18 color "#d4a942" font "msyh.ttf"
+                text "核心属性" size 18 color "#d4a942" font "msyh.ttf"
 
                 grid 3 2:
                     spacing 8
@@ -257,7 +257,7 @@ screen balance_debug():
                 ## ──────────────────────────────────────
                 ## 区域B：角色好感度
                 ## ──────────────────────────────────────
-                text "* 角色好感度" size 18 color "#d4a942" font "msyh.ttf"
+                text "角色好感度" size 18 color "#d4a942" font "msyh.ttf"
 
                 grid 4 2:
                     spacing 6

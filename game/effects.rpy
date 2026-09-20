@@ -378,7 +378,6 @@ screen stat_toast(stat_name="", delta=0, is_rel=False, slot=0, tag_id=0):
     zorder 250
     $ sign = "+" if delta > 0 else ""
     $ color = "#2ecc71" if delta > 0 else "#e74c3c"
-    $ icon = "心" if is_rel else "*"
     ## 资源体检: 浮层图标图形化——关系用交握之手, 属性按中文名反查专属徽记
     $ _tk = None if is_rel else UI_STAT_BY_CN.get(stat_name)
     $ _ti = ui_icon("ui_relation", 20) if is_rel else (ui_icon(UI_STAT_ICONS[_tk], 20) if _tk else None)
@@ -394,8 +393,6 @@ screen stat_toast(stat_name="", delta=0, is_rel=False, slot=0, tag_id=0):
             spacing 10
             if _ti:
                 add _ti yalign 0.5
-            else:
-                text icon size 18 color "#d4a942" yalign 0.5
             text stat_name size 17 color "#e0d8c8" font "msyh.ttf" yalign 0.5
             text "[sign][delta]" size 20 color color bold True yalign 0.5
 
@@ -785,7 +782,7 @@ screen achievement_popup(ach_name="", ach_desc="", ach_key=""):
             spacing 14
             yalign 0.5
 
-            ## 成就类别徽章(解锁瞬间一律彩色; 无 key 或缺图回退星号)
+            ## 成就类别徽章；无专属徽章时使用现有奖杯图标
             frame:
                 xsize 44
                 ysize 44
@@ -794,11 +791,11 @@ screen achievement_popup(ach_name="", ach_desc="", ach_key=""):
                 if _ap:
                     add _ap xalign 0.5 yalign 0.5
                 else:
-                    text "*" xalign 0.5 yalign 0.5 size 24 color "#ffd700"
+                    add ui_icon("ui_trophy", 36) xalign 0.5 yalign 0.5
 
             vbox:
                 spacing 2
-                text "* 成就解锁" size 13 color "#d4a942"
+                text "成就解锁" size 13 color "#d4a942"
                 text ach_name size 20 color "#e0d8c8" font "msyh.ttf" bold True
                 if ach_desc:
                     text ach_desc size 13 color "#8a7e60"
@@ -1339,13 +1336,10 @@ screen ending_complete_hint(current_ending=""):
                                     text "？？？" size 14 color "#4a4040"
                                     text "— 尝试不同的选择路线" size 13 color "#3a3030"
             else:
-                ## 资源体检: 半角 * 换成星形图标
+                ## 全结局完成提示
                 hbox:
                     spacing 8
                     xalign 0.5
-                    $ _cs = ui_icon("ico_star", 20)
-                    if _cs:
-                        add _cs yalign 0.5
                     text "恭喜！你已解锁全部结局！" size 18 color "#ffd700" font "msyh.ttf" yalign 0.5
 
             ## 二周目奖励提示 (批30 w一_一w 反馈"可玩性被埋没": NG+ 原是 activate_ng_plus 静默激活,
