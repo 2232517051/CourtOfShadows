@@ -174,7 +174,7 @@ label arrive_castle:
             hide player_char_img
             $ hide_all_chars("aldric_img")
             show aldric_img at left with dissolve
-            aldric "您肯这样说，我心里好受些。城堡里的事，我会陪着您一件件接过来。"
+            aldric "您肯这样说，我心里好受些。城堡里的账目和人手，我会向您交代清楚。"
             "老人抹了一把脸上不知是雨水还是泪水的东西，挺直了腰板。"
             aldric "您刚回来，连父亲最后一面也没见到，如今倒要先来宽慰我。"
 
