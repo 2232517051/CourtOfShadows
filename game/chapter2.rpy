@@ -157,7 +157,7 @@ label _call_item_preparation_ch2:
     hide player_char_img
     $ hide_all_chars("aldric_img")
     show aldric_img at left with dissolve
-    aldric "我这把年纪，经不起两天的颠簸了。您出门，城堡里也总得留下一个能照看事情的人。"
+    aldric "我这把年纪，经不起两天的颠簸了。您出门，城堡里的事务也总得有人照管。"
 
     aldric "但艾琳娜会随行。她对宫廷礼仪和各家底细都颇为熟悉。"
 
@@ -3333,7 +3333,7 @@ label ch2_end:
         hide player_char_img
         $ hide_all_chars("aldric_img")
         show aldric_img at left with dissolve
-        aldric "我还不能断定。但已经过去三十年了，若真还是那些人在暗中活动，他们恐怕一直没有停过。"
+        aldric "我还不能断定。那件事已经过去三十年了，若这次也是他们所为，就说明他们至今仍在暗中活动。"
 
         "他的目光落在你身上，带着一种你熟悉的沉重——那是他在书房中向你坦白骑士团往事时同样的神情。"
 

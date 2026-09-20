@@ -3147,7 +3147,7 @@ label southern_act2:
     hide player_char_img
     $ hide_all_chars("aldric_img")
     show aldric_img at left with dissolve
-    aldric "再不走，港口一封就出不去了。艾登堡还等着人照管，我先回去，替您守着家。"
+    aldric "再不走，港口一封就出不去了。艾登堡还等着人照管，我先回去，替您照管城堡里的事务。"
 
     hide aldric_img
     $ hide_all_chars()

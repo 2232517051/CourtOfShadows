@@ -189,7 +189,7 @@ label test_court_copy_preview:
     call test_journey_setup
     $ preferences.font_size = 1.5
     scene bg great_hall
-    "报告里列着北方军队的动向。你已经收了援助，这封信理应送出去；可如今两军正向艾登堡逼近，你又不愿让王后拿着自己的消息，替你决定该站在哪一边。"
+    "报告里列着北方军队的动向。你收了王后的援助，也答应过按月送去军情，本该履行约定。可如今两军正向艾登堡逼近，她会不会利用这份情报对付艾登堡？你还不知道她的打算，不敢轻易把报告交出去。"
     pause
     return
 

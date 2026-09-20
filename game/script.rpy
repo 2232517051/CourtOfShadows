@@ -1211,7 +1211,7 @@ label first_night:
             hide player_char_img
             $ hide_all_chars("aldric_img")
             show aldric_img at left with dissolve
-            aldric "没有凭据的事，我不愿胡乱猜给您听。但有句话，我确实听见了……"
+            aldric "我没有证据，不能凭自己的猜测说他们与您父亲的死有关。不过，您父亲临终前说过一句话，我记得很清楚……"
             "奥尔德里克的目光落在墙上那幅旧地图上，好像在看另一个时代。"
             aldric "您父亲临终前握着我的手说：“告诉我的孩子，不要相信表面上的真相。”"
             "你的心猛然一紧。梦中父亲那未说完的话——「不要……相信……」"
