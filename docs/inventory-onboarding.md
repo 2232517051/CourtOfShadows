@@ -27,3 +27,21 @@ Resources: existing battle UI button styles and panel colors fit this functional
 guide. No new illustrations, music, SFX or voice required. Copy uses current
 assistant under the user's global style rules; no narrative or canon is changed.
 No release was built or published.
+
+## Visual redesign
+
+Replaced the flat lower-right text box with a centered 1000x510 illustrated
+panel using the existing supplies-panel-v2 texture. Left: up to three real,
+distinct owned/equipped items with their existing art and names. Right: concise
+equipment instructions and primary Open Backpack action. Footer: permanent
+entry location and secondary dismissal. No invented inventory or demo reset.
+Existing fallback for missing item art leaves the real item name, without a
+letter/icon substitute. No newly generated art or audio was needed.
+
+Desktop and small variants now pass four cases and nine assertions each,
+including the starting iron sword/leather armor/potion composition. Actual
+single-item and three-item captures inspected in task
+outputs/inventory-guide-redesign[-small]. The forest behind the starting-kit
+capture is an explicit test fixture, not proof of that narrative acquisition
+location. Interaction and once-only rules are unchanged. Required scans clear;
+lint still reports test-entry reachability warnings. No physical mobile test.

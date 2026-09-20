@@ -26,30 +26,56 @@ init python:
             renpy.show_screen("inventory_screen")
         renpy.restart_interaction()
 
+    def inventory_guide_items():
+        result = []
+        for item in [store.equipped_weapon, store.equipped_armor] + [row[0] for row in store.inventory_items]:
+            if item and item not in result:
+                result.append(item)
+        return result[:3]
+
 screen inventory_guide():
     modal True
     zorder 350
-    add Solid("#00000080")
-    frame:
-        pos (680, 355)
-        xysize (550, 300)
-        padding (26, 22)
-        background Solid("#101c25fa")
+    add Solid("#050a10b0")
+    fixed:
+        pos (140, 95)
+        xysize (1000, 510)
+        add "images/battle/supplies-panel-v2.png" xysize (1000, 510)
+        text "整理你的行装" pos (38, 22) size 30 color "#ead5ad" outlines []
+        text "背包使用指南" pos (640, 30) size 17 color "#b6b9b6" outlines []
+
+        text "随身物品" pos (38, 95) size 18 color "#b6b9b6" outlines []
+        $ _guide_items = inventory_guide_items()
+        hbox:
+            xcenter 295
+            ypos 154
+            spacing 24
+            for _guide_item in _guide_items:
+                fixed:
+                    xysize (152, 235)
+                    if get_item_art(_guide_item):
+                        add get_item_art(_guide_item) xysize (146, 164) fit "contain" xalign 0.5
+                    add Solid("#a98f5b66") pos (40, 181) xysize (72, 1)
+                    text items_database[_guide_item]["name"] xcenter 76 ypos 197 size 19 color "#dedbd1" outlines []
+
         vbox:
-            spacing 16
-            text "物品与换装" size 26 color "#ead5ad" outlines []
-            text "随身装备和补给都在背包里。\n入口在剧情底部，就在“状态”旁边。" size 20 color "#dedbd1" outlines []
-            text "选中武器或护甲，再点“装备”，左侧人物和属性会同步变化。战斗前记得检查行装。" size 18 color "#bac4c8" outlines []
-            hbox:
-                spacing 14
-                textbutton "打开背包":
-                    id "inventory_guide_open"
-                    style "battle_preview_primary"
-                    xysize (235, 45)
-                    action Function(inventory_guide_finish, True)
-                textbutton "知道了":
-                    id "inventory_guide_dismiss"
-                    style "battle_preview_secondary"
-                    xysize (235, 45)
-                    action Function(inventory_guide_finish)
+            pos (640, 107)
+            spacing 22
+            text "从背包开始换装" size 25 color "#ead5ad" outlines []
+            text "选中武器或护甲，点击装备。" size 19 color "#dedbd1" outlines []
+            text "人物外观和战斗属性\n会随装备一起变化。" size 19 color "#b6b9b6" outlines []
+        textbutton "打开背包":
+            id "inventory_guide_open"
+            style "battle_preview_primary"
+            pos (640, 334)
+            xysize (308, 52)
+            action Function(inventory_guide_finish, True)
+
+        text "剧情底部：状态旁的背包" pos (38, 460) size 18 color "#d0ba91" outlines []
+        textbutton "知道了":
+            id "inventory_guide_dismiss"
+            style "battle_preview_secondary"
+            pos (640, 448)
+            xysize (308, 40)
+            action Function(inventory_guide_finish)
     key "game_menu" action Function(inventory_guide_finish)

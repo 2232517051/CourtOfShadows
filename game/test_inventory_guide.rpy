@@ -10,6 +10,14 @@ testsuite test_inventory_guide:
         $ persistent.privacy_agreed = _test.privacy
         $ renpy.save_persistent()
 
+    testcase starting_kit_presentation:
+        run Start("test_inventory_guide_starting_kit") until screen "inventory_guide" timeout 5.0
+        pause 0.3
+        assert eval (inventory_guide_items() == ["iron_sword", "leather_armor", "health_potion"])
+        $ test_estate_capture("inventory-guide-starting-kit")
+        click id "inventory_guide_open"
+        pause until screen "inventory_screen" timeout 3.0
+
     testcase first_item_opens_real_bag_once:
         run Start("test_accessibility_render_fixture") until screen "say" timeout 5.0
         pause 0.4
@@ -56,3 +64,8 @@ testsuite test_inventory_guide:
         click id "inventory_guide_dismiss"
         assert eval (persistent.inventory_guide_seen)
         run Hide("combat_preview")
+
+label test_inventory_guide_starting_kit:
+    scene expression "images/battle/preview-v2.png"
+    $ init_starting_inventory()
+    jump test_accessibility_render_fixture
