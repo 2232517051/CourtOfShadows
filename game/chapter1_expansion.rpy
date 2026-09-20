@@ -1219,7 +1219,7 @@ label ch1_exp_training_yard:
         $ change_stat("reputation", 3)
     elif prologue_study_focus == "strategy" and ch1_exp_sparring_result in ("defeat", "retreat"):
         $ hide_all_chars()
-        "走出校场后，你还在想雷恩的站位。他举剑时留出了向两边移动的余地，你却一心想着如何挡住正面。"
+        "走出校场后，你还在想雷恩的站位。他举剑时留出了向两边移动的余地，你却一心想着如何挡住正面的进攻。"
         "明早可以试试先稳住脚下，别急着迎上去。至于雷恩会怎样应对，还得等交上手才知道。"
         $ hide_all_chars("player_char_img")
         show player_char_img at left with dissolve

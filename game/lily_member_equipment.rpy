@@ -38,7 +38,7 @@ label lily_member_blade_delivery:
     $ _lily_blade_delivery = deliver_story_items("lily_member_blade", "暗百合交付的短刃", {"assassin_blade": 1})
     $ hide_all_chars()
     if _lily_blade_delivery == "pending":
-        "你检查了刀鞘，行囊里却已经塞不下。首领让人替你收好，等你腾出地方再取。"
+        "你检查了刀鞘，准备收进行囊，却发现里面已经装不下这把短刃。首领让人替你收好，等你腾出地方再取。"
     else:
         "你试了试握柄，将短刃插回鞘里，收进行囊。"
     return

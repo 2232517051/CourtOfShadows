@@ -119,7 +119,7 @@ label vera_captive_recovery:
     "薇拉请那些能清楚回答问题的人先到屋外等候，留下神志仍然恍惚的人。你交给她的布片、据点搜出的药瓶，都摊在桌上。"
     $ hide_all_chars("herbalist_vera_img")
     show herbalist_vera_img at left with dissolve
-    herbalist_vera "他们中的就是暗百合的迷药，搜来的药瓶里也有。有几个人服过不止一次，得用我配的解药。即使醒过来了，也先让他们在这里住下。我还要看一看恢复得怎么样，你们别急着审问。"
+    herbalist_vera "他们是中了暗百合的迷药。你们搜来的药瓶里，装的也是这种药。有几个人服过不止一次，得用我配的解药。即使醒过来了，也先让他们在这里住下。我还要看一看恢复得怎么样，你们别急着审问。"
     $ vera_recovery_diagnosed = True
     $ hide_all_chars()
     label .choose:

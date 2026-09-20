@@ -131,7 +131,7 @@ label ch2_journey_encounter:
         if not _journey_ok:
             jump .choose
     if ch2_journey_outcome == "detour":
-        "你让车队先退回路宽处。雷恩留下人盯着倒木，另派卫兵沿林缘探路；找到能让车轮通过的岔道后，才逐辆引着车绕过去。山贼没有离开他们藏身的树林。"
+        "你让车队先退回道路宽阔的地方。雷恩留下人盯着倒木，另派卫兵沿林缘探路；找到能让车轮通过的岔道后，才逐辆引着车绕过去。山贼没有离开他们藏身的树林。"
     elif ch2_journey_outcome == "pay":
         "你让随从拿出约定的财物，放在倒木前。对方数过之后招呼人搬树，雷恩一直等到最后一辆车过去，才收拢卫兵跟上。"
     elif ch2_journey_outcome == "smoke":
@@ -139,7 +139,7 @@ label ch2_journey_encounter:
     elif ch2_journey_outcome == "victory":
         "头目倒下后，树旁的人拖着他退进了林子。你没有追。雷恩先让卫兵过去查看，再叫人合力搬开倒木。"
     elif ch2_journey_outcome == "retreat":
-        "你退回卫兵身后。雷恩压住了想要追来的山贼，让车队先撤，随后带人沿岔道绕行。"
+        "你退回卫兵身后。雷恩挡住了想要追来的山贼，让车队先撤，随后带人沿岔道绕行。"
     else:
         "雷恩带人上前，把你从头目的刀下接了回来。你靠着车辕喘气，听见他催车夫掉头；等你重新坐稳，车队已经退到了路口。"
     call ch2_journey_aftercare from _call_journey_aftercare
@@ -167,7 +167,7 @@ label ch2_journey_arrival:
         return
     $ hide_all_chars()
     if ch2_journey_bandaged:
-        "入城前，你检查了一遍包扎，绷带没有再渗血。艾琳娜等你把袖口理好，才把验过的文书收回袋里。"
+        "入城前，你检查了一遍包扎好的伤口，绷带上没有再渗出血迹。艾琳娜等你把袖口理好，才把验过的文书收回袋里。"
     elif ch2_journey_bleeding:
         "艾琳娜看见你仍按着伤口，让随从先去住处找人问医师在哪里。你留在车上，等城门卫兵引路。"
     elif ch2_journey_outcome in ("detour", "smoke", "retreat"):

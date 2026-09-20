@@ -61,7 +61,7 @@ label ch2_ambush_fight:
     if combat_result not in ("victory", "defeat", "retreat"):
         jump .retry
     $ ch2_ambush_resolve(combat_result)
-    $ log_decision("第二章", "归途夜袭：" + {"victory": "守住侧翼，抓到俘虏", "retreat": "撤离，没有活口", "defeat": "被卫队救出，没有活口"}[ch2_ambush_outcome])
+    $ log_decision("第二章", "归途夜袭：" + {"victory": "守住侧翼，抓到俘虏", "retreat": "撤离，没抓到俘虏", "defeat": "被卫队救出，没抓到俘虏"}[ch2_ambush_outcome])
     $ play_music("audio/music/night_mystery.ogg", fadein=1.0)
     return
 
@@ -72,13 +72,13 @@ label ch2_ambush_aftermath:
         "其余袭击者撤进树后。卫兵用皮带捆住俘虏的双手，解下他的腰带，搜走了藏在靴筒里的短刀。"
     elif ch2_ambush_outcome == "retreat":
         "你退回盾牌后面，把路口让给卫兵。他们轮流掩护伤者往外走，直到林中的弩箭够不到你们，才停下来清点人数。"
-        "没有留下活口。断后的士兵又有两人受了伤，袭击者也没有追出树林。"
+        "没能抓到俘虏。断后的士兵又有两人受了伤，袭击者也没有追出树林。"
     else:
         "你的手臂已经抬不起来。雷恩叫人把你拖到盾后，两名卫兵顶上你原来的位置，另几人扶着伤者向路口退去。"
         "等队伍重新聚拢，又有几件罩衣被血浸透。卫兵忙着救人，没能留下一个俘虏。"
 
     if ch2_ambush_ready:
-        "雷恩逐个点过人。卫队没有死人，伤者共有[ch2_ambush_wounded]人。"
+        "雷恩逐一清点过人数。卫队没有死人，伤者共有[ch2_ambush_wounded]人。"
     else:
         "中第一箭的卫兵没能救回来。一匹马倒在林道上，队伍里另有[ch2_ambush_wounded]人受伤，雷恩也在其中。"
         "你让士兵先处理雷恩的肩膀。剪开染血的衣料后，他坐在路边，用右手指着林道，仍在吩咐留人警戒。"

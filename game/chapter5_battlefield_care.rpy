@@ -9,11 +9,11 @@ label ch5_battlefield_care:
             elena "领主大人，医官就在后面。您去处理伤势，名册交给我。"
         $ hide_all_chars()
         if injury_head:
-            "你把刚记下的姓名交给她。低头时，头上的伤处又疼起来，你扶住身旁的车沿，等医官过来。"
+            "你把记着伤兵姓名的名册交给她。低头时，头上的伤处又疼起来，你扶住身旁的车沿，等医官过来。"
         elif injury_body:
             "你把名册交给她，慢慢坐到车旁。胸腹的伤处还在痛，医官让你别急着起身。"
         elif injury_limb:
-            "你把名册交给她，让医官检查受伤的肢体。伤处还使不上力，他让人把你的马牵到近处，免得你再来回走动。"
+            "你把名册交给她，让医官检查受伤的肢体。你试着活动了一下，仍然使不上力。医官让人把你的马牵到近处，免得你再来回走动。"
         else:
             "你把名册交给她，坐到医官身旁，让他检查尚未痊愈的伤处。"
         $ hide_all_chars("player_char_img")
@@ -31,7 +31,7 @@ label ch5_battlefield_care:
             show player_char_img at left with dissolve
             player "没有。"
             $ hide_all_chars()
-            "她走近确认，握了一下你的手，才接过名册。"
+            "她走近看了看你，确认你没有受伤，才握住你的手，接过名册。"
         else:
             elena "领主大人，需要叫医官过来吗？"
             $ hide_all_chars("player_char_img")
