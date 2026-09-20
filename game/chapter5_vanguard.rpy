@@ -58,7 +58,7 @@ label ch5_vanguard_fight:
 label ch5_vanguard_aftercare:
     if not ch5_vanguard_bleeding:
         return
-    "回到马匹旁，你发现伤口还在渗血。士兵替你牵着马，等你处理。"
+    "回到马匹旁，你才发现伤口还在渗血。士兵替你牵着马，让你先处理伤口。"
     menu:
         "用绷带止血（消耗一卷，不消除重伤）" if has_item("bandage"):
             $ _vanguard_bandaged = ch5_bandage_vanguard()

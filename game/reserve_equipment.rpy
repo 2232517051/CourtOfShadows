@@ -10,7 +10,7 @@ label reserve_plate_delivery:
     $ _reserve_plate_delivery = deliver_story_items("father_reserve_plate", "父亲战备库中的板甲", {"plate_armor": 1})
     $ hide_all_chars()
     if _reserve_plate_delivery == "pending":
-        "随身的东西已经装满了。奥尔德里克把这套甲另放在一边，登记在你的名下，等你整理好行囊再来领。"
+        "你的行囊已经装满，放不下这套铠甲。奥尔德里克把它另放在一边，登记在你的名下，等你整理好行囊再来领。"
     else:
         "你收下铠甲，让奥尔德里克继续清点库里的弓弩。"
     return
