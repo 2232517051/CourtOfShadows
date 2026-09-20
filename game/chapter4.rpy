@@ -1404,7 +1404,7 @@ label ch4_throne:
                 $ court_tax_months = 12
                 $ change_stat("wealth", 18)
             else:
-                player "我愿意承担防务。但我刚接手艾登堡，修城、补充军械都要钱。陛下，能否免去一年的贡款？我不想答应您以后，再靠拖欠军饷把事情撑过去。"
+                player "我愿意承担防务。但我刚接手艾登堡，修缮城堡、补充军械都需要钱。陛下，能否免去一年的贡款？这样我才有钱筹备防务，不至于拖欠士兵的军饷。"
                 hide player_char_img
                 $ hide_all_chars("queen_img")
                 show queen_img at left with dissolve
