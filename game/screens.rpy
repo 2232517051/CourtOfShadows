@@ -151,11 +151,13 @@ style frame:
 
 screen say(who, what):
 
-    $ _say_window_height = int(gui.textbox_height * preferences.font_size) if renpy.variant("small") and preferences.font_size > 1.0 else gui.textbox_height
+    $ _say_probe = Text(what, style="say_dialogue", slow=False)
+    $ _say_text_height = renpy.render(_say_probe, gui.dialogue_width, config.screen_height, 0.0, 0.0).get_size()[1]
+    $ _say_window_height = int(max(gui.textbox_height, gui.dialogue_ypos + _say_text_height + (80 if renpy.variant("small") else 56) * max(1.0, preferences.font_size)))
 
     window:
         id "window"
-        if renpy.variant("small") and preferences.font_size > 1.0:
+        if _say_window_height > gui.textbox_height:
             ysize _say_window_height
             background Transform("gui/textbox.png", xalign=0.5, yalign=1.0, ysize=_say_window_height)
 
