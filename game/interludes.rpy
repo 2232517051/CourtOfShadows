@@ -179,7 +179,7 @@ label interlude_ch3_ch4:
     $ hide_all_chars()
     "你拆开信。王子的字迹凌乱而急促："
 
-    "{i}致艾登堡领主：母后召各地领主进京，想必你也在受召之列。我必须见你一面——可宫里上下都是她的耳目，你我不能在明面上相认。你到了王都，自会有人来引你。母后正在筹划一件无可挽回的事，我身边再没有信得过的人。若你还记得父辈之间的那个誓约——就走这一趟。{/i}"
+    "{i}致艾登堡领主：母后召各地领主前往王都，想必你也在受召之列。我必须见你一面——可宫里上下都是她的耳目，你我不能在明面上相认。你到了王都，自会有人来引你。母后正在筹划一件无可挽回的事，我身边再没有信得过的人。若你还记得父辈之间的那个誓约——就走这一趟。{/i}"
 
     "父辈的誓约。你的父亲与先王之间的承诺。"
 
@@ -616,6 +616,7 @@ label interlude_ch3_ch4_confession:
 
         jump interlude_ch34_conf_intel
 
+    $ hide_all_chars()
     "那天晚上，你处理完一天的公务，正准备吹灭蜡烛。"
 
     "门外传来两声轻叩。不是奥尔德里克那种稳重的叩门方式——更轻，更犹豫。"
@@ -1236,6 +1237,7 @@ label _interlude_marcus_returns:
     hide friend_marcus_img with dissolve
     pause 0.8
 
+    $ hide_all_chars()
     "他在你对面的椅子上坐下，把斗篷解开。"
 
     "你这才看清——他比上次见时瘦了一圈，左手包着白布，渗着血。"
@@ -1272,6 +1274,7 @@ label _interlude_marcus_returns:
     hide friend_marcus_img with dissolve
     pause 0.8
 
+    $ hide_all_chars()
     "他从怀里取出一枚徽章，放在桌上。"
 
     "是你离开王廷时送给他的那一枚——你以为他早就丢了。"
@@ -1303,6 +1306,7 @@ label _interlude_marcus_returns:
 
     pause 1.2
 
+    $ hide_all_chars()
     "他从你来时的那道密门出去了。烛火再次晃了一下，然后稳住。"
 
     "你把那枚徽章放进怀里，紧挨着心口。"
@@ -1353,6 +1357,7 @@ label _interlude_karl_returns_deep:
     hide merchant_karl_img with dissolve
     pause 0.5
 
+    $ hide_all_chars()
     "他从马背上取下一个用麻布包了三层的木匣。"
 
     "他打开第一层、第二层、第三层——里面是一摞泛黄的账册，和几封封蜡完整的信。"
@@ -1385,6 +1390,7 @@ label _interlude_karl_returns_deep:
     hide merchant_karl_img with dissolve
     pause 1.0
 
+    $ hide_all_chars()
     "你的手按在那摞账册上，许久没有动。"
 
     "二十年的复仇，他攒成了一个木匣，现在交给你。"
@@ -1433,6 +1439,7 @@ label _interlude_karl_returns_deep:
 
     pause 1.2
 
+    $ hide_all_chars()
     "他翻身上马，背影逐渐消失在晨雾里。"
 
     "你抱着那个木匣回到书房。"

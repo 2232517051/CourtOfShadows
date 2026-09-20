@@ -186,6 +186,7 @@ label southern_arc:
 
     aldric "信里说，港口里两伙人打起来了。金锚公会和那些……船主。他们封了码头。"
 
+    $ hide_all_chars()
     "你接过信。字写得急，墨迹有几处晕开——像是边写边有人在催。纸的边角还沾着一点暗褐，不知是酒渍，还是别的什么。这封信送出来的时候，潮汐港大概已经不太平了。"
 
     "落款是港务厅，但盖的是公会的章。"
@@ -278,8 +279,9 @@ label southern_arc:
     show aldric_img at left with dissolve
     aldric "那不行。您一个人去那种地方，我夜里睡不着。"
 
-    aldric "老臣这把年纪，吐三天还能爬起来。可您要是在那港口出了岔子，老臣就算把这把骨头吐散了，也没脸回去见艾登堡的列祖列宗。"
+    aldric "我晕船，吐上三天也总能缓过来。可您要是在港口出了事，我一个人留在家里，又能安心到哪里去？让我跟着吧。"
 
+    $ hide_all_chars()
     "他还是收拾了行李。第二天天没亮，你们就上了路。"
 
     "先是四天陆路，翻过两道山，到王国南边的海港城换船。再往南，就出了王国的地界。"
@@ -288,10 +290,11 @@ label southern_arc:
 
     $ hide_all_chars("aldric_img")
     show aldric_img at left with dissolve
-    aldric "大人……老臣这辈子，再不想见海了。"
+    aldric "大人……回去以后，别再让我看见这么大的浪了。"
 
     aldric "不过您这一趟值当。艾登堡的盐铁断不得。再说，能让您亲自跑这么远的事，多少年没有过了。"
 
+    $ hide_all_chars()
     "你站在船头，看海一点点变蓝、变深。越往南，水越暖，风里的味道越陌生。"
 
     "第五天清晨，瞭望的水手喊了一声。天海交界处浮起一片密匝匝的桅杆，像从海里长出来的秃林——潮汐港，到了。"
@@ -316,18 +319,23 @@ label southern_arc:
     voice "audio/narration/south_a1_03.mp3"
     "你这辈子没见过这么多船。船挨着船，桅杆挨着桅杆，密得看不见水面。"
 
+    $ hide_all_chars("aldric_img")
     show aldric_img at left with dissolve
 
     aldric "到了。这就是潮汐港。"
 
-    aldric "老臣年轻时押过一趟货来这儿，那会儿这港口就乱，可乱里有活气。如今再看……这活气底下，压着一口憋着的气。要出事。"
+    aldric "我年轻时押过一趟货来这里。那时候也乱，可码头上总有人抢着干活。今天船都停着，人也不卸货……大人，先问清楚出了什么事。"
 
+    $ hide_all_chars()
     "远处的码头拉着铁链，几艘船横在港口入口。没人卸货，也没人出海。"
 
     "对一个靠海吃饭的港口，封港就是断气。货堆在仓里发霉，鱼烂在舱里发臭，靠工钱过活的人，一天比一天眼神发慌。"
 
+    $ hide_all_chars("aldric_img")
+    show aldric_img at left with dissolve
     aldric "您看——出港的路都堵死了。怕是比信上写的还严重。"
 
+    $ hide_all_chars()
     "岸上的人不少，可没人忙活。他们三三两两站着，手都揣在怀里。揣着什么，你不想猜。"
 
     "你在艾登堡见惯了战前的村庄——也是这副样子。人还在，活气却抽走了，剩下一具空壳，等着不知什么时候落下来的那一刀。一个港口能憋成这样，绝不是一天两天的事。"
@@ -694,11 +702,11 @@ label southern_to_tavern:
     ## ── 去酒馆路上：aldric 的提点（块20）──
     $ hide_all_chars("aldric_img")
     show aldric_img at left with dissolve
-    aldric "大人，老臣有句话，不知当讲不当讲。"
+    aldric "大人，去酒馆之前，我还想劝您一句。"
 
     $ hide_all_chars("player_char_img", "corsair_img", "ship_boy_img", "dockhand_img")
     show player_char_img at left with dissolve
-    player "你我之间，几时还要这套。说。"
+    player "你在担心什么？说吧，我听着。"
 
     $ hide_all_chars("aldric_img", "corsair_img", "ship_boy_img", "dockhand_img", "harbor_master_img", "tavern_keeper_img", "royal_admiral_img")
     show aldric_img at left with dissolve
@@ -706,11 +714,11 @@ label southern_to_tavern:
 
     aldric "您是艾登堡的领主。盐路要紧，可您的命，比那条盐路要紧一万倍。"
 
-    aldric "老臣伺候过您父亲，又看着您长大。您父亲当年，就是太想把每件事都做对，才……"
+    aldric "我跟着您父亲做了那么多年的事，又看着您长大。有时看您非要把一件事管到底，我就想起他来，心里实在害怕……"
 
     "他没说下去。父亲的死，是你们之间从不轻易碰的伤口。"
 
-    aldric "老臣只盼这一趟，您能囫囵着回去。盐路丢了能再挣，您要有个闪失，艾登堡就真塌了。"
+    aldric "我盼着这一趟能和您平安回去。盐路出了问题，我们还可以想办法。可您要是有个闪失，留在艾登堡的人该怎么办？"
 
     menu:
         "我有分寸。但有些事，看见了就不能装没看见":
@@ -721,7 +729,7 @@ label southern_to_tavern:
             "奥尔德里克怔了怔，浑浊的老眼里有什么动了一下。"
             $ hide_all_chars("aldric_img", "corsair_img", "ship_boy_img", "dockhand_img", "harbor_master_img", "tavern_keeper_img", "royal_admiral_img")
             show aldric_img at left with dissolve
-            aldric "……是老臣多嘴了。您比老臣想的，更像您父亲。"
+            aldric "……我知道劝不住您。您这时候的样子，实在太像您父亲了。"
 
         "你说得对，我会先顾着自己":
             $ change_stat("intrigue", 1)
@@ -837,12 +845,15 @@ label southern_to_tavern:
 
     show corsair_img at right with dissolve
 
+    $ hide_all_chars()
     "她外套的下摆湿了一圈，靴子上沾着没干的盐渍。腰上挂着一把弯刀，刀鞘磨得发亮，那是常拔的痕迹。"
 
     "她走进来的那一刻，满屋子掷骰子的、谈买卖的、喝闷酒的，声音都低了半度。这种安静，不是怕，是敬——在这片认拳头的港口，能让人不动声色就矮三分的，没几个。"
 
     "她扫了一圈，目光在你这张生面孔上停了半秒，又收了回去。她走到吧台，敲了两下。"
 
+    $ hide_all_chars("corsair_img")
+    show corsair_img at left with dissolve
     corsair "老样子。还有，那桌内陆来的——他们的账记我头上。"
 
     "她没回头，却显然是说你。整间酒馆的目光，又一次悄悄聚到你这桌——一个连渡鸦都肯替他付账的外乡人，到底是什么来头。在这个最不缺眼睛的港口，你刚落脚，就成了被掂量的对象。"
@@ -878,6 +889,7 @@ label southern_to_tavern:
 
             "她端着酒走过来，自己拉开你对面的椅子坐下。这一坐，满屋子的目光又活络起来——渡鸦肯跟谁同桌，在这港口，本身就是一种态度。你还没开口，就被她拽进了局里。"
 
+            $ hide_all_chars("player_char_img", "corsair_img")
             show player_char_img at left with dissolve
 
             corsair "聪明。换我也不喝陌生人的酒。在这港口活到现在，靠的就是这点谨慎。"
@@ -901,6 +913,7 @@ label southern_to_tavern:
 
             "你没绕。"
 
+            $ hide_all_chars("player_char_img", "corsair_img")
             show player_char_img at left with dissolve
 
             player "码头上的铁链，是你们船主联盟锁的吗？"
@@ -966,12 +979,14 @@ label southern_to_tavern:
     ## 第一幕 · 维斯帕登场
     ## ============================================================
 
+    $ hide_all_chars()
     "话音没落，酒馆的门又开了。这次进来的人不一样——绸面的外袍，干燥的靴子，身后跟着两个不像水手的随从。"
 
     "船主进酒馆，靴子是湿的，手是糙的。这人不一样：他的靴子从没沾过海水，手白净得像没碰过缆绳。在这满是咸腥味的屋子里，他身上那股熏香，格格不入，却又理直气壮。"
 
     $ hide_all_chars("corsair_img", "guild_master_img")
     show corsair_img at right with dissolve
+    $ hide_all_chars("guild_master_img", "corsair_img")
     show guild_master_img at left with dissolve
 
     corsair "说曹操。"
@@ -1002,10 +1017,13 @@ label southern_to_tavern:
 
     guild_master "至少我的规矩写在纸上，船长。你的规矩在刀上。"
 
+    $ hide_all_chars()
     "两人你一句我一句，针尖对麦芒。可你听着听着，咂摸出一点别的味道——他们斗得太熟练了，像一对吵了三十年的老冤家，每句话都正中对方旧伤。这样的两拨人，本不该这么轻易就被逼到要拔刀见血的地步。"
 
     "两个人都不再看对方，都看着你。"
 
+    $ hide_all_chars("guild_master_img")
+    show guild_master_img at left with dissolve
     guild_master "领主大人，您要的是稳定的海路。能给您稳定的，是秩序，不是一群随时会翻脸的船主。"
 
     guild_master "您站公会这边，好处不止盐铁优先。艾登堡要在南境立个商号，公会替您张罗；要借钱周转，利钱给您算最低一档。"
@@ -1014,6 +1032,8 @@ label southern_to_tavern:
 
     guild_master "站在公会这边。这扇门今晚开着——过了今晚，就不好说了。"
 
+    $ hide_all_chars("corsair_img")
+    show corsair_img at left with dissolve
     corsair "他没告诉你'优先'的意思——意思是别人靠后。今天他给你优先，明天换个出价更高的，你就是那个靠后的。"
 
     corsair "公会的恩惠，都是租来的，按月收息。你拿了他的好处，就等于把脖子伸进他的套里。等你发觉勒得慌，已经挣不脱了。"
@@ -1118,6 +1138,7 @@ label southern_to_tavern:
 
             $ hide_all_chars()
             show corsair_img at right with dissolve
+            $ hide_all_chars("guild_master_img", "corsair_img")
             show guild_master_img at left with dissolve
 
             $ hide_all_chars("player_char_img")
@@ -1331,6 +1352,7 @@ label southern_act3:
     "你、维斯帕、赛琳，三个人围着那张图。昨天还要拔刀，今天得在傍晚之前想出活路。"
 
     show corsair_img at right with dissolve
+    $ hide_all_chars("guild_master_img", "corsair_img")
     show guild_master_img at left with dissolve
 
     guild_master "港务厅那帮老爷已经在备茶水彩绸，准备开门迎王室军队了。在他们眼里，换个主子而已。"
@@ -1404,6 +1426,7 @@ label southern_act3:
 
         guild_master "那一炮打下来，就不是平乱，是屠港。王廷丢不起这个脸。"
 
+    $ hide_all_chars()
     "海图上那支正在逼近的舰队，第一次显得没那么不可战胜。"
 
     "屋里的气氛松了一丝。可你心里清楚，路是有了，难的在后头——要让斗了三十年的公会和船主，在一夜之间拧成一股绳，比挡住那支舰队还难。"
@@ -1592,8 +1615,10 @@ label ending_southern_free:
     "公会的账房、船主的水手、卖鱼的、补帆的、开酒馆的——一排一排，沿着栈桥站得整整齐齐，像在等一场仪式，不像在等一场仗。"
 
     show corsair_img at right with dissolve
+    $ hide_all_chars("guild_master_img", "corsair_img")
     show guild_master_img at left with dissolve
 
+    $ hide_all_chars()
     "你站在最前头。手里是费舍尔烧剩的半卷文书，和维斯帕连夜从港务厅翻出的往来账。"
 
     "你早把消息递了出去——递给昨夜过港的他国商船，递给下游两个自由港。此刻港口外，除了王室军队的船，还泊着十几条挂着各色旗号的商船，都在看。"
@@ -1647,6 +1672,7 @@ label ending_southern_free:
 
     player "废纸？特使大可下令搜身，当着这些船，把费舍尔的手记一条条念出来，看是不是污蔑。"
 
+    $ hide_all_chars()
     "特使张了张嘴，没念。他比谁都清楚那上头写的是什么。"
 
     "他要么下令开炮——当着全海域，炮轰一个秩序井然的自由港；要么撤。"
@@ -1675,6 +1701,7 @@ label ending_southern_free:
         show blacksmith_wife_img happy at right with dissolve
         "陈嫂抱着孩子挤到你面前，她男人就站在身后——海雀号的人，一个没少地回来了。"
         fisher_wife "贵人……我不会说漂亮话。这条命，这一家，记您一辈子。"
+        $ hide_all_chars()
         "她男人没出声，只冲你深深一揖，到底红了眼。"
 
     "海雀号补好了帆，第一个出港。少年水手在桅杆上冲岸边挥手，喊的什么听不清，那笑脸隔着半个港都看得见。"
@@ -1695,6 +1722,7 @@ label ending_southern_free:
 
         corsair "留着。下回你吹响它，我从哪片海都给你赶过来。"
 
+        $ hide_all_chars()
         "渡鸦船长说话算话。这一点，整片南海都知道。"
 
         "那年冬天，一队挂着金鹰旗的盐车第一次碾进艾登堡的城门。押车的女人站在雪地里仰着头，看了很久。"
@@ -1739,6 +1767,7 @@ label ending_southern_ruler:
         $ hide_all_chars("corsair_img")
         show corsair_img at right with dissolve
         corsair "公会缩着不动？随他们。这片海，是我们船主的主场。"
+        $ hide_all_chars()
         "船主联盟的快船倾巢而出。赛琳的渡鸦号当先，借着对暗礁和潮汐的熟，在王室军队的大船之间穿梭——放火、撞舵、割锚索。"
         "王室军队的大舰在窄水里转不开身，被快船咬得焦头烂额。可快船毕竟小，一轮齐射下来，沉了三条。"
         menu:
@@ -1753,6 +1782,7 @@ label ending_southern_ruler:
         $ hide_all_chars("guild_master_img")
         show guild_master_img at left with dissolve
         guild_master "船主那帮泥腿子靠不住。打仗，还得看公会的银子。"
+        $ hide_all_chars()
         "公会砸下重金，雇光了港里所有能拿刀的人，又买通王室军队几个押粮的军官，让火药受了潮。"
         "船主冷眼旁观——你昨天站了公会，今天他们凭什么帮你。"
         menu:
@@ -1792,6 +1822,7 @@ label ending_southern_ruler:
         corsair "王廷来人接手，你拍屁股走？还是到时候再扯一轮皮？"
         "你答不上来。她也没等你答。"
     else:
+        $ hide_all_chars()
         "你成了潮汐港临时的代管人。一纸文书，管到开春。之后是留是走，不由你定。"
         "夜里你站在港务厅的窗前，听着外头照旧的喧闹。"
 
@@ -1864,6 +1895,7 @@ label ending_southern_fall:
             royal_admiral "好。有了这些，王师进港事半功倍。特许，加倍给你。"
             "你拿到了更厚的特许。代价是，老汉斯、陈船老大那些人的脸，往后会在你梦里排着队。"
 
+    $ hide_all_chars()
     "一个内陆领主肯让路，比一场仗省事得多。主帅很满意。"
 
     "傍晚，王室军队不费一炮进了港。港务厅开门迎接，彩绸铺到了栈桥上。"
@@ -1878,6 +1910,7 @@ label ending_southern_fall:
     if corsair_romance:
         corsair "原来你北上那条盐路，比这一港的人都重。"
         corsair "也好。各为其主。"
+        $ hide_all_chars()
         "她看你的眼神里没有恨，那比恨更难受。然后她转身上了渡鸦号。"
         "据说渡鸦号冲出了封锁线。据说。从此南海上再没人见过那面挂着渡鸦的黑帆。"
     else:
@@ -2088,6 +2121,7 @@ label southern_deep_dive:
     if fisher_wife_promise:
         $ hide_all_chars("blacksmith_wife_img", "corsair_img")
         show corsair_img at right with dissolve
+        $ hide_all_chars("blacksmith_wife_img", "corsair_img")
         show blacksmith_wife_img at left with dissolve
         "陈嫂抱着孩子，在窝棚前补一张破得不能再补的网。看见你，她站了起来。"
         fisher_wife "贵人……您真来了。我男人的下落，可有信儿？"
@@ -2101,6 +2135,7 @@ label southern_deep_dive:
 
     $ hide_all_chars("corsair_img", "soldier_generic_img")
     show corsair_img at right with dissolve
+    $ hide_all_chars("sea_dog_img", "corsair_img")
     show sea_dog_img at left with dissolve
     "搁浅的旧船上，十几个船主正在争吵。老汉斯也在。"
 
@@ -2286,6 +2321,7 @@ label si_jail:
     show chen_captain_img at left with dissolve
     chen_captain "贵人，您要真能查清……求您给我婆娘带句话：我没给陈家丢人，我们是清白的。"
 
+    $ hide_all_chars()
     "你应下了。陈船老大、小六、海雀号的清白，还有费舍尔在牢里'等火候'那句话——都记下了。"
 
     "走出地牢，外头的阳光晃得你眯了眼。牢里那七个被冤了二十多天、却还硬撑着说'我们是清白的'的汉子，比港口里任何一份证据都更让你下定决心：这局，你管定了。"
@@ -2331,6 +2367,7 @@ label si_inn:
 
     inn_keeper "他在这儿前后见过七八拨人，公会的、船主的，都有。"
 
+    $ hide_all_chars()
     "你上楼看了那间空房。火盆灰里，扒出半张没烧透的纸——公文格式，边角还留着一点朱红官印。"
 
     "一个港口掮客，用内陆官银付账，烧的是带官印的公文。这人的来路，藏不住了。"
@@ -2409,6 +2446,7 @@ label si_faction2:
     show soldier_generic_img at right with dissolve
     dissenter "……与其被公会慢慢吞了，不如早点投北边的。王廷的船一来，谁先递投名状，谁就能保条命，说不定还分块肉。"
 
+    $ hide_all_chars()
     "另一个啐了他一口，可没敢大声。"
 
     "你退了出来，没惊动他们。船主联盟的刀看着齐整，心是散的。王廷还没动手，光是'要来'这个信儿，就够把这盘散沙吹得更散。"
@@ -2449,6 +2487,7 @@ label si_together:
 
     corsair "小时候在这儿躲过债。嘘——"
 
+    $ hide_all_chars()
     "她忽然按住你，把你一起压进一堆烂盐袋后头。仓库那头，有灯。"
 
     "费舍尔来了。他不是一个人——对面那个一身不起眼的短打，可站姿笔直，是个军人。两人压着声说话，你只听清几个字：'……傍晚发兵……叫他们烧得再旺些……'"
@@ -2457,16 +2496,22 @@ label si_together:
 
     "等那两人走了，你们才从盐袋后头出来。"
 
+    $ hide_all_chars("corsair_img")
+    show corsair_img at left with dissolve
     corsair "军人。内陆口音。费舍尔背后，是王廷的人。你这一趟，捅到根上了。"
 
     "她看着你，黑暗里眼睛亮得很。"
 
     corsair "……也不知该谢你，还是该骂你。把我卷进这么大一摊事。"
 
+    $ hide_all_chars("player_char_img")
+    show player_char_img at left with dissolve
     player "现在退还来得及。"
 
     "她笑了一声，伸手拍掉你肩上的盐粒，动作比她想表现的要轻。"
 
+    $ hide_all_chars("corsair_img")
+    show corsair_img at left with dissolve
     corsair "都摸到这儿了，谁退谁是孙子。走，回去。这条线，够把那两个老顽固按到桌上了。"
     $ change_rel("rel_corsair", 6)
     jump southern_investigate_loop
@@ -2580,6 +2625,7 @@ label southern_prepare:
         "趁备战的乱，赛琳带人摸进了港务厅地牢。等你赶到，陈船老大他们已经出来了。"
         $ hide_all_chars("corsair_img", "soldier_generic_img")
         show corsair_img at right with dissolve
+        $ hide_all_chars("chen_captain_img", "corsair_img")
         show chen_captain_img at left with dissolve
         chen_captain "贵人……你真把我们捞出来了。"
         $ hide_all_chars("player_char_img", "corsair_img", "ship_boy_img", "dockhand_img")
@@ -2629,6 +2675,7 @@ label southern_prepare:
                 player "我来潮汐港，本为一条盐路。可走到今天，盐路成了最不要紧的事。遇见你，我不后悔。"
                 "她没说话，只伸手握住了你的手。她的手心有常年握刀磨出的茧，糙，可你舍不得松开。"
 
+        $ hide_all_chars()
         "那一夜剩下的时间，你们没再说话。海堤上两个人，看着同一片黑沉沉的海，等天亮。"
 
     "剩下的，交给明天傍晚那片海。"
@@ -2686,6 +2733,7 @@ label southern_night_voyage:
     show corsair_img at right with dissolve
     corsair "下了船，你还是艾登堡的领主，我还是港里的渡鸦。可今晚这片海，是咱俩的。"
 
+    $ hide_all_chars()
     "她跳上栈桥，没回头。可你知道，有些东西从今夜起，不一样了。"
 
     "你在原地站了一会儿，海风把渡鸦号的影子拉得很长。你来潮汐港之前，从没想过会在一个海盗船长的甲板上，看一整夜的星。"
@@ -2719,6 +2767,7 @@ label southern_act2:
     voice "audio/narration/south_a2_02.mp3"
     "你要找的那条船，叫海雀号。就是被公会扣下、点着这场火的那条。它锁在最里头的死角栈桥，铁链缠了三圈。"
 
+    $ hide_all_chars("aldric_img")
     show aldric_img at left with dissolve
 
     aldric "大人，这船看着不像走私的。走私的船吃水深，它浮得高——舱里没多少货。"
@@ -2808,6 +2857,7 @@ label southern_act2:
 
     ship_boy "他说他叫费舍尔。不高，话很软，左手缺半根小指。口音……不是海边的，是内陆的。像王都那边。"
 
+    $ hide_all_chars()
     "王都那边。"
 
     "光凭一个吓坏的少年一面之词，对质不了公会和船主。你得拿到实打实的东西。"
@@ -2846,6 +2896,7 @@ label southern_act2:
     "门开了。该来的都来了——赛琳从海上来，维斯帕从街上来。你昨天没让他们散，今天他们就还坐在一张桌子的两头。"
 
     show corsair_img at right with dissolve
+    $ hide_all_chars("guild_master_img", "corsair_img")
     show guild_master_img at left with dissolve
 
     $ hide_all_chars("player_char_img", "corsair_img", "ship_boy_img", "dockhand_img")
@@ -3041,6 +3092,7 @@ label southern_act2:
     "他不是逃命，是去报信——告诉那只'大得多的手'：潮汐港这锅水，烧开了。"
 
     show corsair_img at right with dissolve
+    $ hide_all_chars("guild_master_img", "corsair_img")
     show guild_master_img at left with dissolve
 
     corsair "跑了。"
@@ -3085,7 +3137,7 @@ label southern_act2:
 
     $ hide_all_chars("aldric_img")
     show aldric_img at left with dissolve
-    aldric "大人，老臣搭这条船走。"
+    aldric "大人，我搭这条船回去。"
 
     hide aldric_img
     $ hide_all_chars("player_char_img")
@@ -3095,7 +3147,7 @@ label southern_act2:
     hide player_char_img
     $ hide_all_chars("aldric_img")
     show aldric_img at left with dissolve
-    aldric "再不走，港口一封就出不去了。艾登堡空着呢，老臣先回去把家看住。"
+    aldric "再不走，港口一封就出不去了。艾登堡还等着人照管，我先回去，替您守着家。"
 
     hide aldric_img
     $ hide_all_chars()

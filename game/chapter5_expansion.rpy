@@ -46,6 +46,9 @@ label ch5_exp_war_council:
 
     "你的核心幕僚围站在桌旁，每个人的脸上都带着凝重的表情。"
 
+    call court_report_reply from _call_court_report_reply
+    call ch5_preparation_followup from _call_ch5_preparation_followup
+
     $ hide_all_chars("aldric_img")
     show aldric_img at left with dissolve
     $ unlock_gallery("aldric")
@@ -1408,6 +1411,9 @@ label ch5_exp_skirmish:
 
     "不是艾登堡的号角——是从北方传来的。"
 
+    if ch5_preparation_priority == "scouts":
+        "你派出去的斥候已经在天亮前赶了回来。雷恩照着他们报出的路线，把北侧哨兵撤进城里；号角响起时，城门前已经没有自家的人马。"
+
     $ hide_all_chars("captain_img")
     show captain_img at left with dissolve
 
@@ -1570,7 +1576,7 @@ label ch5_exp_skirmish:
 
             "冲在最前面的骑兵来不及勒马，连人带马栽入了火海。惨叫声和马的嘶鸣声混在一起。"
             if map_studied:
-                "壕沟的位置正是雷恩照你昨夜在鹰隼峡圈下的地形定的——干草铺到哪一步、火油泼多宽，他都按你画的算过。"
+                "此前一起研究地图时，你和雷恩已经核过城门前的布置。如今守军按标定的位置铺好干草和火油，不必临时站在敌人眼前丈量。"
                 "第一排骑兵栽进去时，没有一匹冲得出火墙。"
                 $ change_stat("intrigue", 3)
 
@@ -1588,11 +1594,16 @@ label ch5_exp_skirmish:
             $ ch5_exp_skirmish_result = "victory"
             $ ch5_exp_enemy_morale_hit = True
             $ ch5_exp_casualties = 3
+            if ch5_preparation_priority == "scouts":
+                $ ch5_exp_casualties = 1
             $ change_stat("power", 3)
 
             "你关上了城门。城墙上爆发出震天的欢呼声。"
 
-            "第一战，大胜。我方仅三人轻伤。"
+            if ch5_preparation_priority == "scouts":
+                "雷恩回来报伤亡：一人轻伤。斥候事先核过敌人的进路，伏兵撤回时避开了侧翼的骑兵。你听到这里，才敢把一直攥着的手松开。"
+            else:
+                "第一战，大胜。我方仅三人轻伤。"
 
         "正面迎击——用弓箭和城防阻击":
             $ ch5_exp_skirmish_tactic = "frontal"
@@ -1632,12 +1643,18 @@ label ch5_exp_skirmish:
             player "稳住！不要浪费箭矢！只打有把握的目标！"
 
             $ hide_all_chars()
-            "双方你来我往地交锋了将近一个时辰。敌军留下了二十多具尸体，但城墙上也有伤亡——五名弓手中箭，其中两人伤势较重。"
+            if ch5_preparation_priority == "walls":
+                "修补过的箭垛挡住了几轮射击。弓手换班时不必再穿过那段缺口，备好的箭束也能从墙后递上来。交锋将近两个小时，敌军留下二十多具尸体，你的守军有三人受了轻伤。"
+            else:
+                "双方交锋了将近两个小时。敌军留下二十多具尸体，城墙上有五名弓手中箭，其中两人伤势较重，另有两名守军受了轻伤。"
 
             "最终，敌军鸣金收兵，退出了射程。"
 
             $ ch5_exp_skirmish_result = "pyrrhic"
             $ ch5_exp_casualties = 7
+            if ch5_preparation_priority == "walls":
+                $ ch5_exp_skirmish_result = "victory"
+                $ ch5_exp_casualties = 3
             $ change_stat("loyalty", 2)
 
             "你看着城墙上被血染红的石砖，心中沉重。"

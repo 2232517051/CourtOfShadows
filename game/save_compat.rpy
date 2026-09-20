@@ -412,6 +412,16 @@ init 999 python:
             "elena_romance": False,
             "marriage_proposal_open": False,
             "court_faction": "",
+            "court_aid_choice": "",
+            "court_tax_months": 0,
+            "court_aid_received": False,
+            "court_pact_reviewed": False,
+            "court_report_choice": "",
+            "court_report_reply_seen": False,
+            "court_garrison_status": "",
+            "court_break_known": False,
+            "ch5_preparation_priority": "",
+            "ch5_preparation_reviewed": False,
 
             ## 第五章/结局标记
             "ending_type": "",

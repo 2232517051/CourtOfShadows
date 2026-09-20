@@ -114,6 +114,7 @@ label ch5_war_clouds:
 
     menu:
         "立即派出更多斥候，密切监视双方动向":
+            $ ch5_preparation_priority = "scouts"
             $ change_stat("intrigue", 3)
             $ change_stat("power", -8)
             hide captain_img
@@ -128,6 +129,7 @@ label ch5_war_clouds:
             captain "斥候全撒出去了，城头能巡墙的人就薄了。这几天我们看得清敌人，却也最经不起一支奇兵。"
 
         "加强城防，做好防御准备":
+            $ ch5_preparation_priority = "walls"
             $ change_stat("power", 3)
             $ change_stat("wealth", -12)
             hide captain_img
@@ -141,6 +143,7 @@ label ch5_war_clouds:
             "城墙上的守军增加了一倍，每个箭垛都配备了弓手。账房的开支也跟着翻了一番——火油、滚石、加饷，库银肉眼可见地往下掉。"
 
         "先确保百姓安全，疏散村庄":
+            $ ch5_preparation_priority = "evacuation"
             $ change_stat("loyalty", 3)
             $ change_stat("wealth", -12)
             $ change_stat("intrigue", -8)
@@ -163,13 +166,18 @@ label ch5_war_clouds:
     scene bg great_hall with dissolve
     $ unlock_gallery("bg_great_hall")
 
+    call court_pact_followup from _call_court_pact_followup
+
     "你回到大厅时，几名领民代表已经等在那里了。"
 
     "一个白发苍苍的老农跪在地上，身体在发抖。"
 
     $ hide_all_chars("farmer_rep_img")
     show farmer_rep_img sad at left with dissolve
-    old_farmer "领主大人！求您救救我们啊！北边的村子说看到了军队的旗帜！"
+    if ch5_preparation_priority == "evacuation":
+        old_farmer "领主大人，我们按您的吩咐进城了。可后面还有些老人走得慢，听说北边已经看见军旗了，能不能派人去接一接？"
+    else:
+        old_farmer "领主大人！求您救救我们啊！北边的村子说看到了军队的旗帜！"
 
     old_farmer "上次打仗的时候，我还是个孩子……那些兵就像蝗虫一样，抢走了一切……"
 
@@ -931,7 +939,7 @@ label ch5_military_deploy:
         aldric "军需采买由克劳斯的商会包办。价钱咬人，但货是真的齐。"
 
     if re_smuggler_outcome == "buy":
-        aldric "还有秘密仓库里那批精钢兵器——也清点入册了。来路老臣不问，用起来确实趁手。"
+        aldric "秘密仓库里那批精钢兵器也已经清点入册。您若不方便说来路，我就不问了，雷恩试过，说确实好用。"
 
     hide aldric_img
     $ hide_all_chars("player_char_img")
@@ -1082,9 +1090,9 @@ label ch5_military_deploy:
 
             "你重新看了一遍。上次没注意到——男爵军过来必经鹰隼峡，而鹰隼峡两侧的山林正好可以伏弩。"
 
-            "你拿铅笔在地图上画了一个圈。"
+            "你用笔在地图上画了一个圈，又标出从峡口通往城北的几条道路。"
 
-            "晚饭前，你叫雷恩进来。把圈给他看。"
+            "晚饭前，你叫雷恩进来，和他一起核对这些道路，也把城门前能够布置壕沟的位置标了出来。"
 
             $ hide_all_chars("captain_img")
             show captain_img at left with dissolve
@@ -3282,7 +3290,7 @@ label ironlord_post_left_flank:
     if not self_rule_declared and prince_ally and not prince_betrayed and prince_pact_status in ("sworn", "conditional"):
         $ hide_all_chars("aldric_img")
         show aldric_img at left with dissolve
-        aldric "大人，王都又来了信。王子的人在问——我们何时进京。"
+        aldric "大人，王都又来了信。王子的人在问——我们何时前往王都。"
         $ hide_all_chars()
         if prince_pact_status == "sworn":
             "岔路口那句承诺，到了兑现的时候。"
@@ -3290,12 +3298,12 @@ label ironlord_post_left_flank:
             "你当时说，等他手里有牌再谈。证据、内应、停战的三个营——他的牌已经摆上了桌。"
         $ mark_important_choice()
         menu:
-            "兑现约定，护送王子进京登基":
+            "兑现约定，护送王子返回王都登基":
                 $ prince_pact_honored = True
                 $ change_rel("rel_prince", 10)
                 $ hide_all_chars("player_char_img")
                 show player_char_img at left with dissolve
-                player "回信。艾登堡整军三日，随后护送王子进京。"
+                player "回信。艾登堡整军三日，随后护送王子前往王都。"
                 hide player_char_img
                 $ hide_all_chars("aldric_img")
                 show aldric_img at left with dissolve
@@ -4072,7 +4080,7 @@ label ending_holy_guardian:
     "两方顿时剑拔弩张。"
 
     menu:
-        "沉默走开":
+        "暂不表态，留在场内观察":
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
             player "……"
@@ -4096,7 +4104,7 @@ label ending_holy_guardian:
             "双方表面平静，但你成了作壁上观的领主。"
 
             $ ch5_clash_silent = True
-            $ log_decision("第五章", "教堂调停: 沉默走开, 双方表面撤剑")
+            $ log_decision("第五章", "教堂调停: 留在场内暂不表态，双方收剑")
 
             jump ch5_negotiate_after_clash
 
@@ -4238,6 +4246,10 @@ label ch5_negotiate_after_clash:
 
     scene bg church_interior with dissolve
     $ unlock_gallery("bg_church_interior")
+
+    if ch5_clash_silent:
+        "双方代表都先来问你愿意为哪一条条件担保。昨天你没有表态，他们今天也不肯把自己的让步先交给你。"
+        "你请他们把条件写下来，一条一条谈。主教愿意作见证；能答应的，你当面答应，超出艾登堡能力的，也没有含糊过去。"
 
     "双方代表连寒暄都省了——开口就是旧账。"
 
@@ -5946,6 +5958,7 @@ label ending_borgia:
             hide ingrid_img with dissolve
             "她离开时没有回头。此后你们仍住在同一座城堡，仍在对外公函上共用纹章。但你清楚，这桩婚姻里最后一个肯当面告诉你'你错了'的人，已经不会再开口了。"
         else:
+            $ hide_all_chars()
             "英格丽从不过问你锁柜里的东西，正如你从不拆她寄往北疆的密函。但她替艾登堡管着粮秣和通商账目——账目不会说谎。"
 
             "第三位政敌暴毙之后，一封简短的信函送到了你的案头。封蜡用的是希尔达夫人的家徽，而非你们共有的纹章。"

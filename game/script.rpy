@@ -156,7 +156,7 @@ label arrive_castle:
 
     "老人单膝跪地，声音微微发颤。他的眼眶泛红，你看得出他已经哭过了——也许不止一次。"
 
-    aldric "老臣奥尔德里克，在此恭迎。请恕老臣未能保住老领主……"
+    aldric "我没能照顾好您的父亲……大人，我实在不知道该怎样向您交代。"
 
     $ hide_all_chars()
     "他的声音哽住了。身后的士兵们同时单膝跪地，甲胄的碰撞声在雨中回响。"
@@ -174,9 +174,9 @@ label arrive_castle:
             hide player_char_img
             $ hide_all_chars("aldric_img")
             show aldric_img at left with dissolve
-            aldric "领主大人宅心仁厚……老臣定当竭尽全力辅佐。"
+            aldric "您肯这样说，我心里好受些。城堡里的事，我会陪着您一件件接过来。"
             "老人抹了一把脸上不知是雨水还是泪水的东西，挺直了腰板。"
-            aldric "老领主生前常说，少主有仁者之心。今日一见，果然如此。"
+            aldric "您刚回来，连父亲最后一面也没见到，如今倒要先来宽慰我。"
 
         "追问——『父亲究竟怎么死的？』":
             $ change_stat("reputation", 5)
@@ -188,7 +188,7 @@ label arrive_castle:
             hide player_char_img
             $ hide_all_chars("aldric_img")
             show aldric_img at left with dissolve
-            aldric "这……此处不是说话的地方。请领主大人先入城，稍后老臣详禀。"
+            aldric "大人，我们先进去。您想知道的事，我会把自己知道的都告诉您。"
             "他压低了声音，几乎只有你能听见。"
             aldric "城墙上有眼睛，路上有耳朵。领主大人，忍耐片刻。"
             $ father_death_known = True
@@ -1193,7 +1193,7 @@ label first_night:
             "片刻之后，老骑士推门而入。他显然还没有入睡——身上的衣服整整齐齐，仿佛一直在等你的召唤。"
             $ hide_all_chars("aldric_img")
             show aldric_img at left with dissolve
-            aldric "这个符号……老臣见过。这是「暗百合」的标记，一个活跃在几个领地间的秘密组织。"
+            aldric "这个符号，我见过。它属于暗百合，一个在几处领地之间活动的秘密组织。"
             hide aldric_img
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
@@ -1201,9 +1201,9 @@ label first_night:
             hide player_char_img
             $ hide_all_chars("aldric_img")
             show aldric_img at left with dissolve
-            aldric "说实话，老臣也不十分清楚。只知道他们行事隐秘，成员遍布各地，上至贵族，下至农夫，谁也不知道身边的人是不是暗百合的人。"
-            aldric "老领主生前曾多次收到他们的信。不过……老领主从未告诉老臣信的内容。"
-            aldric "每次收到信后，老领主都会独自在书房待很久。有几次，老臣看到他拆完信后……脸色很难看。"
+            aldric "我知道的也不多。听说他们的成员里既有贵族，也有农夫，但谁也不肯公开承认。我没法凭这些传闻认出他们。"
+            aldric "您父亲收到过他们的信，不止一次。他没有让我看过里面的内容。"
+            aldric "收到信以后，他常常独自在书房待很久。有几次我进去，看见他的脸色很难看，也就没敢多问。"
             hide aldric_img
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
@@ -1211,9 +1211,9 @@ label first_night:
             hide player_char_img
             $ hide_all_chars("aldric_img")
             show aldric_img at left with dissolve
-            aldric "老臣不敢妄言。但……"
+            aldric "没有凭据的事，我不愿胡乱猜给您听。但有句话，我确实听见了……"
             "奥尔德里克的目光落在墙上那幅旧地图上，好像在看另一个时代。"
-            aldric "老领主临终前，握着老臣的手说了一句话——「告诉我的孩子，不要相信表面上的真相。」"
+            aldric "您父亲临终前握着我的手说：“告诉我的孩子，不要相信表面上的真相。”"
             "你的心猛然一紧。梦中父亲那未说完的话——「不要……相信……」"
             hide aldric_img with dissolve
             $ father_death_known = True
@@ -1327,7 +1327,7 @@ label after_letter_crisis:
     hide player_char_img
     $ hide_all_chars("aldric_img")
     show aldric_img at left with dissolve
-    aldric "是。老臣先说领地内务——"
+    aldric "好，我先说领地眼下的情况。"
 
     aldric "秋收已经结束，但产量比去年少了两成。原因有三：其一，春季霜冻损毁了部分麦田；其二，灌溉渠年久失修，有三处决口未补；其三……"
 
@@ -1579,7 +1579,7 @@ label crisis_diplomacy:
     hide player_char_img
     $ hide_all_chars("aldric_img")
     show aldric_img at left with dissolve
-    aldric "明白。老臣这就去安排。"
+    aldric "明白，我这就去安排。"
 
     hide aldric_img with dissolve
     hide player_char_img with dissolve
@@ -2142,7 +2142,7 @@ label first_decree:
             hide player_char_img
             $ hide_all_chars("aldric_img")
             show aldric_img at left with dissolve
-            aldric "老臣遵命。这就去安排。"
+            aldric "好，我这就去安排。"
             hide aldric_img with dissolve
             $ hide_all_chars()
             "消息传开，百姓们对新领主感恩戴德。"
@@ -2200,7 +2200,7 @@ label first_decree:
             hide player_char_img
             $ hide_all_chars("aldric_img")
             show aldric_img at left with dissolve
-            aldric "明智之举。老臣这就去安排工匠。"
+            aldric "这些地方确实该修了。我去找工匠来。"
             hide aldric_img
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
@@ -2208,7 +2208,7 @@ label first_decree:
             hide player_char_img
             $ hide_all_chars("aldric_img")
             show aldric_img at left with dissolve
-            aldric "领主大人做事周全。老臣佩服。"
+            aldric "好，就照您的安排办。"
             hide aldric_img with dissolve
             $ hide_all_chars()
             "修缮工作有条不紊地展开。西塔的屋顶补好了，城墙的裂缝也被填上。"

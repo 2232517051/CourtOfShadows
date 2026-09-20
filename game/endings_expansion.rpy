@@ -1471,7 +1471,7 @@ label ending_iron_epilogue:
     hide player_char_img
     $ hide_all_chars("aldric_img")
     show aldric_img at left with dissolve
-    aldric "大人。老朽斗胆说一句。"
+    aldric "大人，有句话恐怕会惹您不快，可我不能一直不说。"
 
     aldric "他们害怕你。就像当年……人们害怕你的祖父一样。"
 
@@ -1775,7 +1775,7 @@ label ending_iron_epilogue_protective:
         scene bg great_hall with dissolve
 
         "王子的登基仍没有日期。他留在王都主持旧案重审，你握着北方军权。"
-        "他的信一年比一年短。最近一封只问了关税，没再问你什么时候进京。"
+        "他的信一年比一年短。最近一封只问了关税，没再问你什么时候前往王都。"
 
     elif prince_ally:
         scene bg great_hall with dissolve

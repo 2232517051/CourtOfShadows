@@ -999,7 +999,7 @@ label ch4_palace:
         "真到了对质的那一步，王后的账，不只写在王座上。"
         $ change_stat("intrigue", 2)
 
-    "天还未亮，内侍已在门外轻声传话——「王后陛下于巳时在王座大厅召见艾登堡领主。」"
+    "天还未亮，内侍已在门外轻声传话——“王后陛下请艾登堡领主上午九点前往王座大厅。”"
 
     "你一早就醒了。窗外，王都的钟塔敲了六下——清脆的钟声在晨光中回荡。"
 
@@ -1014,7 +1014,7 @@ label ch4_palace:
 
     show elena_img at right with dissolve
 
-    elena "领主大人，觐见的时间是巳时。在那之前，有几位前来拜访的贵族等在客厅。"
+    elena "领主大人，觐见安排在上午九点。在那之前，有几位前来拜访的贵族等在客厅。"
 
     hide elena_img
     $ hide_all_chars("player_char_img")
@@ -1270,7 +1270,7 @@ label ch4_throne:
     hide queen_img
     $ hide_all_chars("player_char_img")
     show player_char_img at left with dissolve
-    player "臣，艾登堡领主[player_name]，参见王后陛下。"
+    player "陛下，我是艾登堡的[player_name]。感谢您接见我。"
 
     hide player_char_img
     $ hide_all_chars("queen_img")
@@ -1340,7 +1340,7 @@ label ch4_throne:
     hide queen_img
     $ hide_all_chars("player_char_img")
     show player_char_img at left with dissolve
-    player "臣明白。艾登堡是王室的屏障。"
+    player "艾登堡守着北方的道路。男爵若要南下，我们没法置身事外。"
 
     hide player_char_img
     $ hide_all_chars("queen_img")
@@ -1349,10 +1349,11 @@ label ch4_throne:
 
     queen "我会给你一千枚金币和三百套军械，用于加强艾登堡的防务。"
 
-    queen "作为交换——每月一份详细的北方动态报告，直接送到我手中。"
+    queen "我要你每月送来一份北方的军情。谁在征兵，粮车往哪里走，我都要知道。报告直接交给我的人。"
 
     menu:
         "以领地民望做担保——你已名声在外" if reputation >= 60:
+            $ court_aid_choice = "reputation"
             $ log_decision("第四章", "以民望做担保, 王后给了额外奖励")
             $ change_stat("reputation", 5)
             $ change_stat("wealth", 30)
@@ -1360,16 +1361,17 @@ label ch4_throne:
             hide queen_img
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
-            player "臣愿领旨。陛下可问王都的人——艾登堡继任以来的民望，不输王室任何一个直辖郡。这便是臣给陛下的担保。"
+            player "陛下，我愿意守住这条路。您也可以向来往北方的商人打听，艾登堡如今还有多少人肯跟着我做事。若能再拨一些军械，我就能把更多人组织起来。"
             hide player_char_img
             $ hide_all_chars("queen_img")
             show queen_img at left with dissolve
             queen "……你倒是真敢说。"
             "王后看了你许久，然后抬手招来侍从。"
             queen "再加五百金币，五十套军械。看你能不能把这份「民望」兑现成边境的安宁。"
-            "你领旨退下。这是你第一次拿外人的评价当作筹码——而王后给了。"
+            "你谢过她，仍站在台阶下。多要来的军械让你心里一松，却还不能松得太早——她说过，今天要谈两件事。"
 
         "接受条件":
+            $ court_aid_choice = "accepted"
             $ log_decision("第四章", "接受王后的条件")
             $ change_stat("wealth", 25)
             $ change_stat("power", 5)
@@ -1378,43 +1380,47 @@ label ch4_throne:
             hide queen_img
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
-            player "臣领命。"
+            player "好。军情按月送来，收到的款项和军械都用于艾登堡的防务。"
             hide player_char_img
             $ hide_all_chars("queen_img")
             show queen_img at left with dissolve
             queen "很好。我喜欢爽快的人。"
 
         "提出附加条件——请求减免税赋":
+            $ court_aid_choice = "tax"
             $ change_stat("intrigue", 5)
             $ change_stat("wealth", 18)
             hide queen_img
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
             if prologue_study_focus == "commerce":
-                player "臣愿效力。但容臣算一笔账——艾登堡年贡六百金币，北防开支至少八百。若陛下减免一年税赋，臣可将差额全部投入边防。对王室而言，这笔买卖比直接拨款更划算。"
+                player "陛下，艾登堡每年向王室缴纳六百金币，守卫北境却至少要花八百。这笔援助能解眼前的急，往后的军饷仍得另找。请您免去一年的贡款，让我把钱留下来养兵。"
                 hide player_char_img
                 $ hide_all_chars("queen_img")
                 show queen_img happy at left with dissolve
                 queen "（微微一笑）你倒是把账算到我头上来了。"
                 "她沉吟片刻，手指轻叩扶手。"
                 queen "一年。减免一年。但我要看到成效。"
+                $ court_tax_months = 12
                 $ change_stat("wealth", 18)
             else:
-                player "臣愿效力。但艾登堡初经易主，百废待兴，若能减免一年税赋，臣必能更好地守卫北方。"
+                player "我愿意承担防务。但我刚接手艾登堡，修城、补充军械都要钱。陛下，能否免去一年的贡款？我不想答应您以后，再靠拖欠军饷把事情撑过去。"
                 hide player_char_img
                 $ hide_all_chars("queen_img")
                 show queen_img at left with dissolve
                 queen "（挑眉）你倒是不客气。"
                 "她沉吟片刻。"
                 queen "半年。减免半年。别让我失望。"
+                $ court_tax_months = 6
                 $ change_stat("wealth", 12)
 
         "委婉表示需要更多支持":
+            $ court_aid_choice = "garrison"
             $ change_stat("reputation", 5)
             hide queen_img
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
-            player "臣感激陛下的支持。但男爵势力庞大，仅凭艾登堡一地之力……"
+            player "感谢您的援助。但男爵手里有多少兵，您也清楚。艾登堡可以守住城堡，却未必拦得住他绕道南下。我需要附近有军队能够接应。"
             hide player_char_img
             $ hide_all_chars("queen_img")
             show queen_img at left with dissolve
@@ -1422,11 +1428,11 @@ label ch4_throne:
             hide queen_img
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
-            player "臣是在如实禀报边境的形势。"
+            player "我得先知道能得到多少支援，才敢向您保证能守住哪里。否则，等男爵真的来了，再求援就迟了。"
             hide player_char_img
             $ hide_all_chars("queen_img")
             show queen_img at left with dissolve
-            queen "……哼。我会让蒙塔古伯爵另拨五百人驻扎在艾登堡以南。这样你放心了？"
+            queen "……哼。我会让蒙塔古伯爵另拨五百人驻扎在艾登堡以南。他们仍听伯爵指挥。若男爵越过你的防线，你向伯爵求援。"
             $ change_stat("power", 8)
 
     if council_outcome == "反对":
@@ -1453,7 +1459,7 @@ label ch4_throne:
                 hide queen_img
                 $ hide_all_chars("player_char_img")
                 show player_char_img at left with dissolve
-                player "臣只是在陈述事实。"
+                player "我得对领地的收成交代。若把明年的种粮也收走，下一次征税时，我们又去向谁要钱？"
                 "大厅中鸦雀无声。你能感觉到空气中的紧张几乎凝成了实质。"
                 $ hide_all_chars("queen_img")
                 show queen_img angry at left with dissolve
@@ -1469,8 +1475,8 @@ label ch4_throne:
                 hide queen_img
                 $ hide_all_chars("player_char_img")
                 show player_char_img at left with dissolve
-                player "陛下，臣反对的不是税法本身，而是时机。艾登堡刚经历易主，百姓需要喘息。"
-                player "待局势稳定，臣定当足额缴纳。"
+                player "陛下，我当时希望能缓一缓。艾登堡刚换了领主，许多人还在观望。这个时候加税，我怕连原本肯支持我们的人也会失望。"
+                player "等领地安定下来，该缴给王室的贡款，我会按谈定的条件缴纳。"
                 hide player_char_img
                 $ hide_all_chars("queen_img")
                 show queen_img at left with dissolve
@@ -1478,7 +1484,7 @@ label ch4_throne:
                 queen "但我要你记住——下次在公开场合反对我之前，先来和我私下谈。"
                 queen "我不喜欢在人前被打脸。"
                 $ hide_all_chars()
-                "你看见席间几位领主交换了眼神。当着满朝的面，你退了这一步，他们都记下了。"
+                "你看见席间几位领主交换了眼神。当着在场贵族的面，你退了这一步，他们都记下了。"
 
             "动用情报网——不解释，反将一军" if eagle_intel and intrigue >= 50:
                 ## 消耗机制大轮 Phase 2: 花 intrigue 换决定性社交优势(把棋子翻成对手)
@@ -1488,7 +1494,7 @@ label ch4_throne:
                 hide queen_img
                 $ hide_all_chars("player_char_img")
                 show player_char_img at left with dissolve
-                player "时机。臣反对的是时机。"
+                player "当时我担心，艾登堡承受不起新的税额。"
                 player "不过——陛下真正想听的，恐怕不是这个。"
                 hide player_char_img
                 $ hide_all_chars("queen_img")
@@ -1497,8 +1503,8 @@ label ch4_throne:
                 hide queen_img
                 $ hide_all_chars("player_char_img")
                 show player_char_img at left with dissolve
-                player "陛下要的不是臣的税，是臣的刀。北境的男爵陛下容不下，想借臣的手除掉。"
-                player "臣说得对吗？"
+                player "不过，您愿意把钱和军械交给我，总不会只为了收回一笔税。您希望我牵制男爵，最好还能替您除掉他。"
+                player "若真要做到这一步，我们就得把条件谈得更清楚。"
                 $ hide_all_chars()
                 "大厅死一般安静。没有人敢这样跟王后说话。"
                 "王后盯着你看了很久。脸上的怒意慢慢退去，换成一种重新打量的神色。"
@@ -1547,7 +1553,7 @@ label ch4_throne:
             hide queen_img
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
-            player "臣还在调查。目前没有线索。"
+            player "我还在调查，暂时没有可以向您确认的消息。"
             hide player_char_img
             $ hide_all_chars("queen_img")
             show queen_img at left with dissolve
@@ -1564,7 +1570,7 @@ label ch4_throne:
             hide queen_img
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
-            player "也许陛下比臣更清楚是谁干的。"
+            player "陛下在北方也有消息来源。或许您比我更清楚，是谁不希望我活着回来。"
             $ hide_all_chars()
             "大厅的空气瞬间凝固。"
             "你听到身后有人倒吸了一口凉气。"
@@ -1574,7 +1580,7 @@ label ch4_throne:
             hide queen_img
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
-            player "臣只是在想，谁会希望一个边境小领主死呢？"
+            player "我想知道，自己究竟挡了谁的路。若您知道些什么，我希望能听您亲口说。"
             hide player_char_img
             $ hide_all_chars("queen_img")
             show queen_img at left with dissolve
@@ -1595,6 +1601,8 @@ label ch4_throne:
     ## ── backlog7·人物弧光: 艾琳娜的"留底"习惯（亲近的人有自己的规则） ──
 
     scene bg study with dissolve
+
+    call court_aid_receipt from _call_court_aid_receipt
 
     "回到住处，你想找艾琳娜复盘觐见时的每一句话。她的房门虚掩着。"
 
@@ -1744,7 +1752,7 @@ label ch4_throne:
             hide prince_img
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
-            player "殿下风趣。臣对王都的规矩还不太熟悉。"
+            player "殿下说笑了。我在王都住了这些年，也未必知道什么话适合在这里讲。"
             hide player_char_img
             $ hide_all_chars("prince_img")
             show prince_img at left with dissolve
@@ -1757,7 +1765,7 @@ label ch4_throne:
             hide prince_img
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
-            player "殿下……臣斗胆。您认识先父吗？"
+            player "殿下，有件事我一直想问您。您和我父亲熟悉吗？"
             hide player_char_img
             $ hide_all_chars("prince_img")
             show prince_img at left with dissolve
@@ -2978,6 +2986,7 @@ label ch4_betrayal:
     ## ============================================================
 
 label ch4_rescue:
+    $ court_break_known = True
     $ play_music("audio/music/dungeon_drip.ogg", fadein=1.0)
     scene bg dungeon with dissolve
     $ unlock_gallery("bg_dungeon")
@@ -3098,10 +3107,13 @@ label ch4_rescue_stealth_lose:
     show captain_img at left with dissolve
     captain "我顶上！领主大人退后！"
 
+    $ hide_all_chars()
     "雷恩第一个冲上去，用剑挡下三人围攻。"
 
     "你看见他左肩中了一刀，血顺着甲片流下——但他还站着。"
 
+    $ hide_all_chars("captain_img")
+    show captain_img at left with dissolve
     captain "走！别管我！"
 
     hide captain_img
@@ -3475,6 +3487,7 @@ label ch4_aftermath:
         queen "只有你提供了最详细、最有用的情报。"
 
         queen "作为奖赏，我免除艾登堡三年的税赋。"
+        $ court_tax_months = 36
 
         $ change_stat("wealth", 30)
         $ change_rel("rel_queen", 20)
@@ -3484,7 +3497,7 @@ label ch4_aftermath:
         queen "记住，忠诚的人会得到回报。"
 
         $ hide_all_chars()
-        "你跪下谢恩。王后的赏赐丰厚得超出了你的预期。"
+        "你俯身向她致谢。三年的贡款，加上这笔经费，足够让账房松一口气。你本该高兴，却不愿再去算这些钱能换多少人的军饷。"
 
         "但你心里清楚——这份丰厚的赏赐，是用一个年轻人的自由换来的。"
 
@@ -3781,7 +3794,7 @@ label ch4_end:
         aldric "还有……"
         "老骑士看了一眼站在你身后的艾琳娜。"
         aldric "我注意到你和艾琳娜小姐之间的关系似乎……有了变化。"
-        aldric "老臣多嘴一句——这种局面，动了真情就是把软肋亮给对手看。"
+        aldric "大人，我知道您不爱听。可若真把一个人放在心上，就得想想，别人会不会拿她来逼您。到时候，难受的不只是您一个人。"
         aldric "小心些。"
     else:
         aldric "还有——你身边那位艾琳娜小姐。"

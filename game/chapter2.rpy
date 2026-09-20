@@ -110,7 +110,7 @@ label _call_item_preparation_ch2:
     show aldric_img at left with dissolve
     $ unlock_gallery("aldric")
 
-    aldric "领主大人，关于此次会议，老臣有几点要提醒。"
+    aldric "大人，出发之前，我想再和您谈谈会上要见的人。"
 
     aldric "与会者共有五位领主，但真正需要注意的只有两个人。"
 
@@ -147,7 +147,7 @@ label _call_item_preparation_ch2:
     show aldric_img at left with dissolve
     aldric "这些人没有一个好对付的。领主大人多留个心眼。"
 
-    aldric "对了，路途需要两天，沿途并不太平。老臣建议带足护卫。"
+    aldric "还有，两天的路不算太平，护卫一定要带足。别让那些人还没见到您，就先有了可乘之机。"
 
     hide aldric_img
     $ hide_all_chars("player_char_img")
@@ -157,7 +157,7 @@ label _call_item_preparation_ch2:
     hide player_char_img
     $ hide_all_chars("aldric_img")
     show aldric_img at left with dissolve
-    aldric "老臣年事已高，这把老骨头经不起两天的颠簸了。城堡的事务也需要人坐镇。"
+    aldric "我这把年纪，经不起两天的颠簸了。您出门，城堡里也总得留下一个能照看事情的人。"
 
     aldric "但艾琳娜会随行。她对宫廷礼仪和各家底细都颇为熟悉。"
 
@@ -173,7 +173,7 @@ label _call_item_preparation_ch2:
     hide player_char_img
     $ hide_all_chars("aldric_img")
     show aldric_img at left with dissolve
-    aldric "老臣只是提醒您——在权谋之庭里，每个人都有自己的角色。包括老臣自己。"
+    aldric "我担心她会把会上听见的话送回王都。她替您办事，也可能仍替王后办事。您可以听她的意见，但别把这些顾虑忘了。"
 
     hide aldric_img with dissolve
     $ hide_all_chars("elena_img")
@@ -3333,7 +3333,7 @@ label ch2_end:
         hide player_char_img
         $ hide_all_chars("aldric_img")
         show aldric_img at left with dissolve
-        aldric "老臣不敢妄下定论。但三十年了，那些暗中行事的人……也许从未消失。"
+        aldric "我还不能断定。但已经过去三十年了，若真还是那些人在暗中活动，他们恐怕一直没有停过。"
 
         "他的目光落在你身上，带着一种你熟悉的沉重——那是他在书房中向你坦白骑士团往事时同样的神情。"
 
@@ -3342,7 +3342,7 @@ label ch2_end:
         ## 安全兜底：若支线未触发
         aldric "领主大人，有些事……也许到了该告诉你的时候了。"
 
-        aldric "但不是现在。先让大夫照看伤者，好好休息一晚。明天，老臣有话对您说。"
+        aldric "不过，先让大夫照看伤者，您也好好休息一晚。明天我们再谈，我会把知道的事告诉您。"
 
         hide aldric_img
         $ hide_all_chars("player_char_img")
@@ -3391,9 +3391,9 @@ label ch2_end:
                 hide player_char_img
                 $ hide_all_chars("aldric_img")
                 show aldric_img at left with dissolve
-                aldric "但那道遗诏从未公开生效。其中的曲折，老领主从未对老臣细说——他守得太严了。"
+                aldric "但那份遗诏没有公开，也没有照着执行。中间究竟发生了什么，您父亲没有向我细说。"
 
-                aldric "老臣只知道，从那一天起，王都对艾登堡的态度就变了。变冷，变重，变得像在防一个不肯认输的对手。"
+                aldric "我只知道，从那以后，王都对艾登堡的态度就变了。他们似乎总担心您父亲还会做些什么，却又不肯把话说开。"
 
                 aldric "您身上背负的，不只是这一片封地。还有别的东西——具体是什么，等您准备好，得自己去查。"
 
@@ -3407,7 +3407,7 @@ label ch2_end:
                 hide player_char_img
                 $ hide_all_chars("aldric_img")
                 show aldric_img at left with dissolve
-                aldric "因为老领主让老臣发誓——除非您自己问起来，否则别开口。"
+                aldric "因为您父亲要我发誓，除非您自己问起，否则就不要提。我答应了他。"
                 aldric "他说，如果您没注意到那些迹象，说明时机还没到。"
                 aldric "今夜……您问了。"
             else:
@@ -3458,7 +3458,7 @@ label ch2_end:
             hide player_char_img
             $ hide_all_chars("aldric_img")
             show aldric_img at left with dissolve
-            aldric "……是。老臣告退。"
+            aldric "……好，您先休息。我就在外面，有事叫我。"
 
     hide aldric_img with dissolve
 
