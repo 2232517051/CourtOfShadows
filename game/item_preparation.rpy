@@ -14,6 +14,8 @@ init python:
 screen item_preparation_screen(place="castle"):
     modal True
     zorder 140
+    if inventory_guide_needed():
+        timer 0.2 action Function(inventory_guide_show)
     $ _preparation_title, _preparation_route, _preparation_shop = ITEM_PREPARATION_PLACES[place]
     $ _badge_offer = can_request_guardian_badge(place)
     $ _preparation_has_footer = place == "harrenburg_return" or _badge_offer

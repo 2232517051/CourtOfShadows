@@ -419,6 +419,8 @@ screen quick_menu():
     zorder 100
 
     if quick_menu:
+        if inventory_entry_available() and inventory_guide_needed() and renpy.get_screen("say") and not renpy.get_screen("stats_screen"):
+            timer 0.2 action Function(inventory_guide_show)
         if inventory_entry_available():
             key "K_i" action Function(_toggle_inventory)
         hbox:
@@ -438,7 +440,7 @@ screen quick_menu():
                 textbutton _("快存") action QuickSave()
                 textbutton _("快读") action QuickLoad()
                 textbutton _("状态") action Show("stats_screen")
-                textbutton "背包" id "quick_inventory" action Function(_toggle_inventory) sensitive inventory_entry_available()
+                textbutton "背包" id "quick_inventory" action Function(_toggle_inventory) sensitive inventory_entry_available() text_color ("#ffdc88" if not persistent.inventory_guide_seen else "#bda984")
                 textbutton _("设置") id "quick_preferences" action ShowMenu('preferences')
             else:
                 ## 手机: 精简快捷栏
@@ -450,7 +452,7 @@ screen quick_menu():
                 textbutton _("快进") action Skip() alternate SkipToChoice()
                 textbutton _("跳抉择") action SkipToChoice()
                 textbutton _("状态") action Show("stats_screen")
-                textbutton "背包" id "quick_inventory" action Function(_toggle_inventory) sensitive inventory_entry_available()
+                textbutton "背包" id "quick_inventory" action Function(_toggle_inventory) sensitive inventory_entry_available() text_color ("#ffdc88" if not persistent.inventory_guide_seen else "#bda984")
                 textbutton _("设置") id "quick_preferences" action ShowMenu('preferences')
 
 

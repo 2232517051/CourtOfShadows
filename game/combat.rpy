@@ -2393,6 +2393,8 @@ screen combat_injury_indicator():
 screen combat_preview(enemy_id="bandit"):
     zorder 305
     modal True
+    if inventory_guide_needed():
+        timer 0.2 action Function(inventory_guide_show)
 
     if battle_visual_enabled(enemy_id):
         use battle_preview_v2(enemy_id)
