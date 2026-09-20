@@ -1877,9 +1877,9 @@ label _random_event_handler(event_data=None):
             else:
                 stop music fadeout 1.0
             if combat_result == "victory":
-                "头目倒下后，剩下的山贼退进了林子。随从挪开倒木，你们继续赶路。"
+                "头目倒下后，剩下的山贼忙着退进林子，再没人敢拦在路上。方才还气势汹汹的一群人，转眼竟跑得这样快。你没有追赶，叫随从挪开倒木，继续赶路。"
             elif combat_result == "retreat":
-                "你退回随从身边，带着队伍离开这段林间小路。"
+                "你退回随从身边，带着队伍离开林间小路。就这么走了，多少有些不甘，可留在这里继续纠缠，也不是你想要的结果。"
             else:
                 "随从把你拖出了混战。你们绕开那棵倒木，摆脱了追赶的山贼。"
             $ last_event_result = event_data["title"] + {"victory": " 胜利", "retreat": " 撤退", "defeat": " 战败"}.get(combat_result, "")

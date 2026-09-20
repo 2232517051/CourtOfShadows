@@ -13,7 +13,7 @@ label lily_member_cloak_delivery:
     if "lily_member_cloak" in story_delivery_sources:
         return
     $ hide_all_chars()
-    "门边的人递来一件折好的黑斗篷。你展开一角，里面是暗紫色的衬里，领口缀着一枚百合扣。"
+    "门边的人递来一件黑斗篷。你展开一角，看见暗紫色的衬里和领口的百合扣，手上不由得停了停。如今连你也要带着这个标记出入了；收下归收下，什么时候穿到人前，还得由你自己斟酌。"
     $ hide_all_chars("lily_master_img")
     show lily_master_img at left with dissolve
     lily_master "还有这个。比甲轻，赶路方便。真要挨刀，它可挡不住。"
@@ -40,5 +40,5 @@ label lily_member_blade_delivery:
     if _lily_blade_delivery == "pending":
         "你检查了刀鞘，准备收进行囊，却发现里面已经装不下这把短刃。首领让人替你收好，等你腾出地方再取。"
     else:
-        "你试了试握柄，将短刃插回鞘里，收进行囊。"
+        "握柄倒很趁手，你试过之后，把短刃插回鞘里，收进行囊。首领说的用途不假，只是护手上的百合纹太容易惹人注意，你不打算随便拿给旁人看。"
     return

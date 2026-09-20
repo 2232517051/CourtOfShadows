@@ -85,7 +85,7 @@ label ch2_return_preparation:
     captain "我让人把您的行囊取来。来时路上用掉的东西，也看看要不要补上，免得半路要用却找不到。"
     hide captain_img with dissolve
     if injury_head or injury_body or injury_limb:
-        "你试着提起行囊，伤处仍然疼，便把它放回车上，解开绑带，逐件检查里面的东西。"
+        "你才提起行囊，伤处就疼得使不上力。明日还要赶路，这副样子实在让人恼火。你把行囊放回车上，解开绑带，慢慢检查；伤药尤其得放在顺手的地方。"
     call item_preparation("harrenburg_return") from _call_return_preparation_inventory
     $ ch2_return_prepared = True
     return
@@ -107,11 +107,11 @@ label ch2_journey_encounter:
     call screen journey_choices
     $ _journey_choice = _return
     if _journey_choice == "fight":
-        "你让雷恩看住两翼，走向倒木旁的空地。秃头汉子提着柴刀迎过来，他身后的人也想跟着上前，却被卫兵逼回了树旁。"
+        "你让雷恩看住两翼，走向倒木旁的空地。秃头汉子提着柴刀迎过来，身后的人也想跟着上前，却被卫兵逼回了树旁。你这才稍稍安心，把注意力放回他的刀上；既然决定亲自出手，就不能分神。"
         if equipped_weapon == "hunting_spear":
             "你握稳猎矛，把矛尖朝向他的胸前。"
         elif equipped_weapon is None:
-            "你手里没有兵器，只能盯着他的刀，等他靠近。"
+            "你手里连件兵器都没有，他却握着柴刀。方才走出来时还不觉得，此刻看清刀刃，才知道自己冒了多大的险。你盯紧他的手，不敢让他轻易靠近。"
         else:
             "你握稳随身的兵器，在倒木旁站定。"
         $ renpy.dynamic("_journey_music")
@@ -131,17 +131,17 @@ label ch2_journey_encounter:
         if not _journey_ok:
             jump .choose
     if ch2_journey_outcome == "detour":
-        "你让车队先退回道路宽阔的地方。雷恩留下人盯着倒木，另派卫兵沿林缘探路；找到能让车轮通过的岔道后，才逐辆引着车绕过去。山贼没有离开他们藏身的树林。"
+        "你让车队先退回道路宽阔的地方。绕路固然麻烦，总好过让车夫和辎重困在这里。雷恩留下人盯着倒木，另派卫兵沿林缘探路，找到能让车轮通过的岔道后，才逐辆引着车绕过去。山贼没有离开他们藏身的树林。"
     elif ch2_journey_outcome == "pay":
-        "你让随从拿出约定的财物，放在倒木前。对方数过之后招呼人搬树，雷恩一直等到最后一辆车过去，才收拢卫兵跟上。"
+        "随从把约定的财物放在倒木前。看着对方不紧不慢地清点，你仍觉得窝火，偏又只能等他们搬开树。雷恩守到最后一辆车通过，才收拢卫兵跟上。至少车队过去了，你不想再在这些人身上耽搁。"
     elif ch2_journey_outcome == "smoke":
         "烟雾弹落在倒木前，冒出的浓烟隔开了双方。雷恩趁机让车夫掉头，卫兵守着车尾退回路口，再从岔道绕开这片林子。"
     elif ch2_journey_outcome == "victory":
-        "头目倒下后，树旁的人拖着他退进了林子。你没有追。雷恩先让卫兵过去查看，再叫人合力搬开倒木。"
+        "头目倒下后，树旁的人忙着把他拖进林子，竟没有一个还敢上来拦路。你心里痛快了些，却没有追。车队还等着过去，雷恩先让卫兵查过前方，再叫人合力搬开倒木。"
     elif ch2_journey_outcome == "retreat":
-        "你退回卫兵身后。雷恩挡住了想要追来的山贼，让车队先撤，随后带人沿岔道绕行。"
+        "你退回卫兵身后，听见山贼还在追喊，难免有些不甘。雷恩挡住追来的人，催车队先撤。你跟上队伍，沿岔道绕行；真要争这口气，三辆车就都得在这里陪你耗着。"
     else:
-        "雷恩带人上前，把你从头目的刀下接了回来。你靠着车辕喘气，听见他催车夫掉头；等你重新坐稳，车队已经退到了路口。"
+        "雷恩带人把你从头目的刀下接了回来。你靠着车辕喘气，方才那一刀总在眼前晃，连车夫问话都迟了一会儿才听清。等你重新坐稳，车队已经退到路口。你扶紧车沿，只盼他们别再追来。"
     call ch2_journey_aftercare from _call_journey_aftercare
     $ ch2_journey_done = True
     $ last_event_result = "赴哈伦堡：" + {"detour": "绕行", "pay": "交资通行", "smoke": "烟雾撤离", "victory": "战斗胜利", "defeat": "战败撤离", "retreat": "撤退"}[ch2_journey_outcome]
@@ -150,7 +150,7 @@ label ch2_journey_encounter:
 
 label ch2_journey_aftercare:
     if ch2_journey_bleeding:
-        "车队停稳时，你才发现血还在往外渗。行囊就在手边，雷恩让卫兵看着来路，给你留出了处理伤口的地方。"
+        "车队停稳，你才发现血还在往外渗。方才急着离开，顾不上细看，现在衣料贴着伤口，疼得你不愿再动。好在行囊就在手边，雷恩让卫兵看着来路，给你留出了处理伤口的地方。"
         menu:
             "用绷带包扎（消耗一卷，止血；不消除重伤）" if has_item("bandage"):
                 $ _journey_bandaged = journey_bandage()
@@ -171,9 +171,9 @@ label ch2_journey_arrival:
     elif ch2_journey_bleeding:
         "艾琳娜看见你仍按着伤口，让随从先去住处找人问医师在哪里。你留在车上，等城门卫兵引路。"
     elif ch2_journey_outcome in ("detour", "smoke", "retreat"):
-        "最后一辆辎重车跟上来，雷恩才报了平安。艾琳娜收起沿途用的路线图，从袋里取出了会议文书。"
+        "最后一辆辎重车跟上来，雷恩才报了平安。你一路悬着的心总算放下，接过艾琳娜递来的会议文书。光是赶到这里就费了这些周折，接下来面对那群领主，更得打起精神。"
     elif ch2_journey_outcome == "pay":
-        "随从把路上支出的财物记进账里。你核对过数目，把账册交还给他，接过艾琳娜递来的会议文书。"
+        "随从把买路的钱记进账里。你核对数目时，还是觉得这笔支出碍眼，却也没再说什么。艾琳娜已经把会议文书递了过来，城里等着你的事情还多。"
     else:
         "到了城门前，雷恩让卫兵收好兵器，重新排齐队伍。你接过会议文书，等城里的卫兵引路。"
     $ ch2_journey_arrived = True

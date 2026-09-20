@@ -15,18 +15,18 @@ testsuite test_battlefield_care:
     testcase healthy_formal:
         run Start("test_battlefield_care_formal")
         advance until eval (_care_test_done) timeout 10.0
-        assert eval ("我没受伤。让他先看伤兵。" in _care_text and "握了一下你的手" not in _care_text)
+        assert eval ("我没受伤。让他先看伤兵。" in _care_text and "握住你的手" not in _care_text and "回握" not in _care_text)
 
     testcase head_wound:
         run Start("test_battlefield_care_head")
         advance until eval (_care_test_done) timeout 10.0
-        assert eval ("头上的伤处" in _care_text and "手臂上的伤口" not in _care_text and "皮外伤" not in _care_text)
+        assert eval ("头上的伤" in _care_text and "手臂上的伤口" not in _care_text and "皮外伤" not in _care_text)
         assert eval (injury_head == 1 and injury_body == 0 and injury_limb == 0 and get_item_qty("bandage") == _care_bandages)
 
     testcase torso_wound:
         run Start("test_battlefield_care_body")
         advance until eval (_care_test_done) timeout 10.0
-        assert eval ("胸腹的伤处" in _care_text and injury_body == 1 and "头上的伤处" not in _care_text)
+        assert eval ("胸腹一阵疼痛" in _care_text and injury_body == 1 and "头上的伤" not in _care_text)
 
     testcase limb_wound:
         run Start("test_battlefield_care_limb")

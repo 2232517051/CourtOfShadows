@@ -42,14 +42,14 @@ label ch5_vanguard_fight:
     if ch5_vanguard_outcome == "victory":
         $ change_stat("power", 5)
         $ change_stat("reputation", 3)
-        "斥候退进沟里，转身追向撤走的同伴。你叫身边的士兵停下，等雷恩收拢前锋，再一同返回。"
+        "斥候退进沟里，转身追向撤走的同伴。你赢了这一场，还想再往前逼几步，回头却见己方队伍尚未聚拢，便叫身边的人停下。等雷恩收拢前锋，你们才一同返回。"
     elif ch5_vanguard_outcome == "retreat":
         "你退回步兵身后，让出沟边的位置。雷恩带人从侧面压过来，斥候不敢留下，跟着同伴撤走了。"
     else:
-        "你已经挡不住他的剑。身后的士兵上前接住进攻，扶你退到田埂上；雷恩把前锋压过去，逼走了沟边剩下的斥候。"
+        "你已经挡不住他的剑，只能任由身后的士兵顶上来，扶自己退到田埂。刚才还想着亲手赶走这伙人，如今却得靠他们接应。你忍着难堪，看雷恩把前锋压过去，逼走沟边剩下的斥候。"
     $ hide_all_chars("captain_img")
     show captain_img at left with dissolve
-    captain "领主大人，追进那种地方，后面的人怎么护住您？下次请留在队列里。"
+    captain "大人，您追进那种地方，让后面的人怎么护住您？下次务必留在队列里。这话您嫌烦，我也得说。"
     $ hide_all_chars()
     call ch5_vanguard_aftercare
     $ log_decision("第五章", "前锋近战：" + {"victory": "击退斥候", "retreat": "退回队列", "defeat": "由士兵护回"}[ch5_vanguard_outcome])

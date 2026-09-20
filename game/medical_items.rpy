@@ -115,7 +115,7 @@ label vera_captive_recovery:
     $ _vera_previous_music = renpy.music.get_playing()
     scene bg healer_house with dissolve
     $ play_music("audio/music/castle_calm.ogg", fadein=1.0)
-    "卫队清点据点里的人，发现其中几人在失踪名单上。有人能说清自己是怎么加入暗百合的，也有人连家住哪里都答不出来。你让卫队先把他们带去见薇拉，审问的事等看过病再说。"
+    "卫队核对据点里的人，竟找到了失踪名单上的几个人。可你问起家人，有人连自己住在哪里都答不出；另一些人却能清楚地说出如何加入暗百合。找到了人，事情仍没法让人放心。你让卫队先送他们去见薇拉，审问的事等看过病再说。"
     "薇拉请那些能清楚回答问题的人先到屋外等候，留下神志仍然恍惚的人。你交给她的布片、据点搜出的药瓶，都摊在桌上。"
     $ hide_all_chars("herbalist_vera_img")
     show herbalist_vera_img at left with dissolve
@@ -136,14 +136,14 @@ label vera_captive_recovery:
                 $ _vera_arranged = arrange_vera_recovery("commissioned")
     if vera_recovery_status == "supplied":
         "你取出那瓶碧绿色的药，交到薇拉手里。她核对过瓶签，才拆掉封蜡，逐一给病人用药。"
-        "入夜时，病人陆续能认出守在床边的家人了。薇拉仍不许他们离开，你让卫队等病人休息过后再来问话，另派人照料他们。"
+        "入夜时，病人陆续认出了守在床边的家人。你听见他们终于能叫出亲人的名字，这才觉得人确实救回来了。薇拉却仍不许他们离开，你便让卫队缓一缓问话，另派人留下照料，别惊扰他们休息。"
     else:
         $ hide_all_chars("herbalist_vera_img")
         show herbalist_vera_img at left with dissolve
         herbalist_vera "我这里还有药材。先把他们安顿下来，你的人留下帮忙，别让病人独自出门。"
         $ hide_all_chars()
-        "你照她的安排留了人。三天后，新配的药送到床边；随后传回的消息说，病人已逐渐清醒，还要留在薇拉那里观察恢复的情况。"
-    "薇拉在卫队送来的名册上，逐一记下每个人的病情。哪些人可以回家，哪些人还需要照料，都另外列了出来。你让人照这份名单通知家属。"
+        "你照她的安排留了人，却始终放心不下，直到三天后新药送到病人床边，又传来他们逐渐清醒的消息，才稍稍安心。薇拉还要留下他们观察，你没有催着让他们回家，先让家属知道人已经好转。"
+    "薇拉把病情逐一记在名册上，另外列出可以回家和仍需照料的人。你让人照着名单通知家属，别只报一个好消息，却让他们白跑一趟，到了门口才知道还接不了人。"
     $ complete_vera_recovery()
     if _vera_previous_music:
         $ play_music(_vera_previous_music, fadein=1.0)

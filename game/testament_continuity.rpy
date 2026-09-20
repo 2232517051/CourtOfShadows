@@ -24,17 +24,17 @@ label ch3_bishop_willing_handover:
     player "马修斯，我来取遗诏。只有口供，到了王都还是会有人不认。"
     $ hide_all_chars("bishop_img")
     show bishop_img at left with dissolve
-    bishop "我知道。既然已经把当年的事告诉了你，就不该再让你空手去。跟我来。"
+    bishop "我知道。那晚既然已经开了口，就不该到今天还让你为难。跟我来，我把东西交给你。"
     $ hide_all_chars()
     "他带你走进地下室，打开假墙后的铁箱。羊皮卷旁放着先王的私人印章，还有一封费雷恩留给他的信。"
     scene bg castle_treasury with dissolve
     $ unlock_gallery("bg_castle_treasury")
-    "你们一同拆阅。遗诏将摄政权交给了你的父亲；信中则说明，官方版本所用的是仿印，可以用箱中这枚私印核对。"
+    "遗诏把摄政权交给了你的父亲。读到他的名字，你仍停了很久，才接着拆阅费雷恩的信。信中说，官方版本用的是仿印，可以拿箱中这枚私印核对。原件就在眼前，你几乎舍不得让它离开手边。"
     $ hide_all_chars("bishop_img")
     show bishop_img at left with dissolve
-    bishop "原件、印章和信，你都带走。我会把自己亲眼见过的事写下来，署上名字。"
+    bishop "原件、印章和信，你都带走。我还会把亲眼见到的事写下来，署上名字。这一次若有人来问，我不会再躲着不见。"
     $ hide_all_chars()
-    "你将三件物证包好收起。马修斯送你回到教堂，叫人取来纸笔。"
+    "你把三件物证仔细包好。走上地下室的台阶时，手仍护着包裹；这些东西总算不必继续藏在铁箱里了。马修斯送你回到教堂，叫人取来纸笔，你便留下来等他写。"
     $ testament_original_obtained = True
     $ royal_private_seal_obtained = True
     $ sync_testament_items()

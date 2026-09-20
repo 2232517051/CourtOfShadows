@@ -23,7 +23,7 @@ init 20 python:
 label ch3_field_escape:
     if ch3_field_combat_outcome is not None:
         return
-    "马匹就在身后的林道旁。你停住脚步，盯着来人的刀；雷恩还被另外两人缠着，一时赶不过来。"
+    "马匹就在身后的林道旁，偏偏来人的刀挡住了退路。你忍住回头找雷恩的冲动；他还被另外两人缠着，等不了他来帮忙了。"
     $ combat_result = None
     label .fight:
     call combat_with_preview("forest_attacker", "forest_investigation") from _call_ch3_forest_combat
@@ -34,12 +34,12 @@ label ch3_field_escape:
     $ set_mood("mystery")
     $ hide_all_chars()
     if ch3_field_combat_outcome == "victory":
-        "你把袭击者逼退到树后，退路空了出来。雷恩带着士兵靠过来，叫你先上马，自己守在林道口。黑衣人借着雾退走，没有再追。"
+        "你终于把袭击者逼退到树后，露出了通往马匹的空隙。雷恩带着士兵靠过来，催你先上马，自己守住林道口。直到黑衣人借雾退走，没有再追，你才敢把注意力从身后移开。"
     elif ch3_field_combat_outcome == "retreat":
         "你退到马匹旁，一名士兵替你挡下追来的刀，守在马旁，掩护你上马。雷恩随后带着其余人退出来，众人沿林道撤走。"
     else:
         "你没能挡住来人的刀。士兵赶过来将他逼开，扶你上马；你伏在鞍上抓紧缰绳，等雷恩收拢人手，一起退出树林。"
-    "等你们在林外停下来，雷恩不肯再让人折回去。失踪者的踪迹还没查到，刚才交手的地方已经踩得一片凌乱。"
+    "在林外停下后，雷恩不肯再让人折回去。你望着刚出来的林道，实在不甘心：失踪者没找到，交手的地方又被踩得一片凌乱，连原先的踪迹都难辨了。可刚才那几个人还藏在里面，你也无法保证再进去就能查到什么。"
     if ch3_field_bleeding:
         "伤口还在往外渗血。你解开行囊，身旁的士兵替你牵住马，让你腾出手来处理伤口。"
         menu:

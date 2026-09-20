@@ -131,11 +131,11 @@ label ch4_prince_farewell:
                 player "先王的私印也在。有它，就能核对诏书上的印记。"
             $ hide_all_chars("prince_img")
             show prince_img wounded at left with dissolve
-            prince "原件已经在你手里了？那可得保管好，千万别带回王宫。"
-            prince "那我就去查当年留下的记录。还有几个人留在宫里，我得护住他们。原件你继续保管，查到什么，我会设法送出来。"
+            prince "已经拿到了？……这倒真是个好消息。你务必保管好，千万别再把它带进王宫。"
+            prince "那我就去找当年留下的记录。宫里还有替我办事的人，我不能自己逃出来，就让他们等着被查出来。原件留在你手里，查到什么，我会设法送给你。"
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
-            player "好。我会核对手里的物证。你若找到那些记录，把经手人的名字和日期也一并送来。"
+            player "好，但别为了找记录把命搭进去。物证我会核对，你若找到记录，记得把经手人的名字和日期也送出来，免得最后只剩双方各执一词。"
             $ hide_all_chars("prince_img")
             show prince_img wounded at left with dissolve
             prince "好。"

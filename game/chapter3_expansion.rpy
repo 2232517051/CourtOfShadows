@@ -915,7 +915,7 @@ label ch3_exp_herbalist:
 
             herbalist_vera "记住最重要的一条——大多数毒药都有气味。如果你的酒闻起来有杏仁味，不要喝。"
 
-            "黄昏前，你做出第一瓶合格的解药。薇拉把药交给你，又留了一份练习材料，让你收拾好背包再拿。以后你可以亲手制作，也可以把配方交给可信的医师。"
+            "直到黄昏，薇拉才肯说这一瓶合格了。你端详着亲手配出的解药，颇有些舍不得收起来；往后再遇上这种迷药，总算多了一分把握。她另留了一份练习材料，等你收拾好背包再拿。配方也在，你可以自己练习，或交给可信的医师。"
             $ vera_antidote_learned = True
             $ grant_medical_item("vera_first_cure", "lily_antidote")
             $ reserve_vera_practice_materials()

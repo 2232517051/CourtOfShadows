@@ -9,5 +9,5 @@ label prince_royal_blade_delivery:
     if _royal_blade_delivery == "pending":
         "行囊已经装满了。你重新裹好长剑，交给随从暂存，等腾出位置再领。"
     else:
-        "你将剑推回鞘里，裹好剑饰，收进行装。"
+        "你把剑推回鞘里，又看了看那张短笺。王子肯送来这样的旧剑，你自然领情；可剑饰太显眼，他的提醒也确实在理。你仔细裹好剑饰，才把它收进行装。"
     return
