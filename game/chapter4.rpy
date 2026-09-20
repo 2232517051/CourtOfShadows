@@ -1340,7 +1340,7 @@ label ch4_throne:
     hide queen_img
     $ hide_all_chars("player_char_img")
     show player_char_img at left with dissolve
-    player "艾登堡守着北方的道路。男爵若要南下，我们没法置身事外。"
+    player "艾登堡把守着北方的道路。男爵若要南下，我们没法置身事外。"
 
     hide player_char_img
     $ hide_all_chars("queen_img")
