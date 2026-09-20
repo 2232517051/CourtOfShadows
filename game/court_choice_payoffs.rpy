@@ -22,7 +22,7 @@ label court_aid_receipt:
     if court_tax_months:
         "减免贡款的文书也在其中，期限是[court_tax_months]个月。你仔细核对了减免的起止日期，才把它和拨款收据放在一起。"
     if court_aid_choice == "garrison":
-        "库房没有那五百人的调令。侍从替你问过，回来说文书会送给蒙塔古伯爵，驻地和行军由他安排。你记下了经手人的名字，准备回去后继续催问。"
+        "不过，你没有在库房拿到那五百名士兵的调令，便请侍从帮忙询问。这才得知，调令会直接送给蒙塔古伯爵，何时出兵、在哪里驻扎，都由他安排。既然还没有确切的消息，你便记下经手人的名字，准备回去后继续询问派兵的进展。"
         $ court_garrison_status = "ordered"
     $ court_aid_received = True
     return
