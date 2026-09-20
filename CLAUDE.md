@@ -113,6 +113,12 @@ for path in ["game/xxx.rpy"]:  # 改成实际改过的文件
 
 ## 发布 / 打包 / wx build 之前必跑（强制）
 
+安卓打包另需先运行 `python Tools/prepare_android_ime.py --sdk "RenPy SDK路径" --apply`，
+再去掉 `--apply` 检查返回 0。该步骤仅对本游戏包名使用普通文本输入类型，
+避免 SDL 默认的可见密码类型干扰中文输入法；保留其他游戏原行为。
+升级 SDK 后遇到源码不匹配须重新核对，不可绕过检查。Java 编译和真机输入
+验证是独立步骤，脚本通过不代表玩家设备上的中文输入已经验证。
+
 **`python prepare_release.py`** — 验证 `game/msyh.ttf` 字符集与当前 .rpy 内容一致。
 
 - exit 0 = 字体已最新, 可以 build
