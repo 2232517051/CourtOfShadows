@@ -13,7 +13,7 @@ testsuite test_deserter_ambush:
 
     testcase victory:
         run Start("test_deserter_event") until screen "random_event_screen" timeout 10.0
-        click "上前救助「也许真有伤兵」"
+        click "上前救助“也许真有伤兵”"
         advance until screen "combat_preview" timeout 10.0
         assert eval (battle_visual_enabled("deserter") and battle_enemy_image().endswith("deserter-v1.png"))
         click "迎战"
@@ -43,7 +43,7 @@ testsuite test_deserter_ambush:
 
     testcase defeat:
         run Start("test_deserter_event") until screen "random_event_screen" timeout 10.0
-        click "上前救助「也许真有伤兵」"
+        click "上前救助“也许真有伤兵”"
         advance until screen "combat_preview" timeout 10.0
         click "迎战"
         pause until screen "combat_screen" timeout 5.0
@@ -57,7 +57,7 @@ testsuite test_deserter_ambush:
 
     testcase smoke_retreat:
         run Start("test_deserter_event") until screen "random_event_screen" timeout 10.0
-        click "上前救助「也许真有伤兵」"
+        click "上前救助“也许真有伤兵”"
         advance until screen "combat_preview" timeout 10.0
         click "迎战"
         pause until screen "combat_screen" timeout 5.0
@@ -74,7 +74,7 @@ testsuite test_deserter_ambush:
     testcase full_bag_reward:
         run Start("test_deserter_event") until screen "random_event_screen" timeout 10.0
         $ inventory_items = [(iid, 1) for iid, info in items_database.items() if not info.get("quest_item") and iid != "dagger"][:get_max_inventory_slots()]
-        click "上前救助「也许真有伤兵」"
+        click "上前救助“也许真有伤兵”"
         advance until screen "combat_preview" timeout 10.0
         click "迎战"
         pause until screen "combat_screen" timeout 5.0
@@ -98,7 +98,7 @@ testsuite test_deserter_ambush:
 
     testcase wounded_retreat_bandage:
         run Start("test_deserter_event") until screen "random_event_screen" timeout 10.0
-        click "上前救助「也许真有伤兵」"
+        click "上前救助“也许真有伤兵”"
         advance until screen "combat_preview" timeout 10.0
         click "迎战"
         pause until screen "combat_screen" timeout 5.0
@@ -127,9 +127,9 @@ testsuite test_deserter_ambush:
         run Start("test_deserter_event") until screen "random_event_screen" timeout 10.0
         $ _test.unequipped = unequip_slot("weapon")
         assert eval (_test.unequipped and equipped_weapon is None and has_item("hunting_spear"))
-        click "上前救助「也许真有伤兵」"
+        click "上前救助“也许真有伤兵”"
         advance until screen "combat_preview" timeout 10.0
-        assert eval (any("空着的双手" in h.what for h in _history_list))
+        assert eval (any("手里没有兵器" in h.what for h in _history_list))
         click "迎战"
         pause until screen "combat_screen" timeout 5.0
         assert eval (battle_actor_image().endswith("leather-unarmed.png") and not combat_player_first_strike)
@@ -150,7 +150,7 @@ testsuite test_deserter_ambush:
         run Start("test_deserter_event") until screen "random_event_screen" timeout 10.0
         $ loyalty = 60
         $ _test.expected_loyalty = loyalty + battle_stat_delta("loyalty", 8)
-        click "以仁感化「喊话招降」"
+        click "以仁感化“喊话招降”"
         pause until screen "random_event_result_screen" timeout 5.0
         assert eval (deserter_ambush_outcome is None and not combat_active and power == 23 and loyalty == _test.expected_loyalty and reputation == 25)
 

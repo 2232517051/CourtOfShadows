@@ -28,7 +28,7 @@ testsuite test_poisoned_well_medicine:
         run Start("test_well_wrong_medicine") until screen "random_event_screen" timeout 10.0
         assert eval ([i for i, c in available_event_choices(_random_events["exp_poisoned_well"])] == [0, 1, 2])
         $ _test.wealth_cost = battle_stat_delta("wealth", -5)
-        click "请医师研制解药「治疗优先」"
+        click "请医师研制解药“治疗优先”"
         pause until screen "random_event_result_screen" timeout 5.0
         assert eval (not poisoned_well_medicine_used and wealth == 40 + _test.wealth_cost)
         assert eval (has_item("lily_antidote") and has_item("antidote"))

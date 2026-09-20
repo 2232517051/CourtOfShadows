@@ -14,7 +14,7 @@ testsuite test_battle_story:
         assert eval (len(_random_events["road_bandits"]["choices"]) == 3 and sum(bool(c.get("combat_id")) for c in _random_events["road_bandits"]["choices"]) == 1)
         assert eval (not any("拔剑迎战" in c["text"] for c in _random_events["road_bandits"]["choices"]))
         $ _test.wealth = wealth
-        click "用金币打发「花钱消灾」"
+        click "用金币打发“花钱消灾”"
         pause until screen "random_event_result_screen" timeout 5.0
         assert eval (wealth == _test.wealth - 8 and not combat_active)
         click "继续"

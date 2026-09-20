@@ -91,7 +91,7 @@ testsuite test_story_deliveries:
         click "检查背包与装备"
         pause until screen "inventory_screen" timeout 5.0
         pause 0.3
-        scroll pos (0.3, 0.6) amount 15
+        scroll pos (0.5, 0.6) amount 15
         pause 0.6
         $ test_estate_capture("departure-inventory-scroll")
         click "骑士长剑"

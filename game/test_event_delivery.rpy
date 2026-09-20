@@ -11,7 +11,7 @@ testsuite test_event_delivery:
 
     testcase full_bag_retry:
         run Start("test_delivery_fixture") until screen "random_event_screen" timeout 10.0
-        click "购买药草「采购药材物资」"
+        click "购买药草“采购药材物资”"
         pause until screen "event_item_delivery_problem" timeout 5.0
         assert eval (wealth == 40 and not has_item("bandage") and not has_item("medicinal_herbs"))
         assert eval (event_delivery_status(_random_events["wandering_merchant"]["choices"][0]["success"]["effects"])[1] == "还需腾出 2 格")
@@ -33,7 +33,7 @@ testsuite test_event_delivery:
 
     testcase cancel:
         run Start("test_delivery_fixture") until screen "random_event_screen" timeout 10.0
-        click "购买药草「采购药材物资」"
+        click "购买药草“采购药材物资”"
         pause until screen "event_item_delivery_problem" timeout 5.0
         click "取消交接"
         advance until eval (_delivery_done) timeout 5.0

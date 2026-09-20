@@ -79,7 +79,7 @@ testsuite test_erik_duel:
 
     testcase refuse:
         run Start("test_erik_event") until screen "random_event_screen" timeout 10.0
-        click "婉言拒绝「不必用武力解决」"
+        click "婉言拒绝“不必用武力解决”"
         pause until screen "random_event_result_screen" timeout 5.0
         assert eval (erik_duel_outcome is None and not combat_active and reputation == 18 and intrigue == 23)
 

@@ -77,7 +77,7 @@ testsuite test_captain_training:
         click "继续"
         advance until screen "choice" timeout 10.0
         pause until eval (renpy.get_screen_variable("choice_ready", screen="choice")) timeout 4.0
-        click "「再来一次。」"
+        click "“再来一次。”"
         advance until screen "combat_preview" timeout 10.0
         click "迎战"
         pause until screen "combat_screen" timeout 5.0

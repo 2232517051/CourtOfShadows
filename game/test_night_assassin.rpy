@@ -11,7 +11,7 @@ testsuite test_night_assassin:
 
     testcase victory:
         run Start("test_night_assassin_event") until screen "random_event_screen" timeout 10.0
-        click "正面交锋「与刺客搏斗」"
+        click "正面交锋“与刺客搏斗”"
         advance until screen "combat_preview" timeout 10.0
         assert eval (battle_visual_enabled("study_assassin") and battle_enemy_image().endswith("study-assassin-v1.png"))
         click "迎战"
@@ -34,7 +34,7 @@ testsuite test_night_assassin:
 
     testcase defeat:
         run Start("test_night_assassin_event") until screen "random_event_screen" timeout 10.0
-        click "正面交锋「与刺客搏斗」"
+        click "正面交锋“与刺客搏斗”"
         advance until screen "combat_preview" timeout 10.0
         click "迎战"
         pause until screen "combat_screen" timeout 5.0
@@ -57,7 +57,7 @@ testsuite test_night_assassin:
 
     testcase smoke_retreat:
         run Start("test_night_assassin_event") until screen "random_event_screen" timeout 10.0
-        click "正面交锋「与刺客搏斗」"
+        click "正面交锋“与刺客搏斗”"
         advance until screen "combat_preview" timeout 10.0
         click "迎战"
         pause until screen "combat_screen" timeout 5.0
@@ -85,7 +85,7 @@ testsuite test_night_assassin:
 
     testcase wounded_victory_physician:
         run Start("test_night_assassin_event") until screen "random_event_screen" timeout 10.0
-        click "正面交锋「与刺客搏斗」"
+        click "正面交锋“与刺客搏斗”"
         advance until screen "combat_preview" timeout 10.0
         click "迎战"
         pause until screen "combat_screen" timeout 5.0
@@ -117,7 +117,7 @@ testsuite test_night_assassin:
     testcase call_guards:
         run Start("test_night_assassin_event") until screen "random_event_screen" timeout 10.0
         $ _test.guard_loyalty = loyalty + battle_stat_delta("loyalty", 3)
-        click "呼叫侍卫「紧急求援」"
+        click "呼叫侍卫“紧急求援”"
         pause until screen "random_event_result_screen" timeout 5.0
         assert eval (night_assassin_outcome is None and not combat_active and power == 20 and loyalty == _test.guard_loyalty and assassination_survived)
 

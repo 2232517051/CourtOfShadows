@@ -19,7 +19,7 @@ testsuite test_training_followthrough:
         click "继续"
         advance until screen "choice" timeout 10.0
         pause until eval (renpy.get_screen_variable("choice_ready", screen="choice")) timeout 4.0
-        click "「教我练吧。」"
+        click "“教我练吧。”"
         advance until eval (any("第二天下午，你决定去巡视" in e.what for e in _history_list)) timeout 15.0
         $ test_training_report()
         assert eval (ch1_exp_sparring_result == "retreat" and captain_training_outcome == "retreat")
@@ -36,7 +36,7 @@ testsuite test_training_followthrough:
         click "继续"
         advance until screen "choice" timeout 10.0
         pause until eval (renpy.get_screen_variable("choice_ready", screen="choice")) timeout 4.0
-        click "「教我练吧。」"
+        click "“教我练吧。”"
         advance until eval (any("第二天下午，你决定去巡视" in e.what for e in _history_list)) timeout 15.0
         $ test_training_report()
         assert eval (ch1_exp_sparring_result == "retreat" and captain_training_outcome == "retreat")
@@ -53,7 +53,7 @@ testsuite test_training_followthrough:
         click "继续"
         advance until screen "choice" timeout 10.0
         pause until eval (renpy.get_screen_variable("choice_ready", screen="choice")) timeout 4.0
-        click "「教我练吧。」"
+        click "“教我练吧。”"
         advance until eval (any("第二天下午，你决定去巡视" in e.what for e in _history_list)) timeout 15.0
         $ test_training_report()
         assert eval (ch1_exp_sparring_result == "retreat" and captain_training_outcome == "retreat")
