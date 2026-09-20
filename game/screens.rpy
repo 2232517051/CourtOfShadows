@@ -419,6 +419,8 @@ screen quick_menu():
     zorder 100
 
     if quick_menu:
+        if inventory_entry_available():
+            key "K_i" action Function(_toggle_inventory)
         hbox:
             id "quick_menu_bar"
             style_prefix ("quick_compact" if renpy.variant("small") and preferences.font_size > 1.0 else "quick")
@@ -436,6 +438,7 @@ screen quick_menu():
                 textbutton _("快存") action QuickSave()
                 textbutton _("快读") action QuickLoad()
                 textbutton _("状态") action Show("stats_screen")
+                textbutton "背包" id "quick_inventory" action Function(_toggle_inventory) sensitive inventory_entry_available()
                 textbutton _("设置") id "quick_preferences" action ShowMenu('preferences')
             else:
                 ## 手机: 精简快捷栏
@@ -447,6 +450,7 @@ screen quick_menu():
                 textbutton _("快进") action Skip() alternate SkipToChoice()
                 textbutton _("跳抉择") action SkipToChoice()
                 textbutton _("状态") action Show("stats_screen")
+                textbutton "背包" id "quick_inventory" action Function(_toggle_inventory) sensitive inventory_entry_available()
                 textbutton _("设置") id "quick_preferences" action ShowMenu('preferences')
 
 

@@ -1601,16 +1601,22 @@ screen equipment_summary():
 
 init python:
 
+    def inventory_entry_available():
+        return (store.quick_menu and not store.main_menu and not renpy.context()._menu
+                and not store.combat_active
+                and not renpy.get_screen("name_input_screen")
+                and not renpy.get_screen("input"))
+
     def _toggle_inventory():
         """I 键打开/关闭背包"""
         if renpy.get_screen("inventory_screen"):
             renpy.hide_screen("inventory_screen")
-        else:
+        elif inventory_entry_available():
             store._inv_selected = None
             renpy.show_screen("inventory_screen")
         renpy.restart_interaction()
 
-    # config.underlay.append(renpy.Keymap(K_i=_toggle_inventory))  # 已移除：背包UI入口暂不开放
+    # The quick-menu screen scopes the I shortcut to gameplay, not text input.
 
 
 ################################################################################
