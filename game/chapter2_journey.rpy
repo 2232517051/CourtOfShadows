@@ -96,7 +96,7 @@ label ch2_journey_encounter:
     scene expression "images/battle/road.png" with dissolve
     $ hide_all_chars()
     "前面的卫兵忽然勒住了马。路上横着一棵倒木，断口露出的木茬还是浅色的；树后有人探出头，看见卫队，又缩了回去。"
-    "雷恩抬手止住队伍，让后面的车靠拢。二十名卫兵沿三辆车散开，没有人急着跨过倒木。"
+    "雷恩抬手止住队伍，让后面的车靠拢。二十名卫兵沿三辆车散开，没有人急着去跨过倒木。"
     $ hide_all_chars("captain_img")
     show captain_img at left with dissolve
     captain "能看见的有七八个。林子里还藏没藏人，说不准。车过不去，人倒是能过去。"
@@ -107,7 +107,7 @@ label ch2_journey_encounter:
     call screen journey_choices
     $ _journey_choice = _return
     if _journey_choice == "fight":
-        "你让雷恩看住两翼，走向倒木旁的空地。秃头汉子提着柴刀迎过来，身后的人想跟，却被卫兵逼回了树旁。"
+        "你让雷恩看住两翼，走向倒木旁的空地。秃头汉子提着柴刀迎过来，他身后的人也想跟着上前，却被卫兵逼回了树旁。"
         if equipped_weapon == "hunting_spear":
             "你握稳猎矛，把矛尖朝向他的胸前。"
         elif equipped_weapon is None:
