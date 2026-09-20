@@ -1229,7 +1229,7 @@ class EndToEndAndCliTests(VerifierTestCase):
         expected_rpycs = {
             source.relative_to(ROOT).with_suffix(".rpyc").as_posix()
             for source in (ROOT / "game").rglob("*.rpy")
-            if source.relative_to(ROOT).as_posix() != "game/test_game.rpy"
+            if not source.name.startswith(("test_", "_tmp_"))
         }
         protected = set(PROTECTED_DYNAMIC_UI_PATHS)
         runtime_paths = {

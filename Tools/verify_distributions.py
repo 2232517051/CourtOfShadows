@@ -42,7 +42,7 @@ except ImportError:  # Supports ``python -m Tools.verify_distributions``.
 
 ROOT = Path(__file__).resolve().parents[1]
 WINDOWS_ROOT = f"CourtOfShadows-{APPROVED_VERSION}-win"
-EXPECTED_RELEASE_RPYC_COUNT = 56  # 3.9.3: + baron_clash.rpy
+EXPECTED_RELEASE_RPYC_COUNT = 93  # 3.11.0: production scripts only
 EXPECTED_ACTIVITIES = (
     "org.renpy.android.ConsentActivity",
     "org.renpy.android.PythonSDLActivity",
@@ -1108,7 +1108,7 @@ def expected_game_rpycs(root: Path = ROOT) -> set[str]:
     expected: set[str] = set()
     for source in game.rglob("*.rpy"):
         relative = source.relative_to(root).as_posix()
-        if relative == "game/test_game.rpy":
+        if source.name.startswith(("test_", "_tmp_")):
             continue
         expected.add(source.relative_to(root).with_suffix(".rpyc").as_posix())
     return expected

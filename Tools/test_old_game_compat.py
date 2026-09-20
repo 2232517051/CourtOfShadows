@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import pickletools
 import struct
 import unittest
@@ -53,11 +54,9 @@ class _EncodedInstance(NamedTuple):
 
 
 def current_script_rpycs() -> set[Path]:
-    """Return the old-game paths required by the current source tree."""
-    return {
-        source.relative_to(GAME).with_suffix(".rpyc")
-        for source in GAME.rglob("*.rpy")
-    }
+    """Return frozen compatibility inputs, not newly added game/test scripts."""
+    manifest = ROOT / "Tools" / "old_game_baseline_scripts.json"
+    return {Path(name) for name in json.loads(manifest.read_text(encoding="utf-8"))}
 
 
 def read_rpyc2_slot_one(path: Path) -> bytes:

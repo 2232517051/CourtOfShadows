@@ -1,7 +1,7 @@
 ## 游戏基本配置
 
 define config.name = _("权谋之庭 - Court of Shadows")
-define config.version = "3.10.1"
+define config.version = "3.11.0"
 
 define gui.show_name = True
 define gui.about = _p("""
@@ -11,7 +11,7 @@ define gui.about = _p("""
 
 全篇共五章，包含九个主线结局与一个隐藏尾声。你的选择会关上一些道路，也会打开另一些道路。
 
-{b}版本：{/b}v3.10.1
+{b}版本：{/b}v3.11.0
 
 基于 Ren'Py 引擎制作
 """)
@@ -54,7 +54,8 @@ init python:
     build.classify('**.py', None)
 
     ## Release packaging only; source files stay in the repository.
-    build.classify('game/test_game.rpyc', None)
+    build.classify('game/test_*.rpyc', None)
+    build.classify('game/_tmp_*.rpyc', None)
     build.classify('game/audio/music/*_alt.mp3', None)
     build.classify('game/audio/music/test3.wav', None)
     build.classify('game/audio/narration/test_guy.mp3', None)

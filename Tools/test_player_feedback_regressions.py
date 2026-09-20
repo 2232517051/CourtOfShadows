@@ -1705,10 +1705,12 @@ class LatestPlayerFeedbackClosureTests(unittest.TestCase):
         deepening = read_game_file("chapters_deepening.rpy")
         crafting = read_game_file("crafting.rpy")
 
-        self.assertGreaterEqual(expansion.count('$ add_item("antidote", 1)'), 2)
+        self.assertEqual(expansion.count('$ grant_medical_item("vera_first_cure", "lily_antidote")'), 2)
+        self.assertIn("$ vera_antidote_learned = True", expansion)
         self.assertIn("$ ch3_antidote_learned = True", deepening)
-        self.assertGreaterEqual(deepening.count('$ add_item("antidote", 1)'), 2)
-        self.assertIn('"knowledge_flag": "ch3_antidote_learned"', crafting)
+        self.assertIn("$ shadowleaf_antidote_learned = True", deepening)
+        self.assertEqual(deepening.count('$ grant_medical_item("elena_cure", "shadowleaf_antidote")'), 3)
+        self.assertIn('"knowledge_flag": "vera_antidote_learned"', crafting)
         self.assertIn('getattr(store, knowledge_flag, False)', crafting)
 
     def test_public_formula_has_a_queen_reaction(self) -> None:

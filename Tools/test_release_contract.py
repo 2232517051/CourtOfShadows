@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / "game"
 OLD_GAME = ROOT / "old-game"
 
-APPROVED_VERSION = "3.10.1"
+APPROVED_VERSION = "3.11.0"
 APPROVED_ANDROID_PACKAGE = "com.xiaoyiai.courtofshadows"
 APPROVED_ANDROID_API = 36
 MINIMUM_ANDROID_NUMERIC_VERSION = 1_785_596_475
@@ -50,7 +50,8 @@ APPROVED_ENGLISH_STATS = (
 )
 APPROVED_SOUTHERN_OUTCOME_KEYS = ("free", "ruler", "fall", "outwit", "vassal")
 APPROVED_PACKAGE_EXCLUSIONS = (
-    "game/test_game.rpyc",
+    "game/test_*.rpyc",
+    "game/_tmp_*.rpyc",
     "game/audio/music/*_alt.mp3",
     "game/audio/music/test3.wav",
     "game/audio/narration/test_guy.mp3",
@@ -1405,10 +1406,10 @@ class PlayerFacingCopyContractTests(unittest.TestCase):
             self.about,
             re.compile(r"(?:死因|死亡|遇害|骤逝).{0,24}(?:疑案|疑云|真相|谜)", re.DOTALL),
         )
-        self.assertIn("v3.10.1", self.about)
+        self.assertIn(f"v{APPROVED_VERSION}", self.about)
 
     def test_privacy_copy_matches_the_current_build(self) -> None:
-        self.assertIn("版本：3.10.1", self.privacy)
+        self.assertIn(f"版本：{APPROVED_VERSION}", self.privacy)
         self.assertIn("更新日期：2026年9月", self.privacy)
 
     def test_rating_copy_is_platform_neutral_and_close_only(self) -> None:
@@ -2126,8 +2127,9 @@ class PackagingClassificationContractTests(unittest.TestCase):
 class OldGameSourceContractTests(unittest.TestCase):
     def test_old_game_contains_the_exact_57_current_script_rpycs(self) -> None:
         expected = {
-            source.relative_to(GAME).with_suffix(".rpyc")
-            for source in GAME.rglob("*.rpy")
+            Path(name) for name in json.loads(
+                (ROOT / "Tools/old_game_baseline_scripts.json").read_text(encoding="utf-8")
+            )
         }
         actual = {
             compiled.relative_to(OLD_GAME)

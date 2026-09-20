@@ -28,6 +28,21 @@ screen changelog_screen():
                 background Solid("#1a152820")
                 vbox:
                     spacing 6
+                    text "v3.11.0 · 行装与交锋" size 18 color "#9b59b6" font "msyh.ttf" bold True
+                    text "· 武器与护甲可以在背包中装备，人物外观和战斗属性随之变化。" size 14 color "#c8b890" font "msyh.ttf"
+                    text "· 多场剧情交锋接入可操作战斗，装备、补给、伤势和部分战斗结果会影响后续剧情。" size 14 color "#c8b890" font "msyh.ttf"
+                    text "· 补齐物品领取、制作、交易和出发前整备，新增背包入口与首次使用引导。" size 14 color "#c8b890" font "msyh.ttf"
+                    text "· 重做战前准备、战斗补给和物品交接等界面，补充物品插图与战斗音效。" size 14 color "#c8b890" font "msyh.ttf"
+                    text "· 修正遗诏、私印和父亲死因相关的知情衔接，润色本次新增与修改的剧情文字。" size 14 color "#c8b890" font "msyh.ttf"
+                    text "· 调整安卓取名界面的输入类型，改善中文输入法兼容性。" size 14 color "#c8b890" font "msyh.ttf"
+
+            frame:
+                xfill True
+                xpadding 20
+                ypadding 12
+                background Solid("#1a152820")
+                vbox:
+                    spacing 6
                     text "v3.10.1" size 18 color "#9b59b6" font "msyh.ttf" bold True
                     text "· 移除云端存档同步功能，仅保留本地手动、自动及快速存读档。" size 14 color "#c8b890" font "msyh.ttf"
                     text "· 少年成长背景改为王廷侍从教育，相关回忆片段已统一适配。" size 14 color "#c8b890" font "msyh.ttf"
