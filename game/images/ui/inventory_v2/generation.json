@@ -1,0 +1,25 @@
+{
+  "tool": "subscription built-in imagegen; exact model unavailable",
+  "assets": [
+    {
+      "name": "coin",
+      "prompt": "Generate a NEW single game UI currency icon from scratch. Exactly THREE small medieval gold coins, stacked horizontally in a low offset pile seen in three-quarter view; the front coin lies slightly tilted against the other two. Distinctive compact wide silhouette, NOT a single upright coin. Plain subtle concentric rims, NO sun, star, cross, portrait or crest. Premium restrained hand-painted medieval RPG UI, warm aged champagne gold and charcoal shading, broad simple readable surfaces and delicate highlights, no realistic microtexture, no cartoon outlines. Intended at 32 pixels. Centered square canvas with 12% empty margins. Genuine transparent alpha background, no tile, no floor, no text, no numbers, no watermark, no shadows outside objects. This is a currency amount symbol, not an inventory collectible.",
+      "path": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-04193c10-0cdb-40a0-93cb-3c847609625f.png"
+    },
+    {
+      "name": "attack",
+      "prompt": "Create one NEW original raster UI icon for the medieval political narrative game Court of Shadows. Subject: a single broad short steel sword angled from lower left to upper right, simple warm brass crossguard, dark leather grip. Cohesive premium restrained hand-painted RPG UI icon style: simplified strong silhouette, muted ivory steel and aged champagne brass with deep charcoal accents, delicate controlled highlights, no photoreal grunge, no thick cartoon outline. Must read crisply at 32 pixels. Centered on a square canvas, object occupies 78% of canvas, equal generous padding. Genuine transparent alpha background, no tile, no frame, no surrounding scenery, no ground, no cast shadow outside object. No words, numbers, letters, watermark. Not a sprite sheet, exactly ONE icon. Design from scratch, do not reuse earlier images.",
+      "path": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-7a942bc8-d543-476b-84d2-cdd82e680062.png"
+    },
+    {
+      "name": "defense",
+      "prompt": "Create one NEW original raster UI icon for the medieval political narrative game Court of Shadows. Subject: a single front-facing medieval heater shield, steel face, warm brass rim, simple raised central ridge, no crest. Cohesive premium restrained hand-painted RPG UI icon style: simplified strong silhouette, muted ivory steel and aged champagne brass with deep charcoal accents, delicate controlled highlights, no photoreal grunge, no thick cartoon outline. Must read crisply at 32 pixels. Centered on a square canvas, object occupies 78% of canvas, equal generous padding. Genuine transparent alpha background, no tile, no frame, no surrounding scenery, no ground, no cast shadow outside object. No words, numbers, letters, watermark. Not a sprite sheet, exactly ONE icon. Design from scratch, do not reuse earlier images.",
+      "path": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-27a3f796-c3e4-4643-a664-422d7f4e5c8d.png"
+    },
+    {
+      "name": "dodge",
+      "prompt": "Create one NEW original raster UI icon for the medieval political narrative game Court of Shadows. Subject: a single side-view medieval leather boot leaning diagonally forward, two short curved ivory motion strokes behind heel, immediately communicates evasive footwork. Cohesive premium restrained hand-painted RPG UI icon style: simplified strong silhouette, muted ivory steel and aged champagne brass with deep charcoal accents, delicate controlled highlights, no photoreal grunge, no thick cartoon outline. Must read crisply at 32 pixels. Centered on a square canvas, object occupies 78% of canvas, equal generous padding. Genuine transparent alpha background, no tile, no frame, no surrounding scenery, no ground, no cast shadow outside object. No words, numbers, letters, watermark. Not a sprite sheet, exactly ONE icon. Design from scratch, do not reuse earlier images.",
+      "path": "C:\\Users\\Administrator\\.codex\\generated_images\\01a08bf5-f850-7b33-9b34-0b9002d05ee9\\exec-6488fa1d-ec37-4273-a490-d138fad2cde2.png"
+    }
+  ]
+}

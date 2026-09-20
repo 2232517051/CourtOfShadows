@@ -801,7 +801,7 @@ screen inventory_screen():
                             alt "金币 [get_gold()]"
                             hbox:
                                 spacing 6
-                                add "images/items/lucky_coin.png" xysize (28, 28) fit "contain" yalign 0.5
+                                add Crop((297, 414, 661, 428), "images/ui/inventory_v2/coin.png") xysize (34, 28) fit "contain" yalign 0.5
                                 $ _gold = get_gold()
                                 text "[_gold]" size 18 color "#e5c77e" bold True font "msyh.ttf" yalign 0.5
 
@@ -839,7 +839,7 @@ screen inventory_screen():
                         hbox:
                             id "inventory_combat_stats"
                             spacing 8
-                            for _stat_name, _stat_value, _stat_art in (("攻击", str(_inv_stats["attack"]), "images/items/iron_sword.png"), ("防御", str(_inv_stats["defense"]), Crop((502, 675, 124, 108), BATTLE_UI_SKIN)), ("闪避", str(_inv_stats["dodge"]) + "%", Crop((690, 675, 124, 108), BATTLE_UI_SKIN))):
+                            for _stat_name, _stat_value, _stat_art in (("攻击", str(_inv_stats["attack"]), "images/ui/inventory_v2/attack.png"), ("防御", str(_inv_stats["defense"]), "images/ui/inventory_v2/defense.png"), ("闪避", str(_inv_stats["dodge"]) + "%", "images/ui/inventory_v2/dodge.png")):
                                 button:
                                     xysize (102, 44)
                                     padding (6, 4)
