@@ -28,6 +28,19 @@ screen changelog_screen():
                 background Solid("#1a152820")
                 vbox:
                     spacing 6
+                    text "v3.11.1 · 宫廷会谈与战前筹备" size 18 color "#9b59b6" font "msyh.ttf" bold True
+                    text "· 调整宫廷会谈与奥尔德里克的对白，使措辞、语气和句间衔接更加自然。" size 14 color "#c8b890" font "msyh.ttf"
+                    text "· 补充王室援助、贡款减免、驻军承诺和军情报告的后续剧情。" size 14 color "#c8b890" font "msyh.ttf"
+                    text "· 让侦察、修缮城防与疏散村民的选择影响后续备战和交锋。" size 14 color "#c8b890" font "msyh.ttf"
+                    text "· 补充教堂调停中暂不表态的后续反应，并兼容旧存档。" size 14 color "#c8b890" font "msyh.ttf"
+
+            frame:
+                xfill True
+                xpadding 20
+                ypadding 12
+                background Solid("#1a152820")
+                vbox:
+                    spacing 6
                     text "v3.11.0 · 行装与交锋" size 18 color "#9b59b6" font "msyh.ttf" bold True
                     text "· 武器与护甲可以在背包中装备，人物外观和战斗属性随之变化。" size 14 color "#c8b890" font "msyh.ttf"
                     text "· 多场剧情交锋接入可操作战斗，装备、补给、伤势和部分战斗结果会影响后续剧情。" size 14 color "#c8b890" font "msyh.ttf"

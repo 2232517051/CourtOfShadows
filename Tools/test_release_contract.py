@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / "game"
 OLD_GAME = ROOT / "old-game"
 
-APPROVED_VERSION = "3.11.0"
+APPROVED_VERSION = "3.11.1"
 APPROVED_ANDROID_PACKAGE = "com.xiaoyiai.courtofshadows"
 APPROVED_ANDROID_API = 36
 MINIMUM_ANDROID_NUMERIC_VERSION = 1_785_596_475

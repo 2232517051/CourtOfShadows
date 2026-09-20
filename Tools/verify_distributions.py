@@ -42,7 +42,7 @@ except ImportError:  # Supports ``python -m Tools.verify_distributions``.
 
 ROOT = Path(__file__).resolve().parents[1]
 WINDOWS_ROOT = f"CourtOfShadows-{APPROVED_VERSION}-win"
-EXPECTED_RELEASE_RPYC_COUNT = 93  # 3.11.0: production scripts only
+EXPECTED_RELEASE_RPYC_COUNT = 94  # 3.11.1: includes court_choice_payoffs.rpy
 EXPECTED_ACTIVITIES = (
     "org.renpy.android.ConsentActivity",
     "org.renpy.android.PythonSDLActivity",
