@@ -61,3 +61,13 @@ The requested item/story/combat integration is ready for local player testing.
 No release, upload, new asset generation or charge was performed for this
 acceptance pass. Packaging, publishing and Android-device release verification
 remain separate work; they are not claimed by this development handoff.
+
+Closure recheck (2026-09-20, c6ad04b): reopened the actual archived global,
+chapter-2-to-credits, and post-contrast training logs. Their PASS summaries match
+the counts above. Reviewed the intervening diff: no item rules or story combat
+outcomes changed after those tests; later runtime changes concern naming input
+and expanded font coverage, with a separate passing name-render test. Equipment
+mappings and ambush result-dependent captive/injury handling remain in production.
+The item/combat/story development objective is complete. The newer mobile naming
+report has its own documented APK/IME validation gap in name-input-feedback.md;
+closing this development objective does not certify that separate fix or release.
