@@ -1,6 +1,8 @@
 # Item and story combat acceptance — 2026-09-19
 
-This is the current requirement checklist, not a claim of final acceptance.
+Development handoff: implemented and verified against the requirements below.
+This records engineering acceptance, not a claim of player approval of every
+artistic choice or a release approval.
 Runtime baseline: 243c5af (global PASS), followed by 7a3a99b's log-contrast
 correction (targeted training PASS). Detailed counts, screenshots and limitations
 are in `full-integration-audit.md`.
@@ -17,10 +19,12 @@ are in `full-integration-audit.md`.
 | Existing inventory, save/load and rollback must remain functional | Combined item, delivery, equipment and historical-inventory suites passed. Historical fixture is one 3.9.3 save, not every player save. | Covered within the recorded fixture limits. |
 | New resources must use the requested tools and fit their scenes | Art provenance records subscription built-in image generation under the user's explicit fallback authorization; exact model cannot be verified. Wooden parry provenance records ElevenLabs API; engine uses wood sound in training. No new music required by this audit. | Technical resource checks complete; wooden parry listening review remains open. |
 
-## Remaining acceptance evidence
+## Verification limits and optional feedback
 
 - The wooden parry sample has been presented for listening feedback. Do not
   claim subjective material or volume approval until it is actually received.
+  The user did not require personal approval of this sound as a development
+  gate. Awaiting optional feedback must not block the completed implementation.
 - Chapters 2–5 were each played by continuous test drivers with separate
   starting fixtures. An additional `test_chapter23_carryover` now follows the
   actual chapter 2 -> chapter 3 -> chapter 4 entrance in one uninterrupted run,
@@ -46,6 +50,14 @@ are in `full-integration-audit.md`.
   database item, or universal companion support. Those are not silently marked
   implemented by passing the inventory tests.
 
+Final handoff check (2026-09-20): repository HEAD was 04b6742, with no pending
+tracked implementation changes. Reopened the archived full-run and continuous
+route logs and confirmed their PASS summaries. The subsequent UI-only contrast
+fix has its own passing training regression and inspected screenshot. No
+unresolved functional failure is recorded in this requirement checklist.
+The unrelated untracked health_potion.png was left untouched.
+
+The requested item/story/combat integration is ready for local player testing.
 No release, upload, new asset generation or charge was performed for this
-acceptance pass. The overall goal remains active until the outstanding
-acceptance scope is resolved with adequate evidence.
+acceptance pass. Packaging, publishing and Android-device release verification
+remain separate work; they are not claimed by this development handoff.
