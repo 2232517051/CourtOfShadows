@@ -1459,7 +1459,7 @@ label ch4_throne:
                 hide queen_img
                 $ hide_all_chars("player_char_img")
                 show player_char_img at left with dissolve
-                player "我得对领地的收成交代。若把明年的种粮也收走，下一次征税时，我们又去向谁要钱？"
+                player "陛下，若连明年播种的粮食都收走，百姓拿什么耕种？没有收成，他们就交不起税，艾登堡也缴不出王室要求的贡款。"
                 "大厅中鸦雀无声。你能感觉到空气中的紧张几乎凝成了实质。"
                 $ hide_all_chars("queen_img")
                 show queen_img angry at left with dissolve
