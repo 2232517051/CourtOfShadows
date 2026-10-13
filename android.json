@@ -8,7 +8,7 @@
     "include_sqlite": false,
     "layout": null,
     "name": "权谋之庭",
-    "numeric_version": 1789917094,
+    "numeric_version": 1791857269,
     "orientation": "sensorLandscape",
     "package": "com.xiaoyiai.courtofshadows",
     "permissions": [],
@@ -18,5 +18,5 @@
     "update_always": true,
     "update_icons": true,
     "update_keystores": true,
-    "version": "3.11.1"
+    "version": "3.11.2"
 }

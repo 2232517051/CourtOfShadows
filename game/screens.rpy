@@ -533,10 +533,6 @@ screen navigation():
             ## 北境游记(开发中)的入口一并移除: 它本来就锁在 config.developer 后面、无 else 分支,
             ## 正式版玩家从来看不见, 删掉零可见变化; 开发者仍可 shift+O 控制台 jump northern_dlc_start。
 
-            textbutton _("宣传PV"):
-                at menu_btn_hover
-                action Start("pv_play")
-
             textbutton _("玩家社群"):
                 at menu_btn_hover
                 # QQ 群 145409117 加群链接 (复用铁与誓项目的 universal-share)

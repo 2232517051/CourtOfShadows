@@ -1,7 +1,7 @@
 ## 游戏基本配置
 
 define config.name = _("权谋之庭 - Court of Shadows")
-define config.version = "3.11.1"
+define config.version = "3.11.2"
 
 define gui.show_name = True
 define gui.about = _p("""
@@ -11,7 +11,7 @@ define gui.about = _p("""
 
 全篇共五章，包含九个主线结局与一个隐藏尾声。你的选择会关上一些道路，也会打开另一些道路。
 
-{b}版本：{/b}v3.11.1
+{b}版本：{/b}v3.11.2
 
 基于 Ren'Py 引擎制作
 """)

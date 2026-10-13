@@ -28,6 +28,20 @@ screen changelog_screen():
                 background Solid("#1a152820")
                 vbox:
                     spacing 6
+                    text "v3.11.2" size 18 color "#9b59b6" font "msyh.ttf" bold True
+                    text "· 修复第三章森林草药师调查重复触发及奖励重复领取，兼容已有进度。" size 14 color "#c8b890" font "msyh.ttf"
+                    text "· 童年草药、毒草及禁书选择将影响成年后的学习、调查与谈判条件。" size 14 color "#c8b890" font "msyh.ttf"
+                    text "· 修正高属性小额奖励持续累加问题，调整困难模式危机判定减值逻辑。" size 14 color "#c8b890" font "msyh.ttf"
+                    text "· 统一成功率预览与结算数据，重做危机选择及骰子结果的用户界面。" size 14 color "#c8b890" font "msyh.ttf"
+                    text "· 优化背包装备、金币及属性图标显示，移除主菜单宣传PV入口。" size 14 color "#c8b890" font "msyh.ttf"
+
+            frame:
+                xfill True
+                xpadding 20
+                ypadding 12
+                background Solid("#1a152820")
+                vbox:
+                    spacing 6
                     text "v3.11.1 · 宫廷会谈与战前筹备" size 18 color "#9b59b6" font "msyh.ttf" bold True
                     text "· 调整宫廷会谈与奥尔德里克的对白，使措辞、语气和句间衔接更加自然。" size 14 color "#c8b890" font "msyh.ttf"
                     text "· 补充王室援助、贡款减免、驻军承诺和军情报告的后续剧情。" size 14 color "#c8b890" font "msyh.ttf"

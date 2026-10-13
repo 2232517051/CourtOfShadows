@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / "game"
 OLD_GAME = ROOT / "old-game"
 
-APPROVED_VERSION = "3.11.1"
+APPROVED_VERSION = "3.11.2"
 APPROVED_ANDROID_PACKAGE = "com.xiaoyiai.courtofshadows"
 APPROVED_ANDROID_API = 36
 MINIMUM_ANDROID_NUMERIC_VERSION = 1_785_596_475
@@ -1410,7 +1410,7 @@ class PlayerFacingCopyContractTests(unittest.TestCase):
 
     def test_privacy_copy_matches_the_current_build(self) -> None:
         self.assertIn(f"版本：{APPROVED_VERSION}", self.privacy)
-        self.assertIn("更新日期：2026年9月", self.privacy)
+        self.assertIn("更新日期：2026年10月", self.privacy)
 
     def test_rating_copy_is_platform_neutral_and_close_only(self) -> None:
         for platform_name in (
