@@ -81,7 +81,7 @@ init python:
             mods.append(("雷恩的信服", 1))
         return mods
 
-    def crisis_bonus_parts(crisis_type):
+    def crisis_bonus_parts(crisis_type, courage_value=None):
         """统一计算危机判定加成, 返回 (总加成, 分项列表[(标签, 数值), ...])。
         判定界面与结算共用这一份, 杜绝两处逻辑各自漂移。"""
         stat_name = CRISIS_STAT_MAP.get(crisis_type, "power")
@@ -91,7 +91,9 @@ init python:
         base = max(-3, min(7, (stat_val - 30) // 10))
         parts.append(("{} {}".format(CRISIS_STAT_CN.get(crisis_type, "属性"), stat_val), base))
 
-        if store.courage >= 60:
+        if courage_value is None:
+            courage_value = store.courage
+        if courage_value >= 60:
             parts.append(("勇气充沛", 1))
 
         injury_penalty = min(2, store.crisis_injuries)
@@ -101,8 +103,15 @@ init python:
         for _label, _val in store.crisis_context_mods:
             parts.append((_label, _val))
 
+        if persistent.difficulty == "hard":
+            parts.append(("困难模式", -1))
+
         total = sum(v for _, v in parts)
         return total, parts
+
+    def crisis_preview_bonus_parts(crisis_type):
+        courage_after_cost = max(0, min(store.max_courage, store.courage - store.crisis_courage_cost))
+        return crisis_bonus_parts(crisis_type, courage_value=courage_after_cost)
 
     def calculate_crisis_chance(crisis_type, difficulty):
         """
@@ -111,7 +120,7 @@ init python:
         成功概率 = 可成功的骰面数 / 10 * 100
         例：difficulty=6, bonus=2 → 需要 roll>=4 → 7个面 → 70%
         """
-        bonus, _ = crisis_bonus_parts(crisis_type)
+        bonus, _ = crisis_preview_bonus_parts(crisis_type)
 
         ## 需要骰子 >= (difficulty - bonus)
         needed_roll = difficulty - bonus
@@ -153,8 +162,7 @@ init python:
             change_will(-store.crisis_courage_cost)
 
             ## 加成与界面同源(crisis_bonus_parts), 含属性/勇气/伤势/语境修正。
-            ## 注意: 勇气修正读的是扣完 courage_cost 之后的值——与旧逻辑一致,
-            ## 玩家在界面上看到的加成可能因这次消耗掉档, 属已知口径, 不在本次改动。
+            ## 界面提前计算同一笔勇气消耗，显示与实际掷骰保持一致。
             bonus, _ = crisis_bonus_parts(store.crisis_type)
 
             ## 掷骰
@@ -244,7 +252,7 @@ screen crisis_event():
     $ _ct = CRISIS_TYPES.get(crisis_type, ("?", "未知危机", "power"))
     $ _icon = _ct[0]
     $ _name = _ct[1]
-    $ _chance = crisis_success_chance
+    $ _chance = calculate_crisis_chance(crisis_type, crisis_difficulty)
     $ _can_brave = has_courage(crisis_courage_cost)
 
     ## 危机面板
@@ -311,7 +319,7 @@ screen crisis_event():
                         right_bar Solid("#1a1528")
 
                     ## 判定公式 + 加成分项(与结算共用 crisis_bonus_parts, 见 9.2 语境修正改造)
-                    $ _bonus_show, _bonus_parts = crisis_bonus_parts(crisis_type)
+                    $ _bonus_show, _bonus_parts = crisis_preview_bonus_parts(crisis_type)
                     text "1d10 + [_bonus_show] ≥ [crisis_difficulty]" size 12 color "#8a7e60" font "msyh.ttf" xalign 0.5
 
                     vbox:

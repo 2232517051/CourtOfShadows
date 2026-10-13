@@ -562,7 +562,7 @@ label ch3_exp_crime_scene:
             "医师还提起，北部森林边缘住着一位叫薇拉的草药师。猎户中毒时常去找她，她也许认得其中最罕见的那味药。"
             $ ch3_herbalist_lead_known = True
 
-        "自己查阅药典「需谋略≥35，不花钱」" if intrigue >= 35:
+        "自行查阅药典，需要谋略35或童年毒草经历，免费。" if intrigue >= 35 or deep_mother_herb == "poison":
             $ change_stat("intrigue", 4)
 
             "你没有动用府库，而是把样本封在玻璃片间，连夜翻查父亲留下的药典。"
@@ -1363,7 +1363,7 @@ label ch3_exp_confrontation:
             $ change_stat("loyalty", 8)
             $ ch3_cult_leader_fate = "arrested"
 
-        "谈判策略「分化瓦解暗百合」" if intrigue >= 58:
+        "谈判策略「分化瓦解暗百合」" if intrigue >= 58 or (deep_forbidden_choice == "study" and intrigue >= 45):
             $ change_stat("intrigue", 12)
             ## 选择深度 pass: 分化瓦解=操弄手段, 走漏即损名, 不该+声望
             $ change_stat("reputation", -5)

@@ -3,12 +3,42 @@ default _forest_feedback_done = False
 testsuite forest_feedback:
     before testcase:
         $ _test.timeout = 30.0
+        $ _test.feedback_difficulty = persistent.difficulty
         $ _test.forest_privacy = persistent.privacy_agreed
         $ persistent.privacy_agreed = True
     after testcase:
         if not screen "main_menu":
             run MainMenu(confirm=False) until screen "main_menu" timeout 10.0
         $ persistent.privacy_agreed = _test.forest_privacy
+        $ persistent.difficulty = _test.feedback_difficulty
+
+    testcase crisis_preview:
+        $ _test.feedback_difficulty = persistent.difficulty
+        $ persistent.difficulty = "hard"
+        run Start("test_feedback_crisis_preview") until screen "crisis_event" timeout 10.0
+        assert eval (crisis_success_chance == 60)
+        pause 1.0
+        $ __import__("os").makedirs(config.basedir + "/outputs/feedback-balance", exist_ok=True)
+        $ renpy.screenshot(config.basedir + "/outputs/feedback-balance/crisis_hard_preview.png")
+        click "迎接挑战"
+        advance until eval (_forest_feedback_done) timeout 15.0
+        $ persistent.difficulty = _test.feedback_difficulty
+
+    testcase childhood_poison_research:
+        run Start("test_feedback_poison_research") until screen "say" timeout 10.0
+        advance until screen "choice" timeout 15.0
+        pause until eval (renpy.get_screen_variable("choice_ready", screen="choice")) timeout 4.0
+        click "自行查阅药典，需要谋略35或童年毒草经历，免费。"
+        advance until eval (ch3_herbalist_lead_known) timeout 15.0
+        assert eval (wealth == 30 and ch3_black_liquid_sampled)
+
+    testcase childhood_books_negotiation:
+        run Start("test_feedback_books_negotiation") until screen "say" timeout 10.0
+        advance until screen "choice" timeout 15.0
+        pause until eval (renpy.get_screen_variable("choice_ready", screen="choice")) timeout 4.0
+        click "谈判策略“分化瓦解暗百合”"
+        advance until eval (ch3_cult_leader_fate == "negotiated") timeout 20.0
+        assert eval (ch3_cult_leader_fate == "negotiated")
 
     testcase completed_reentry:
         run Start("test_forest_feedback_completed")
@@ -76,4 +106,35 @@ label test_forest_feedback_healing:
     $ deep_mother_herb = "healing"
     $ intrigue = 10
     call ch3_exp_herbalist
+    return
+
+label test_feedback_crisis_preview:
+    $ _forest_feedback_done = False
+    $ intrigue = 50
+    $ courage = 60
+    $ crisis_injuries = 0
+    $ dark_lily_joined = False
+    $ trigger_crisis("intrigue", 6, "", "test_feedback_crisis_done", "test_feedback_crisis_done", failure_injury=False)
+    call crisis_encounter
+    return
+
+label test_feedback_crisis_done:
+    $ _forest_feedback_done = True
+    pause
+    return
+
+label test_feedback_poison_research:
+    $ deep_mother_herb = "poison"
+    $ intrigue = 10
+    $ wealth = 30
+    $ ch3_herbalist_lead_known = False
+    call ch3_exp_crime_scene
+    return
+
+label test_feedback_books_negotiation:
+    $ deep_forbidden_choice = "study"
+    $ intrigue = 45
+    $ ch3_cult_infiltrated = True
+    $ ch3_cult_leader_fate = ""
+    call ch3_exp_confrontation
     return
