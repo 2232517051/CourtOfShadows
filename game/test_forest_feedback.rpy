@@ -46,7 +46,7 @@ testsuite forest_feedback:
         run Start("test_feedback_poison_research") until screen "say" timeout 10.0
         advance until screen "choice" timeout 15.0
         pause until eval (renpy.get_screen_variable("choice_ready", screen="choice")) timeout 4.0
-        click "自行查阅药典，需要谋略35或童年毒草经历，免费。"
+        click "自行查阅药典，需要谋略35或童年毒草经历。"
         advance until eval (ch3_herbalist_lead_known) timeout 15.0
         assert eval (wealth == 30 and ch3_black_liquid_sampled)
 

@@ -562,7 +562,7 @@ label ch3_exp_crime_scene:
             "医师还提起，北部森林边缘住着一位叫薇拉的草药师。猎户中毒时常去找她，她也许认得其中最罕见的那味药。"
             $ ch3_herbalist_lead_known = True
 
-        "自行查阅药典，需要谋略35或童年毒草经历，免费。" if intrigue >= 35 or deep_mother_herb == "poison":
+        "自行查阅药典，需要谋略35或童年毒草经历。" if intrigue >= 35 or deep_mother_herb == "poison":
             $ change_stat("intrigue", 4)
 
             "你没有动用府库，而是把样本封在玻璃片间，连夜翻查父亲留下的药典。"
