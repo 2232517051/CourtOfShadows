@@ -14,7 +14,7 @@ _DIFF_MULT = {
 def eff(old, d, stat="x", difficulty="normal"):
     """change_stat 实际变化量(含 clamp)。逐字复刻:
     - get_difficulty_multiplier: int(d*mult) 截断; 结果为0且d≠0取±1
-    - _diminishing_returns: 仅正增益, >=80:20% >=60:40% >=40:70%, 各档 max(1,int(·))
+    - _diminishing_returns: 仅正增益, >=80:20% >=60:40% >=40:70%, 80以上直接截断，其余档 max(1,int(·))
     - effects.change_stat: clamp(old+delta, 0, 100)"""
     pos, neg = _DIFF_MULT[difficulty]
     if d > 0:
@@ -27,7 +27,7 @@ def eff(old, d, stat="x", difficulty="normal"):
         adj = 1 if d > 0 else -1
     if adj > 0:
         if old >= 80:
-            adj = max(1, int(adj * 0.2))
+            adj = int(adj * 0.2)
         elif old >= 60:
             adj = max(1, int(adj * 0.4))
         elif old >= 40:

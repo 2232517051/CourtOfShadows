@@ -185,7 +185,9 @@ init 1 python:
         if raw_delta <= 0:
             return raw_delta
         if current_val >= 80:
-            return max(1, int(raw_delta * 0.2))
+            # Small, routine rewards stop increasing already exceptional stats.
+            # Do not round every sub-point reward up to a full point.
+            return int(raw_delta * 0.2)
         elif current_val >= 60:
             return max(1, int(raw_delta * 0.4))
         elif current_val >= 40:

@@ -9,7 +9,7 @@
   chapter5.rpy 2690       弃村 menu       (+0/-3/+0)
   chapter5.rpy 决战 menu 4 档阈值 30/26/24/24 + get_war_threshold_mod()
   difficulty.rpy          阈值难度修正 normal 0 / hard +4; change_stat 双层缩放
-  attr_system.rpy 214     change_stat 原始层 (0.4 增益 * 高位衰减 / 0.6 代价, wealth 0.4)
+  effects.rpy            change_stat 原始层 (clamp 0..100)
 战中 crisis 掷骰 (trigger_crisis) 与 war_score 无关, 不在本模拟范围。
 用法: python sim_ironline_war.py  → 控制台 + Tools/report_ironline_war.txt (UTF-8)
 """
@@ -27,7 +27,7 @@ TH = {"assault": 50, "flank": 46, "defend": 44, "grind": 44, "pyrrhic": 32}   # 
 
 # ────────────────────────────────────────────────────────────────
 # change_stat 双层管线 (difficulty.rpy change_stat_with_difficulty
-#                        → attr_system.rpy change_stat)
+#                        → effects.rpy change_stat)
 # ────────────────────────────────────────────────────────────────
 _DIFF_MULT = {"easy": (1.5, 0.5), "normal": (1.0, 1.0), "hard": (0.7, 1.5)}
 WAR_TH_MOD = {"easy": -6, "normal": 0, "hard": 3}
@@ -48,24 +48,13 @@ def change_stat(stats, name, delta, difficulty):
     current = stats[name]
     if adjusted > 0:
         if current >= 80:
-            adjusted = max(1, int(adjusted * 0.2))
+            adjusted = int(adjusted * 0.2)
         elif current >= 60:
             adjusted = max(1, int(adjusted * 0.4))
         elif current >= 40:
             adjusted = max(1, int(adjusted * 0.7))
-    # 第二层: attr_system 原始 change_stat (0.4 * 高位衰减 / 0.6 代价)
-    d = adjusted
-    if d != 0:
-        sign = 1 if d > 0 else -1
-        old = current
-        if d > 0:
-            decay = max(0.25, 1.0 - (old / 100.0) ** 1.5)
-            scaled = abs(d) * 0.4 * decay
-            d = sign * (int(round(scaled)) if old >= 80 else max(1, int(round(scaled))))
-        else:
-            cost_scale = 0.4 if name == "wealth" else 0.6
-            d = sign * max(1, int(round(abs(d) * cost_scale)))
-    stats[name] = max(0, min(100, current + d))
+    # Active effects.rpy implementation only clamps the adjusted value.
+    stats[name] = max(0, min(100, current + adjusted))
 
 
 # ────────────────────────────────────────────────────────────────

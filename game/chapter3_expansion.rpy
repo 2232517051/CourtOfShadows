@@ -19,12 +19,22 @@ default stein_origin_revealed = False
 default ch3_black_liquid_sampled = False
 default ch3_ritual_evidence_recorded = False
 default ch3_herbalist_lead_known = False
+default ch3_exp_investigation_completed = False
 
 ## ============================================================
 ## 第一部分：调查序列 — Investigation Sequence (~500行)
 ## ============================================================
 
 label ch3_exp_investigation:
+
+    # Old saves already retain the encounter/outcome flags. Do not replay
+    # the investigation rewards when returning through the evidence route.
+    if ch3_exp_investigation_completed or ch3_cult_leader_fate or (ch3_herbalist_met and (ch3_dark_lily_visited or dark_lily_joined)):
+        return
+    if ch3_herbalist_met:
+        jump ch3_exp_after_herbalist
+    if ch3_forest_explored:
+        jump ch3_exp_herbalist
 
     scene bg castle_library with dissolve
 
@@ -766,6 +776,9 @@ label ch3_exp_forest_expedition:
 
 label ch3_exp_herbalist:
 
+    if ch3_herbalist_met:
+        jump ch3_exp_after_herbalist
+
     scene bg forest_path with dissolve
 
     "从遗迹折返时，你在森林边缘的一条岔路上看到一块画着草药和药钵的路标。箭头指向一条几乎被灌木淹没的小径。"
@@ -893,7 +906,7 @@ label ch3_exp_herbalist:
             $ vera_antidote_learned = True
             $ grant_medical_item("vera_first_cure", "lily_antidote")
 
-        "请教更多关于毒药的知识" if intrigue >= 45:
+        "请教更多关于毒药的知识" if intrigue >= 45 or deep_mother_herb == "healing":
             $ change_stat("intrigue", 8)
             $ change_stat("faith", -3)
             $ ch3_antidote_learned = True
@@ -910,6 +923,12 @@ label ch3_exp_herbalist:
             $ hide_all_chars("herbalist_vera_img")
             show herbalist_vera_img at left with dissolve
             herbalist_vera "学毒药学的领主……有意思。"
+
+            if deep_mother_herb == "healing":
+                $ hide_all_chars()
+                "你幼时曾随母亲研习草药，如今仍需向薇拉请教暗百合解药的配制。"
+                $ hide_all_chars("herbalist_vera_img")
+                show herbalist_vera_img at left with dissolve
 
             "接下来一整个下午，薇拉把她知道的毒药知识一样一样掰开了讲给你。暗百合解药的比例、火候和失败征兆，她让你亲手做了一遍。"
 
@@ -1001,6 +1020,10 @@ label ch3_exp_herbalist:
     hide herbalist_vera_img with dissolve
     hide player_char_img with dissolve
 
+label ch3_exp_after_herbalist:
+
+    if ch3_exp_investigation_completed or ch3_cult_leader_fate:
+        return
     if ch3_dark_lily_visited or dark_lily_joined:
         jump ch3_exp_skip_to_end
     jump ch3_exp_cult_infiltration
@@ -1518,6 +1541,7 @@ label ch3_exp_confrontation:
     ## 花园"试探"(无门槛必达, chapter4.rpy:2044/2051) 或 "结盟"+第五章"召见幕僚"
     ## (chapter4_prince.rpy:324)。
 
+    $ ch3_exp_investigation_completed = True
     return
 
 ## ============================================================
@@ -1530,4 +1554,5 @@ label ch3_exp_skip_to_end:
 
     "拼图越来越完整。但距离真相，还差最后几步。"
 
+    $ ch3_exp_investigation_completed = True
     return

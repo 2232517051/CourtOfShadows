@@ -386,6 +386,7 @@ init 999 python:
             "ch3_black_liquid_sampled": False,
             "ch3_ritual_evidence_recorded": False,
             "ch3_herbalist_lead_known": False,
+            "ch3_exp_investigation_completed": False,
             "ch3_antidote_learned": False,
             # Do not infer the source of an old generic antidote bottle.
             "vera_antidote_learned": False,
