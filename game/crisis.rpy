@@ -242,142 +242,74 @@ transform crisis_dice_spin:
         ease 0.2 alpha 1.0 zoom 1.2
         ease 0.15 zoom 1.0
 
+# Artwork is decorative; all odds, costs and outcomes remain live screen data.
 screen crisis_event():
     modal True
     zorder 200
-
-    ## 全屏暗色覆盖
-    add Solid("#000000dd") at crisis_overlay_show
-
-    $ _ct = CRISIS_TYPES.get(crisis_type, ("?", "未知危机", "power"))
-    $ _icon = _ct[0]
-    $ _name = _ct[1]
+    add Solid("#03070ab8") at crisis_overlay_show
+    $ _name = CRISIS_TYPES.get(crisis_type, ("", "未知危机", "power"))[1]
     $ _chance = calculate_crisis_chance(crisis_type, crisis_difficulty)
     $ _can_brave = has_courage(crisis_courage_cost)
+    $ _bonus_show, _bonus_parts = crisis_preview_bonus_parts(crisis_type)
+    $ _bonus_text = "%+d" % _bonus_show
 
-    ## 危机面板
-    frame at crisis_panel_appear:
-        xalign 0.5
-        yalign 0.5
-        xsize 500
-        background Solid("#0f0d1af5")
-        xpadding 32
-        ypadding 28
-
-        vbox:
-            spacing 16
-            xalign 0.5
-
-            ## 标题
+    fixed at crisis_panel_appear:
+        xalign 0.5 yalign 0.5
+        xsize 1160 ysize 580
+        add "images/ui/crisis-panel-v2.png" xysize (1160, 580)
+        fixed:
+            xpos 554 ypos 40 xsize 550 ysize 506
+            text _name size 32 color "#eee3ca" font "msyh.ttf"
+            add Solid("#b3975d80") ypos 49 xsize 550 ysize 1
+            viewport:
+                ypos 65 xsize 550 ysize 82
+                mousewheel True draggable True
+                text crisis_description size 19 color "#c9c8bd" font "msyh.ttf" xsize 534
+            text "成功率" xpos 0 ypos 162 size 18 color "#b9ab8c"
+            text "[_chance]%" xpos 0 ypos 188 size 54 bold True color "#e0bc73"
+            text "1d10 [_bonus_text] ≥ [crisis_difficulty]" xpos 310 ypos 215 size 20 color "#b9ab8c"
             hbox:
-                xalign 0.5
-                spacing 10
-                text _icon size 32 color "#e74c3c" yalign 0.5
-                text _name size 28 color "#e74c3c" font "msyh.ttf" bold True yalign 0.5
-
-            ## 分隔线
-            add Solid("#e74c3c40") xsize 0.9 ysize 2 xalign 0.5
-
-            ## 危机描述
-            text crisis_description size 16 color "#c8b890" font "msyh.ttf" text_align 0.5 xalign 0.5
-
-            null height 4
-
-            ## 成功率显示
-            frame:
-                xalign 0.5
-                background Solid("#1a152880")
-                xpadding 24
-                ypadding 12
-
+                ypos 260 spacing 5
+                for _face in range(10):
+                    add Solid("#cda85e" if _face < _chance // 10 else "#53393b") xsize 50 ysize 12
+            viewport:
+                ypos 290 xsize 550 ysize 100
+                scrollbars "vertical"
+                vscrollbar_xsize 4
+                side_spacing 8
+                mousewheel True draggable True
                 vbox:
-                    spacing 8
-                    xalign 0.5
-
-                    text "成功率" size 14 color "#8a7e60" xalign 0.5
-
-                    ## 成功率数值 — 颜色根据高低变化
-                    if _chance >= 70:
-                        text "[_chance]%" size 36 color "#2ecc71" bold True xalign 0.5
-                    elif _chance >= 40:
-                        text "[_chance]%" size 36 color "#f39c12" bold True xalign 0.5
-                    else:
-                        text "[_chance]%" size 36 color "#e74c3c" bold True xalign 0.5
-
-                    ## 成功率条
-                    bar:
-                        value StaticValue(_chance, 100)
-                        xmaximum 300
-                        ysize 10
-                        xalign 0.5
-                        if _chance >= 70:
-                            left_bar Solid("#2ecc71")
-                        elif _chance >= 40:
-                            left_bar Solid("#f39c12")
-                        else:
-                            left_bar Solid("#e74c3c")
-                        right_bar Solid("#1a1528")
-
-                    ## 判定公式 + 加成分项(与结算共用 crisis_bonus_parts, 见 9.2 语境修正改造)
-                    $ _bonus_show, _bonus_parts = crisis_preview_bonus_parts(crisis_type)
-                    text "1d10 + [_bonus_show] ≥ [crisis_difficulty]" size 12 color "#8a7e60" font "msyh.ttf" xalign 0.5
-
-                    vbox:
-                        spacing 2
-                        xalign 0.5
-                        for _plabel, _pval in _bonus_parts:
-                            if _pval > 0:
-                                text "[_plabel]　{color=#2ecc71}+[_pval]{/color}" size 12 color "#8a7e60" font "msyh.ttf" xalign 0.5
-                            elif _pval < 0:
-                                text "[_plabel]　{color=#e74c3c}[_pval]{/color}" size 12 color "#8a7e60" font "msyh.ttf" xalign 0.5
-                            else:
-                                text "[_plabel]　+0" size 12 color "#8a7e60" font "msyh.ttf" xalign 0.5
-
-            ## 当前伤势提醒
-            if crisis_injuries > 0:
-                text "当前伤势：[crisis_injuries]/3" size 14 color "#e74c3c" xalign 0.5
-
-            null height 4
-
-            ## 选项按钮
+                    spacing 6
+                    for _plabel, _pval in _bonus_parts:
+                        hbox:
+                            xsize 530
+                            text _plabel size 17 color "#bfb9a8" xsize 435
+                            text ("%+d" % _pval) size 19 color ("#9cb6a5" if _pval >= 0 else "#db9986")
+                    if crisis_injuries > 0:
+                        text "当前伤势：[crisis_injuries]/3" size 17 color "#db9986"
             hbox:
-                xalign 0.5
-                spacing 20
-
-                ## 迎接挑战
-                if _can_brave:
-                    textbutton "迎接挑战":
-                        text_size 18
-                        text_color "#d4a942"
-                        text_hover_color "#ffd700"
-                        text_font "msyh.ttf"
-                        xsize 180
-                        action [Function(resolve_crisis, brave=True), Return("brave")]
-                else:
-                    ## 勇气不足 — 灰色不可点
-                    frame:
-                        xsize 180
-                        background Solid("#1a152880")
-                        xpadding 12
-                        ypadding 8
-                        vbox:
-                            xalign 0.5
-                            text "迎接挑战" size 18 color "#4a4a4a" font "msyh.ttf" xalign 0.5
-                            text "需要 [crisis_courage_cost] 勇气" size 12 color "#8b1a1a" xalign 0.5
-
-                ## 退缩 (allow_skip=False 时不显示)
+                ypos 406 spacing 14
+                textbutton "迎接挑战":
+                    xsize 268 ysize 54
+                    background Solid("#bfa16b")
+                    hover_background Solid("#ddbf85")
+                    insensitive_background Solid("#4b4c49")
+                    text_color "#15212a" text_hover_color "#0b1118" text_insensitive_color "#a2a198"
+                    text_size 22 text_xalign 0.5 text_yalign 0.5
+                    sensitive _can_brave
+                    action [Function(resolve_crisis, brave=True), Return("brave")]
                 if crisis_allow_skip:
                     textbutton "退缩":
-                        text_size 18
-                        text_color "#6a5e48"
-                        text_hover_color "#c8b890"
-                        text_font "msyh.ttf"
-                        xsize 180
+                        xsize 268 ysize 54
+                        background Solid("#26343ee6")
+                        hover_background Solid("#3c4b55")
+                        text_color "#d1c7b2" text_hover_color "#fff0cf"
+                        text_size 22 text_xalign 0.5 text_yalign 0.5
                         action [Function(resolve_crisis, brave=False), Return("retreat")]
-
-            ## 退缩说明 (allow_skip=False 时不显示)
-            if crisis_allow_skip:
-                text "退缩：回复 [crisis_courage_gain] 勇气，但错过奖励" size 12 color "#6a5e48" xalign 0.5
+            if not _can_brave:
+                text "需要 [crisis_courage_cost] 勇气" ypos 467 size 15 color "#db9986"
+            elif crisis_allow_skip:
+                text "退缩：回复 [crisis_courage_gain] 勇气，但错过奖励" ypos 467 size 15 color "#b9ab8c"
 
 ################################################################################
 ## 4. 骰子结果Screen
@@ -386,40 +318,22 @@ screen crisis_event():
 screen crisis_dice_result():
     modal True
     zorder 210
-
-    add Solid("#000000cc")
-
-    frame at crisis_panel_appear:
-        xalign 0.5
-        yalign 0.5
-        xsize 400
-        background Solid("#0f0d1af5")
-        xpadding 32
-        ypadding 28
-
-        vbox:
-            spacing 16
-            xalign 0.5
-
-            ## 骰子数值
-            text "[crisis_roll_value]" at crisis_dice_spin size 64 bold True xalign 0.5:
-                if crisis_result == "success":
-                    color "#2ecc71"
-                else:
-                    color "#e74c3c"
-
-            ## 判定细节（新增）
-            text "骰子 [crisis_roll_value] + 加成 [crisis_dice_bonus] = [crisis_dice_total]" size 14 color "#8a7e60" font "msyh.ttf" xalign 0.5
-
-            ## 需要的数值
-            text "需要总计 ≥ [crisis_difficulty]" size 16 color "#8a7e60" font "msyh.ttf" xalign 0.5
-
-            ## 结果文字
-            if crisis_result == "success":
-                text "挑战成功！" size 28 color "#2ecc71" font "msyh.ttf" bold True xalign 0.5
-            else:
-                text "挑战失败..." size 28 color "#e74c3c" font "msyh.ttf" bold True xalign 0.5
-
+    add Solid("#03070ab8")
+    fixed at crisis_panel_appear:
+        xalign 0.5 yalign 0.5 xsize 1160 ysize 580
+        add "images/ui/crisis-panel-v2.png" xysize (1160, 580)
+        fixed:
+            xpos 554 ypos 80 xsize 550 ysize 430
+            $ _result_color = "#b6c9b4" if crisis_result == "success" else "#dca18f"
+            text ("挑战成功！" if crisis_result == "success" else "挑战失败...") size 32 color _result_color
+            add Solid("#b3975d80") ypos 58 xsize 550 ysize 1
+            text "[crisis_roll_value]" at crisis_dice_spin xpos 215 ypos 95 size 110 bold True color "#e0bc73"
+            text "骰子 [crisis_roll_value] + 加成 [crisis_dice_bonus] = [crisis_dice_total]" ypos 260 size 22 color "#dfd6c3" xalign 0.5
+            text "需要总计 ≥ [crisis_difficulty]" ypos 307 size 19 color "#b9ab8c" xalign 0.5
+            hbox:
+                ypos 367 spacing 5
+                for _face in range(10):
+                    add Solid("#cda85e" if _face < crisis_roll_value else "#26343e") xsize 50 ysize 12
     timer 2.5 action Hide("crisis_dice_result")
 
 ################################################################################

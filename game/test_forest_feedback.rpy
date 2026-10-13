@@ -19,10 +19,28 @@ testsuite forest_feedback:
         assert eval (crisis_success_chance == 60)
         pause 1.0
         $ __import__("os").makedirs(config.basedir + "/outputs/feedback-balance", exist_ok=True)
-        $ renpy.screenshot(config.basedir + "/outputs/feedback-balance/crisis_hard_preview.png")
+        $ renpy.screenshot(config.basedir + "/outputs/feedback-balance/crisis_hard_redesigned.png")
         click "迎接挑战"
+        pause 0.7
+        $ renpy.screenshot(config.basedir + "/outputs/feedback-balance/crisis_result_redesigned.png")
         advance until eval (_forest_feedback_done) timeout 15.0
         $ persistent.difficulty = _test.feedback_difficulty
+
+    testcase crisis_disabled:
+        run Start("test_feedback_crisis_disabled") until screen "crisis_event" timeout 10.0
+        pause 1.0
+        assert eval (not has_courage(crisis_courage_cost))
+        $ renpy.screenshot(config.basedir + "/outputs/feedback-balance/crisis_disabled_redesigned.png")
+        click "退缩"
+        advance until eval (_forest_feedback_done) timeout 15.0
+
+    testcase crisis_required:
+        run Start("test_feedback_crisis_required") until screen "crisis_event" timeout 10.0
+        pause 1.0
+        assert eval (not crisis_allow_skip)
+        $ renpy.screenshot(config.basedir + "/outputs/feedback-balance/crisis_required_redesigned.png")
+        click "迎接挑战"
+        advance until eval (_forest_feedback_done) timeout 15.0
 
     testcase childhood_poison_research:
         run Start("test_feedback_poison_research") until screen "say" timeout 10.0
@@ -109,12 +127,13 @@ label test_forest_feedback_healing:
     return
 
 label test_feedback_crisis_preview:
+    scene bg forest_path
     $ _forest_feedback_done = False
     $ intrigue = 50
     $ courage = 60
     $ crisis_injuries = 0
     $ dark_lily_joined = False
-    $ trigger_crisis("intrigue", 6, "", "test_feedback_crisis_done", "test_feedback_crisis_done", failure_injury=False)
+    $ trigger_crisis("intrigue", 6, "蒙面人的手在桌沿下按住了什么东西。这一刻——你的谎要圆得没有缝，眼神不能有半分闪躲。", "test_feedback_crisis_done", "test_feedback_crisis_done", failure_injury=False)
     call crisis_encounter
     return
 
@@ -137,4 +156,24 @@ label test_feedback_books_negotiation:
     $ ch3_cult_infiltrated = True
     $ ch3_cult_leader_fate = ""
     call ch3_exp_confrontation
+    return
+
+label test_feedback_crisis_disabled:
+    scene bg forest_path
+    $ _forest_feedback_done = False
+    $ courage = 5
+    $ crisis_injuries = 2
+    $ trigger_crisis("intrigue", 6, "", "test_feedback_crisis_done", "test_feedback_crisis_done", failure_injury=False)
+    call crisis_encounter
+    $ _forest_feedback_done = True
+    pause
+    return
+
+label test_feedback_crisis_required:
+    scene bg forest_path
+    $ _forest_feedback_done = False
+    $ courage = 60
+    $ crisis_injuries = 0
+    $ trigger_crisis("intrigue", 6, "", "test_feedback_crisis_done", "test_feedback_crisis_done", allow_skip=False, failure_injury=False)
+    call crisis_encounter
     return
