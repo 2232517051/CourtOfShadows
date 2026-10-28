@@ -412,6 +412,8 @@ label prologue_childhood:
     ## 场景3：母亲去世
     ## ──────────────────────────────────────
 
+    call growth_father_works from _call_growth_father_works
+
     scene black with fade
     $ play_music("audio/music/grief.ogg", fadein=2.0)
 
@@ -559,6 +561,8 @@ label prologue_childhood:
     ## ──────────────────────────────────────
 
     call prologue_deep_childhood_3 from _call_pdc3
+
+    call growth_father_alarm from _call_growth_father_alarm
 
     scene black with dissolve
     pause 0.5

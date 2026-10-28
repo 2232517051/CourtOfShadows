@@ -1290,6 +1290,8 @@ label ch1_exp_village_visit:
 
     old_woman "老领主在的时候，路上的坑洼有人修。老领主走了以后，没人管了。我老婆子上周踩进坑里摔了一跤，膝盖到现在还肿着。"
 
+    call growth_village_memory from _call_growth_village_memory
+
     "老人家说话硬气，一点不怕你。你听得出来——这不是抱怨，是试探。"
 
     menu:
@@ -1507,6 +1509,8 @@ label ch1_exp_village_visit:
 
     ## batch 15 反馈"沈虞舟" (2026-05-11): chapter1 巡视村庄段缺成就解锁
     $ unlock_achievement("village_patrol")
+
+    call growth_first_patrol from _call_growth_first_patrol
 
     jump ch1_exp_evening_feast
 
