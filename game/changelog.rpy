@@ -28,6 +28,20 @@ screen changelog_screen():
                 background Solid("#1a152820")
                 vbox:
                     spacing 6
+                    text "v3.11.3" size 18 color "#9b59b6" font "msyh.ttf" bold True
+                    text "· 序章新增六岁随父查路及家庭晚餐，十一岁警报时可选择传信或照顾避难孩童。" size 14 color "#c8b890" font "msyh.ttf"
+                    text "· 童年经历在第一章巡视回忆与避险选项中得到回应，该机制不额外增加角色属性。" size 14 color "#c8b890" font "msyh.ttf"
+                    text "· 第一章巡视归途新增固定遭遇，支持二维战斗补给或避战求援，保留胜败撤退后果。" size 14 color "#c8b890" font "msyh.ttf"
+                    text "· 新增城堡避难庭院背景，丰富场景细节，提升避难期间的视觉沉浸感与叙事氛围。" size 14 color "#c8b890" font "msyh.ttf"
+
+
+            frame:
+                xfill True
+                xpadding 20
+                ypadding 12
+                background Solid("#1a152820")
+                vbox:
+                    spacing 6
                     text "v3.11.2" size 18 color "#9b59b6" font "msyh.ttf" bold True
                     text "· 修复第三章森林草药师调查重复触发及奖励重复领取，兼容已有进度。" size 14 color "#c8b890" font "msyh.ttf"
                     text "· 童年草药、毒草及禁书选择将影响成年后的学习、调查与谈判条件。" size 14 color "#c8b890" font "msyh.ttf"
