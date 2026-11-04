@@ -44,4 +44,4 @@ Music and existing hit/miss/armor sounds remain appropriate to the same encounte
 
 Evidence: `outputs/martial-combat/`. Some screenshot fixtures inject example feedback to hold a readable frame; actual turn resolution is separately exercised. This is Windows engine regression coverage, not an Android acceptance pass or a full campaign difficulty playthrough. No package or TapTap submission is part of this change.
 
-Test harness issue: completed engine test processes stayed alive and initially contended over the same isolated persistent file. Closed only these task-owned processes, used separate test save directories and reran the affected suite successfully. No player save directory used.
+Test harness issue: completed engine test processes stayed alive and initially contended over persistent files. Closed only these task-owned processes and reran the affected suite successfully. Follow-up inspection found Ren'Py also mirrors saves into game/saves despite --savedir; see martial-combat-balance.md for the corrected isolation boundary.

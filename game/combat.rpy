@@ -461,7 +461,7 @@ init python:
 
     def init_combat(enemy_id):
         """初始化战斗数据"""
-        enemy = ENEMY_DATABASE.get(enemy_id)
+        enemy = battle_enemy_stats(enemy_id)
         if not enemy:
             return False
 
@@ -988,6 +988,12 @@ init python:
                 action = "slash"
             else:
                 action = "heavy"
+
+        # Pay the full action cost, just as the player must. An unaffordable
+        # heavy attack becomes a normal attack; insufficient stamina means rest.
+        cost = {"heavy": 20, "slash": 10, "shield_bash": 15, "dodge_stance": 5}.get(action, 0)
+        if store.combat_enemy_stamina < cost:
+            action = "slash" if store.combat_enemy_stamina >= 10 else "defend"
 
         ## ── 执行敌方行动 ──
         if action == "defend":
@@ -2258,6 +2264,9 @@ label combat_start_internal:
 
         ## 等待玩家行动
         if combat_phase == "player":
+            # Loading must resume this decision, not replay initialization or
+            # round-start bleeding/recovery under a changed persistent setting.
+            $ renpy.retain_after_load()
             call screen combat_turn_wait
 
         ## 检查战斗结束条件
@@ -2395,7 +2404,7 @@ screen combat_preview_classic(enemy_id="bandit"):
     else:
         add Solid("#0a0812dd")
 
-    $ _prev_enemy = ENEMY_DATABASE.get(enemy_id, {})
+    $ _prev_enemy = battle_enemy_stats(enemy_id)
     $ _prev_stats = calc_player_combat_stats()
 
     frame:

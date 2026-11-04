@@ -47,7 +47,7 @@ screen battle_preview_stat(caption, value):
         text str(value) size 25 color "#e2dccf"
 
 screen battle_preview_v2(enemy_id):
-    $ _enemy = ENEMY_DATABASE.get(enemy_id, {})
+    $ _enemy = battle_enemy_stats(enemy_id)
     $ _stats = calc_player_combat_stats()
     add battle_background() xysize (1280, 720)
     # New scene backgrounds do not all contain the old painted HUD backing.
@@ -63,7 +63,7 @@ screen battle_preview_v2(enemy_id):
     text player_name pos (80, 520) size 26 color "#e9e2d5"
     text (battle_gear_name("weapon") + " · " + battle_gear_name("armor")) pos (220, 531) size 15 color "#b4b5ac"
     text _enemy.get("name", "") pos (730, 520) size 26 color "#e9e2d5"
-    text _enemy.get("difficulty", "") pos (1120, 530) size 15 color "#c7b08c"
+    text ("对手评级：" + _enemy.get("difficulty", "")) pos (1080, 530) size 15 color "#c7b08c"
     hbox:
         pos (80, 563)
         spacing 14
@@ -85,6 +85,7 @@ screen battle_preview_v2(enemy_id):
     elif injury_head or injury_body or injury_limb:
         text "伤势未愈，战斗力受到影响" pos (80, 622) size 15 color "#d99e8d"
     if not captain_training_active():
+        text battle_difficulty_hint(enemy_id) pos (730, 622) size 15 color "#c7b08c"
         textbutton "整理装备" style "battle_preview_secondary" pos (80, 657) xysize (180, 42) action Show("inventory_screen")
     textbutton "迎战" style "battle_preview_primary" pos (520, 650) xysize (240, 49) action [Hide("combat_preview"), Return("fight")]
     textbutton "查看属性" style "battle_preview_secondary" pos (1020, 657) xysize (180, 42) action Show("stats_screen")

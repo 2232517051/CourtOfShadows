@@ -1,5 +1,22 @@
 ## Personal combat is independent of political influence and reputation.
 init python:
+    def battle_enemy_stats(enemy_id, difficulty=None):
+        # Fresh copy: previews and subsequent encounters must not compound scaling.
+        enemy = dict(ENEMY_DATABASE.get(enemy_id, {}))
+        if not enemy or enemy_id == "captain_training":
+            return enemy
+        mode = difficulty if difficulty is not None else persistent.difficulty
+        hp_pct, attack_pct = {"easy": (90, 85), "hard": (115, 120)}.get(mode, (100, 100))
+        enemy["hp"] = max(1, (enemy["hp"] * hp_pct + 50) // 100)
+        enemy["attack"] = max(1, (enemy["attack"] * attack_pct + 50) // 100)
+        return enemy
+
+    def battle_difficulty_hint(enemy_id):
+        if enemy_id == "captain_training":
+            return "训练木剑战斗不受难度影响。"
+        return {"easy": "简单：生命90%，攻击85%", "normal": "普通：生命100%，攻击100%",
+                "hard": "困难：生命115%，攻击120%"}.get(persistent.difficulty, "普通：生命100%，攻击100%")
+
     def martial_base_stats():
         stats = dict(attack=24, defense=10, dodge=12, crit=6,
                      max_hp=110, accuracy=0, armor_break=0, first_strike=False)
