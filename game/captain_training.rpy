@@ -18,15 +18,9 @@ init python:
         return store.combat_visual_scene == "captain_training"
 
     def captain_training_stats():
-        penalties = get_injury_penalties()
-        p = max(0, store.power + penalties.get("power", 0))
-        i = max(0, store.intrigue + penalties.get("intrigue", 0))
-        practiced = store.prologue_study_focus == "sword"
-        return dict(attack=max(1, int(p * .6 + i * .2) + 4 + (6 if practiced else 0)),
-            defense=max(0, int(p * .3 + store.faith * .2)),
-            dodge=max(0, min(80, int(i * .4 + store.reputation * .1) + penalties.get("dodge", 0))),
-            crit=max(0, min(60, int(i * .3))), max_hp=max(50, int(100 + p * .5)),
-            accuracy=8 if practiced else 0, armor_break=0, first_strike=False)
+        stats = martial_base_stats()
+        stats["attack"] += 4  # Practice sword; no real equipment bonuses.
+        return stats
 
 label captain_training_fight:
     $ renpy.dynamic("_training_music")

@@ -854,7 +854,7 @@ screen inventory_screen():
                                         yalign 0.5
                                         add _stat_art xysize (30, 30) fit "contain" yalign 0.5
                                         text _stat_value size 19 color "#e5ddc9" yalign 0.5
-                        text _inv_stat_hint size 13 color "#bcb5a5" yminimum 18
+                        text (_inv_stat_hint or "个人战力由训练、装备及伤势决定") size 13 color "#bcb5a5" yminimum 18
 
                 ## ─── 左侧: 装备栏 + 物品网格 ─── ##
                 viewport:

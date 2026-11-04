@@ -75,7 +75,7 @@ init python:
         unequip_slot(slot)
 
     def battle_attack_cost(attack_type):
-        return max(5, (10 if attack_type == "slash" else 20) + get_stance_mods()[2])
+        return max(5, battle_weapon_profile()[0 if attack_type == "slash" else 1] + get_stance_mods()[2])
 
     def battle_play_sound(name):
         if captain_training_active() and name == "parry":
@@ -89,7 +89,7 @@ init python:
         remaining = max(0, store.combat_player_stamina - battle_attack_cost(attack_type))
         penalty = get_fatigue_penalties(remaining)[0]
         dodge = 0 if store.combat_enemy_stunned else store.combat_enemy_dodge + store.combat_enemy_dodge_bonus
-        accuracy = (85 if attack_type == "slash" else 70) + get_body_part_mod(body_part)[1] + store.combat_player_accuracy
+        accuracy = battle_weapon_profile()[2 if attack_type == "slash" else 3] + get_body_part_mod(body_part)[1] + store.combat_player_accuracy
         return max(10, min(95, accuracy - penalty - dodge))
 
     def battle_attack_name(attack_type):
@@ -267,6 +267,9 @@ screen battle_visual_screen():
         timer 0.4 action SetVariable("combat_hit_flash", False)
     if combat_enemy_hit_flash:
         timer 0.4 action SetVariable("combat_enemy_hit_flash", False)
+
+    if battle_weapon_hint():
+        text battle_weapon_hint() xcenter 640 ypos 478 size 15 color "#dac7a5" outlines [(1, "#101319", 0, 1)]
 
     if combat_targeting:
         frame:

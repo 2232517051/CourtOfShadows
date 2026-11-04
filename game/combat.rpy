@@ -424,19 +424,14 @@ init python:
         """根据当前属性计算玩家战斗数值"""
         if captain_training_active():
             return captain_training_stats()
-        penalties = get_injury_penalties()
-        p = max(0, store.power + penalties.get("power", 0))
-        i = max(0, store.intrigue + penalties.get("intrigue", 0))
-        f = store.faith
-        r = store.reputation
-
-        atk = int(p * 0.6 + i * 0.2) + get_weapon_bonus()
-        dfn = int(p * 0.3 + f * 0.2) + get_armor_bonus()
-        dodge = int(i * 0.4 + r * 0.1) + penalties.get("dodge", 0)
+        base = martial_base_stats()
+        atk = base["attack"] + get_weapon_bonus()
+        dfn = base["defense"] + get_armor_bonus()
+        dodge = base["dodge"]
         bonuses = get_equipment_bonuses()
         dodge += bonuses.get("dodge", 0)
-        crit = int(i * 0.3) + bonuses.get("crit", 0)
-        max_hp = int(100 + p * 0.5) + bonuses.get("hp_bonus", 0)
+        crit = base["crit"] + bonuses.get("crit", 0)
+        max_hp = base["max_hp"] + bonuses.get("hp_bonus", 0)
 
         return {
             "attack": max(1, atk),
@@ -444,7 +439,7 @@ init python:
             "dodge": max(0, min(80, dodge)),
             "crit": max(0, min(60, crit)),
             "max_hp": max(50, max_hp),
-            "accuracy": bonuses.get("accuracy", 0),
+            "accuracy": base["accuracy"] + bonuses.get("accuracy", 0),
             "armor_break": bonuses.get("armor_break", 0),
             "first_strike": bool(bonuses.get("first_strike", False)),
         }
@@ -677,6 +672,8 @@ init python:
 
         ## 消耗体力（姿态影响）
         stamina_cost = battle_attack_cost(attack_type)
+        # Preview and resolution both include the fatigue after this action.
+        hit_chance = battle_hit_chance(attack_type, body_part)
         store.combat_player_stamina = max(0, store.combat_player_stamina - stamina_cost)
 
         ## 清除上回合防御/闪避状态
@@ -692,18 +689,7 @@ init python:
         ## 身体部位修正
         part_dmg_mult, part_acc_mod, injury_type = get_body_part_mod(body_part)
 
-        ## 基础命中率
-        base_accuracy = 85 if attack_type == "slash" else 70
-        base_accuracy += part_acc_mod + store.combat_player_accuracy
-
-        ## 敌人闪避（含闪避姿态加成）——被眩晕时闪避为0
-        if store.combat_enemy_stunned:
-            enemy_dodge = 0
-        else:
-            enemy_dodge = store.combat_enemy_dodge + store.combat_enemy_dodge_bonus
-
         ## 命中判定
-        hit_chance = max(10, min(95, base_accuracy - hit_pen - enemy_dodge))
         roll = _combat_random.randint(1, 100)
         hit = roll <= hit_chance
 
@@ -736,7 +722,7 @@ init python:
         if armor_blocked:
             reduction = int(reduction * 1.5)  ## 护甲激活，防御力×1.5
 
-        reduction = max(0, reduction - store.combat_player_armor_break)
+        reduction = max(0, reduction - battle_attack_armor_break(attack_type))
         final_dmg = max(1, base_dmg - reduction)
 
         ## 随机浮动 +-15%

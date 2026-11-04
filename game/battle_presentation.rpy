@@ -33,9 +33,18 @@ init python:
         if store.battle_feedback_event and store.battle_feedback_event[0] == serial:
             store.battle_feedback_event = None
 
+    def battle_feedback_art(event):
+        if event[3] != 0:
+            return None
+        paths = {"iron_sword": "sword", "hunting_spear": "spear", "iron_mace": "hammer"}
+        key = paths.get(event[4])
+        return "images/battle/action_v1/%s.png" % key if key else None
+
 screen battle_action_feedback(event):
+    if battle_feedback_art(event):
+        add battle_feedback_art(event) pos (480, 116) xysize (320, 214)
     frame:
-        pos (480, 116)
+        pos (480, 330 if battle_feedback_art(event) else 116)
         xysize (320, 90)
         background battle_ui_panel()
         padding (15, 12)
