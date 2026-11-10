@@ -26,3 +26,11 @@ Prepared 2026-11-10 from commit f1e85ae on feat/item-gameplay. Includes feedback
 CLI 2026.11.6 installed; user reauthorized. Update draft 1246697 is based on online version 1158769. APK upload 1078956 was ready and main-slot binding was read back. Store trailer 5961496 matches the existing v17 upload receipt; gameplay video 5909518 is distinct. Existing materials are retained, not re-uploaded. Android and Windows distribution settings remain downloadable; iOS remains coming soon.
 
 Publication status must be read from the final CLI result; building/uploading/binding alone does not mean submitted or online. Current preliminary qualification assessment reports privacy-compliance and anti-addiction materials pending, with submission eligibility otherwise eligible. Do not fabricate materials or attest that the user read a notice. Final precheck and submission state are recorded separately below when available.
+
+## Final precheck
+
+APK 1078956 and Windows 25256 are both ready and bound to draft 1246697, verified by list-packages readback. Windows upload initially was not yet returned by the bindable-candidate query; the package-management response reported processed/not submitted, and a later Windows-filtered list-packages returned the ready candidate with the current slot snapshot. No blind re-upload or forced binding was used.
+
+Package binding cleared pc_whatsnew and pc_game_anti_addiction_status. Restored this release's notes and the existing value 1 (TapTap platform anti-addiction), then read back both. APK notes also match the local release-notes.txt.
+
+Final snapshot and precheck refer to version 1246697. Preaudit passed, blockers empty. Both returned QUALIFICATION_INCOMPLETE: privacy-compliance and anti-addiction materials pending, continued submission may be rejected. They also returned AGE_GRADE_REQUIRED with the message that the age grade is saved. No formal submission has been made. Awaiting the user's decision about continuing with these now-disclosed qualification warnings; no new agreement or acknowledgement was silently accepted.
