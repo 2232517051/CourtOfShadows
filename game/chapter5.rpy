@@ -2458,11 +2458,11 @@ label ending_iron_lord:
             iron_war_score += max(0, wealth - 30) // 15
         if reputation < 20:
             iron_war_score -= 2                         # 声名崩塌: 征募与沿途补给无人响应
-        if alliance_baron:
+        if alliance_baron and not northern_lords_unified:
             iron_war_score += 10                        # 男爵盟约 = 成建制的援军
-        elif rel_baron > 0:
+        elif rel_baron > 0 and not northern_lords_unified:
             iron_war_score += 4                          # 男爵中立偏善 = 至少不背刺
-        if prince_ally:
+        if prince_ally and not prince_betrayed:
             iron_war_score += 5                          # 王子的人脉
         if rel_captain >= 60:
             iron_war_score += 3                          # 雷恩的精锐死忠
@@ -2494,10 +2494,12 @@ label ending_iron_lord:
 
         iron_player_regulars = 200 + max(0, power - 40) * 5
         iron_player_militia = (20 if harsh_with_refugees else 50) + max(0, loyalty - 30) * 5 + max(0, reputation - 40) * 3
+        iron_logistics = 0
+        iron_detached_troops = 0
         if built_granary:
-            iron_player_militia += 100
+            iron_logistics += 100
         if famine_prevented:
-            iron_player_militia += 100
+            iron_logistics += 100
         iron_neighbor_levies = 0
         if northern_lords_unified:
             iron_neighbor_levies = 700 + min(200, max(0, reputation - 50) * 10)
@@ -2506,7 +2508,7 @@ label ending_iron_lord:
         elif baron_checked_early:
             iron_neighbor_levies = 150                    # 3.9.3 格伦瓦德之后三家小领主各遣数十步兵
         iron_allied_troops = iron_neighbor_levies
-        if resist_route or alliance_baron:
+        if (resist_route or alliance_baron) and not northern_lords_unified:
             iron_allied_troops += 2200
         if marriage_route:
             iron_allied_troops += 400
@@ -2515,11 +2517,9 @@ label ending_iron_lord:
             iron_enemy_troops = 3000
         else:
             iron_enemy_troops = 1600                    # 王后与男爵先战后的可用主力
-        if prince_ally and not prince_betrayed:
-            iron_enemy_troops = max(900, iron_enemy_troops - 600)
 
     "艾登堡的军队集结完毕。旗帜在春风中猎猎作响。"
-    if resist_route:
+    if resist_route and not northern_lords_unified:
         "这一次，你的旗帜旁还立着男爵的黑狼旗。信使已经带回了他的亲笔回信——「并肩」。"
         "你们的敌人只有一个：从南边压上来的王后军。"
     if marriage_route:
@@ -2534,14 +2534,14 @@ label ending_iron_lord:
     $ hide_all_chars("captain_img")
     show captain_img at left with dissolve
 
-    captain "艾登堡本部正规军[iron_player_regulars]人，民兵和后勤队[iron_player_militia]人。"
+    captain "正规军[iron_player_regulars]人，民兵[iron_player_militia]人。另有[iron_logistics]名运粮救护人员，后者不计入列阵兵力。"
     if northern_lords_unified:
         captain "六位北境领主按约送来[iron_neighbor_levies]名步骑。男爵的黑狼旗已经退回格鲁瓦尔德，不在今天的战场上。"
         if baron_checked_early:
             captain "六家联防约书上，这三家的印章盖在最前面——格伦瓦德那天之后，他们就再没犹豫过。"
     elif baron_checked_early:
         captain "禀领主，本部集结完毕——另有坎贝尔、莫林、瓦特三家各遣步兵前来，合计[iron_neighbor_levies]人，已编入左翼枪阵。"
-    if resist_route or alliance_baron:
+    if (resist_route or alliance_baron) and not northern_lords_unified:
         captain "男爵兑现盟约，带来两千二百名可战之兵。我们不是拿几百人替他挡刀，而是两支军队并肩列阵。"
     if marriage_route:
         captain "再算上北疆议会四百卫队，我们此战合计[iron_total_troops]人。"
@@ -2554,7 +2554,7 @@ label ending_iron_lord:
     hide captain_img
     $ hide_all_chars("player_char_img")
     show player_char_img at left with dissolve
-    player "把这些数字写进军令。今天不许再有人拿三百人打三千人的神话骗士兵送死。"
+    player "把这些数字写进军令。"
     if power >= 70:
         $ change_stat("power", 3)
 
@@ -2667,8 +2667,8 @@ label ending_iron_lord:
             "那座石桥是石桥谷百姓进出大山的唯一一条路。桥断了，这个春天他们运不出一捆柴、换不回一袋盐。"
             "军中也有怨言——在野外干等三天，比打仗还磨人。"
 
-        "收买雇佣兵——瓦解敌军内部|需财富≥40 · 战场上获得内应" if wealth >= 40:
-            $ change_stat("wealth", -10)
+        "收买雇佣兵——瓦解敌军内部" if get_gold() >= 500:
+            $ modify_gold(-500)
             $ change_stat("intrigue", 3)
             $ change_stat("reputation", -5)
             $ iron_war_score += 6
@@ -2677,7 +2677,7 @@ label ending_iron_lord:
             show player_char_img at left with dissolve
             player "准备五百金币，通过暗线联系那支雇佣兵的头领。"
             $ play_sound("audio/sfx/coin_drop.ogg")
-            player "告诉他——临阵倒戈，事后加倍付酬。拒绝的话，战后秋后算账。"
+            player "告诉他，若临阵倒戈，这五百金币便是他的报酬。若他拒绝，便随他去吧。"
             hide player_char_img
             $ hide_all_chars("elena_img")
             show elena_img at left with dissolve
@@ -2816,7 +2816,7 @@ label ch5_vanguard_choice:
             player "老人家。"
             "你下马， 单膝跪在他面前。"
             player "我以艾登堡领主的名义起誓——这场仗打完， 我亲自带石匠回来。"
-            player "你的房子会有屋顶。你的田会有人翻。你儿子的坟前会有人烧纸。"
+            player "你的屋顶会修好，你的田地会有人耕种。"
             $ hide_all_chars()
             "老人愣了。然后他握住你的手， 说不出话， 只是流泪。"
             "周围的士兵静下来了。他们看见领主单膝跪在一个庄稼老汉面前。"
@@ -2826,6 +2826,8 @@ label ch5_vanguard_choice:
             $ change_stat("loyalty", 3)
             $ change_stat("power", -1)
             $ iron_war_score -= 3
+            $ iron_detached_troops += 10
+            $ iron_total_troops = max(0, iron_total_troops - 10)
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
             player "留十个人在这里。帮老百姓重建家园。"
@@ -3035,6 +3037,7 @@ label ironlord_post_left_flank:
     hide captain_img with dissolve
 
     if prince_ally and not prince_betrayed:
+        $ iron_enemy_troops = max(0, iron_enemy_troops - 600)
         $ hide_all_chars()
         "你的前阵顶住第三轮冲击时，对面右后方忽然有人高喊——「隼归！」"
         "敌军右翼的一面旗停了。紧接着是第二面、第三面。"
@@ -4017,7 +4020,7 @@ label ending_holy_guardian:
     ## round2 的 church-complicity 只在真相结局兑现, 但信仰流最常走圣光线, 这里补上反讽(无属性罚, 代价是埋掉的公道)。
     if alliance_church:
         "圣母像在烛光里低头看着你。你想起马修斯那句话——教会站出来，是替费雷恩还债。"
-        "费雷恩配的那杯毒，杀了你父亲。而现在，你要借这只手去换一场和平。"
+        "借教会之力虽促成了和平，但父亲遇害的真相仍隐于迷雾，此刻尚无法指认费雷恩投毒。"
         "你父亲的公道，今天换成了和平。这笔账你自己记着，不会有第二个人替你记。"
         pause 1.0
 
@@ -5993,7 +5996,8 @@ label ending_borgia:
 
     "新王登基那天， 国玺由你亲手递上。"
 
-    "弗雷德里克王子年轻， 信任你。议会里能反对你的老臣， 早就一个接一个进了你的清单。"
+    "新王弗雷德里克已登基，且对你抱有信任。"
+    "议会里能反对你的老臣，早就一个接一个进了你的清单。"
 
     "他给了你一个新爵位——『公爵』。"
 

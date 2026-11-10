@@ -1489,6 +1489,8 @@ label ch4_throne:
             "动用情报网——不解释，反将一军" if eagle_intel and intrigue >= 50:
                 ## 消耗机制大轮 Phase 2: 花 intrigue 换决定性社交优势(把棋子翻成对手)
                 $ change_stat("intrigue", -30)  ## 当庭显露你早知她底牌=暴露王都有你的眼线, 那条暗线当场报废
+                $ eagle_network = False
+                $ eagle_intel = False
                 $ change_stat("power", 8)
                 $ change_rel("rel_queen", 5)  ## 她重新评估你: 不是棋子, 是值得敬畏的对手
                 hide queen_img
@@ -3973,7 +3975,7 @@ label ch4_rescue_partial_recovery:
     show elena_img at left with dissolve
     elena "我的人在王宫底层有一条线。"
 
-    elena "王子被转下三层之后，第二天晚上，牢门是从里面打开的。"
+    elena "牢门是从外面被撬开的。"
 
     elena "守卫的尸体被人挪走了，没留血痕。"
 
@@ -4027,11 +4029,9 @@ label ch4_rescue_partial_recovery:
     hide prince_img with dissolve
     $ hide_all_chars()
     "你心里多了一根刺。"
-    "在王宫里，不只有想杀你的人。还有想留你一条命的人——而那个人，你现在还不知道是谁。"
+    "你意识到王宫内有人意图刺杀王子，而另一股势力正竭力保全他的性命。你无法确定究竟是谁在暗中为王子提供庇护。"
 
-    "你扶王子上马。雷恩的左臂用不上，但他能用右手牵两匹缰绳。"
-
-    "三个人，两匹半马，在雾里掉头，朝艾登堡走。"
+    "雷恩左臂受伤，用右手执缰，你让刚获救的王子与你共乘一匹马，雷恩骑另一匹，三人两马返回艾登堡。"
 
     $ log_decision("第四章", "潜入失败, 王子被神秘人放出, 三人森林汇合")
 

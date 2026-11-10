@@ -689,6 +689,7 @@ label ch1_exp_elena_encounter:
 ## ============================================================
 
 label ch1_exp_morning_council:
+    $ early_regulars = 60 if first_decree == "军事" else 40
 
     $ play_music("audio/music/castle_calm.ogg", fadein=2.0)
 
@@ -732,12 +733,12 @@ label ch1_exp_morning_council:
     hide captain_img
     $ hide_all_chars("aldric_img")
     show aldric_img at left with dissolve
-    aldric "但我们的正规卫队才扩到六十人——加上各村庄的民兵和关隘岗哨，满打满算不过一百二十。真正能离开驻地出征的，最多也就这六十号人。"
+    aldric "大人，正规卫队的编制是[early_regulars]人。但还要留兵守城，各村民兵和岗哨也不能全部抽走。"
 
     hide aldric_img
     $ hide_all_chars("captain_img")
     show captain_img at left with dissolve
-    captain "六十人攻一个有五十人防守的峡谷……伤亡会很大。"
+    captain "这点兵力去攻一个有五十人防守的峡谷……伤亡会很大。"
 
     hide captain_img
     $ hide_all_chars("aldric_img")
@@ -783,12 +784,12 @@ label ch1_exp_morning_council:
             hide player_char_img
             $ hide_all_chars("captain_img")
             show captain_img at left with dissolve
-            captain "六十人未必够——"
+            captain "这点兵力未必够——"
 
             hide captain_img
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
-            player "不需要正面强攻。我们先封锁峡谷的出入口，断水断粮。三天之内他们就会崩溃。同时派小股精锐从侧面的山路迂回，堵住他们的退路。"
+            player "不需要正面强攻。我们先封锁峡谷的出入口，断水断粮。若他们久守不出，士气自会瓦解。同时派小股精锐从侧面的山路迂回，堵住他们的退路。"
 
             "雷恩思考了一会儿，手指在剑柄上敲了两下——那是他认真考虑某个提议时才有的动作。"
 
@@ -838,7 +839,7 @@ label ch1_exp_morning_council:
             hide captain_img
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
-            player "太仁慈了？也许。但六十个士兵加上五十个归降的匪徒，就是一百一十人。这比强攻划算得多。"
+            player "还没开始谈判，不能保证能招到多少人。退伍兵若愿归降可以核查后收编，农民安置垦荒，比强攻值得先试一试。"
 
             $ change_rel("rel_captain", -3)
 

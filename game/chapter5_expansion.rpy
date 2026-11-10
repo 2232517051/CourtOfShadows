@@ -33,6 +33,7 @@ default ch5_exp_wall_breach = False         # 城墙是否被破坏
 ## ============================================================
 
 label ch5_exp_war_council:
+    $ defender_total = 200 + (20 if harsh_with_refugees else 50)
 
     $ play_music("audio/music/tension.ogg", fadein=2.0)
 
@@ -63,7 +64,7 @@ label ch5_exp_war_council:
 
     captain "南路：王后军三千人，由蒙塔古伯爵率领，沿官道北上。先锋部队已经进入我们南方三十里内。"
 
-    captain "北路：冯·哈根男爵联军两千五百人，以骑兵为主，从格鲁瓦尔德堡南下。预计四天后抵达艾登堡以北的旷野。"
+    captain "北路：冯·哈根男爵联军两千五百人，其中精骑八百，从格鲁瓦尔德堡南下。预计四天后抵达艾登堡以北的旷野。"
 
     hide captain_img
     $ hide_all_chars("player_char_img")
@@ -73,7 +74,7 @@ label ch5_exp_war_council:
     hide player_char_img
     $ hide_all_chars("captain_img")
     show captain_img at left with dissolve
-    captain "正是如此。如果两军联手，我们将面对五千五百人的联军。以我们二百五十人的兵力——"
+    captain "正是如此。如果两军联手，我们将面对五千五百人的联军。以我们[defender_total]人的兵力——"
 
     captain "坦率地说，正面对抗毫无胜算。"
 
@@ -135,7 +136,7 @@ label ch5_exp_war_council:
 
     captain "从军事角度来说，我倾向于死守。城墙是我们最大的优势。"
 
-    captain "在开阔地上和五千人对战是送死。但在城墙后面，我们的二百五十人至少能抵挡十倍的敌人——前提是他们没有攻城器械。"
+    captain "开阔地决战只会让我们被人数碾压。依托城墙，我们能大幅削弱敌军的数量优势。但这需要充足的粮草、合理的轮换休整，并时刻警惕攻城器械的威胁——即便这样，也未必能挡住十倍于我们的敌人。"
 
     hide captain_img with dissolve
 
@@ -2073,14 +2074,12 @@ label ch5_exp_eve_of_battle:
             $ hide_all_chars("elena_img")
             show elena_img at left with dissolve
 
-            elena "他说「两千铁骑」——但之前的情报是两千五百人。"
-
-            elena "要么他在虚张声势，要么——有五百人脱离了联军。"
+            elena "男爵信里吹嘘的两千铁骑根本站不住脚，我们已知总兵力仅两千五、精锐骑兵八百，这封信无法证明有五百人离队，必须去核实实际的联军名单。"
 
             hide elena_img
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
-            player "联系维克托领主。如果是他带走了五百人……也许他真的在考虑倒戈。"
+            player "别被他的数字误导。派人去联系维克托，确认他是否仍受男爵节制，我们需要确凿的动向，而不是猜测他带走了多少人。"
 
             hide player_char_img
             $ hide_all_chars("elena_img")
@@ -2335,7 +2334,7 @@ label ch5_exp_eve_of_battle:
             player "整支军队就会陷入混乱。到时候城内也全力出击，一举破敌。"
 
             $ hide_all_chars()
-            "这是一个高风险高回报的策略。一旦成功，可以以少胜多。但如果那五十人被发现——你就少了五分之一的兵力。"
+            "这是一个高风险高回报的策略。一旦成功，可以以少胜多。但如果那五十人被发现——你就可能损失这支部队。"
 
         "圣盾阵——以教会之名化解敌意" if alliance_church or faith >= 60:
             $ ch5_exp_final_formation = "holy_shield"

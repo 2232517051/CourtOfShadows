@@ -267,7 +267,7 @@ label _call_item_preparation_ch2:
             "你花了一整个上午，将每位与会者的底牌摸了个透。"
             "每个人的姻亲、债务、领地隐患、近年来的政策失误——你一一记在心里。"
 
-        "准备丰厚的礼物，以示诚意":
+        "准备丰厚的礼物，以示诚意" if wealth >= 10:
             $ ch2_preparation_strategy = "gifts"
             $ change_stat("wealth", -10)
             $ change_stat("reputation", 10)
@@ -1340,7 +1340,7 @@ label ch2_road_approach:
     hide elena_img with dissolve
 
     menu:
-        "主动谈酒生意" if wealth >= 50:
+        "主动谈酒生意" if ch2_can_discuss_wine():
             $ change_stat("wealth", 5)
             $ change_stat("reputation", 3)
             $ ch2_wells_business_talk = True
@@ -2297,21 +2297,18 @@ label ch2_after_council:
 
     menu:
         "签订贸易协议":
-            $ change_stat("wealth", 25)
-            if prologue_study_focus == "commerce":
-                $ change_stat("wealth", 5)
-            $ merchant_deal = True
+            $ sign_karl_contract(prologue_study_focus == "commerce")
             $ change_rel("rel_baron", -5)
             $ log_decision("第二章", "与商人卡尔达成贸易协议")
             hide merchant_karl_img
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
             if prologue_study_focus == "commerce":
-                player "两百金币？我看过精铁的市价——八折太高了，七五折，加上转运费由你承担。"
+                player "两百金币？我看过精铁的市价——八折太低了，九折，加上转运费由你承担。"
                 hide player_char_img
                 $ hide_all_chars("merchant_karl_img")
                 show merchant_karl_img at left with dissolve
-                merchant "（眼中闪过一丝惊讶）领主大人懂行情。七五折……成交。"
+                merchant "（眼中闪过一丝惊讶）领主大人懂行情。按九折收购精铁，月款225金币，运输费由我承担……成交。"
                 hide merchant_karl_img
                 $ hide_all_chars("player_char_img")
                 show player_char_img at left with dissolve
@@ -2320,7 +2317,8 @@ label ch2_after_council:
             hide player_char_img
             $ hide_all_chars("merchant_karl_img")
             show merchant_karl_img at left with dissolve
-            merchant "很简单。精铁以市价八折供货，我负责运输和销售。"
+            if prologue_study_focus != "commerce":
+                merchant "很简单。精铁以市价八折供货，我负责运输和销售。"
             merchant "另外，如果领主大人需要任何……特殊物品，我都能搞到。"
             merchant "稀有药草、域外典籍、甚至是某些……不便公开交易的东西。"
             hide merchant_karl_img
@@ -2353,8 +2351,6 @@ label ch2_after_council:
             "他意味深长地笑了笑，往集市深处走了几步就和石墙的颜色混在了一起。"
 
         "先听听他的消息":
-            $ change_stat("wealth", 5)
-            $ log_decision("第二章", "向商人卡尔购买情报")
             hide merchant_karl_img
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
@@ -2436,6 +2432,7 @@ label ch2_after_council:
             $ poison_evidence = True
             $ confirm_father_poison_method()
             $ dusk_dew_known = True
+            $ collect_item("poison_bottle")
 
             $ hide_all_chars()
             "你不动声色，只是呼吸慢了半拍。"
@@ -2454,11 +2451,11 @@ label ch2_after_council:
             show merchant_karl_img at left with dissolve
             merchant "这个信息嘛……可就不是免费的了。五百金币，如何？"
 
-            "五百金币。相当于艾登堡半个月的全部税收。"
 
             menu:
-                "付钱" if wealth >= 50:
-                    $ change_stat("wealth", -15)
+                "付钱" if get_gold() >= 500:
+                    $ modify_gold(-500)
+                    $ karl_buyer_identity_known = True
                     merchant "领主大人爽快。买家是……教会的人。一个穿灰色修士袍的人。"
 
                     $ hide_all_chars()
@@ -2469,7 +2466,6 @@ label ch2_after_council:
                     "不。不能太早下结论。穿灰色修士袍的人多了去了。但教会和父亲的死之间，似乎有了一条隐秘的线索。"
 
                     $ change_stat("intrigue", 5)
-                    $ collect_item("poison_bottle")
 
                     $ hide_all_chars("merchant_karl_img")
                     show merchant_karl_img at left with dissolve
@@ -2486,7 +2482,6 @@ label ch2_after_council:
                     merchant "不过我可以给您一个提示——免费的。那个买家……不是商人，不是贵族，也不是平民。"
                     merchant "他属于一个……特殊的阶层。"
                     "特殊的阶层？教会？军队？还是别的什么？"
-                    $ merchant_deal = True
                     $ karl_debt_owed = True
 
                 "拒绝":
@@ -2505,8 +2500,7 @@ label ch2_after_council:
 
             menu:
                 "签订贸易协议":
-                    $ change_stat("wealth", 25)
-                    $ merchant_deal = True
+                    $ sign_karl_contract()
                     $ change_rel("rel_baron", -5)
                     hide merchant_karl_img
                     $ hide_all_chars("player_char_img")
@@ -3857,7 +3851,7 @@ label ch2_end:
         "离开哈伦堡前，你让艾琳娜的人盯过卡尔说的那座旧仓库。子时进出的货车没有徽记，可赶车人穿着男爵家马厩的皮围裙。"
         "又是男爵。"
 
-    if poison_evidence:
+    if karl_buyer_identity_known:
         "商人卡尔的话在你脑海中回响——父亲死于毒药，而买毒药的人……与教会有关。"
         "毒药、刺客、秘密组织——这一切之间有什么联系？"
         "你在纸上写下了三个名字：暗百合、教会、男爵。然后在它们之间画上了问号。"

@@ -1430,6 +1430,7 @@ label _interlude_karl_returns_deep:
 
     if karl_debt_owed:
         merchant "对了——那五百金币的账，一笔勾销。买家的身份，匣子里那本册子写得比我嘴里的清楚。"
+        $ karl_debt_owed = False
 
     merchant "如果……您将来路过北方，请去温特菲尔德村看一看。我父亲坟前那棵橡树，是我五岁那年种的。"
 

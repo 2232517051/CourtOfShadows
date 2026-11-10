@@ -34,6 +34,15 @@ default gov_merchant_outcome = ""  ## "monopoly"/"regulated"/"reject" — 克劳
 ################################################################################
 
 init python:
+    def famine_purchase_cost():
+        if store.governance_prosperity >= 60:
+            return 8 if store.prologue_study_focus == "commerce" else 10
+        return 15 if store.prologue_study_focus == "commerce" else 20
+
+    def can_fund_famine_cost(base_cost):
+        actual = max(1, abs(get_difficulty_multiplier(-base_cost)))
+        return store.wealth >= actual and get_gold() >= actual * 5
+
     def change_prosperity(amount):
         old = store.governance_prosperity
         store.governance_prosperity = max(0, min(100, store.governance_prosperity + amount))
@@ -620,14 +629,8 @@ label gov_famine_crisis:
     $ unlock_gallery("bg_village")
     play music "audio/music/sad.ogg" fadeout 1.0 fadein 1.0 if_changed
 
-    "入秋以来，雨水就断了。"
-    "田地龟裂，庄稼枯萎，河流瘦成了一条浑浊的细线。"
-    "这是十五年来最严重的旱灾。"
-
-    "你骑马巡视领地，所见之处触目惊心。"
-
-    "干裂的土地上，枯黄的麦穗耷拉着头。"
-    "一个老农蹲在田埂上，双手捧着一把干土，泪流满面。"
+    "寒风卷过收割后荒芜的田垄，初冬的萧瑟中弥漫着旱灾遗留的绝望气息。"
+    "你策马穿过村庄，目光所及之处，皆是因缺粮而面露饥色的农户。"
 
     scene bg great_hall with dissolve
 
@@ -655,7 +658,7 @@ label gov_famine_crisis:
         farmer_rep "您在山上动工的时候，还有人嘀咕这是乱花钱。现在没人说了。"
 
         $ hide_all_chars()
-        "旱情一直拖到开春才缓。但艾登堡没有饿死一个人。"
+        "旱情未解，但艾登堡的粮仓已按十日之期有序发放，无人饿死。"
 
         $ change_stat("loyalty", 8)
         $ change_stat("reputation", 5)
@@ -714,7 +717,7 @@ label gov_famine_crisis:
     show captain_img at right with dissolve
 
     captain "我的探子报告说，男爵的运粮队伍后天会经过鸦岭。"
-    captain "那批粮食足够我们撑过整个冬天。"
+    captain "伏击那支运粮队虽不能解决整个冬天的需求，但十二车粮食足以让我们撑过最艰难的这几周，为后续筹措争取时间。"
     captain "当然……这意味着和男爵撕破脸。"
 
     hide captain_img
@@ -723,7 +726,7 @@ label gov_famine_crisis:
     menu:
         "粮仓只剩两周的存量。"
 
-        "亲自下村组织自救——你的话能让百姓愿意撑" if loyalty >= 60:
+        "亲自下村组织自救——你的话能让百姓愿意撑" if loyalty >= 60 and can_fund_famine_cost(3):
             $ change_stat("loyalty", 8)
             $ change_stat("reputation", 5)
             $ change_stat("wealth", -3)
@@ -735,13 +738,10 @@ label gov_famine_crisis:
             show player_char_img at left with dissolve
             player "我去村里。每一个粮仓我亲自看过， 每一户人家我亲自走过。"
             $ hide_all_chars()
-            "你不发新政， 不强制配给。你只是站在人群中间。"
-            "你跟村长一起喝过苦水。在丧子的母亲面前坐过半天。把自己的口粮分给最瘦的孩子。"
-            "村民们没有抢仓， 也没有逃。因为他们知道——领主在挨饿。"
-            "三周后春雨来了， 田里冒了第一茬绿。最严酷的两个月被熬过去了——靠的不是粮食， 是人没散。"
+            "你清点各村存粮，劝有余粮的农户借粮，城堡补出储备，并拿出少量资金从外地补运，眼下饥荒有所缓解。"
             return
 
-        "购买粮食——花钱买平安，用金币换性命":
+        "购买粮食——花钱买平安，用金币换性命" if can_fund_famine_cost(famine_purchase_cost()):
             jump gov_famine_buy
 
         "严格配给——勒紧裤腰带，共渡难关":
@@ -843,7 +843,7 @@ label gov_famine_ration:
     hide captain_img with dissolve
 
     $ hide_all_chars()
-    "漫长的冬天终于过去。勉强撑了过来，但代价是深重的民怨。"
+    "配给制度初行，缺粮虽缓，民怨却随寒冬骤起。"
 
     $ change_stat("loyalty", -10)
     $ change_prosperity(-5)
@@ -921,8 +921,8 @@ label gov_famine_raid:
     hide player_char_img
     show captain_img at right with dissolve
 
-    captain "大约二十人。我们可以出动五十人在鸦岭设伏。"
-    captain "以我们的训练水平，应该可以在不造成太多伤亡的情况下拿下。"
+    captain "大约二十人。"
+    captain "利用狭窄地形设伏，二十人足以截断退路，但务必小心对方护卫的反扑。"
 
     hide captain_img
     $ hide_all_chars("player_char_img")
@@ -942,11 +942,7 @@ label gov_famine_raid:
     hide captain_img with dissolve
 
     $ hide_all_chars()
-    "两天后的清晨，雷恩队长率五十名精锐伏击了运粮队。"
-    "战斗很快就结束了——男爵的护卫在意料之外的攻势面前几乎没有抵抗。"
-
-    "满满十二车粮食被带回了艾登堡。"
-    "够整个领地撑过冬天，绰绰有余。"
+    "突袭迅速瓦解了对方防线，十二车粮食被强行夺回，虽不足以支撑整个冬天，却足以解眼下燃眉之急。"
 
     $ hide_all_chars("farmer_rep_img")
     show farmer_rep_img at left with dissolve
@@ -1890,10 +1886,10 @@ label gov_festival_end:
 
     $ hide_all_chars()
     "你独自走在回城堡的路上，身后是渐渐安静的广场。"
-    "秋风拂面，带着谷物和篝火的香气。"
+    "春风拂面，带着泥土回暖与篝火余烬的气息。"
 
     "这一刻，你觉得自己不是什么领主、不是什么政治家。"
-    "只是一个和千百人一起庆祝丰收的……普通人。"
+    "你只是一个和千百人一起庆祝熬过寒冬的……普通人。"
     "而这种感觉，比任何权力都要珍贵。"
 
     $ governance_events_seen.append("festival")

@@ -347,7 +347,7 @@ label prologue_childhood:
         "父亲，我们家有秘密吗？":
             $ change_stat("reputation", 3)
             $ prologue_father_question = "secret"
-            $ log_decision("序章", "询问家族秘密", "谋略提升")
+            $ log_decision("序章", "询问家族秘密")
 
             "父亲看了你一眼。眼神里有惊讶，又混着一丝……警惕？你读不懂那个眼神，只觉得自己问到了什么不该问的。"
 
@@ -497,7 +497,7 @@ label prologue_childhood:
             $ change_stat("power", 2)
             $ change_courage(3)
             $ prologue_grief_choice = "silent"
-            $ log_decision("序章", "沉默面对", "谋略提升（学会隐藏情感）")
+            $ log_decision("序章", "沉默面对")
 
             "你没哭。"
 
@@ -951,7 +951,7 @@ label prologue_youth:
         "父亲，你是不是生病了？发生了什么？":
             $ change_stat("loyalty", 3)
             $ prologue_father_visit = "question"
-            $ log_decision("序章", "追问父亲状况", "谋略提升")
+            $ log_decision("序章", "追问父亲状况")
 
             "你忍不住了。"
 

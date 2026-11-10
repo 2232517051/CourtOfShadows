@@ -82,9 +82,12 @@ label ch3_strange_signs:
 
     "你站在城墙上，俯瞰着领地的全貌。田野、村庄、远处的森林——一切看起来平静如常。"
 
-    if merchant_deal:
-        "早上账房送来消息：卡尔商队的第一笔月钱入了库。两百金币，一枚不少。"
-        $ change_stat("wealth", 3)
+    if merchant_deal and not karl_first_payment_received:
+        $ settle_karl_first_month()
+        if karl_advance_paid:
+            "账房向你报告，卡尔第一个月的余款已到账，金额为[karl_balance_due]金币。此前支付的50金币定金已从中扣除。"
+        else:
+            "早上账房送来消息：卡尔商队的第一笔月钱入了库。两百金币，一枚不少。"
 
     "但你心里清楚，麻烦还没过去。"
 
@@ -977,7 +980,7 @@ label ch3_fathers_study:
 
     "这根本不是什么防御手册。每一页都是密密麻麻的日记，用父亲的笔迹写成。"
 
-    "而且，日记的内容是用一种奇特的方式编排的——每一段的第一个字连起来，才是真正的内容。"
+    "而且，日记的内容是用一种奇特的方式编排的——每一段的排列显得极不寻常。"
 
     $ hide_all_chars("player_char_img")
     show player_char_img at left with dissolve
@@ -986,15 +989,14 @@ label ch3_fathers_study:
     $ hide_all_chars()
     "你坐到桌前，点亮所有的蜡烛，开始尝试破译。"
 
-    "第一页的第一段有二十个字。你把每段的第一个字提取出来——"
-
-    "组成了一句不通顺的话。不对，可能不是每段第一个字。"
-
-    "你尝试每行第一个字。也不对。"
-
-    "每行最后一个字。不通顺。"
-
-    "你烦躁地揉了揉太阳穴。父亲设计的密码不会这么简单。"
+    if ch1_deep_elena_first_lesson:
+        "你想起艾琳娜教过的藏头诗技巧，目光扫过日记每段的首字，连读起来却毫无逻辑。你转而审视段落间的留白，指尖在那些异常的间距上轻轻敲击。"
+    else:
+        "第一页的第一段有二十个字。你把每段的第一个字提取出来——"
+        "组成了一句不通顺的话。不对，可能不是每段第一个字。"
+        "你尝试每行第一个字。也不对。"
+        "每行最后一个字。不通顺。"
+        "你烦躁地揉了揉太阳穴。父亲设计的密码不会这么简单。"
 
     "你重新审视书页。注意到每一段的行距不太一样——有些段落行距更宽，有些更窄。"
 
@@ -1024,6 +1026,7 @@ label ch3_fathers_study:
     "第二页的内容让你更加不安："
 
     "『今天在集市上看到了一个熟悉的符号——倒置的百合花。暗百合在领地内留下了接头暗号。我按照暗号去了约定地点，见到了他们的联络人。他告诉我，暗百合内部出现了分裂。有人被王后收买了。我必须更加小心。』"
+    $ collect_item("letter_father_2")
 
     "第三页："
 
@@ -1366,6 +1369,8 @@ label ch3_dark_lily_clues:
             $ hide_all_chars()
             "你在心里算了算。今天正好是望日。"
             "你攥紧了地图。"
+            $ collect_item("messenger_badge")
+            $ ch3_messenger_badge_obtained = True
 
         "走右边——那边有微弱的光线" if intrigue >= 45:
             $ change_stat("intrigue", 8)
@@ -1380,8 +1385,6 @@ label ch3_dark_lily_clues:
     "不管走了哪条路，你都得到了一个关键信息——暗百合的线索指向了集市。"
 
     "你从密道返回书房，整理了一下发现的物品和信息。"
-
-    $ collect_item("letter_father_2")
 
     "密道的存在证实了你的猜测——城堡下面有一个完整的地下网络，而暗百合对它了如指掌。"
 
@@ -1404,7 +1407,7 @@ label ch3_dark_lily_clues:
     show player_char_img at left with dissolve
     player "应该不会被认出来。"
 
-    "你把短剑藏在斗篷里，把银质徽章贴身收好，然后从城堡的侧门溜了出去。"
+    "你换好便服，独自从城堡侧门出去。"
 
     scene bg market with dissolve
     $ unlock_gallery("bg_market")
@@ -1426,7 +1429,7 @@ label ch3_dark_lily_clues:
 
     "他们是暗百合的人？还是只是巧合？"
 
-    "你继续走。沿着密道中发现的地图指引，穿过拥挤的人群，来到集市的东北角。"
+    "你从集市人群中寻找百合标记，最后到达东北角的小巷。"
 
     "这里是一条幽暗的小巷。一家不起眼的草药铺还亮着灯。"
 
@@ -1448,7 +1451,8 @@ label ch3_dark_lily_clues:
 
     "你注意到她的围裙上绣着一朵百合花——不是倒置的，但直觉告诉你这不是巧合。"
 
-    ## 软检定试点3: 隐藏门控 → 可见+失败分支(KCD2拆解 9.1)
+label ch3_lily_contact_choices:
+    ## 凭证按本次存档实际获得情况判断，不能用跨周目收藏解锁代替持有。
     $ _sh = soft_hint("intrigue", 70)
     menu:
         "什么都不出示——直接报出几个内部暗号[_sh]":
@@ -1501,24 +1505,16 @@ label ch3_dark_lily_clues:
                 $ hide_all_chars("lily_root_img")
                 show lily_root_img at left with dissolve
                 apothecary "「壁炉后的人没有倒下」——这句口令六年前就废了。能背出一句死暗号的外人，比什么都不知道的人麻烦十倍。"
-                apothecary "把你的徽章摘下来。"
-                hide lily_root_img
-                $ hide_all_chars("player_char_img")
-                show player_char_img at left with dissolve
-                player "什么？"
-                hide player_char_img
-                $ hide_all_chars("lily_root_img")
-                show lily_root_img at left with dissolve
-                apothecary "银的那个。摘下来放桌上，我要验。你是谁家的、有没有资格站在这里，不是你说了算。"
+                apothecary "请出示你的印戒。"
                 $ hide_all_chars()
-                "你解下徽章放在柜台上。她拿起来翻到背面，指甲沿着铸纹刮了一道，看了很久，才把它扔回你怀里——不是归还的手势，是验完了成色，暂且懒得追究来路。"
+                "你交出一直佩戴的家族印戒，她核验后将其归还。"
                 $ hide_all_chars("lily_root_img")
                 show lily_root_img at left with dissolve
                 apothecary "跟我来。走前面。"
                 $ hide_all_chars()
                 "她推开柜台后面一扇暗门。门轴的声音很轻。你走在前面，后背发紧——她的目光一路钉在你背上。"
 
-        "出示在密道中找到的银质徽章" if intrigue >= 45:
+        "出示在密道中找到的银质徽章" if ch3_messenger_badge_obtained:
             $ change_stat("intrigue", 8)
             $ hide_all_chars()
             "你从怀中取出那枚银质徽章，放在柜台上。"
@@ -1859,7 +1855,7 @@ label ch3_no_passage:
 
     "信封上写着：「交给根」。"
 
-    $ collect_item("letter_father_2")
+    $ collect_item("letter_to_root")
 
     "你把信贴身收好。"
 
@@ -1874,7 +1870,7 @@ label ch3_no_passage:
     show player_char_img at left with dissolve
     player "应该不会被认出来。"
 
-    "你把短剑藏在斗篷里，从城堡侧门溜了出去。"
+    "你换好便服，独自从城堡侧门出去。"
 
     scene bg market with dissolve
     $ unlock_gallery("bg_market")
@@ -2978,7 +2974,7 @@ label ch3_dark_lily_hq:
     show lily_master_img at left with dissolve
     lily_master "你身边的那位——马修斯主教。"
 
-    lily_master "他是费雷恩的学生。费雷恩在篡改遗诏后不久就死了，但他一定把一些秘密传给了马修斯。"
+    lily_master "费雷恩已故，马修斯作为其学生，可能知晓部分隐秘。"
 
     lily_master "马修斯知道多少？他是同谋还是被蒙在鼓里？我们一直没能确定。"
 
@@ -3417,7 +3413,7 @@ label ch3_elena_secret:
         hide elena_img
         $ hide_all_chars("player_char_img")
         show player_char_img at left with dissolve
-        player "那你父亲的死呢？你事先知道吗？"
+        player "艾琳娜，你是否事先知晓我父亲遇害的真相？"
 
         hide player_char_img
         $ hide_all_chars("elena_img")
@@ -4140,8 +4136,6 @@ label ch3_truth_emerges:
         "艾琳娜的情报——男爵是暗焰首领，王后在布局。"
     else:
         "艾琳娜的情报——关于男爵与王后之间的隐秘联系。"
-    if poison_evidence:
-        "暮色之露的残留物——毒药的直接证据。"
 
     "你在一张大羊皮纸上画了一幅关系图。"
 
@@ -4150,12 +4144,12 @@ label ch3_truth_emerges:
     "从他出发，线索延伸到——"
 
     if not testament_forged_known or not ferein_role_known or not queen_poisoned_king_known:
-        "王后伊莎贝拉——动机：夺权。手段：收买费雷恩篡改遗诏。可能用暮色之露毒杀先王。"
+        "待查清单：王后在遗诏疑点中的动机与手段。"
     else:
         "王后伊莎贝拉——你已经掌握了她的动机和手段。"
 
     if not ferein_role_known:
-        "教会大主教费雷恩——执行篡改遗诏。制造了暮色之露。事后被灭口（伪装成疾病死亡）。"
+        "费雷恩的具体作用尚未查明，其死因存疑，需进一步调查。"
     else:
         "教会大主教费雷恩——已知的关键执行者，死因可疑。"
 
@@ -4170,19 +4164,16 @@ label ch3_truth_emerges:
         "你的父亲——发现真相，成为威胁。被暮色之露长期毒杀。死前留下密码日记。"
 
     if not dark_lily_exists_known:
-        "暗百合——先王七近卫之一创立的秘密组织。分裂为三派：影卫（正统）、铁刺（激进）、暗焰（叛徒）。"
+        "待查清单：暗百合内部结构与现状。"
     else:
         "暗百合——你已了解这个组织的历史和内部分裂。"
 
     if not baron_is_darkflame_known:
-        "冯·哈根男爵——暗焰首领'烬'。王后的走狗。招募私兵，绑架农民。"
+        "待查清单：男爵与暗百合的潜在关联。"
     else:
         "冯·哈根男爵——暗焰首领，你已知道他的真面目。"
 
-    if not ferein_role_known:
-        "你用红线连接了关键节点——从王后到费雷恩，从费雷恩到暮色之露，从暮色之露到父亲的死。"
-    else:
-        "你用红线连接了所有已知的关键节点。图上没有断头了——每条线都合上了。"
+    "你用红线连接了所有已知的关键节点。"
 
     "然后你又画了一条蓝线——从父亲到暗百合，从暗百合到你。"
 
@@ -4238,7 +4229,7 @@ label ch3_truth_emerges:
         "但费雷恩真的销毁了原始遗诏吗？"
 
         if not ferein_role_known:
-            "你回想父亲的日记——『费雷恩在篡改遗诏后不久就死了。』"
+            "你回想父亲的日记——『教会大主教费雷恩在去年已经秘密去世了。』"
 
             "一个人在做了这么大的事之后突然死去——这本身就很可疑。"
 
@@ -4482,7 +4473,7 @@ label ch3_confront_bishop_early:
             show bishop_img at left with dissolve
             bishop "跟我来。"
 
-        "起誓——以艾登家纹章起誓教会一切受我保护" if faith >= 50:
+        "起誓——以艾登家纹章起誓教会一切受我保护" if ch3_can_offer_church_oath():
             $ change_stat("faith", 3)
             $ log_decision("第三章", "以誓言换取主教信任")
 
@@ -5938,7 +5929,7 @@ label ch3_chapter_crisis:
                 show aldric_img at left with dissolve
                 aldric "让他去。他父亲年轻时也是这样——亲自上阵。"
                 $ hide_all_chars()
-                "你带着五十名精锐骑兵从北门冲出。"
+                "你率五十名步兵出北门，雷恩留守城内。"
                 "正如你所料，敌人的主力集中在南面。北面只有少量哨骑。"
                 "你绕了一个大弧，从西面杀入敌人的侧翼。"
                 "突如其来的打击让敌人阵脚大乱。他们没想到守军会主动出击。"
@@ -5969,10 +5960,9 @@ label ch3_chapter_crisis:
                 show aldric_img at left with dissolve
                 aldric "让他去。"
                 $ hide_all_chars()
-                "你带五十骑从北门冲出。北面果然薄弱，只有零散哨骑。你的判断没有错。"
-                "错的是后面的事。"
-                "绕行到半途，队列开始拉散。前排的轻骑冲得太快，后排的重甲跟不上，中间裂开一道口子。你回头喊了两次，声音被蹄声吞掉了。敌军哨骑从侧面切进那道口子，一下子咬住了四五个人。"
-                "你不得不掉头收拢队伍。等阵型勉强拢回来，已经折了三个人，侧翼奇袭的窗口也没了。"
+                "你率五十名步兵出北门，北面果然薄弱。然而行进间队伍过急，前后脱节，中间裂开缺口。"
+                "你骑马回头呼喊，声音被风声吞没。敌哨骑趁机从侧面切入，瞬间咬住四五人。"
+                "你不得不勒马回援，收拢溃散步兵。待阵型勉强恢复，已有三人阵亡。"
                 "你带人退回城内。敌人被这一下打得犹豫，当夜没有继续合围——但你没有俘虏，没有缴获，什么也没捞到。"
                 "雷恩在城门口接应你。他什么都没说，接过你手里的缰绳，替你把落在最后的几个伤兵带进来。他补位的动作太熟练了——你知道那不是第一次替主将收拾这种场面。"
 

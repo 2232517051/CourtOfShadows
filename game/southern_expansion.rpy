@@ -17,6 +17,7 @@ default alliance_guild = False             # 倒向金锚商人公会
 default southern_brokered_peace = False    # 促成停火
 default rel_corsair = 0                    # 赛琳好感（-100~100）
 default corsair_romance = False            # 赛琳恋爱 flag
+default corsair_whistle_obtained = False
 default southern_first_impression = ""     # 酒馆初遇时玩家的态度
 default southern_united = False            # 第三幕是否促成两派联合
 ## 第一幕港口初探进度
@@ -904,7 +905,7 @@ label southern_to_tavern:
 
             corsair "我喜欢这话。"
 
-            "她举起酒碗，跟你的碰了一下。酒是港里最劣的那种，辣得喉咙发烧，可她喝得痛快。你忽然觉得，跟这样一个不绕弯子的人打交道，比跟维斯帕那种笑里藏刀的，要省心得多——也危险得多。"
+            "你没有饮酒，只见赛琳独自举碗一饮而尽，碗中酒液未沾你唇齿半分。"
 
         "直接问她：封港是不是你们干的":
             $ southern_first_impression = "blunt"
@@ -1202,6 +1203,8 @@ label southern_to_tavern:
 
             $ change_rel("rel_corsair", 5)
             "你接住了哨子。冰凉，边缘有牙印——被人紧张地咬过很多次。一个在港口里横着走的渡鸦船长，也有过怕得只能咬着哨子等人来的时候。你把哨子收进了怀里。"
+            $ corsair_whistle_obtained = True
+            $ collect_item("corsair_whistle")
 
     pause 0.5
     $ southern_quest_stage = 1
@@ -1718,7 +1721,10 @@ label ending_southern_free:
 
         corsair "下一趟你的盐船北上，我亲自押。我想看看艾登堡的雪——在海上混了这么久，还没见过雪长什么样。"
 
-        "她说完，把那枚你还回去的铜哨又塞回你手里。"
+        if not corsair_whistle_obtained:
+            "她解下腰间一枚铜哨，丢给你。"
+            $ corsair_whistle_obtained = True
+        $ collect_item("corsair_whistle")
 
         corsair "留着。下回你吹响它，我从哪片海都给你赶过来。"
 
@@ -1880,7 +1886,7 @@ label ending_southern_fall:
     royal_admiral "就这？空口白话谁都会说。你拿什么让我信，你不是来替那帮海寇拖时间的？"
 
     menu:
-        "交出费舍尔的证据，帮王室军队把'平乱'做实":
+        "当着主帅的面烧掉揭露王廷阴谋的证据，配合王室军队将平乱借口坐实":
             $ change_stat("intrigue", 2)
             "你把查到的一切——费舍尔的内陆官文、港务官的证词——当着主帅的面，一把火烧了。"
             player "这些东西，本能让王室军队师出无名。现在它们没了。这是我的诚意。"

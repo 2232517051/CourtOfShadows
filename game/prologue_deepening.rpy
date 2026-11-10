@@ -175,7 +175,7 @@ label prologue_deep_childhood_1:
             $ change_stat("faith", 2)
             $ change_stat("faith", 1)
             $ deep_mother_herb = "question"
-            $ log_decision("序章深化", "追问缘由", "谋略、信仰提升")
+            $ log_decision("序章深化", "追问缘由")
 
             hide mother_img
             $ hide_all_chars("player_child_img")
@@ -529,7 +529,7 @@ label prologue_deep_childhood_3:
         "\"我会变聪明的。用智慧守护这里。\"":
             $ change_stat("reputation", 3)
             $ deep_farewell_promise = "wise"
-            $ log_decision("序章深化", "承诺变聪明", "谋略提升")
+            $ log_decision("序章深化", "承诺变聪明")
 
             hide player_child_img
             $ hide_all_chars("bertrand_img")
@@ -962,7 +962,7 @@ label prologue_deep_youth_2:
             $ change_stat("reputation", 4)
             $ change_stat("reputation", 3)
             $ deep_street_justice = "shame"
-            $ log_decision("序章深化", "言语羞辱", "谋略、声望提升")
+            $ log_decision("序章深化", "言语羞辱")
 
             "你没有冲上去。你走过去，但保持着一种不远不近的距离。然后你开口了。"
 
@@ -1219,7 +1219,7 @@ label prologue_deep_youth_3:
             $ change_stat("power", 5)
             $ change_courage(2)
             $ deep_marcus_confession = "distance"
-            $ log_decision("序章深化", "疏远马库斯", "谋略提升，鼓起勇气")
+            $ log_decision("序章深化", "疏远马库斯")
 
             "你站起来。走到窗前。"
 
@@ -1706,7 +1706,7 @@ label prologue_deep_adult_2:
             $ change_stat("power", 5)
             $ deep_night_visitor = "demand"
             $ deep_lily_contact_early = True
-            $ log_decision("序章深化", "要求表明身份", "谋略提升，提前接触暗百合")
+            $ log_decision("序章深化", "要求表明身份", "提前接触暗百合")
 
             "你一个翻身从床上起来，挡在了窗户前面。"
 
@@ -1777,7 +1777,7 @@ label prologue_deep_adult_2:
             $ change_stat("loyalty", 3)
             $ change_stat("loyalty", 2)
             $ deep_night_visitor = "heed"
-            $ log_decision("序章深化", "听从警告", "谋略、忠诚提升")
+            $ log_decision("序章深化", "听从警告")
 
             "你放下了短刀。"
 

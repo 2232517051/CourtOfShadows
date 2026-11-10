@@ -1421,7 +1421,7 @@ label ch1_deep_elena_lesson:
     $ hide_all_chars()
     "你揭开蜡封，展开信纸。上面写着一行看似毫无意义的文字："
 
-    "「山中无虎，猴王称霸。东风不起，残叶满阶。」"
+    "东山雾起迷旧路，山径蜿蜒入深林，石壁苔痕记岁月，阶前落叶掩行踪。"
 
     hide elena_img
     $ hide_all_chars("player_char_img")
@@ -1431,19 +1431,13 @@ label ch1_deep_elena_lesson:
     hide player_char_img
     $ hide_all_chars("elena_img")
     show elena_img at left with dissolve
-    elena "这是一种叫做「藏头隐尾」的密码。规则很简单——取每句话的第一个字和最后一个字，交替排列。"
-
-    "你在心里算了算。"
-
-    hide elena_img
-    $ hide_all_chars("player_char_img")
-    show player_char_img at left with dissolve
-    player "山……霸……东……阶？"
-
-    hide player_char_img
-    $ hide_all_chars("elena_img")
-    show elena_img at left with dissolve
-    elena "对。「山霸东阶」。这是一个地名的暗语——「东山台阶」——意思是接头地点在东山的石阶处。"
+    menu:
+        "取四句的第一个字":
+            elena "没错，正是如此。将四句之首连读，便是接头地点‘东山石阶’。"
+        "取每句的最后一个字":
+            elena "并非如此。此诗采用藏头法，只需提取每句的第一个字，依次连读即可得到地点‘东山石阶’。"
+        "放弃猜测请她示范":
+            elena "此诗采用藏头法，只需提取每句的第一个字，依次连读即可得到地点‘东山石阶’。"
 
     "她又掏出了一张纸，上面写着更长的密文。"
 
