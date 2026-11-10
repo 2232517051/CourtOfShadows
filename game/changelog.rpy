@@ -28,6 +28,21 @@ screen changelog_screen():
                 background Solid("#1a152820")
                 vbox:
                     spacing 6
+                    text "v3.11.4" size 18 color "#9b59b6" font "msyh.ttf" bold True
+                    text "· 新增变动记录，追踪选择、属性、金币及物品增减，支持查看背包与收藏。" size 14 color "#c8b890" font "msyh.ttf"
+                    text "· 补齐父亲书信等收藏并修正资料，父亲小刀可用，背包满时物品暂存待领。" size 14 color "#c8b890" font "msyh.ttf"
+                    text "· 宴会前准备影响后续选项，密码课新增解读选择，增强策略深度。" size 14 color "#c8b890" font "msyh.ttf"
+                    text "· 修复商人合同预付款、首月结算及购买情报的金币扣付与重复领取问题。" size 14 color "#c8b890" font "msyh.ttf"
+                    text "· 核对正规军、民兵、盟军及后勤人数，修正后勤误算战兵及盟军重复加入。" size 14 color "#c8b890" font "msyh.ttf"
+                    text "· 修复证据知情、物品持有、救援返程及饥荒季节等剧情连续性问题。" size 14 color "#c8b890" font "msyh.ttf"
+
+            frame:
+                xfill True
+                xpadding 20
+                ypadding 12
+                background Solid("#1a152820")
+                vbox:
+                    spacing 6
                     text "v3.11.3" size 18 color "#9b59b6" font "msyh.ttf" bold True
                     text "· 序章新增六岁随父查路及家庭晚餐，十一岁警报时可选择传信或照顾避难孩童。" size 14 color "#c8b890" font "msyh.ttf"
                     text "· 童年经历在第一章巡视回忆与避险选项中得到回应，该机制不额外增加角色属性。" size 14 color "#c8b890" font "msyh.ttf"

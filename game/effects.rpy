@@ -560,7 +560,7 @@ screen privacy_policy_screen():
                     text "本游戏适合12岁及以上用户。游戏包含中世纪宫廷题材的虚构剧情。" size 14 color "#c0b8a8"
 
                     null height 4
-                    text "版本：3.11.3 | 更新日期：2026年10月 | 开发者：FFire的工作室" size 12 color "#6a5e48"
+                    text "版本：3.11.4 | 更新日期：2026年11月 | 开发者：FFire的工作室" size 12 color "#6a5e48"
 
             null height 8
             add Solid("#d4a94230") xsize 500 ysize 1 xalign 0.5
