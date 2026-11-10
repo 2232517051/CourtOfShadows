@@ -34,3 +34,11 @@ APK 1078956 and Windows 25256 are both ready and bound to draft 1246697, verifie
 Package binding cleared pc_whatsnew and pc_game_anti_addiction_status. Restored this release's notes and the existing value 1 (TapTap platform anti-addiction), then read back both. APK notes also match the local release-notes.txt.
 
 Final snapshot and precheck refer to version 1246697. Preaudit passed, blockers empty. Both returned QUALIFICATION_INCOMPLETE: privacy-compliance and anti-addiction materials pending, continued submission may be rejected. They also returned AGE_GRADE_REQUIRED with the message that the age grade is saved. No formal submission has been made. Awaiting the user's decision about continuing with these now-disclosed qualification warnings; no new agreement or acknowledgement was silently accepted.
+
+## Submission accepted
+
+The user explicitly confirmed continuing with the disclosed warnings. Refreshed package bindings, snapshot and precheck: same version 1246697, APK 1078956, Windows 25256, preaudit passed, no blockers, unchanged warnings. Submitted once through TapTap CLI with release_schedule.kind=immediate and stable key cos-3114-submit-20261110.
+
+Submission returned audit_id/version_id 1246697 and status reviewing. Subsequent full version-list and get-app-version readback confirmed V-20261110 is reviewing, with review_submitted event and APK version_name 3.11.4 / version_code 1794303338. This is review acceptance, not approval or publication. The previous V-20261028 remains online. No user action or repeated submission is currently needed; next check is after the platform's review notification.
+
+Evidence: outputs/release-3.11.4/submit-result.json, versions-after-submit.json, version-after-submit.json. Admin page: https://developer.taptap.cn/v3/388911/app/828369/store/update
