@@ -28,6 +28,25 @@ init python:
         modify_gold(-99999)
         assert get_gold() == 0
         assert change_journal_entries[-1][3:5] == (before, 0)
+        store.courage = store.max_courage - 1
+        change_courage(8)
+        assert change_journal_entries[-1][3:5] == (store.max_courage - 1, store.max_courage)
+        store.governance_health = 2
+        change_health(-10)
+        assert change_journal_entries[-1][3:5] == (2, 0)
+        store.intrigue = 0
+        store.rel_elena = 0
+        store.spy_network = False
+        store.ch1_exp_study_secret = "read_all"
+        assert ch2_can_research_lords()
+        store.ch1_exp_study_secret = "sealed"
+        assert not ch2_can_research_lords()
+        for mode in ("", "gifts", "church", "research", "guard"):
+            store.ch2_preparation_strategy = mode
+            assert ch2_has_ambush_warning() == (mode == "guard")
+        store.ch2_preparation_strategy = ""
+        store.intrigue = 45
+        assert ch2_has_ambush_warning()
 
 testsuite test_change_journal:
     before testcase:
@@ -78,6 +97,14 @@ testsuite test_change_journal:
         advance until screen "choice" timeout 10.0
         assert eval (not change_journal_entries)
 
+    testcase guard_warning_route:
+        run Start("test_journal_guard_fixture")
+        advance until screen "choice" timeout 10.0
+        pause 0.8
+        click "悄悄让雷恩做准备"
+        advance until screen "combat_preview" timeout 20.0
+        assert eval (ch2_ambush_ready and ch2_ambush_dead == 0 and not ch2_ambush_captain_wounded)
+
 init python:
     def test_journal_load_once():
         if not renpy.session.get("journal_load_once", False):
@@ -100,3 +127,11 @@ label test_journal_choice_fixture:
     show screen change_journal
     pause
     return
+
+label test_journal_guard_fixture:
+    call test_journey_setup
+    $ intrigue = 0
+    $ rel_elena = 0
+    $ spy_network = False
+    $ ch2_preparation_strategy = "guard"
+    jump ch2_ambush_warning_gate

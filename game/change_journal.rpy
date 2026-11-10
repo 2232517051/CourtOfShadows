@@ -3,7 +3,7 @@ default change_journal_entries = []
 init python:
     journal_copy = {"title": "变动记录", "empty": "旧存档的历史变动无法追溯，仅记录更新后的变化。",
         "bag": "背包变动", "stat": "属性变化", "rel": "关系变化", "choice": "抉择记录",
-        "collection": "收藏变动", "pending": "待处理", "open_bag": "查看背包", "open_collection": "查看收藏"}
+        "collection": "收藏变动", "pending": "待领取", "open_bag": "查看背包", "open_collection": "查看收藏"}
     def record_change(kind, name, before=None, after=None, item_id=None):
         if before is not None and before == after:
             return
@@ -20,8 +20,8 @@ screen change_journal():
     frame:
         align (0.5, 0.5)
         xysize (1100, 620)
-        padding (30, 22)
-        background Solid("#101c25f5")
+        padding (52, 22, 28, 22)
+        background Transform("images/ui/change_journal/ledger-v1.png", xysize=(1100, 620))
         vbox:
             spacing 14
             hbox:
@@ -31,12 +31,12 @@ screen change_journal():
                 textbutton journal_copy["open_collection"] action [Hide("change_journal"), ShowMenu("collectibles_screen")] text_size 18
                 textbutton "X" action Hide("change_journal") text_size 22
             text journal_copy["empty"] size 15 color "#b7c0c4"
-            add Solid("#b9a17b60") xysize (1040, 1)
+            null height 9
             $ _entries = list(reversed(change_journal_entries))
             $ _pages = max(1, (len(_entries) + 29) // 30)
             $ _page = min(journal_page, _pages - 1)
             viewport:
-                ysize 420
+                ysize 398
                 xfill True
                 mousewheel True
                 draggable True
@@ -47,7 +47,7 @@ screen change_journal():
                         frame:
                             xfill True
                             padding (14, 10)
-                            background Solid("#1b2b35")
+                            background Solid("#09121a40")
                             hbox:
                                 spacing 14
                                 if _item:
@@ -55,7 +55,7 @@ screen change_journal():
                                 else:
                                     null width 42
                                 vbox:
-                                    xsize 670
+                                    xsize 640
                                     spacing 3
                                     text journal_copy.get(_kind, _kind) size 13 color "#b9a17b"
                                     text _name substitute False size 18 color "#e2ddd2" xmaximum 670

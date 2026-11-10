@@ -15,6 +15,7 @@ init python:
         old = store.courage
         store.courage = max(0, min(store.max_courage, store.courage + amount))
         delta = store.courage - old
+        record_change("stat", "勇气", old, store.courage)
         if delta != 0:
             _show_stat_toast("勇气", delta, False)
 

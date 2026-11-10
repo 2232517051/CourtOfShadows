@@ -35,16 +35,24 @@ default gov_merchant_outcome = ""  ## "monopoly"/"regulated"/"reject" — 克劳
 
 init python:
     def change_prosperity(amount):
+        old = store.governance_prosperity
         store.governance_prosperity = max(0, min(100, store.governance_prosperity + amount))
+        record_change("stat", "繁荣度", old, store.governance_prosperity)
 
     def change_health(amount):
+        old = store.governance_health
         store.governance_health = max(0, min(100, store.governance_health + amount))
+        record_change("stat", "健康度", old, store.governance_health)
 
     def change_education(amount):
+        old = store.governance_education
         store.governance_education = max(0, min(100, store.governance_education + amount))
+        record_change("stat", "教育水平", old, store.governance_education)
 
     def change_infrastructure(amount):
+        old = store.governance_infrastructure
         store.governance_infrastructure = max(0, min(100, store.governance_infrastructure + amount))
+        record_change("stat", "基础设施", old, store.governance_infrastructure)
 
     def get_prosperity_desc():
         p = store.governance_prosperity

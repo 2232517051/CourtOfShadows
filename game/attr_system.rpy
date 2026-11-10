@@ -333,7 +333,9 @@ init python:
 
     def change_will(delta):
         """修改勇气值（通用名称）"""
+        old = store.courage
         store.courage = max(0, min(store.max_courage, store.courage + delta))
+        record_change("stat", "勇气", old, store.courage)
 
     def has_courage(amount):
         """检查勇气是否充足"""

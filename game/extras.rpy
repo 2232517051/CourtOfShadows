@@ -500,8 +500,8 @@ init python:
             "致我最亲爱的孩子：\n\n如果你已经找到了第一封信，那么你一定也到了暗百合的领地。\n\n关于我的死因——不要相信任何人的一面之词。真相往往隐藏在最不可能的地方。查一查主教的账本，看看教堂最近的捐款去了哪里。\n\n愿上帝保佑你。"),
 
         "poison_bottle": ("空毒药瓶", "物证",
-            "在某个意想不到的地方发现的毒药瓶",
-            "一个精致的玻璃小瓶，瓶身刻有炼金术符号。瓶内残留的紫色液体散发着微弱的甜味——这是「暮色之露」毒药的特征。\n\n这种毒药无色无味，溶于酒中后几乎无法被察觉。中毒者会在数月乃至数年内逐渐衰弱，看起来就像自然病亡。"),
+            "商人卡尔提供的暮色之露空瓶及口头说明",
+            "从商人卡尔处得到空瓶，卡尔称暮色之露无色无味，三天内发作，症状酷似急性恶疾。"),
 
         "baron_pact": ("男爵的秘密协议", "文件",
             "领主会议中截获的文件",
@@ -515,9 +515,9 @@ init python:
             "暗百合组织的身份标识",
             "一枚黑色的百合花形徽章，背面刻着一行古老的铭文：\n\n「Umbra Custos Lucis」\n\n——影是光的守护者。\n\n这枚徽章由某种不知名的金属铸造，触感冰凉，似乎永远不会变暖。据说只有核心成员才能拥有这样的徽章。"),
 
-        "war_map": ("战争部署图", "文件",
-            "最终决战前的军事部署",
-            "一张详细的军事地图，标注了各方势力的兵力部署：\n\n• 艾登堡守军：约500人\n• 男爵军队：约1500人\n• 王室援军：视政治态度而定\n• 教会骑士：视信仰值而定\n• 暗百合暗杀小队：视关系而定\n\n地图边缘用红笔标注：「关键在于争取盟友。」"),
+        "war_map": ("城堡密道路线图", "文件",
+            "修缮期间工匠绘制的地下室至城外树林通道示意图",
+            "手绘密道图：标记地下室入口、仅容一人通行的狭窄通道及通往城外树林的隐蔽出口。线条粗糙但路线清晰，标注了关键转折点与出口方位。"),
 
         "queen_decree": ("王后密令", "文件",
             "王后写给某人的秘密命令",
@@ -525,7 +525,7 @@ init python:
     }
 
     collectible_hints = {
-        "war_map":         "据说压在某张旧桌的暗格里，很少有人记得去翻。",
+        "war_map":         "修缮期间工匠绘制的地下室至城外树林通道示意图",
         "lily_symbol":     "有些身份的证物，只有在最不经意的搜身里才会露出来。",
         "poison_bottle":   "一个空瓶子，被人藏在商人也会路过的地方。",
         "letter_father_1": "父亲生前没说出口的话，往往藏在最常去却最少被打扫的房间。",
@@ -570,8 +570,9 @@ screen collectible_found_toast(item_name=""):
                 text "【物】" size 18 yalign 0.5
             text "获得收藏品：" size 16 color "#8a7e60" font "msyh.ttf" yalign 0.5
             text item_name size 18 color "#d4a942" font "msyh.ttf" bold True yalign 0.5
+            textbutton journal_copy["open_collection"] action [Hide("collectible_found_toast"), ShowMenu("collectibles_screen")] text_size 16
 
-    timer 3.0 action Hide("collectible_found_toast")
+    timer 5.0 action Hide("collectible_found_toast")
 
 
 screen collectibles_screen():
@@ -579,6 +580,7 @@ screen collectibles_screen():
     use game_menu(_("收藏品"), scroll="viewport"):
         vbox:
             spacing 16
+            text "收藏页展示历史发现，非当前可用背包物品。" size 16 color "#c8b890"
             textbutton journal_copy["open_bag"] action Show("inventory_screen")
             textbutton journal_copy["title"] action Show("change_journal")
 

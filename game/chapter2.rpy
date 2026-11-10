@@ -249,7 +249,10 @@ label _call_item_preparation_ch2:
     "你如何准备这次会议？"
 
     menu:
-        "仔细研究每位领主的底细" if intrigue >= 25:
+        "仔细研究每位领主的底细" if ch2_can_research_lords():
+            $ ch2_preparation_strategy = "research"
+            if ch1_exp_study_secret == "read_all":
+                "你想起父亲笔记中对邻人的疑虑，决定将其与艾琳娜掌握的近况进行核对。"
             $ change_stat("reputation", 5)
             $ change_rel("rel_elena", 5)
             player "艾琳娜，把你知道的每个人的弱点都告诉我。"
@@ -265,6 +268,7 @@ label _call_item_preparation_ch2:
             "每个人的姻亲、债务、领地隐患、近年来的政策失误——你一一记在心里。"
 
         "准备丰厚的礼物，以示诚意":
+            $ ch2_preparation_strategy = "gifts"
             $ change_stat("wealth", -10)
             $ change_stat("reputation", 10)
             hide elena_img
@@ -285,6 +289,7 @@ label _call_item_preparation_ch2:
             player "礼多人不怪。至少能让他们知道，艾登堡虽然换了领主，但排面还在。"
 
         "带上全副武装的卫队，以示实力":
+            $ ch2_preparation_strategy = "guard"
             $ change_stat("power", 5)
             $ change_stat("loyalty", 5)
             player "雷恩，挑二十个最精锐的士兵随行。全副武装。"
@@ -303,6 +308,7 @@ label _call_item_preparation_ch2:
             hide captain_img with dissolve
 
         "向主教请求祝福，借教会之威":
+            $ ch2_preparation_strategy = "church"
             $ change_stat("faith", 15)
             $ change_rel("rel_bishop", 10)
             $ hide_all_chars("player_char_img")
@@ -1937,9 +1943,9 @@ label ch2_council:
 
     show elena_img at right with dissolve
 
-    elena "（低声）三个选择，三条路。反对男爵会记你的好，但你就上了王后的黑名单。"
+    elena "反对新税法会让男爵高兴，但会得罪王后。"
 
-    elena "（低声）支持王后，男爵会视你为叛徒。折中方案风险最小，但也最考验你的口才。"
+    elena "支持新税法会得罪男爵；若选择折中，需拿出双方都愿意接受的条件。"
 
     hide elena_img with dissolve
 
@@ -2845,18 +2851,23 @@ label ch2_assassination:
 
     "夜风从林间穿过，带着一股潮湿的腐败气息。"
 
-    if intrigue >= 45 or (rel_elena >= 15 and spy_network):
-        "你的直觉告诉你有什么不对。"
+label ch2_ambush_warning_gate:
+    if ch2_has_ambush_warning():
+        if ch2_preparation_strategy == "guard":
+            "雷恩挑选的卫兵敏锐地察觉前方有人影晃动，反光一闪而过。他立刻压低声音提醒队伍注意异常。"
+            "你低声回应，示意保持警惕，准备应对突发状况。"
+        else:
+            "你的直觉告诉你有什么不对。"
 
-        "树林太安静了——没有虫鸣，没有夜鸟。连风声都突然消失了。"
+            "树林太安静了——没有虫鸣，没有夜鸟。连风声都突然消失了。"
 
-        "你的后颈汗毛倒竖。王都的兵法课上，教官管这种感觉叫杀气。"
+            "你的后颈汗毛倒竖。王都的兵法课上，教官管这种感觉叫杀气。"
 
-        show elena_img at right with dissolve
+            show elena_img at right with dissolve
 
-        elena "（极轻的耳语）领主大人……我也感觉到了。"
+            elena "（极轻的耳语）领主大人……我也感觉到了。"
 
-        hide elena_img with dissolve
+            hide elena_img with dissolve
 
         menu:
             "立刻下令警戒":
