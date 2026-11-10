@@ -47,14 +47,35 @@ init python:
         store.ch2_preparation_strategy = ""
         store.intrigue = 45
         assert ch2_has_ambush_warning()
+        store.power = 98
+        store.rel_captain = 99
+        old_qty = get_item_qty("bandage")
+        assert _apply_effects([("stat", "power", 20), ("rel", "rel_captain", 9), ("item", "bandage", 1)], "第一章")
+        actual = {(kind, key): delta for kind, key, delta in store.last_event_actual_effects}
+        assert actual[("stat", "power")] == store.power - 98 < 20
+        assert actual[("rel", "rel_captain")] == store.rel_captain - 99 == 1
+        assert actual[("item", "bandage")] == get_item_qty("bandage") - old_qty == 1
+        n = len(change_journal_entries)
+        assert not _apply_effects([("item", "bandage", -999)], "第一章")
+        assert len(change_journal_entries) == n and not last_event_actual_effects
+        assert _apply_effects([("stat", "power", -2)], "第一章")
+        log_decision("第一章", "修缮城堡", "发现密道")
+        assert change_journal_entries[-1][1:3] == ("choice", "修缮城堡\n发现密道")
+        store.wealth = 98
+        before_gold = get_gold()
+        _original_change_stat("wealth", 20)
+        assert change_journal_entries[-1][1:5] == ("stat", "金币", before_gold, get_gold())
+        assert get_gold() - before_gold == 10
 
 testsuite test_change_journal:
     before testcase:
         $ _test.privacy = persistent.privacy_agreed
+        $ _test.journal_collectibles = set(persistent.collectibles_found)
         $ persistent.privacy_agreed = True
     after testcase:
         run MainMenu(confirm=False)
         $ persistent.privacy_agreed = _test.privacy
+        $ persistent.collectibles_found = _test.journal_collectibles
 
     testcase values_and_screen:
         run Start("test_change_journal_fixture")
@@ -63,6 +84,10 @@ testsuite test_change_journal:
         $ _test.entry_count = len(change_journal_entries)
         $ renpy.screenshot(config.basedir + "/outputs/player-feedback-2026-11-10/journal.png")
         run Hide("change_journal")
+        run Show("random_event_result_screen", event_title="第一章", effects=last_event_actual_effects)
+        pause 0.5
+        $ renpy.screenshot(config.basedir + "/outputs/player-feedback-2026-11-10/event-actual-effects.png")
+        run Hide("random_event_result_screen")
         run Show("stats_screen")
         pause 0.5
         $ renpy.screenshot(config.basedir + "/outputs/player-feedback-2026-11-10/stats.png")
@@ -105,6 +130,24 @@ testsuite test_change_journal:
         advance until screen "combat_preview" timeout 20.0
         assert eval (ch2_ambush_ready and ch2_ambush_dead == 0 and not ch2_ambush_captain_wounded)
 
+    testcase militia_follows_refugee_choice:
+        run Start("test_journal_army_harsh")
+        advance until eval (iron_player_militia > 0) timeout 15.0
+        assert eval (iron_player_militia == 20 and iron_player_regulars == 200)
+        run MainMenu(confirm=False)
+        run Start("test_journal_army_welcoming")
+        advance until eval (iron_player_militia > 0) timeout 15.0
+        assert eval (iron_player_militia == 50 and iron_player_regulars == 200)
+
+    testcase father_letter_is_retrievable:
+        run Start("test_journal_study_fixture")
+        advance until screen "choice" timeout 15.0
+        assert eval ("letter_father_unsent" in persistent.collectibles_found)
+        assert eval (any(row[1:3] == ("collection", "未寄出的信") for row in change_journal_entries))
+        run Show("collectible_detail", item_name=collectible_items["letter_father_unsent"][0], item_type="信件", item_desc=collectible_items["letter_father_unsent"][2], item_text=collectible_items["letter_father_unsent"][3])
+        pause 0.5
+        $ renpy.screenshot(config.basedir + "/outputs/player-feedback-2026-11-10/father-letter.png")
+
 init python:
     def test_journal_load_once():
         if not renpy.session.get("journal_load_once", False):
@@ -135,3 +178,25 @@ label test_journal_guard_fixture:
     $ spy_network = False
     $ ch2_preparation_strategy = "guard"
     jump ch2_ambush_warning_gate
+
+label test_journal_army_harsh:
+    $ harsh_with_refugees = True
+    jump test_journal_army_common
+
+label test_journal_army_welcoming:
+    $ harsh_with_refugees = False
+    jump test_journal_army_common
+
+label test_journal_army_common:
+    $ _new_run_bootstrap_done = True
+    $ power = 40
+    $ loyalty = 30
+    $ reputation = 40
+    $ built_granary = False
+    $ famine_prevented = False
+    $ iron_player_militia = 0
+    jump ending_iron_lord
+
+label test_journal_study_fixture:
+    $ _new_run_bootstrap_done = True
+    jump ch1_exp_father_study

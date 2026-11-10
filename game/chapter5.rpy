@@ -2493,7 +2493,7 @@ label ending_iron_lord:
             iron_war_score += 3                          # 3.9.3 格伦瓦德对峙: 北境小领主记得谁敢站出来
 
         iron_player_regulars = 200 + max(0, power - 40) * 5
-        iron_player_militia = 50 + max(0, loyalty - 30) * 5 + max(0, reputation - 40) * 3
+        iron_player_militia = (20 if harsh_with_refugees else 50) + max(0, loyalty - 30) * 5 + max(0, reputation - 40) * 3
         if built_granary:
             iron_player_militia += 100
         if famine_prevented:

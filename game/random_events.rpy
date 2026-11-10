@@ -1557,16 +1557,24 @@ init python:
         return [(index, choice) for index, choice in enumerate(event["choices"])
                 if not choice.get("held_item") or has_item(choice["held_item"])]
 
-    def _apply_effects(effects):
+    def _apply_effects(effects, journal_context=None):
         """Validate all item transfers before applying any event costs/rewards."""
+        store.last_event_actual_effects = []
         take, give = {}, {}
         for eff in effects:
             if eff[0] == "item":
                 batch = give if eff[2] > 0 else take
                 if eff[2]:
                     batch[eff[1]] = batch.get(eff[1], 0) + abs(eff[2])
-        if not inventory_exchange(take, give):
+        if not inventory_exchange(take, give, commit=False):
             return False
+        before = {}
+        for kind, key, amount in effects:
+            if kind in ("stat", "rel", "item"):
+                before[(kind, key)] = get_item_qty(key) if kind == "item" else getattr(store, key, 0)
+        if journal_context:
+            record_journal_choice(journal_context)
+        inventory_exchange(take, give)
         for eff in effects:
             if eff[0] == "stat":
                 change_stat(eff[1], eff[2])
@@ -1574,6 +1582,12 @@ init python:
                 change_rel(eff[1], eff[2])
             elif eff[0] == "flag":
                 setattr(store, eff[1], eff[2])
+        actual = []
+        for (kind, key), old in before.items():
+            new = get_item_qty(key) if kind == "item" else getattr(store, key, 0)
+            if new != old:
+                actual.append((kind, key, new - old))
+        store.last_event_actual_effects = actual
         return True
 
     def trigger_random_event(context="travel"):
@@ -1866,6 +1880,7 @@ label _random_event_handler(event_data=None):
         $ _re_choice = event_data["choices"][_re_choice_idx]
 
         if _re_choice.get("combat_id"):
+            $ record_journal_choice(event_data["title"] + " · " + _re_choice["text"])
             if equipped_weapon is None:
                 "随从挡住了两侧的山贼。你空着手走向头目，盯着他的柴刀，在他够不着的地方停下。"
             else:
@@ -1910,18 +1925,18 @@ label _random_event_handler(event_data=None):
             return
 
         ## 应用效果
-        $ _re_applied = _apply_effects(_re_outcome.get("effects", []))
+        $ _re_applied = _apply_effects(_re_outcome.get("effects", []), event_data["title"] + " · " + _re_choice["text"])
         while not _re_applied:
             call screen event_item_delivery_problem(_re_outcome.get("effects", []), event_data["title"])
             if _return == "cancel":
                 return
-            $ _re_applied = _apply_effects(_re_outcome.get("effects", []))
+            $ _re_applied = _apply_effects(_re_outcome.get("effects", []), event_data["title"] + " · " + _re_choice["text"])
 
         ## 记录结果
         $ store.last_event_result = event_data["title"] + (" 成功" if _re_is_success else " 失败")
 
         ## 显示结果界面
-        call screen random_event_result_screen(event_title=event_data["title"], narration=_re_outcome["narration"], effects=_re_outcome.get("effects", []), is_success=_re_is_success)
+        call screen random_event_result_screen(event_title=event_data["title"], narration=_re_outcome["narration"], effects=last_event_actual_effects, is_success=_re_is_success)
 
         if _re_choice.get("battle_label") and _re_choice.get("aftercare_label"):
             call expression _re_choice["aftercare_label"] from _call_random_battle_aftercare

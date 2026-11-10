@@ -86,6 +86,7 @@ label ch1_exp_father_study:
     "你的手微微发颤。信纸上的字在烛光中模糊了。你眨了眨眼。"
 
     "你把信小心地折好，放入怀中。"
+    $ collect_item("letter_father_unsent")
 
     "然后你开始翻找书桌的抽屉。"
 

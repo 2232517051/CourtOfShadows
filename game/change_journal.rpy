@@ -1,4 +1,5 @@
 default change_journal_entries = []
+default last_event_actual_effects = []
 
 init python:
     journal_copy = {"title": "变动记录", "empty": "旧存档的历史变动无法追溯，仅记录更新后的变化。",

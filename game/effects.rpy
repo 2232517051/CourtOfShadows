@@ -239,6 +239,7 @@ init python:
 
     def change_stat(stat, delta):
         """改变属性并显示通知。用法： $ change_stat("power", 10)"""
+        old_gold = get_gold() if stat == "wealth" else None
         old = getattr(store, stat, 0)
         new = max(0, min(100, old + delta))
         setattr(store, stat, new)
@@ -246,6 +247,8 @@ init python:
         ## 记录属性历史（趋势箭头用）
         record_stat(stat, new)
         record_change("stat", name, old, new)
+        if old_gold is not None:
+            record_change("stat", "金币", old_gold, get_gold())
         if new != old:
             _show_stat_toast(name, new - old, False)
         check_max_stat()

@@ -55,3 +55,16 @@ A single production game UI ICON ATLAS, square canvas, exact uniform 4 by 4 grid
 
 The journal now uses the existing shared stat icons, inventory coin crop, medicinal herbs for health, market/chronicle/castle for governance, and relationship/quill/scroll/chest for record categories. The newly generated icon atlas is no longer referenced by the journal. Actual screenshot reviewed; test_change_journal 3/3 passed. No new generation or publication.
 
+
+
+## Follow-up: event accounting and missing letter
+
+- Random event results now use before/after deltas for stats, relations and bag quantities, including difficulty scaling and caps. Failed or cancelled exchanges do not record a successful choice or stale effects. Repeated effects on the same value are aggregated.
+- Random event titles/choices and manually logged decisions feed the same save-scoped journal. Combat choices get recorded before combat.
+- Wealth changes also record their actual currency effect; NG+ direct bonuses now record clamped changes without applying difficulty scaling twice.
+- First-chapter father's-study letter was explicitly put in the protagonist's pocket but never archived. Added collection registration and an archive entry using the existing letter verbatim. No invented prose or physical combat item. Prior saves already beyond this scene are not automatically backfilled.
+- Chapter 5 militia base now respects the refugee choice: 20 vs 50, before existing recruitment/logistics modifiers. Tested both routes by entering the actual ending label with identical other values. Regulars remain 200 at the test baseline.
+- Actual Ren'Py tests: test_change_journal 5/5; test_item_gameplay 8/8. Event-result screen and letter-detail screenshot inspected. Portrait/narration scans zero; canon scan zero logical/canon findings. Lint still reports only unreachable test suites, not a zero-exit lint result.
+- Resource audit: existing collection scroll icon and detail screen fit the recovered letter, no new art/audio or UI redesign required. Existing dynamic result layout retained.
+- Narrative rewrite attempt used Strata IQ3_S. Two continuous-scene candidates failed factual/POV checks (first person, changed letter location, emptied drawers). They were not integrated; a four-line retry was factually narrower but no substantive chapter rewrite is claimed.
+- Remaining: full prose/choice-density review; complete army-scale audit; identifying whether this recovered letter is the exact item the player meant. No package or release.

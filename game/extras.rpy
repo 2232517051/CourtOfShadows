@@ -217,6 +217,9 @@ init python:
     def log_decision(chapter, choice, result=""):
         """记录一个决策。用法： $ log_decision("第一章", "选择外交手段", "与男爵达成停战")"""
         store._decisions.append((chapter, choice, result))
+        caption = choice + ("\n" + result if result else "")
+        if not store.change_journal_entries or store.change_journal_entries[-1][1:3] != ("choice", caption):
+            record_journal_choice(caption)
 
     def get_decisions():
         return store._decisions
@@ -491,6 +494,9 @@ screen map_location_detail(loc_name="", loc_desc="", loc_icon=""):
 init python:
     ## 收藏品数据: (id, 名称, 类型, 描述, 内容文本)
     collectible_items = {
+        "letter_father_unsent": ("未寄出的信", "信件",
+            "收信人的名字被墨水涂掉了，但信的内容清晰可读。",
+            "……我已经没有多少时间了。那些人正在步步紧逼。如果我的判断没有错，他们会在入冬前动手……\n\n……我唯一担心的是孩子。他还不够成熟，还不了解这座城堡下面埋着什么秘密。但也许这样更好。无知有时候是最好的盔甲……\n\n……如果你收到这封信，说明我已经不在了。请照顾好他。不是因为他是我的儿子——是因为这片土地需要一个好的领主……"),
         "letter_father_1": ("父亲的密信（一）", "信件",
             "在书房密室中发现的信件",
             "吾儿：\n\n当你读到这封信时，我恐怕已不在人世。有些事情，我一直不敢告诉你。\n\n暗百合并非你想象中的邪恶组织。他们存在了数百年，目的是维持王国的权力平衡。我年轻时加入了他们，但后来我发现，平衡的代价有时太过残忍。\n\n小心身边的人。\n\n——你的父亲"),
@@ -1025,10 +1031,15 @@ init python:
     def apply_ng_plus():
         """在新游戏开始时应用 New Game+ 奖励"""
         if persistent.ng_plus_unlocked:
+            old_stats = {key: getattr(store, key) for key in ("power", "wealth", "intrigue")}
+            old_gold = get_gold()
             store.power += persistent.ng_plus_bonus_power
             store.wealth += persistent.ng_plus_bonus_wealth
             store.intrigue += persistent.ng_plus_bonus_intrigue
             clamp_stats()
+            for key, old in old_stats.items():
+                record_change("stat", _stat_names[key], old, getattr(store, key))
+            record_change("stat", "金币", old_gold, get_gold())
 
 screen ng_plus_banner():
     zorder 200
