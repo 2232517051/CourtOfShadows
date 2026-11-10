@@ -367,14 +367,18 @@ init python:
 
     def set_gold(amount):
         """设置金币数量 (调整 extra_gold)"""
+        before = get_gold()
         store.extra_gold = amount - store.wealth * 5
+        record_change("stat", "金币", before, get_gold())
 
     def modify_gold(delta):
         """增减金币（扣减后保证总金币不低于0）"""
+        before = get_gold()
         store.extra_gold += delta
         # 确保金币总数不为负
         if store.wealth * 5 + store.extra_gold < 0:
             store.extra_gold = -(store.wealth * 5)
+        record_change("stat", "金币", before, get_gold())
 
     def get_max_inventory_slots():
         """背包最大容量： 20 + power // 15"""
@@ -415,7 +419,10 @@ init python:
         if sum(1 for iid in result if not items_database.get(iid, {}).get("quest_item", False)) > max(get_max_inventory_slots(), get_inventory_count()):
             return False
         if commit:
+            before = get_inventory()
             store.inventory_items = list(result.items())
+            for iid in sorted(set(take) | set(give)):
+                record_change("bag", items_database[iid]["name"], before.get(iid, 0), result.get(iid, 0), iid)
         return True
 
     def add_item(item_id, qty=1):
@@ -783,6 +790,11 @@ screen inventory_screen():
                         xalign 1.0
                         yalign 0.5
                         spacing 16
+
+                        textbutton journal_copy["title"]:
+                            text_size 15
+                            text_color "#d4c198"
+                            action Show("change_journal")
 
                         if story_delivery_pending:
                             textbutton ("待领物品 %d" % len(story_delivery_pending)):
@@ -1580,8 +1592,9 @@ screen item_notify(item_id, qty=1):
             text "[_n_name]" size 16 color _n_rcolor font "msyh.ttf" bold True yalign 0.5
             if qty > 1:
                 text "x[qty]" size 14 color "#8a7e60" font "msyh.ttf" yalign 0.5
+            textbutton journal_copy["title"] action [Hide("item_notify"), Show("change_journal")] text_size 14
 
-    timer 2.5 action Hide("item_notify")
+    timer 5.0 action Hide("item_notify")
 
 
 ################################################################################

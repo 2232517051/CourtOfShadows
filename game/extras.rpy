@@ -242,6 +242,7 @@ screen decision_journal():
 
             $ _all_decisions = get_decisions()
             text "共 [len(_all_decisions)] 条决策记录" size 14 color "#6a5e48"
+            textbutton journal_copy["title"] action Show("change_journal")
 
             null height 8
 
@@ -543,6 +544,7 @@ init python:
         persistent.collectibles_found.add(item_id)
         if item_id in collectible_items:
             name = collectible_items[item_id][0]
+            record_change("collection", name)
             if already_had:
                 renpy.show_screen("collectible_found_toast", item_name=name + "（已收集）")
             else:
@@ -577,6 +579,8 @@ screen collectibles_screen():
     use game_menu(_("收藏品"), scroll="viewport"):
         vbox:
             spacing 16
+            textbutton journal_copy["open_bag"] action Show("inventory_screen")
+            textbutton journal_copy["title"] action Show("change_journal")
 
             hbox:
                 spacing 8

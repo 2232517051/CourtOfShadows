@@ -6284,8 +6284,9 @@ label ending_fall:
     if power >= 30:
         $ hide_all_chars("captain_img")
         show captain_img at left with dissolve
-        captain "领主大人， 守军不到一百二十人。"
-        captain "正规军八十， 民兵四十。 王后那边光骑兵就八百， 男爵那边步兵两千。"
+        captain "领主大人，眼下城内可用守军不足以久守。"
+        if not resist_route:
+            captain "王后军三千，男爵军两千五，其中男爵麾下精骑八百。"
         captain "守一天可以， 守一周不可能。"
         hide captain_img
     else:

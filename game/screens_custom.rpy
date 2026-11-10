@@ -166,6 +166,10 @@ screen stats_screen():
 
                         ## ─── 核心属性 ─── ##
                         hbox:
+                            spacing 18
+                            textbutton journal_copy["open_bag"] action [Hide("stats_screen"), Show("inventory_screen")] text_size 18
+                            textbutton journal_copy["title"] action Show("change_journal") text_size 18
+                        hbox:
                             spacing 6
                             text "核心属性" size 18 color "#d4a942" font "msyh.ttf"
 

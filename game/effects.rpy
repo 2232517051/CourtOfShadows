@@ -245,7 +245,9 @@ init python:
         name = _stat_names.get(stat, stat)
         ## 记录属性历史（趋势箭头用）
         record_stat(stat, new)
-        _show_stat_toast(name, delta, False)
+        record_change("stat", name, old, new)
+        if new != old:
+            _show_stat_toast(name, new - old, False)
         check_max_stat()
         ## 属性预警检测
         warning = get_stat_warning(stat)
@@ -323,7 +325,9 @@ init python:
         new = max(-100, min(100, old + delta))
         setattr(store, rel, new)
         name = _rel_names.get(rel, rel)
-        _show_stat_toast(name, delta, True)
+        record_change("rel", name, old, new)
+        if new != old:
+            _show_stat_toast(name, new - old, True)
 
         ## 检测是否跨越关键阈值
         crossed = None

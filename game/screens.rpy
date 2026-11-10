@@ -323,7 +323,8 @@ screen choice_items(items, choice_ready, choice_is_important):
 
             button:
                 if choice_ready:
-                    action i.action
+                    action ([Function(record_journal_choice, _caption), i.action] if i.action is not None else NullAction())
+                    sensitive i.action is not None
                 else:
                     action NullAction()
                 at choice_appear(idx * 0.1), choice_hover

@@ -17,6 +17,8 @@ init python:
         pending = dict(store.story_delivery_pending)
         pending[source] = {"title": title, "items": dict(give)}
         store.story_delivery_pending = pending
+        for item, qty in give.items():
+            record_change("pending", title + " · " + items_database[item]["name"], 0, qty, item)
         renpy.notify("行囊已满，物品已留存。可从背包的待领物品中领取。")
         return "pending"
 
