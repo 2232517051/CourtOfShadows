@@ -12,21 +12,26 @@ init python:
     def record_journal_choice(caption):
         record_change("choice", caption)
 
-    JOURNAL_ICON_ATLAS = "images/ui/change_journal/icons-v1.png"
-    JOURNAL_STAT_ICONS = {
-        "健康度": 0, "勇气": 1, "金币": 2, "财富": 2,
-        "权力": 3, "信仰": 4, "忠诚": 5, "声望": 6, "谋略": 7,
-        "繁荣度": 8, "教育水平": 9, "基础设施": 10,
+    JOURNAL_EXISTING_ICONS = {
+        "繁荣度": "map_market", "教育水平": "ui_chronicle", "基础设施": "map_castle",
     }
-    JOURNAL_KIND_ICONS = {"rel": 11, "choice": 12, "collection": 13, "pending": 14}
+    JOURNAL_KIND_ICONS = {"rel": "ui_relation", "choice": "ico_quill",
+                          "collection": "ico_scroll", "pending": "ico_chest"}
 
     def journal_record_icon(kind, name):
-        index = JOURNAL_STAT_ICONS.get(name, 15) if kind == "stat" else JOURNAL_KIND_ICONS.get(kind, 15)
-        width, height = renpy.image_size(JOURNAL_ICON_ATLAS)
-        col, row = index % 4, index // 4
-        left, top = int(col * width / 4), int(row * height / 4)
-        right, bottom = int((col + 1) * width / 4), int((row + 1) * height / 4)
-        return Transform(Crop((left, top, right - left, bottom - top), JOURNAL_ICON_ATLAS), xysize=(42, 42))
+        if kind == "stat":
+            if name == "金币":
+                return Transform(Crop((297, 414, 661, 428), "images/ui/inventory_v2/coin.png"),
+                                 xysize=(42, 42), fit="contain")
+            if name == "健康度":
+                art = get_item_art("medicinal_herbs")
+                if art:
+                    return Transform(art, xysize=(42, 42), fit="contain")
+            stat = UI_STAT_BY_CN.get(name)
+            key = UI_STAT_ICONS[stat] if stat else JOURNAL_EXISTING_ICONS.get(name, "ico_scroll")
+        else:
+            key = JOURNAL_KIND_ICONS.get(kind, "ico_scroll")
+        return ui_icon(key, 42) or ui_icon("ico_scroll", 42)
 
 screen change_journal():
     modal True
