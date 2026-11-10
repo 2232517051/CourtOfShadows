@@ -12,6 +12,22 @@ init python:
     def record_journal_choice(caption):
         record_change("choice", caption)
 
+    JOURNAL_ICON_ATLAS = "images/ui/change_journal/icons-v1.png"
+    JOURNAL_STAT_ICONS = {
+        "健康度": 0, "勇气": 1, "金币": 2, "财富": 2,
+        "权力": 3, "信仰": 4, "忠诚": 5, "声望": 6, "谋略": 7,
+        "繁荣度": 8, "教育水平": 9, "基础设施": 10,
+    }
+    JOURNAL_KIND_ICONS = {"rel": 11, "choice": 12, "collection": 13, "pending": 14}
+
+    def journal_record_icon(kind, name):
+        index = JOURNAL_STAT_ICONS.get(name, 15) if kind == "stat" else JOURNAL_KIND_ICONS.get(kind, 15)
+        width, height = renpy.image_size(JOURNAL_ICON_ATLAS)
+        col, row = index % 4, index // 4
+        left, top = int(col * width / 4), int(row * height / 4)
+        right, bottom = int((col + 1) * width / 4), int((row + 1) * height / 4)
+        return Transform(Crop((left, top, right - left, bottom - top), JOURNAL_ICON_ATLAS), xysize=(42, 42))
+
 screen change_journal():
     modal True
     zorder 450
@@ -50,10 +66,10 @@ screen change_journal():
                             background Solid("#09121a40")
                             hbox:
                                 spacing 14
-                                if _item:
+                                if _item and get_item_art(_item):
                                     use item_art(_item, 42)
                                 else:
-                                    null width 42
+                                    add journal_record_icon(_kind, _name) yalign 0.5
                                 vbox:
                                     xsize 640
                                     spacing 3
