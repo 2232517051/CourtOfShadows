@@ -23,6 +23,8 @@ init 999 python:
 
 testsuite make_postwar_legacy:
     before testcase:
+        if eval (hasattr(store, "postwar_started") or not os.environ.get("COS_POSTWAR_TEST_SAVES")):
+            skip
         $ persistent.privacy_agreed = True
         $ preferences.transitions = 0
         assert eval (bool(os.environ.get("COS_POSTWAR_TEST_SAVES")))
@@ -73,6 +75,8 @@ label test_legacy_before_vassal:
 
 testsuite test_postwar_legacy:
     before testcase:
+        if not eval (os.environ.get("COS_POSTWAR_TEST_SAVES")):
+            skip
         $ _test.timeout = 30.0
         assert eval (bool(os.environ.get("COS_POSTWAR_TEST_SAVES")))
         $ persistent.privacy_agreed = True

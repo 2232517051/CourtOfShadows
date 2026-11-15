@@ -31,3 +31,16 @@
 ## Android 范围
 
 ADB 未发现设备，本地无 Android 虚拟设备且 HypervisorPlatform 未启用。用户明确选择“这次先完成 APK 和桌面检查”，因此不更改 Windows 虚拟化配置，也不把桌面小屏测试称为安卓实机测试。APK 构建及包体检查记录另附；本轮没有 TapTap 发布授权操作。
+
+## APK 构建与检查结果
+
+从已提交的 `d7e9f27db8d0a204cfa0c35ab44ab2143db9bc62` 使用 git archive 创建干净构建源，未带入工作区原有的 AGENTS.md 修改或未跟踪药水图。官方 Ren'Py 8.5.2 compile 和 android_build 均返回 0；中文输入补丁检查通过。
+
+测试包：`outputs/postwar/android-review/apk/com.xiaoyiai.courtofshadows-3.11.4-1794716904-release.apk`，747741170 字节。沿用 3.11.4 显示版本号，仅供本地验收；尚未制定下一次正式发布版本号，也未上传。
+
+- SHA-256：`e2c448d08903034e153c74de4b67fee0a09b02285025c228980f2a273be37994`。
+- APK 签名有效，与 3.11.4 相同证书；16 KiB zip alignment 检查通过。
+- ZIP 完整性通过；包内 101 个游戏脚本的源摘要与本次构建源一致。
+- 四张战后背景与源文件逐字节一致，包括新诊所；测试脚本、源码、签名私钥未混入 APK。
+- 没有 INTERNET 权限。以上是构建与静态检查，不证明安卓安装、运行或输入法实测通过。
+- 构建和核验日志：`outputs/postwar/android-review/`，汇总为 `verified-apk.json`。
