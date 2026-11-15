@@ -3350,6 +3350,8 @@ label ironlord_post_left_flank:
 
     hide aldric_img with dissolve
 
+    call postwar_play("iron_lord") from _call_postwar_iron
+
     $ play_music("audio/music/main_theme.ogg", fadein=2.0)
     scene black with dissolve
 
@@ -3852,6 +3854,9 @@ label ending_shadow_king:
 
     "和平——或者说，你精心设计的「和平」——降临了。"
 
+    scene black with dissolve
+
+    call postwar_play("shadow_king") from _call_postwar_shadow
     scene black with dissolve
 
     "此后的日子里，你成为了王国最有影响力的人。"
@@ -4404,6 +4409,8 @@ label ch5_negotiate_after_clash:
 
     "这个委员会负责裁决各领主之间的争端，防止战争再次爆发。"
 
+    call postwar_play("holy_guardian") from _call_postwar_holy
+
     $ play_music("audio/music/main_theme.ogg", fadein=3.0)
     scene black with dissolve
 
@@ -4891,6 +4898,9 @@ label ending_peoples_lord:
     hide aldric_img with dissolve
 
     $ hide_all_chars()
+    call postwar_play("peoples_lord") from _call_postwar_people
+    scene bg castle_exterior with dissolve
+
     "战后第五年。"
 
     if wealth >= 60:
@@ -5713,6 +5723,8 @@ label ending_truth:
 
     "路还很长。但至少从今天起，你脚下踩的是实地。"
 
+    call postwar_play("truth") from _call_postwar_truth_court
+
     $ unlock_achievement("truth_ending")
     $ persistent.endings_seen.add("truth")
 
@@ -5789,6 +5801,9 @@ label truth_humble_epilogue:
     "你回到艾登堡那天，全城的人都在城门口等你。这一次，他们的笑容是真的。"
 
     "你没有公爵的仪仗，也没有摄政官的金印。只有奥尔德里克手里那本翻烂了的领地账册，和雷恩腰间那把守了三代领主的剑。"
+
+    call postwar_play("truth") from _call_postwar_truth_home
+    scene bg castle_exterior with dissolve
 
     "夏天，村庄的麦子熟了。"
 
@@ -6182,9 +6197,13 @@ label ending_vassal:
         else:
             "北疆议会在你签字的第七天撤走了全部卫队。英格丽也走了——盟约既冻，买卖两清。"
 
-            "三个月后她又回来了。议会派的。名义是「照看婚约」，实际是替北疆盯着王都的动向。"
 
-            "你们心里都清楚这是怎么回事。但她住下了，规矩也立起来了——这桩买卖，比看上去的耐用。"
+    call postwar_play("vassal") from _call_postwar_vassal
+
+    if marriage_route and not marriage_warm:
+        "三个月后她又回来了。议会派的。名义是「照看婚约」，实际是替北疆盯着王都的动向。"
+
+        "你们心里都清楚这是怎么回事。但她住下了，规矩也立起来了——这桩买卖，比看上去的耐用。"
 
     pause 1.2
 
