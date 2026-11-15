@@ -28,6 +28,20 @@ screen changelog_screen():
                 background Solid("#1a152820")
                 vbox:
                     spacing 6
+                    text "v3.12.0" size 18 color "#9b59b6" font "msyh.ttf" bold True
+                    text "· 新增战后篇，涵盖六类结局从战争结束至多年尾声间的春季到初夏可玩剧情。" size 14 color "#c8b890" font "msyh.ttf"
+                    text "· 玩家可安排粮食、修缮、守军轮值、路线专属事务、人物协作及补助等管理事项。" size 14 color "#c8b890" font "msyh.ttf"
+                    text "· 粮仓诊所望楼建设、救灾难民政策、商会约定及人物关系将影响可选方案与结果。" size 14 color "#c8b890" font "msyh.ttf"
+                    text "· 新增春季城堡、粮仓、农田及诊所四张背景图。" size 14 color "#c8b890" font "msyh.ttf"
+                    text "· 战后篇位于多年跳转前，请读取更早存档进入。" size 14 color "#c8b890" font "msyh.ttf"
+
+            frame:
+                xfill True
+                xpadding 20
+                ypadding 12
+                background Solid("#1a152820")
+                vbox:
+                    spacing 6
                     text "v3.11.4" size 18 color "#9b59b6" font "msyh.ttf" bold True
                     text "· 新增变动记录，追踪选择、属性、金币及物品增减，支持查看背包与收藏。" size 14 color "#c8b890" font "msyh.ttf"
                     text "· 补齐父亲书信等收藏并修正资料，父亲小刀可用，背包满时物品暂存待领。" size 14 color "#c8b890" font "msyh.ttf"
