@@ -3,6 +3,7 @@
 image bg postwar_castle = Transform("images/postwar/castle_spring.webp", size=(1280, 720), fit="cover")
 image bg postwar_granary = Transform("images/postwar/granary.webp", size=(1280, 720), fit="cover")
 image bg postwar_fields = Transform("images/postwar/fields.webp", size=(1280, 720), fit="cover")
+image bg postwar_clinic = Transform("images/postwar/clinic.webp", size=(1280, 720), fit="cover")
 default postwar_started = False
 default postwar_completed = False
 default postwar_route = ""

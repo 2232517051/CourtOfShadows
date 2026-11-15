@@ -14,6 +14,7 @@ testsuite test_chapter5_continuous:
         pause until eval (renpy.get_screen("credits_roll") is not None) timeout 300.0
         run Hide("test_chapter5_driver")
         assert eval (ending_type == "iron_lord")
+        assert eval (postwar_completed and postwar_route == "iron_lord")
         assert eval (ch5_vanguard_outcome == "retreat" and not has_item("smoke_bomb"))
         assert eval (not combat_active and combat_visual_scene is None and not ch5_vanguard_bleeding)
         assert eval (equipped_weapon == "iron_sword" and equipped_armor == "leather_armor")

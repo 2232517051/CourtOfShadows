@@ -25,3 +25,11 @@
 - UI 复用现有剧情、选项与变动记录界面，没有新增或重新设计 UI，故没有以代码冒充本轮 GPT Image 界面设计。
 
 实机可读性、字号与遮挡结果在最终验收记录中记录；本资源清单不代替运行验收。
+
+## 2026-11-15 复查补充
+
+初夏巡视诊所原先错误地使用议事厅；现有药剂师住宅只有药柜和壁炉，也不适合表现分隔床位。已实际调用订阅内置 imagegen 新增 `game/images/postwar/clinic.webp`，并在真实剧情的诊所复查段接入。已查看生成图与 1.5 倍字号实机截图，床位、布帘、洗涤盆和夏季绿叶符合场景，无现代医疗设施。没有新增 UI 设计、音乐或付费音效需求。
+
+原件：`C:/Users/Administrator/.codex/generated_images/01a08bf5-f850-7b33-9b34-0b9002d05ee9/exec-cec76c74-de61-4e9d-9b4f-1c11c6b07484.png`。仅转换为 WebP 导入，未声称可核验的模型小版本。
+
+生成提示：Landscape 16:9 painterly realistic medieval European infirmary around 1347, modest northern castle-town, limestone and oak beams, simple wooden beds, linen partitions, clear aisle, washing basin and herb shelf, early-summer window light and green leaves, muted blue blankets; no people, blood, modern equipment, text or UI; quiet lower quarter for dialogue.

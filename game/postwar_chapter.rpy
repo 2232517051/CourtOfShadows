@@ -13,12 +13,9 @@ label postwar_play(route):
     scene bg council_hall with dissolve
     if route == 'iron_lord':
         $ hide_all_chars()
-        "三月残阳如血，你策马穿过艾登堡完好无损的城门。城外会战的硝烟未散，战俘与盟约的裁决已尘埃落定。你步入议事厅，卸下染血的护手，指尖轻叩长桌，目光扫过满室肃穆的臣属。空气凝重，等待你的决断。"
-        $ hide_all_chars("player_char_img")
-        show player_char_img at left with dissolve
-        player "“春耕不误，安置先行。”"
+        "初春微寒，艾登堡议事厅内烛火摇曳。奥尔德里克卸下佩剑，神色稍缓，向你确认城外战火已熄。未等你回应，书记官便捧着厚重的羊皮卷册上前，眉头紧锁。"
         $ hide_all_chars()
-        "书记官躬身呈上卷宗，声音微颤：“大人，流民涌入，春耕与口粮需统筹兼顾。若调度不当，恐难维系。”您未作答，只是静立窗前，凝视庭院里刚抽芽的柳枝。书记官继续呈上方案。"
+        "春耕播种、仓库存粮与流民安置，这三项事务如巨石般压在议事厅中央，静候你的决断。"
     if route == "shadow_king":
         scene bg study with dissolve
     if route == 'shadow_king':
@@ -245,9 +242,12 @@ label postwar_project_scene:
     scene bg council_hall with dissolve
     $ postwar_phase = "project"
     $ hide_all_chars()
-    "议事厅内烛火摇曳，工头躬身呈上卷轴，指尖轻点泛黄羊皮纸。田渠淤塞、道路塌陷与房舍漏雨，三项修缮任务并列眼前。工匠人手仅够支撑其一，农户们屏息凝视，等待你的决断。"
+    "初春寒意未消，议事厅内烛火摇曳。工头躬身呈上卷轴，指尖轻点泛黄羊皮纸。田渠淤塞需疏浚，粮道塌陷待修复，两项通用工程并列眼前。工匠人手仅够支撑其一，农户们屏息凝视，等待你的决断。"
     $ hide_all_chars()
-    "沉重的空气压迫着呼吸，每一个选择都关乎领地存亡。你紧攥扶手，目光扫过众人期盼的脸庞，权衡利弊，静待开口。"
+    "沉重的空气压迫着呼吸，你紧攥扶手，目光扫过众人期盼的脸庞，权衡利弊，静待开口。"
+    if postwar_before["built_clinic"]:
+        $ hide_all_chars()
+        "医师指向已有诊所，提出第三个方案：扩建并分隔伤病床位。"
 
 label postwar_project_menu:
     menu:
@@ -288,7 +288,7 @@ label postwar_project_menu:
                 $ hide_all_chars()
                 "艾登堡议事厅内烛火摇曳，医师指着旧平面图，指尖停在空旷角落：“此处需增设六张床位，西侧开辟洗涤间。”工头展开羊皮卷，迅速排定工期：“工匠即刻进驻，其他石作工程暂缓。”"
                 $ hide_all_chars()
-                "你注视图纸，权衡利弊，决定优先保障医疗资源。窗外寒风呼啸，厅内气氛凝重，众人目光聚焦于你，等待最终指令。"
+                "你注视图纸，权衡利弊，决定优先保障医疗资源。"
     if not postwar_project:
         jump postwar_project_menu
     return
@@ -319,17 +319,9 @@ label postwar_muster_scene:
         "书记官点头，将写满名字的羊皮卷小心卷起，放入橡木箱中。"
     if postwar_before["built_watchtower"]:
         $ hide_all_chars()
-        "“领主，斥候回报，商队已过灰石岭，正缓行于北坡隘口。”书记展开地图，指尖轻点那条蜿蜒红线，“他们将在三岔路转向，那里林密路窄，是接应的唯一时机。”"
+        "初春寒意未消，艾登堡议事厅内烛火摇曳。书记官指尖轻点地图上蜿蜒的商路，神色凝重：“望楼哨兵已传回商队确切方位，接应时机稍纵即逝。”"
         $ hide_all_chars()
-        "你盯着地图上那条熟悉的路线，指尖无意识地叩击着桌面。"
-        $ hide_all_chars()
-        "“按旧例，派第二队去接应。”你声音冷硬，目光未离地图，“望楼的哨位不能撤，这座塔是我前几个月建起的预警线。”"
-        $ hide_all_chars()
-        "书记微微迟疑，压低声音：“但需确认商队抵达岔路的确切时刻，以便与原有的护送班次精准对接。”"
-        $ hide_all_chars()
-        "你猛地抬头，眼神如刀：“时刻必须分毫不差。让望楼即刻回报商队抵达岔路的具体时间，确保接应班次无缝衔接。若误了接应时辰，唯他们是问。”"
-        $ hide_all_chars()
-        "书记躬身应诺，迅速提笔记录：“遵命。即刻核对商队抵达时刻，调整接应班次。望楼依旧值守，直到商队安全入堡。”"
+        "他抬眼望向窗外渐融的残雪，低声道：“农户们正徘徊于返乡与留守之间，粮草护卫人选悬而未决，只待你定夺。”"
     else:
         $ hide_all_chars()
         "雨水顺着巡逻兵湿透的铠甲滴落在石板地上，汇成一小滩浑浊的水渍。他喘着粗气汇报，往返岔路需一个半时辰，且因望楼未建，消息传递全靠人力。"
@@ -350,9 +342,9 @@ label postwar_muster_menu:
         "批准分批返乡，保留必要轮值" if 'return' in postwar_options('muster'):
             if postwar_choose('muster', 'return'):
                 $ hide_all_chars()
-                "艾登堡议事厅内尘土微扬，你指尖划过羊皮纸，将最缺劳力的临时征召者分批划出。书记官提笔在原名册旁标注返乡日期，墨迹未干便高声诵读名单。你示意各队队长上前确认，目光扫过那些渴望归田的面孔。"
+                "艾登堡议事厅内，你指尖划过羊皮纸，将临时征召的农户分批划出返乡。书记官提笔登记顺序与剩余班次，墨迹未干便高声诵读。你示意队长确认，目光扫过渴望归田的面孔。"
                 $ hide_all_chars()
-                "原本紧绷的神经此刻稍缓，守军依旧按剩余班次轮值，粮车护送任务未减。你低声吩咐：“按册执行，莫误农时。”"
+                "守军按新班次轮值，但留驻人手减少，灵活护送能力随之受限。你低声吩咐：“按册执行，莫误农时。”"
         "暂留护送队，优先保障运粮安全" if 'escort' in postwar_options('muster'):
             if postwar_choose('muster', 'escort'):
                 $ hide_all_chars()
@@ -469,14 +461,12 @@ label postwar_politics_menu:
         "推动各城推举代表，商议轮值机制" if 'delegates' in postwar_options('politics'):
             if postwar_choose('politics', 'delegates'):
                 $ hide_all_chars()
-                "三月寒风未歇，你端坐主位，目光扫过圆桌旁各城代表。众人正低声核对人手排期，气氛紧绷却有序。你并未急于索要粮草，而是将议题聚焦于轮值日期。一位代表起身拱手：“艾登堡愿守北口初旬。”"
-                $ hide_all_chars()
-                "你微微颔首，指尖轻叩桌面，确认其诚意。旁侧有人试探粮额，你抬手止住：“粮额暂缓，先定人手。”"
+                "初春的寒风仍裹挟着雪意，议事厅内烛火摇曳。你端坐主位，目光扫过各城使者，沉声道：“守关与护送轮值，需由诸城共同商议。”"
                 $ hide_all_chars("player_char_img")
                 show player_char_img at left with dissolve
-                player "“自治权保留，但职责不可推卸。艾登堡那份，我自会承担。”"
+                player "“艾登堡愿率先承担首批轮值，以表诚意。”"
                 $ hide_all_chars()
-                "你语气平淡却不容置疑。代表们面面相觑，最终低头记录。制度在摩擦中艰难前行，你静观其变，深知磨合需时。"
+                "一位外城使者起身，细数本城可抽调的人手。众人随即核对轮值时间表，至于粮草额度，则待库存清点完毕后再行定夺。"
         "先核实各城负担，再议分摊比例" if 'register' in postwar_options('politics'):
             if postwar_choose('politics', 'register'):
                 $ hide_all_chars()
@@ -744,16 +734,14 @@ label postwar_summer_scene:
         $ hide_all_chars()
         "书记官快步上前，羽毛笔在羊皮纸上沙沙作响，冷静地记录着抵达时刻与绕行缘由。车夫喘着粗气，指着远处尘土未定的道路，低声嘟囔着路况的艰难，眼神中透着如释重负的疲惫。"
     if postwar_project == "clinic":
-        scene bg council_hall with dissolve
+        scene bg postwar_clinic with dissolve
         $ hide_all_chars()
-        "晨光透过扩整后的诊所高窗，洒在分开的床位上。通道拓宽，医者穿梭其间，从容照顾着日常病患。你缓步走过，目光扫过那些尚未痊愈的伤员。"
-        $ hide_all_chars()
-        "一位老医者停下脚步，向你微微颔首，低声道：“大人，复查结果平稳，虽无新疫，但旧伤仍需静养。”"
+        "初夏的暖风拂过扩整后的诊所，分隔的床位间通道畅通无阻。你缓步巡视，目光扫过仍在静养的伤者，确认秩序井然。"
         $ hide_all_chars("player_char_img")
         show player_char_img at left with dissolve
-        player "“看来这里终于有了秩序。”"
+        player "“这里终于有了秩序。”"
         $ hide_all_chars()
-        "你指尖轻触粗糙的木柱，感受着春日微风带来的些许暖意。没有新的危机，只有缓慢而坚定的恢复。"
+        "指尖轻触木柱，感受着初夏的余温。虽无新疫，但旧伤未愈，恢复之路仍需耐心与时间。"
     if postwar_safe_delivery():
         scene bg postwar_fields with dissolve
         $ hide_all_chars()
@@ -763,11 +751,9 @@ label postwar_summer_scene:
     else:
         scene bg postwar_fields with dissolve
         $ hide_all_chars()
-        "初夏的暑气蒸腾，商队终于抵达城门。你核对回报，人员货物皆在。书记官低头记录，笔尖沙沙作响，将多等的两天如实写入调度记录，供下次排班参考。"
+        "初夏暑气蒸腾，商队终于抵达城门。你核对回报，人员货物皆在。书记官低头记录，笔尖沙沙作响，将多等的两天如实写入调度记录，供下次排班参考。"
         $ hide_all_chars()
         "他抬头瞥见你疲惫神色，轻声道：“大人，此乃稳妥之举，虽迟两日，却保了周全。”"
-        $ hide_all_chars()
-        "你未言语，只挥手示意放行，目光扫过那本厚重的册子，深知权谋之庭中，每一次延误都需被精准丈量，以免成为政敌攻击的把柄。"
     scene bg council_hall with dissolve
     if postwar_politics == 'delegates':
         $ hide_all_chars()
@@ -928,9 +914,12 @@ label postwar_summer_scene:
         "你转身离开，留下农户在原地面面相觑，真相的迷雾尚未散去，但秩序已初步恢复。"
     if postwar_politics == 'petition':
         $ hide_all_chars()
-        "初夏的热风卷过庭院，征收官将那份印有王室火漆的文书递至你手中。他指着墨迹未干的日期，语气平淡却不容置疑：“春种之粮可延至秋收后补缴，总额不变。”"
+        "初夏的艾登堡议事厅内，阳光透过高窗洒在橡木长桌上。老书记从尘封的卷宗中抽出一封三月寄自王都的批准信，指尖轻点泛黄的羊皮纸。"
+        $ hide_all_chars("player_char_img")
+        show player_char_img at left with dissolve
+        player "“这里，王都特许春播粮延至秋收后缴纳。”"
         $ hide_all_chars()
-        "你接过纸张，指尖触到粗糙的羊皮卷，心中权衡着这短暂喘息带来的利弊。王后的恩准并非无偿，这份记录如同悬顶之剑，提醒着你艾登堡仍需按时履行全部义务。"
+        "你依言核对春季留种记录，笔尖在账册上沙沙作响，将待交贡粮逐一登记。尽管期限放宽，贡粮总额分毫不减，你合上账本，神色凝重。"
     if postwar_politics == 'installments':
         $ hide_all_chars()
         "初夏的微风穿过厅堂，书记躬身呈上各车交接收据。他低声道：“领主大人，本次贡粮已在约定期限内分批送足。”你接过羊皮纸，指尖划过墨迹，确认数目无误。回想春播时调粮的紧张局势，此刻总算尘埃落定。"
@@ -938,20 +927,9 @@ label postwar_summer_scene:
         "你提笔将下一次年贡日期记入日历，合上簿册，目光投向窗外繁茂的绿意，心中稍安。"
     if postwar_before["harsh_with_refugees"] and postwar_politics == "hear":
         $ hide_all_chars()
-        "寒风卷着枯叶拍打窗棂，屋内烛火摇曳。那男人站在阴影里，手指死死攥着破旧的衣角，指节泛白。他终于从牙缝里挤出名字：“我是埃里克。”声音沙哑，带着长期沉默后的干涩。"
-        $ hide_all_chars("player_char_img")
-        show player_char_img at left with dissolve
-        player "请坐下，慢慢说。"
+        "初夏的艾登堡议事厅内，阳光透过高窗洒在石板上。曾被你驱逐的那名难民终于鼓起勇气，低声报出姓名，指着自家被邻居强占的梁柱申诉。门外其他难民仍驻足观望，目光中满是警惕。"
         $ hide_all_chars()
-        "他没动，眼神警惕地扫过你腰间的佩剑，又迅速移开。邻居在门外低声嘀咕：“别信他，他以前害过我们。”那男人听见了，肩膀微微颤抖，却仍向前迈了一步。"
-        $ hide_all_chars("player_char_img")
-        show player_char_img at left with dissolve
-        player "我听着，不评判。"
-        $ hide_all_chars()
-        "他深吸一口气，目光落在地上那堆发霉的麦袋上：“隔壁占了我家梁柱，修屋的钱……他们不肯出。”语气平淡，却透着绝望的坚持。你注意到他袖口露出的冻疮，那是长期劳作的痕迹。"
-        $ hide_all_chars("player_char_img")
-        show player_char_img at left with dissolve
-        player "我会派人丈量，依律判决。"
+        "你神色平静，示意书记官详细登记案情，并派遣卫兵即刻前往现场核实梁柱归属，以正视听。"
     if postwar_before["harsh_with_refugees"] and postwar_politics != "hear":
         $ hide_all_chars()
         "初夏的蝉鸣透过半开的窗棂渗入议事厅，空气中弥漫着陈旧的墨味与焦灼。你指尖轻叩桌案，目光扫过空荡的席位，那里本该坐着那些因你昔日苛待而瑟瑟发抖的难民代表。"
@@ -1015,12 +993,10 @@ label postwar_relief_menu:
         "公布分期日期，保留周转资金" if 'schedule' in postwar_options('relief'):
             if postwar_choose('relief', 'schedule'):
                 $ hide_all_chars()
-                "你凝视着羊皮纸上排列整齐的条目，指尖悬停在第一行名字上方。空气凝重，仿佛能听见远处城堡石壁渗水的滴答声。"
+                "你示意书记官将核定名册按分期日期逐行誊录，并向门外等候者宣读各批待付户名单。书记官依令行事，分发收据时特意强调款项将按既定次序陆续发放，而非今日结清。"
                 $ hide_all_chars("player_char_img")
                 show player_char_img at left with dissolve
-                player "先记入此页，待银箱充盈时再逐笔核验。"
-                $ hide_all_chars()
-                "书记官颔首，提起羽毛笔在旁注栏写下“待核”。他合上册子，目光锐利地扫过你：“切记，次序即权力，莫让贪念乱了阵脚。”"
+                player "依此日期公示，凭收据候领，切勿误传今日发钱。"
     if not postwar_relief:
         jump postwar_relief_menu
     return
