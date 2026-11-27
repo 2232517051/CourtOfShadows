@@ -1301,6 +1301,26 @@ label ch2_road_approach:
 
             count_grey "说起来——你大概不记得了。十几年前你还很小，老夫曾带犬子费利克斯去艾登堡拜访令尊。那孩子……让你受了委屈。"
 
+            ## 3.13 选择兑现批1（玩家反馈「小时候的选择只影响属性」）: 读取序章已记录的选择; 文案 claude-opus-4-6, 仅新增不改原文
+            if prologue_bully_choice == "fight":
+                count_grey "犬子是带着鼻血回来的，衣襟上都是。老夫问他怎么回事，他支吾半天，最后才说是被一个比他矮半头的孩子一拳打的。"
+                $ hide_all_chars()
+                "你右手无意识地握了一下，指关节上早没有痕迹了，但你还记得那天晚上书房里的灯光，父亲坐在桌后看着你的手，问「打赢了？」——你点头，他嘴角动了一下，说下次别打脸，容易留证据。"
+                $ hide_all_chars("count_grey_img")
+                show count_grey_img at left with dissolve
+            elif prologue_bully_choice == "report":
+                count_grey "第二天令尊来找老夫谈了一次，话不多，前后不过几句，但老夫听得出分量。"
+                $ hide_all_chars()
+                "你记得前一晚父亲书房里的样子，他听完你说的话，沉默了一会儿，然后告诉你向上求助不丢人，但要分清什么时候该求助、什么时候该自己扛——「明天我会跟格雷伯爵谈，但这是最后一次，下次你自己解决。」你当时不太懂那句话，现在懂了。"
+                $ hide_all_chars("count_grey_img")
+                show count_grey_img at left with dissolve
+            elif prologue_bully_choice == "endure":
+                count_grey "老夫是事后从跟去的仆人嘴里听说的。说犬子推了你两下，你一声没吭，就那么站着，直到他自己觉得没意思走了。"
+                $ hide_all_chars()
+                "你记得那张脸，记得他说「你们家迟早要完」时的语气，记得他转身走远后你还站在原地，风很冷，五岁的你第一次在心里翻来覆去地想一个词——力量。那天晚上你没有告诉任何人。"
+                $ hide_all_chars("count_grey_img")
+                show count_grey_img at left with dissolve
+
             count_grey "那次回来后，老夫狠狠教训过他。但教育这种事——有些孩子吃这一套，有些孩子不吃。"
 
             "格雷伯爵叹了口气，目光转向远处。"
@@ -1389,6 +1409,15 @@ label ch2_road_approach:
             if wells_met:
                 viscount_wells "哟，小艾登堡领主！没想到这么快就又见面了。"
                 viscount_wells "令尊那股倔脾气你没少学吧？每次开会都要和男爵吵个天翻地覆。"
+                ## 3.13 选择兑现批2: 子爵记得第一章宴会上的祝酒词（文案 claude-opus-4-6, 仅新增）
+                if ch1_exp_toast_style == "humble":
+                    viscount_wells "对了，你那晚的祝酒词——「学徒」，说得好啊，全场都被你哄得服服帖帖的，连我都差点信了。"
+                    viscount_wells "不过二十二岁就懂得把姿态放这么低，你爹可做不来这个。"
+                elif ch1_exp_toast_style == "bold":
+                    viscount_wells "说起来，你那晚宴上那番话，什么「不要」——好家伙，我端着酒杯手都凉了半截。"
+                    viscount_wells "年轻人敢亮剑是好事，就是别忘了，剑亮出来总得有个收回去的时候。"
+                elif ch1_exp_toast_style == "cunning":
+                    viscount_wells "哦对了，你那晚祝酒的时候还特意看了我一眼——「记住谁伸了手」，我到现在还琢磨呢，你是在夸我，还是在警告我？"
             else:
                 viscount_wells "哈！你就是老艾登堡领主的儿子？"
                 viscount_wells "令尊可是个倔脾气的人——每次开会都要和男爵吵个天翻地覆。"
@@ -1446,6 +1475,41 @@ label ch2_road_approach:
     $ hide_all_chars("player_char_img")
     show player_char_img at left with dissolve
     player "正是。伯爵夫人大人。"
+
+    ## 3.13 选择兑现批1（玩家反馈「小时候的选择只影响属性」）: 读取序章已记录的选择; 文案 claude-opus-4-6, 仅新增不改原文
+    ## 同时补连续性: 她在序章秋宴上见过主角, 此处先没认出、随后认出
+    if prologue_banquet_style == "shine":
+        $ hide_all_chars()
+        "她的目光在你脸上停了一下，像是在翻一本旧账簿，找某一页。"
+        $ hide_all_chars("countess_stein_img")
+        show countess_stein_img at left with dissolve
+        countess_stein "等等。去年秋天王都那场宴会，讲那段古典战例的那个小子，是你。"
+        countess_stein "我记得我鼓了一下掌——就一下，然后半个大厅的人都涌过去找你说话了。你那晚喝了不少。"
+        $ hide_all_chars("player_char_img")
+        show player_char_img at left with dissolve
+        player "是喝多了。"
+    elif prologue_banquet_style == "observe":
+        $ hide_all_chars()
+        "她偏了偏头，眯起眼睛打量你，好像在把你的脸往某个旧画框里对。"
+        $ hide_all_chars("countess_stein_img")
+        show countess_stein_img at left with dissolve
+        countess_stein "我想起来了。去年秋天我在王都办的那场宴会，有个年轻人靠着柱子，一杯酒端了一整晚，几乎没动过。那是你。"
+        $ hide_all_chars("player_char_img")
+        show player_char_img at left with dissolve
+        player "伯爵夫人记性真好。"
+        $ hide_all_chars("countess_stein_img")
+        show countess_stein_img at left with dissolve
+        countess_stein "一屋子人都在抢着说话，只有一个人从头到尾闭着嘴。这种人不用记，忘不掉。"
+    elif prologue_banquet_style == "network":
+        $ hide_all_chars()
+        "她的视线从你的肩膀移回你的脸，停住了。"
+        $ hide_all_chars("countess_stein_img")
+        show countess_stein_img at left with dissolve
+        countess_stein "你是不是跟那位退了休的老法官下过棋？去年秋天，王都，我的宴会上。"
+        countess_stein "他后来跟我提过你。说有个毛头小子拉他下了半盘棋，输了，但走得不着急。"
+        $ hide_all_chars("player_char_img")
+        show player_char_img at left with dissolve
+        player "那盘棋确实没下完，很遗憾。"
 
     hide player_char_img
     $ hide_all_chars("countess_stein_img")
