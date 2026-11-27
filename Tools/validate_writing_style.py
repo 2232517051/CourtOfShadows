@@ -199,6 +199,10 @@ def _source_is_allowed(source: str, approved_sources: set[str]) -> bool:
         return True
     if re.fullmatch(r"reference_[^/]+\.md", source):
         return True
+    # Rendered video deliverables (e.g. the promotional PV named in AGENTS.md)
+    # are release assets, not writing inputs.
+    if re.search(r"\.(?:mp4|mov|webm)$", source):
+        return True
     return False
 
 

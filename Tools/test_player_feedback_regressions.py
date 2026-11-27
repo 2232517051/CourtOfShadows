@@ -745,7 +745,7 @@ class EndingTimelineContractTests(unittest.TestCase):
     def test_popular_famine_solution_records_survival(self) -> None:
         governance = read_game_file("governance.rpy")
         choice = governance.index("亲自下村组织自救")
-        outcome = governance.index("三周后春雨来了", choice)
+        outcome = governance.index("眼下饥荒有所缓解", choice)
         self.assertIn("$ famine_prevented = True", governance[choice:outcome])
 
 
