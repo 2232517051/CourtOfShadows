@@ -563,7 +563,7 @@ label ending_truth_epilogue:
         $ hide_all_chars("prince_img")
         show prince_img at left with dissolve
 
-        prince "各位爱卿，南北两方的争端拖了三个月。朕要一个了断。"
+        prince "诸位，南北两方的争端拖了三个月。我要一个了断。"
 
         $ hide_all_chars()
         "弗雷德里克国王——曾经那个迷茫的王子，如今已成长为一位沉稳的君主。"
@@ -576,7 +576,7 @@ label ending_truth_epilogue:
         hide prince_img
         $ hide_all_chars("player_char_img")
         show player_char_img at left with dissolve
-        player "陛下，臣以为，争端的根子不在价钱——南北两头都蒙着眼睛喊价。"
+        player "陛下，我以为，争端的根子不在价钱——南北两头都蒙着眼睛喊价。"
 
         player "南方商会不知道北方的开采成本，北方矿主不了解南方的市场行情。"
 
@@ -607,19 +607,19 @@ label ending_truth_epilogue:
 
             prince "对了，[player_name]。关于新学院的事——"
 
-            prince "朕决定以西里尔老师的名字来命名。「西里尔学院」。"
+            prince "我决定以西里尔老师的名字来命名。「西里尔学院」。"
 
-            prince "他教会了朕什么是真正的学问。虽然他选择了错误的道路，但他的教诲是真诚的。"
+            prince "他教会了我什么是真正的学问。虽然他选择了错误的道路，但他的教诲是真诚的。"
 
             hide prince_img
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
-            player "西里尔教过臣一句话——学问不认主人。陛下这么做，他不会意外。"
+            player "西里尔教过我一句话——学问不认主人。陛下这么做，他不会意外。"
 
             hide player_char_img
             $ hide_all_chars("prince_img")
             show prince_img at left with dissolve
-            prince "犯了最后那一步的错，不等于前面全走歪了。这也是你教会朕的。"
+            prince "犯了最后那一步的错，不等于前面全走歪了。这也是你教会我的。"
 
             $ hide_all_chars()
             "你微微颔首。五年前的那些事——背叛、阴谋、真相——如今都成了历史的一页。"

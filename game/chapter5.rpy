@@ -5888,7 +5888,7 @@ label ending_borgia:
     hide queen_img
     $ hide_all_chars("player_char_img")
     show player_char_img at left with dissolve
-    player "陛下美意， 臣岂敢推辞。"
+    player "陛下美意，我怎敢推辞。"
 
     $ hide_all_chars()
     "你举起酒杯， 跟她碰了一下。两杯酒看起来一模一样。"

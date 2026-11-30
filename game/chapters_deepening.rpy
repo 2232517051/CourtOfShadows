@@ -267,7 +267,7 @@ label ch2_deep_baron_letter:
     "信上写着——"
 
     "{i}吾友：{/i}"
-    "{i}病况日益加重。御医说还有两年，也许更少。{/i}"
+    "{i}病况日益加重。王室医师说还有两年，也许更少。{/i}"
     "{i}双腿的麻木已经蔓延到腰间。再过半年，恐怕就无法骑马了。{/i}"
     "{i}我必须在还能行动的时候，为家族做最后的安排。{/i}"
     "{i}艾登堡的新领主还年轻，根基不稳。这是最好的时机。{/i}"
@@ -2033,7 +2033,7 @@ label ch4_deep_poet_expose:
     hide player_char_img
     $ hide_all_chars("queen_img")
     show queen_img at left with dissolve
-    queen "年轻的艾登堡领主为王国立下了功劳。朕记在心里了。"
+    queen "年轻的艾登堡领主为王国立下了功劳。我记在心里了。"
 
     $ ch4_deep_court_poet = True
     $ change_stat("reputation", 8)

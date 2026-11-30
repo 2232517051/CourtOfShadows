@@ -1409,7 +1409,7 @@ label after_letter_crisis:
             "奥尔德里克点了点头，多倒了一杯酒推到你面前。雷恩的手不自觉地按上了剑柄。"
             hide aldric_img with dissolve
 
-        "先稳内政——'攘外必先安内'":
+        "先稳内政——'篱笆不牢，狼就进院子'":
             $ change_stat("loyalty", 5)
             $ change_stat("wealth", 18)
             $ log_decision("第一章", "晨议立场: 优先内政")
@@ -1419,11 +1419,11 @@ label after_letter_crisis:
             player "一座从内部腐烂的城堡，即使有再高的城墙也守不住。"
             $ hide_all_chars("aldric_img")
             show aldric_img at left with dissolve
-            aldric "领主大人所言极是。老领主晚年也常说，治国如治病，内疾不除，外邪必侵。"
+            aldric "领主大人所言极是。老领主晚年也常说，屋顶漏着雨，别急着去修邻居的墙。"
             "艾琳娜微微颔首。你注意到她的目光中多了一分你之前没见过的东西——也许是认同，也许是重新评估。"
             hide aldric_img with dissolve
 
-        "静观其变——'让子弹再飞一会儿'":
+        "静观其变——'猎手不急，等猎物自己踩断树枝'":
             $ change_stat("intrigue", 8)
             $ log_decision("第一章", "晨议立场: 静观其变")
             $ hide_all_chars("player_char_img")

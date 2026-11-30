@@ -2049,7 +2049,7 @@ label ch5_exp_eve_of_battle:
 
             $ hide_all_chars("player_char_img")
             show player_char_img at left with dissolve
-            player "回信就这么写——「陛下恩典，臣感激涕零。然北方局势复杂，容臣三日内安排妥当，即刻率部南下效忠。」"
+            player "回信就这么写——「陛下恩典，我深感荣幸。然北方局势复杂，容我三日内安排妥当，即刻率部南下效忠。」"
 
             hide player_char_img
             $ hide_all_chars("elena_img")
