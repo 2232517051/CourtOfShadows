@@ -73,7 +73,7 @@ def list_portrait_files():
     out = set()
     if os.path.isdir(IMAGES_DIR):
         for name in os.listdir(IMAGES_DIR):
-            if name.lower().endswith(".png"):
+            if name.lower().endswith((".png", ".webp")):
                 out.add(os.path.splitext(name)[0])
     return out
 

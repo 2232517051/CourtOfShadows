@@ -2,7 +2,37 @@
 ## 图片定义 - 背景图 + 角色立绘（支持表情差分 & 日夜变体）
 ## ============================================================
 
-image bg forest_investigation = Transform("images/battle/forest-fog-v1.png", xysize=(1280, 720))
+## 3.13 包体瘦身: game/images 下的 PNG 已同尺寸转成 WebP (Tools/convert_png_to_webp.py)。
+## 脚本里仍写 .png 路径; 这里把「磁盘上已经没有的 .png」映射到同名 .webp。
+## 两个文件都在时不映射 (PNG 照常加载); 映射表在启动时建一次, 运行时只查字典。
+init -999 python:
+    def _build_png_webp_aliases():
+        files = {}
+        for _fn in renpy.list_files():
+            files[_fn.lower()] = _fn
+        aliases = {}
+        for _lower, _actual in files.items():
+            if _lower.endswith(".webp"):
+                _png = _lower[:-5] + ".png"
+                if _png not in files:
+                    aliases[_png] = _actual
+        return aliases
+
+    _png_webp_aliases = _build_png_webp_aliases()
+
+    def _png_webp_loadable(name):
+        return name.lstrip("/").lower() in _png_webp_aliases
+
+    def _png_webp_open(name):
+        target = _png_webp_aliases.get(name.lstrip("/").lower())
+        if target is None:
+            return None
+        return renpy.loader.load(target)
+
+    config.loadable_callback = _png_webp_loadable
+    config.file_open_callback = _png_webp_open
+
+image bg forest_investigation =Transform("images/battle/forest-fog-v1.png", xysize=(1280, 720))
 
 init python:
     def safe_image(path, fallback=None):
