@@ -28,6 +28,20 @@ screen changelog_screen():
                 background Solid("#1a152820")
                 vbox:
                     spacing 6
+                    text "v3.13.0" size 18 color "#9b59b6" font "msyh.ttf" bold True
+                    text "· 序章至第二章的18个选择现在会在后续剧情中得到回应" size 14 color "#c8b890" font "msyh.ttf"
+                    text "· 旧存档中有3个选择未被记录，需回溯或新开存档才能触发" size 14 color "#c8b890" font "msyh.ttf"
+                    text "· 普通和困难难度加入每章属性成长上限，超出后增益按四分之一计算" size 14 color "#c8b890" font "msyh.ttf"
+                    text "· 修正了18处不符合西式中世纪背景的称谓和用语" size 14 color "#c8b890" font "msyh.ttf"
+                    text "· 游戏图片更换为更小的格式，安装包体积减小" size 14 color "#c8b890" font "msyh.ttf"
+
+            frame:
+                xfill True
+                xpadding 20
+                ypadding 12
+                background Solid("#1a152820")
+                vbox:
+                    spacing 6
                     text "v3.12.0" size 18 color "#9b59b6" font "msyh.ttf" bold True
                     text "· 新增战后篇，涵盖六类结局从战争结束至多年尾声间的春季到初夏可玩剧情。" size 14 color "#c8b890" font "msyh.ttf"
                     text "· 玩家可安排粮食、修缮、守军轮值、路线专属事务、人物协作及补助等管理事项。" size 14 color "#c8b890" font "msyh.ttf"
