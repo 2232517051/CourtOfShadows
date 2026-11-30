@@ -2178,6 +2178,10 @@ label ch5_final_night:
 
 label ch5_final_choice:
 
+    ## 终章抉择起不再受属性成长预算约束: 终局路线判定(get_finale_route_availability /
+    ## get_resistance_battle_outcomes)按固定增量逐项推演, 两边口径必须一致。
+    $ stat_budget_exempt = True
+
     $ play_music("audio/music/tension.ogg", fadein=2.0)
     scene bg great_hall with dissolve
     $ unlock_gallery("bg_great_hall")

@@ -4,8 +4,8 @@ default battle_feedback_serial = 0
 
 init python:
     def battle_stat_delta(stat, base_delta):
-        current = getattr(store, stat)
-        return _difficulty_adjusted_stat_value(current, base_delta, persistent.difficulty) - current
+        ## 与 change_stat 同一套规则（含属性成长预算）, 预告数字与实际到账一致
+        return preview_stat_gain(stat, base_delta)
 
     def battle_present_action(title, detail, icon=0):
         if not battle_visual_enabled():

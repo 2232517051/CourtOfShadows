@@ -8,13 +8,17 @@
 ################################################################################
 
 default persistent.difficulty = "normal"
+## 属性成长预算的随档状态（见下方 stat_budget_adjust）
+default stat_gain_carry = {}
+default stat_budget_exempt = False
+default stat_budget_hint_shown = False
 
 init 1 python:
     ## 难度倍率: 影响 change_stat 和 change_rel 的正面/负面效果
     _difficulty_config = {
         "easy":   {"positive": 1.5, "negative": 0.5, "label": "简单", "desc": "属性增益+50%，减益-50%，适合体验剧情"},
-        "normal": {"positive": 1.0, "negative": 1.0, "label": "普通", "desc": "标准难度，平衡的游戏体验"},
-        "hard":   {"positive": 0.7, "negative": 1.5, "label": "困难", "desc": "属性增益-30%，减益+50%，每个选择都至关重要"},
+        "normal": {"positive": 1.0, "negative": 1.0, "label": "普通", "desc": "标准难度，属性成长有总量上限，需要有所侧重。"},
+        "hard":   {"positive": 0.7, "negative": 1.5, "label": "困难", "desc": "属性增益-30%，减益+50%，成长上限更低，必须专精方向。"},
     }
 
     ## 结局门槛配置（2026-05-17 反馈修复）
@@ -209,6 +213,62 @@ init 1 python:
         adjusted = _diminishing_returns(current, adjusted)
         return max(0, min(100, current + adjusted))
 
+    ## ── 属性成长预算（3.13，玩家反馈「属性极其容易溢出，最高难度也很简单」）──
+    ## 递减收益只限制单项, 挡不住「样样都高」: 估算显示普通难度随机游玩终局五项里有五项过 65。
+    ## 这里按章节给 权力/信仰/忠诚/声望/谋略 五项之和设预算（财富是花销用的货币, 不计入）。
+    ## 总量到顶后, 正向收益只按 _STAT_BUDGET_OVER_RATE 计入, 小数部分逐项累积, 不直接抹掉。
+    ## 专精的一两项仍能练高; 简单难度不设预算。终章抉择之后不再约束（见 stat_budget_exempt）。
+    ## 模拟与调参: Tools/sim_stat_budget.py（普通随机终局达 65 的项数 5.0 → 约 2.7; 专精权力仍可到 86 以上）。
+    _STAT_BUDGET_STATS = ("power", "faith", "loyalty", "reputation", "intrigue")
+    _STAT_BUDGET_OVER_RATE = 0.25
+    ## 下标 = current_story_chapter(): 0 序章, 1-5 各章
+    _stat_budget_by_chapter = {
+        "normal": (215, 245, 265, 285, 305, 320),
+        "hard":   (210, 235, 252, 268, 284, 300),
+    }
+    STAT_BUDGET_HINT = "属性总量已达本章上限，继续分散提升收效甚微。建议集中投入你看重的方向。"
+
+    def stat_growth_budget(difficulty, chapter):
+        """Return the five-stat total budget for a difficulty and chapter, or None."""
+        table = _stat_budget_by_chapter.get(difficulty or "normal")
+        if table is None:
+            return None
+        if type(chapter) is not int:
+            return None
+        return table[max(0, min(len(table) - 1, chapter))]
+
+    def stat_budget_adjust(stat, gain, total, budget, carry):
+        """Pure budget rule. Returns (applied_gain, new_carry) for one positive gain.
+
+        gain: the gain after difficulty scaling and diminishing returns.
+        total: current sum of the budgeted stats. carry: fractional remainder for this stat.
+        """
+        if gain <= 0 or budget is None or stat not in _STAT_BUDGET_STATS:
+            return gain, carry
+        room = max(0, budget - total)
+        if gain <= room:
+            return gain, carry
+        extra = (gain - room) * _STAT_BUDGET_OVER_RATE + carry
+        whole = int(extra)
+        return room + whole, extra - whole
+
+    def _stat_budget_total():
+        return sum(getattr(store, name, 0) for name in _STAT_BUDGET_STATS)
+
+    def _current_stat_budget():
+        if getattr(store, "stat_budget_exempt", False):
+            return None
+        return stat_growth_budget(persistent.difficulty or "normal", current_story_chapter())
+
+    def preview_stat_gain(stat, base_delta):
+        """What one change_stat call would add right now, without changing anything."""
+        current = getattr(store, stat, 0)
+        gain = _difficulty_adjusted_stat_value(current, base_delta, persistent.difficulty) - current
+        if gain > 0:
+            carry = (getattr(store, "stat_gain_carry", None) or {}).get(stat, 0.0)
+            gain, _ = stat_budget_adjust(stat, gain, _stat_budget_total(), _current_stat_budget(), carry)
+        return gain
+
     def get_resistance_battle_outcomes(
             power=0, intrigue=0, faith=0, loyalty=0, wealth=0, reputation=40,
             difficulty="normal", alliance_baron=False, rel_baron=0,
@@ -361,6 +421,17 @@ init 1 python:
         ## 递减收益：属性越高增益越少
         current = getattr(store, stat, 0)
         adjusted = _diminishing_returns(current, adjusted)
+        if adjusted > 0:
+            ## 属性成长预算: 五项总量到本章上限后, 超出的部分只计四分之一
+            before_budget = adjusted
+            if store.stat_gain_carry is None:
+                store.stat_gain_carry = {}
+            adjusted, store.stat_gain_carry[stat] = stat_budget_adjust(
+                stat, adjusted, _stat_budget_total(), _current_stat_budget(),
+                store.stat_gain_carry.get(stat, 0.0))
+            if adjusted < before_budget and not store.stat_budget_hint_shown:
+                store.stat_budget_hint_shown = True
+                renpy.notify(STAT_BUDGET_HINT)
         _original_change_stat(stat, adjusted)
 
     def change_rel_with_difficulty(rel, delta):
