@@ -15,6 +15,9 @@ default ch1_deep_old_guard_story = False
 default ch1_deep_cellar_found = False
 default ch1_deep_sunset_watched = False
 
+default ch1_arrival_style = ""             # "greet" / "order" / "silent"（第一章进城第一天, script.rpy）
+default ch2_council_reply = ""             # "calm" / "sharp" / "humble"（第二章议事厅回男爵）
+default ch2_elena_night = ""               # "open" / "distance" / "deflect"（第二章末与艾琳娜）
 default ch1_deep_bridge_choice = ""        # "repair" / "note" / "villagers"
 default ch1_deep_scouts_choice = ""        # "pursue" / "report" / "traps"
 default ch1_deep_sheep_verdict = ""        # "split" / "fences" / "fine"

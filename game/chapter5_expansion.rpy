@@ -594,7 +594,7 @@ label ch5_exp_mobilize:
     ## --- 第一章决定的回音 ---
     ## 3.13 选择兑现批2（玩家反馈「重大选择选了和没选一样」）: 读取第一章已记录却无人读取的六个决定;
     ## 文案 claude-opus-4-6, 仅新增。修好的桥 / 截下或买下的黑市武器各 +1 守城准备, 其余为叙事结果。
-    if ch1_deep_bridge_choice or ch1_deep_scouts_choice or ch1_deep_sheep_verdict or ch1_exp_market_verdict or ch1_deep_blackmarket_choice or ch1_deep_guard_funeral:
+    if ch1_deep_bridge_choice or ch1_deep_scouts_choice or ch1_deep_sheep_verdict or ch1_exp_market_verdict or ch1_deep_blackmarket_choice or ch1_deep_guard_funeral or ch1_arrival_style:
         "各村应征的人和粮车陆陆续续到了城堡广场，有的赶着牛车，有的扛着布袋，管事的文书在长桌后面一个村一个村地登记。"
     if ch1_deep_bridge_choice == "repair":
         "柳溪村的人最先到，几个上了年纪的男人带着半大的孩子，赶着两辆粮车停在广场边上。"
@@ -659,6 +659,17 @@ label ch5_exp_mobilize:
     elif ch1_deep_guard_funeral == "tower":
         "你路过西塔底下的时候低头看了一眼，那块铭牌被人擦得很亮。"
         "新兵排岗的时候没有人叫它西塔——你听见一个小队长喊了一声「上弗雷德里克塔」，后面的人跟着跑了上去。"
+
+    ## 3.13 选择兑现批3: 进城第一天在庭院里的做法
+    if ch1_arrival_style == "greet":
+        "广场上比你继任那天拥挤得多，到处是搬运木料和绳索的人。马厩少年牵着两匹驮马从你身边经过，先朝你点了下头，喊了声「领主大人」，才拽住缰绳拐进侧道。"
+        "粮车旁边，那个拄拐的老兵正坐在翻过来的木桶上，对几个刚征来的年轻人比划着什么——你走近了几步，听见他沙着嗓子在讲老领主当年怎么守城，新兵们蹲在地上仰着脸听。"
+    elif ch1_arrival_style == "order":
+        "马厩的地面扫得干干净净，铁匠铺的烟囱一直没断过烟，锤子敲在铁砧上的声音隔着半个广场都听得见。"
+        "你路过城门洞的时候往里看了一眼——拄拐的老兵靠在门柱上，左腿膝盖以下空空荡荡，裤腿在半截处打了个结，手里攥着拐杖，眼睛是红的，但睁着。他看见你，用拐杖撑着站直了身体。"
+    elif ch1_arrival_style == "silent":
+        "你从城墙上下来，穿过广场。马厩的门闩是新的，铁匠铺的烟囱直直地立着，井边的排水沟里水流得很顺畅——都是你后来叫人一样一样修的。一个搬石料的仆人看见你走过来，先低头扫了一眼自己脚边的地面，才继续干活。"
+        "没有人主动跟你搭话，但你注意到，凡是你停下脚步的地方，周围的人手上的动作都会快一些。"
 
     ## --- 战前NPC对话 ---
 

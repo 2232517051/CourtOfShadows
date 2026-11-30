@@ -1824,6 +1824,7 @@ label ch2_council:
 
     menu:
         "从容回应——『家父教导我，椅子的重量不在于谁坐，而在于谁站得住。』":
+            $ ch2_council_reply = "calm"
             $ change_stat("reputation", 15)
             $ log_decision("第二章", "在会议上沉着应对男爵的挑衅")
             hide baron_img
@@ -1838,6 +1839,7 @@ label ch2_council:
             "格雷伯爵微不可察地点了点头。男爵收回目光，没再说话——他没占到便宜，但也没把你记成自己人。其余领主没有表态，议事厅里的气氛松动了一些。"
 
         "针锋相对——『男爵大人上次带了两百人来给家父吊唁，这份厚礼我还没来得及回报。』":
+            $ ch2_council_reply = "sharp"
             $ change_stat("power", 10)
             $ change_rel("rel_baron", -15)
             $ change_stat("reputation", -8)
@@ -1860,6 +1862,7 @@ label ch2_council:
             "格雷伯爵端起水杯抿了一口，没看你。你想起他昨晚的那句「少说话，多听」——这一开口，你就把它忘了个干净。"
 
         "谦虚低调——『晚辈初来乍到，还请各位前辈多多指教。』":
+            $ ch2_council_reply = "humble"
             $ change_stat("reputation", 5)
             $ change_stat("loyalty", 5)
             $ change_stat("power", -5)
@@ -3675,6 +3678,7 @@ label ch2_end:
 
     menu:
         "向艾琳娜敞开心扉——『有时候，我真的不知道自己能不能扛住。』":
+            $ ch2_elena_night = "open"
             $ change_rel("rel_elena", 15)
             $ change_stat("loyalty", 5)
             $ log_decision("第二章", "在伏击后向艾琳娜敞开心扉")
@@ -3713,6 +3717,7 @@ label ch2_end:
             "她只是一个在深夜里握着你手的人。"
 
         "保持距离——『你不需要担心我。我是领主，这是我的责任。』":
+            $ ch2_elena_night = "distance"
             $ change_stat("power", 5)
             $ change_stat("loyalty", 5)
             $ log_decision("第二章", "在伏击后保持了领主的距离感")
@@ -3741,6 +3746,7 @@ label ch2_end:
             "但为什么心里会有一种空落落的感觉？"
 
         "转移话题——『告诉我关于暗百合你知道的一切。』":
+            $ ch2_elena_night = "deflect"
             $ change_stat("reputation", 5)
             $ change_rel("rel_elena", 5)
             $ log_decision("第二章", "在伏击后追问暗百合的情报")

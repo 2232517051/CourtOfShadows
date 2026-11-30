@@ -2630,6 +2630,29 @@ label ch3_dark_lily_hq:
     show lily_master_img at left with dissolve
     lily_master "是。你父亲还在世时，我就一直在等——等他的继承人自己走进来。"
 
+    ## 3.13 选择兑现批3: 读取此前无人读取的选择; 文案 claude-opus-4-6, 仅新增不改原文
+    if deep_night_visitor == "demand":
+        $ hide_all_chars("lily_master_img")
+        show lily_master_img at left with dissolve
+        lily_master "王都那个雪夜，翻进你二楼窗户的女人——嘴角到下颚有一道疤的那个——是我派去的。"
+        lily_master "你挡在窗前不让她走，逼她亮出了百合的标记。她回来跟我说，这个年轻人胆子不小。"
+        $ hide_all_chars()
+        "你想起那晚她胸口绣的那朵百合，和临走前那句「金鹰不死，百合不凋」——跟你小时候在地窖里听到的一模一样。你没有开口，但你的手指在袖子下面收紧了。"
+    elif deep_night_visitor == "heed":
+        $ hide_all_chars("lily_master_img")
+        show lily_master_img at left with dissolve
+        lily_master "王都那个雪夜，从你二楼窗户进去的女人——嘴角到下颚有一道疤——是我的人。"
+        lily_master "你放下了短刀，道了谢，还问她要一个能说得过去的理由。她回来之后说，这个年轻人比他父亲好打交道。"
+        $ hide_all_chars()
+        "你想起那个女人说你的父亲很快会给你写信——三天后信果然到了。她事先就知道父亲的计划，你当时就觉得后背发凉。此刻站在这里，那股凉意又从脊椎底端漫上来。"
+    elif deep_night_visitor == "dismiss":
+        $ hide_all_chars("lily_master_img")
+        show lily_master_img at left with dissolve
+        lily_master "王都那个雪夜翻进你窗户的女人，嘴角到下颚有一道疤。她是我派去的。"
+        lily_master "你没当回事。靠在床头笑了一声，说不会因为恐惧做决定。她回来的时候说——「和他父亲一模一样。」"
+        $ hide_all_chars()
+        "你记得那个女人最后看你的眼神，不是愤怒，更像是惋惜。你当时不在意，但此刻站在这座大厅里——石柱撑着高高的穹顶，蓝色的荧光矿石嵌在墙壁上，把每个人的脸照出一层冷光——那个眼神忽然变得清晰了。"
+
     hide lily_master_img
     $ hide_all_chars("player_char_img")
     show player_char_img at left with dissolve
@@ -3327,6 +3350,32 @@ label ch3_elena_secret:
     elena "……我知道。"
 
     "她环顾四周，确认没有其他人在附近。"
+
+    ## 3.13 选择兑现批3: 读取此前无人读取的选择; 文案 claude-opus-4-6, 仅新增不改原文
+    if ch2_elena_night == "open":
+        "艾琳娜低头看着自己的手，把指尖慢慢攥进掌心里，又松开。"
+        $ hide_all_chars("elena_img")
+        show elena_img at left with dissolve
+        elena "那天晚上……我说，让我叫你的名字。你说你不知道能不能扛住。我握了你的手。"
+        elena "我不该那样做的。不是因为不想，是因为——有件事我一直没有告诉你。"
+    elif ch2_elena_night == "distance":
+        $ hide_all_chars("elena_img")
+        show elena_img at left with dissolve
+        elena "那天晚上你说领主不能在下属面前露出软弱。我行了礼就走了。"
+        $ hide_all_chars()
+        "她顿了顿，眼睛没有看你，盯着身旁一丛白色的百合花。"
+        $ hide_all_chars("elena_img")
+        show elena_img at left with dissolve
+        elena "你说得对。但今天我没办法再行礼走开了。有件事我必须跟你说。"
+    elif ch2_elena_night == "deflect":
+        $ hide_all_chars("elena_img")
+        show elena_img at left with dissolve
+        elena "那天晚上你问我暗百合的事。我说有些事不到时候不能说，让你相信我。"
+        $ hide_all_chars()
+        "她抬起头，眼下的黑眼圈在晨光里很深。她的嘴唇动了一下，像是在咬掉一个不合适的开头。"
+        $ hide_all_chars("elena_img")
+        show elena_img at left with dissolve
+        elena "你说你暂时信我。……时候到了。"
 
     elena "但不是在这里。跟我来。"
 

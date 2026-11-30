@@ -61,6 +61,20 @@ label ch3_baron_clash:
     $ hide_all_chars()
     "男爵笑了一声。那种笑不到眼睛里的笑。"
 
+    ## 3.13 选择兑现批3: 读取此前无人读取的选择; 文案 claude-opus-4-6, 仅新增不改原文
+    if ch2_council_reply == "calm":
+        $ hide_all_chars("baron_img")
+        show baron_img at left with dissolve
+        baron "我记得哈伦堡那张桌子上，你说过一句关于椅子的话。站得住——说得不错。可站得住和站多久，不是一回事。"
+    elif ch2_council_reply == "sharp":
+        $ hide_all_chars("baron_img")
+        show baron_img at left with dissolve
+        baron "上回在哈伦堡，你当着满厅的人提我那两百人的事，格雷伯爵替你圆的场。今天这个打谷场上，可没有格雷伯爵。"
+    elif ch2_council_reply == "humble":
+        $ hide_all_chars("baron_img")
+        show baron_img at left with dissolve
+        baron "哈伦堡议事厅里，你管我们叫前辈，说要多多指教。你看，我这就来指教你了。"
+
     $ hide_all_chars("baron_img")
     show baron_img at left with dissolve
     baron "几天前有股匪徒从北面来，烧了你的粮仓，砸了你的墙。我带人越境，是替你追剿残匪，顺便帮你看住这道口子。格伦瓦德的乡亲们可以作证，我的人秋毫无犯。"

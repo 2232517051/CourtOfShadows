@@ -65,6 +65,17 @@ PAYOFFS = (
      {"military": "三声号角", "peaceful": "烤饼", "tower": "上弗雷德里克塔"}),
     ("ch1_exp_toast_style", "chapter1_expansion.rpy", "chapter2.rpy",
      {"humble": "学徒", "bold": "手都凉了半截", "cunning": "记住谁伸了手"}),
+    # 批3: 三处此前完全没有记录的选择补上记录, 另兑现序章深化里的两处
+    ("deep_farewell_promise", "prologue_deepening.rpy", "chapter1_expansion.rpy",
+     {"strong": "后来被他打哭了", "wise": "跟傻瓜没什么区别", "stay": "没等到人"}),
+    ("deep_night_visitor", "prologue_deepening.rpy", "chapter3.rpy",
+     {"demand": "胆子不小", "heed": "比他父亲好打交道", "dismiss": "和他父亲一模一样"}),
+    ("ch2_elena_night", "chapter2.rpy", "chapter3.rpy",
+     {"open": "我握了你的手", "distance": "没办法再行礼走开", "deflect": "时候到了"}),
+    ("ch2_council_reply", "chapter2.rpy", "baron_clash.rpy",
+     {"calm": "关于椅子的话", "sharp": "可没有格雷伯爵", "humble": "我这就来指教你了"}),
+    ("ch1_arrival_style", "script.rpy", "chapter5_expansion.rpy",
+     {"greet": "老领主当年怎么守城", "order": "用拐杖撑着站直了身体", "silent": "手上的动作都会快一些"}),
 )
 
 
@@ -84,8 +95,9 @@ class ChoicePayoffContractTests(unittest.TestCase):
 
     def test_payoffs_are_additive_and_skip_when_the_prologue_was_skipped(self) -> None:
         # 序章变量默认空串: 从章节选择直接开局的玩家不触发任何兑现段, 原有文字保持原样。
-        for variable, source_file, _, _ in PAYOFFS:
-            self.assertIn(f'default {variable} = ""', read(source_file))
+        everything = "\n".join(p.read_text(encoding="utf-8") for p in sorted(GAME.glob("*.rpy")))
+        for variable, _, _, _ in PAYOFFS:
+            self.assertEqual(everything.count(f'default {variable} = ""'), 1, variable)
         chapter2 = read("chapter2.rpy")
         self.assertIn('player "正是。伯爵夫人大人。"', chapter2)
         self.assertIn(

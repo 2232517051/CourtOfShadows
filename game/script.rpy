@@ -265,6 +265,7 @@ label arrive_castle:
 
     menu:
         "走到众人中间，一一问候":
+            $ ch1_arrival_style = "greet"
             $ change_stat("loyalty", 5)
             $ change_stat("reputation", 5)
             $ log_decision("第一章", "亲切问候城堡庭院众人")
@@ -283,6 +284,7 @@ label arrive_castle:
             $ change_stat("loyalty", 3)
 
         "以领主之姿训话，要求各司其职":
+            $ ch1_arrival_style = "order"
             $ change_stat("power", 5)
             $ change_stat("reputation", 3)
             $ log_decision("第一章", "以威严姿态训话城堡众人")
@@ -301,6 +303,7 @@ label arrive_castle:
             "你微微点头，没再多说。"
 
         "沉默地巡视，不发一言":
+            $ ch1_arrival_style = "silent"
             $ change_stat("intrigue", 5)
             $ log_decision("第一章", "沉默巡视城堡庭院")
             $ hide_all_chars()
