@@ -74,8 +74,13 @@ EXPECTED_WINDOWS_RUNTIME_COUNT = 1377
 # 3.10.0: restored original SDK cache fingerprint. Compared to the 3.9.4
 # ZIP: engine sources/binaries unchanged; 114 Python caches match after
 # filename normalization and 66 common caches match the semantic contract.
+# 3.13.0: the SDK regenerated its 114 renpy/**/__pycache__ files during this
+# build. Compared to the 3.12.0 ZIP every one has the same header and size and
+# unmarshals to an equal code object (marshal reference-flag noise only); no
+# engine source or binary changed. Previous fingerprint (3.10.0-3.12.0):
+# d87ac8f07807a7971a12caaf82bfec31fb58e2cebdee741af6bd71817578415c
 EXPECTED_WINDOWS_RUNTIME_FINGERPRINT = (
-    "d87ac8f07807a7971a12caaf82bfec31fb58e2cebdee741af6bd71817578415c"
+    "9a7f0772bab3e666ea1f32241883f3d5807c0828910b3c2aab09b992ab2488ef"
 )
 RPYC_MAGIC = b"_2025-07-06"
 RPYC2_HEADER = b"RENPY RPC2"
