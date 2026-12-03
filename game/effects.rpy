@@ -252,9 +252,10 @@ init python:
         if new != old:
             _show_stat_toast(name, new - old, False)
         check_max_stat()
-        ## 属性预警检测
+        ## 属性预警检测: 高位只在跨过阈值的那一次提示, 低位在跌入或继续下跌时提示。原先只要属性停在高位,
+        ## 每次变动都会再弹一遍 (玩家反馈: 第五章 100 权力一直弹「引起了王后的警惕」)。
         warning = get_stat_warning(stat)
-        if warning:
+        if warning and ((new <= STAT_DANGER_LOW and (old > STAT_DANGER_LOW or new < old)) or (new >= STAT_DANGER_HIGH and old < STAT_DANGER_HIGH)):
             renpy.show_screen("stat_warning_toast", warning_text=warning, is_danger=(new <= STAT_DANGER_LOW))
         ## 检查隐藏成就
         check_hidden_achievements()
